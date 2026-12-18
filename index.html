@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clara Jiao — Product Designer</title>
+<meta name="description" content="Explore Clara Jiao’s product design portfolio, selected work and passion projects through an interactive map of Hong Kong, Pittsburgh and Toronto.">
+<style>
+*{box-sizing:border-box}
+:root{--type:"Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;--ink:#222222;--accent:#435a96;--line:#e4e4e4;--dim:#727478;--paper:#fff;--side:6.6vw}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--type);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+a,button{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:0;color:inherit;font:inherit;background:none;text-decoration:none;padding:0;letter-spacing:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+h1,h2,h3,p{margin:0;font-weight:400}
+html{scroll-behavior:smooth}
+header{position:relative;z-index:1;padding:clamp(14px,2.2svh,38px) var(--side) 0;text-align:center}
+nav{display:flex;align-items:center;justify-content:center;gap:clamp(24px,2.45vw,42px);font-size:14px;font-weight:300;letter-spacing:.026em;color:#505050}
+nav>*{position:relative;padding:5px 0}
+nav>*:after,.places button:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .22s;transform-origin:left}
+nav>*:hover:after,.places button:hover:after{transform:scaleX(1)}
+.intro{
+ margin:clamp(15px,3svh,52px) auto 0;
+ max-width:39em;
+ font:300 clamp(15.5px,min(1.14vw,2svh),19px)/1.68 var(--type);
+ letter-spacing:.02em;color:#494949;text-wrap:balance
+}
+.intro h1,.intro p{display:inline;font:inherit}
+.intro span{white-space:nowrap}
+.intro strong{font-weight:700;letter-spacing:.01em;color:#161616;white-space:nowrap}
+.intro a{display:inline;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.intro a:hover,nav>*:hover{color:#131313}
+.stage{isolation:isolate}
+.map{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
+@media(min-width:741px){
+ .cover{display:flex;flex-direction:column;min-height:min(100svh,calc(52vw + 165px))}
+ .frame{flex:1 0 clamp(350px,100svh - 215px,39vw + 56px);container-type:size;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}
+ /* Fit the islands by height. The camera extends the floor to fill wider screens. */
+ .map{aspect-ratio:auto;height:min(56.25vw,calc((100cqh - clamp(48px,8svh,90px)) / .79));margin-top:calc(1.9vw + 2svh)}
+}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.stage.portable #world,.stage.portable .tools :is(#reset,details),dialog.portable figure :is(figcaption,.sitter){display:none!important}
+.portable .map{container-type:size}
+.portable-map{position:absolute;inset:0;margin:auto;width:min(100%,calc(100cqh * 2660 / 1496));aspect-ratio:2660/1496;touch-action:pan-y pinch-zoom;user-select:none}
+.portable-map:focus-visible{outline:2px solid #a3bfdd;outline-offset:-4px}
+.ink-layer{position:absolute;opacity:0;pointer-events:none;transition:opacity .16s ease-out}
+.ink-layer.lit{opacity:1}
+@media(prefers-reduced-motion:reduce){.ink-layer{transition:none}}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;cursor:grab;touch-action:pan-y}
+#world:focus-visible{outline:2px solid #a3bfdd;outline-offset:-4px}
+.bottom{
+ display:grid;grid-template-columns:1fr auto 1fr;align-items:center;position:relative;
+ margin:0 var(--side);padding-bottom:24px;
+ font-size:14px;color:#505050;font-weight:300;letter-spacing:.02em
+}
+.bottom>a{gap:.75em;justify-self:start;color:#373737}
+.bottom a svg{width:2em;transition:transform .25s}
+.bottom a:hover svg{transform:translateY(4px)}
+.places,.tools{display:flex;align-items:center}
+.places{gap:.95em}
+.places button{position:relative;padding:6px 0}
+.places svg{width:1.65em;color:#aaa}
+.tools{justify-self:end;gap:1.1em;font-size:13px;white-space:nowrap}
+.tools button{gap:.6em;padding:.6em 0}
+.tools svg{width:1.5em}
+.bottom button:hover,.bottom summary:hover{color:#121212}
+details{position:relative}
+summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:8px 0}
+summary::-webkit-details-marker{display:none}
+.modes{position:absolute;right:0;bottom:calc(100% + 8px);padding:12px 18px;width:224px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 30px #2123310d}
+.modes label{display:flex;align-items:center;justify-content:space-between;position:relative;color:#707070}
+.modes label+label{border-top:1px solid #eee}
+.modes label:after{content:"";position:absolute;right:.15em;width:.42em;height:.42em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transparent;border:0;padding:.53em 1.38em .53em 0;letter-spacing:inherit}
+.modes select{width:9em;text-align:right;text-align-last:right;padding-block:11px}
+#color svg{filter:grayscale(1);transition:filter .18s}#color[aria-pressed="true"] svg{filter:none}
+#reset:hover svg{transform:rotate(-55deg)}#reset svg{transition:transform .34s}
+.palette{position:relative}
+.tools #palette{gap:9px;color:#343539;line-height:1.3;min-height:40px}
+#palette:before{content:"";height:16px;width:1px;background:var(--line);margin-right:7px}
+#palette:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.35px 1.35px 0;transform:translateY(-2px) rotate(45deg);margin-inline:1px 2px}
+#palette[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
+.palette .inks:not([hidden]){display:inline-flex;flex:none;overflow:hidden;border-radius:9px}
+.palette .inks i{width:9px;height:15px;background:var(--pigment)}
+#palette .inks i{width:8px;height:14px}
+#palette-label{min-width:6.1em;text-align:left}
+#palette-menu,.palette-status:not(:empty){position:absolute;z-index:5;right:-10px;bottom:calc(100% + 6px);width:211px;border-radius:16px;background:#fff;border:1px solid #e8e8eb;padding:6px;box-shadow:0 8px 34px #1f273718,0 2px 6px #1f273707}
+#palette-menu{overflow:auto;overscroll-behavior:contain;max-height:var(--available,70svh)}
+#palette-menu.below{top:calc(100% + 6px);bottom:auto}
+#palette-menu button{display:flex;gap:12px;padding:0 12px;width:100%;height:min(38px,var(--row,38px));border-radius:10px;color:#38393b;font-size:14px;font-weight:400}
+#palette-menu button:is(:focus-visible,:hover){background:#f3f4f6;outline-offset:-2px}
+#palette-menu button[aria-checked=true]{color:#15161a;font-weight:550}
+#palette-menu button[aria-checked=true]:after{content:"";width:5px;height:10px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(42deg);margin:0 4px 0 auto}
+.palette-status:not(:empty){padding:12px 14px;white-space:normal;font-weight:400}
+#palette[aria-busy=true]{opacity:.65}
+.palette:has([aria-expanded=true]) .palette-status{display:none}
+@media(max-width:1170px){
+ .tools #color span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .tools #color{justify-content:center;min-width:28px}
+}
+@media(min-width:741px) and (max-width:930px){
+ .bottom{grid-template-columns:auto 1fr auto}
+ .places{justify-content:center}
+}
+.tip{position:absolute;transform:translate(-50%,-100%);border:1px solid var(--line);background:#fffffff5;padding:10px 13px 10px 29px;border-radius:11px;box-shadow:0 6px 30px #2123310e;pointer-events:none;width:max-content;max-width:226px;font-size:clamp(12px,.91vw,14px);line-height:1.42}
+.tip:before{content:"";position:absolute;top:15px;left:11px;border-radius:50%;width:9px;height:9px;background:var(--tone)}
+.tip b{font-weight:550}.tip span{display:block;font-size:12px;letter-spacing:0;color:#62656b}
+@font-face{font-family:Vollkorn;src:url("work-assets/vollkorn-400.woff2?v=3c28668e90e3") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("work-assets/lato-400.woff2?v=d4ae5188a653") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("work-assets/lato-300.woff2?v=7bb29c58eadc") format("woff2");font-weight:300;font-display:swap}
+.portfolio{
+ --column-gap:48px;--row-gap:60px;
+ background:linear-gradient(#fff,#fffdf6 32px);padding:0 clamp(40px,50vw - 456px,100px) 40px;
+ text-align:center;letter-spacing:normal;color:#333;font:400 16px/1.5 Lato,Arial,sans-serif
+}
+.portfolio section,.portfolio footer{max-width:1200px;margin-inline:auto}
+.portfolio :is(h2,h3){font:400 28px/1.5 Vollkorn,Georgia,serif;letter-spacing:normal}
+#work{padding-top:30px}
+#passion{padding-top:20px;margin-top:50px}
+.portfolio h2{padding-bottom:10px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--row-gap) var(--column-gap);align-items:start}
+.project{display:block;min-width:0;color:inherit}
+.project:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - var(--column-gap)) / 2)}
+.project-cover{display:grid;aspect-ratio:1080/857;width:100%;margin:0}
+.project-cover img{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;display:block;transition:opacity .24s ease}
+.project-cover img+img{opacity:0}
+.project:focus-visible img:first-child{opacity:0}
+.project:focus-visible img+img{opacity:1}
+@media(hover:hover){
+ .project:hover img:first-child{opacity:0}
+ .project:hover img+img{opacity:1}
+}
+.project h3{padding-bottom:4px;border-bottom:1.2px solid #999;margin-bottom:4px}
+.project p{color:#666}
+.project .category{color:#6e6d6a;font-weight:300;margin-bottom:4px}
+.portfolio footer{margin-top:76px;font-family:var(--type);font-weight:300}
+@media(max-width:991px){
+ .portfolio{--column-gap:32px;--row-gap:36px;padding-inline:40px;font-size:14px}
+ .portfolio h2{font-size:24px}
+ .project h3{margin-top:4px;font-size:22px}
+}
+@media(max-width:767px){
+ .portfolio{padding-inline:clamp(16px,calc(14vw - 40px),40px)}
+ .projects{grid-template-columns:minmax(0,1fr);max-width:576px;margin:auto}
+ .project:last-child:nth-child(odd){width:100%}
+ .portfolio h2{font-size:22px;padding-bottom:6px}
+ .project h3{font-size:20px}
+ .project p{text-wrap:pretty}
+ .project .category{font-size:clamp(12px,3.75vw,14px);text-wrap:balance}
+ .portfolio footer{margin-top:48px}
+}
+.row{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
+h2{font-size:clamp(34px,3.6vw,68px);line-height:1.14;letter-spacing:-.055em}
+dialog{border:0;border-radius:22px;color:inherit;max-width:min(480px,85vw);padding:48px 40px 31px;width:100%;overflow:auto}
+dialog::backdrop{background:#22283138;backdrop-filter:blur(6px)}
+dialog:has(figure:not([hidden])){width:min(1020px,90vw);max-width:none;padding:0}
+dialog:has(figure:not([hidden]))[open]{display:grid;grid-template-columns:1.6fr 1fr;align-items:center}
+dialog figure{margin:0;padding:24px 0 27px}
+dialog img{width:100%;aspect-ratio:1/.754;display:block;clip-path:inset(0 0 2px);mask-image:linear-gradient(90deg,transparent,black 9%,black 91%,transparent)}
+dialog figcaption{display:flex;gap:1.55em;align-items:center;justify-content:center;font-size:14px;letter-spacing:-.01em}
+dialog figcaption button{padding:6px 0;color:#737373;border-bottom:1px solid transparent}
+dialog figcaption button[aria-pressed=true]{color:#202020;border-bottom-color:currentColor}
+dialog figure:not([hidden])+article{padding:64px 40px 48px 10px}
+dialog #close{z-index:2}
+@media(max-width:980px){.bottom{--side:4.5vw}.modes{gap:1em}dialog:has(figure:not([hidden]))[open]{grid-template-columns:1.22fr 1fr}}
+
+dialog h2{font-size:clamp(32px,3.1vw,40px);margin-bottom:18px}
+dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em}
+dialog #close{position:absolute;right:18px;top:15px;font-size:26px;line-height:1;width:30px;height:30px;justify-content:center}
+dialog .info>*:not(p){width:100%;display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
+dialog .info button:hover,.row a:hover,.row button:hover{text-decoration:underline;text-underline-offset:4px}
+body:has(dialog[open]){overflow:hidden}
+@media(prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+dialog figcaption{display:grid;grid-template-columns:repeat(5,1fr);justify-items:center;gap:5px 0;padding:0 18px;font-size:13px;max-width:610px;margin:auto}
+dialog figcaption button{white-space:nowrap}
+dialog .other-styles{color:#737373;text-align:center;text-align-last:center;padding:6px 0;width:100%;border-bottom:1px solid transparent}
+dialog .other-styles.picked{color:#202020;text-decoration:underline;text-underline-offset:6px}
+@media(max-width:1050px){dialog figcaption{grid-template-columns:repeat(5,1fr);font-size:12px;padding-inline:9px}}
+dialog [data-sample]:hover{color:#151515}
+.detail-colors{display:none}
+dialog.portable .detail-colors{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:#646668}
+.detail-colors select{appearance:auto;padding:.55em .35em;background:#fff}
+.sitter{display:flex;justify-content:center;align-items:center;gap:16px;margin:12px auto 0;font-size:13px;line-height:1.2}
+.sitter[hidden]{display:none}
+.sitter span{color:#888}
+.sitter button{padding:6px 0;color:#747474;border-bottom:1px solid transparent}
+.sitter button:hover{color:#1e1e1e}
+.sitter button[aria-pressed=true]{color:#161616;border-bottom-color:currentColor}
+.sitter span:after{content:' /';padding-left:8px;color:#aaa}
+
+dialog.travel[open]{width:min(1190px,94vw);grid-template-columns:1.86fr 1fr}
+dialog.travel h2{font-size:clamp(28px,2.39vw,38px);line-height:1.08}
+dialog.travel article{padding-left:18px}
+dialog.travel .info>button{font-size:14px;padding:11px 0;letter-spacing:-.025em}
+dialog.travel .info>button span{color:#777;font-size:13px}
+dialog.travel .info>button[aria-pressed=true]{font-weight:550}
+dialog.travel .info>button[aria-pressed=true] span{color:inherit}
+dialog.travel .info>button:hover span{color:inherit}
+dialog.travel p{padding-bottom:16px}
+dialog.travel img,dialog.rails img{mask-image:none}
+dialog.rails img{aspect-ratio:2.08;object-fit:cover}
+dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibility:hidden}
+@media(max-height:740px){dialog.travel[open]{width:min(1060px,94vw)}dialog.travel article{padding-top:38px;padding-bottom:20px}dialog.travel .info>button{padding:8px 0}}
+@media(max-width:850px){
+ .bottom{font-size:13px;--side:3.5vw}
+ .places{gap:.55em}
+ .tools{gap:.58em}
+ .tools #palette{gap:6px}
+ #palette:before{margin-right:3px}
+ #palette-label{min-width:0}
+}
+@media(max-width:740px){
+ header{padding:24px 20px 0}
+ nav{font-size:13px;gap:clamp(20px,6vw,32px)}
+ .intro{margin-top:32px;font-size:clamp(15px,3.9vw,16px);max-width:32em;line-height:1.62}
+ .frame{overflow-x:clip;padding-top:16px}
+ .map{width:110%;margin-left:-5%}
+ .bottom{grid-template-columns:1fr auto;gap:18px 0;margin:0 6vw;padding-bottom:10px}
+ .places{grid-column:1/-1;grid-row:1;justify-content:center;gap:1em}
+ .tools{gap:6px}
+ .tools #reset,.tools summary{justify-content:center;min-width:32px}
+ .tools button,.tools summary{min-height:40px}
+ .bottom>a{gap:6px}
+ .bottom>a svg{width:1.65em}
+ #palette-menu button{height:clamp(40px,var(--row,42px),44px)}
+ #palette .inks i{width:6px;height:12px}
+ h2{font-size:29px}
+ .row{font-size:14px}
+ dialog:has(figure:not([hidden]))[open]{display:block}
+ dialog figure:not([hidden])+article{padding:16px 24px 32px}
+ dialog figure{padding:18px 0}
+ .sitter{max-width:93%;font-size:12px;flex-wrap:wrap;gap:8px 12px}
+ dialog figcaption{grid-template-columns:repeat(4,1fr);font-size:11px}
+}
+@media(max-width:415px){
+ .bottom{margin-inline:4vw}
+ .bottom>a svg,#palette:before{display:none}
+ .tools #reset,.tools summary{min-width:27px}
+}
+@media(max-width:370px){
+ .tools,.bottom{font-size:12px}
+ .bottom{margin-inline:4vw}
+ .tools{gap:5px}
+ .tools #reset,.tools summary{min-width:26px}
+ .tools #palette{gap:4px}
+ #palette .inks{display:none}
+}
+</style></head>
+<body>
+<main>
+<section class="stage" aria-label="Introduction and interactive island map">
+<div class="cover">
+<header>
+<nav><a href="#work">Work</a><button data-page="build">Build</button><button data-page="archive">Archive</button><button data-page="about">About</button></nav>
+<div class="intro">
+<h1><strong>Clara Jiao</strong> is a product designer.</h1>
+<p>Currently <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">@Motorola Solutions</a> <span>making complex</span> workflows intuitive for <span>mission-critical</span> softwares.</p>
+</div>
+</header>
+<div class="frame">
+<div class="map">
+<img fetchpriority="high" class="poster" alt="A grayscale architectural model of Hong Kong, Pittsburgh and Toronto linked by a tram line, with a hot air balloon, a travel island and three studios." src="line.jpg?v=5a7c47eb828d">
+<canvas id="world" tabindex="0" aria-label="Three cities, a travel island, a hot air balloon and three studios for jewelry, writing and podcasts. Hover to color one island at a time, drag to turn, or use the left and right arrow keys and Enter."></canvas>
+<div class="tip" aria-live="polite" hidden><b></b><span></span></div>
+</div></div>
+<div class="bottom">
+<a href="#work"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17.4" fill="none" stroke="#c9c9c9"/><path d="M18 10v15l-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Selected work</a>
+<div class="places"><button data-page="hk" data-object="studio">Hong Kong</button><svg viewBox="0 0 26 10"><path d="M0 5h24m-5-4 5 4-5 4" fill="none" stroke="currentColor"/></svg><button data-page="pit" data-object="mall">Pittsburgh</button><svg viewBox="0 0 26 10"><path d="M0 5h24m-5-4 5 4-5 4" fill="none" stroke="currentColor"/></svg><button data-page="to" data-object="cn">Toronto</button></div>
+<div class="tools">
+<button id="color" aria-pressed="false"><svg viewBox="0 0 30 27"><circle cx="10" cy="16" r="8.7" fill="#a5cfb9"/><circle cx="21" cy="16" r="8.7" fill="#aad4e6"/><circle cx="15" cy="9" r="8.7" fill="#fdc0d1"/></svg><span>Show all colors</span></button>
+<button id="reset" aria-label="Reset model view" title="Drag to turn the model. Click to reset."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M4 10a8.5 8.5 0 1 1 1 6M4 4v6h6"/></svg></button>
+<details>
+<summary role="button" aria-label="Model settings" title="Character, base and hover style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="2.8"/><circle cx="15" cy="17" r="2.8"/></svg></summary>
+<div class="modes">
+<label>Clara <select aria-label="Character" title="Change Clara in the studios and on the travel island" id="character"><option value="0" data-print>Studio</option><option value="1">Sunday</option><option value="2">Daisy</option></select></label>
+<label>Base <select id="base" title="Change the black and white model" aria-label="Base style"><option value="0">Linework</option><option value="1">Clay</option><option value="2">Etching</option><option value="3">Plaster</option><option value="4">Newsprint</option><option value="5">Onyx</option></select></label>
+<label>Hover <select id="paint" title="Hover over an island to see this palette" aria-label="Hover style"><option value="0">Gouache</option><option value="1">Macaron</option><option selected value="2">Screen Print</option><option value="3">Tide</option><option value="4">Matcha</option><option value="5">Blue hour</option><option value="6">Opal</option><option value="7">Papercut</option><option value="8">Hibiscus</option><option value="9">Blueprint</option><option value="10">Lantern</option></select></label>
+</div>
+</details>
+<div class="palette">
+<button id="palette" aria-haspopup="menu" aria-expanded="false" aria-controls="palette-menu" title="Change island colors"><span class="inks" aria-hidden="true"></span><span id="palette-label">Screen Print</span></button>
+<div id="palette-menu" role="menu" aria-label="Island colors" hidden></div>
+<span class="palette-status" role="status"></span>
+</div>
+</div></div></div>
+</section>
+<div class="portfolio">
+<section id="work" aria-labelledby="work-title">
+  <h2 id="work-title">Selected Work</h2>
+  <div class="projects">
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/edge-node-companion-app" aria-labelledby="edge-node-title">
+      <figure class="project-cover">
+        <img src="work-assets/edge-node.png?v=ed36b1b0925c" alt="Two views of the mobile setup wizard with an iF Design Award badge" loading="lazy" decoding="async">
+        <img src="work-assets/edge-node-hover.png?v=657d2f4b4ff7" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="edge-node-title">Edge Node Companion App</h3>
+      <p class="category">B2B | Mobile | Public Safety</p>
+      <p>Transforming a complex enterprise infrastructure setup into a guided, resilient mobile workflow.</p>
+    </a>
+    <article class="project">
+      <figure class="project-cover">
+        <img src="work-assets/vizzy.png?v=ec1014c1bc5d" alt="Creator discovery, trends and performance insights in the Vizzy Labs dashboard" loading="lazy" decoding="async">
+        <img src="work-assets/vizzy-hover.png?v=48ce040c8c36" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="vizzy-title">Vizzy Labs</h3>
+      <p class="category">B2C | SaaS | Web | Marketing Intelligence</p>
+      <p>An AI-powered creator intelligence dashboard for discovering viral content and providing actionable insights.</p>
+    </article>
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/synckitchen" aria-labelledby="synckitchen-title">
+      <figure class="project-cover">
+        <img src="work-assets/synckitchen.jpg?v=36f1daf346b0" alt="SyncKitchen inventory and ingredient management interface" loading="lazy" decoding="async">
+        <img src="work-assets/synckitchen-hover.jpg?v=02a0c17ec168" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="synckitchen-title">SyncKitchen</h3>
+      <p class="category">B2B | SaaS | Web | Inventory Management</p>
+      <p>An extensive online cooking inventory management system customized for food scientists, chefs, and restaurant owners</p>
+    </a>
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/container-tracking-dashboard" aria-labelledby="tracking-title">
+      <figure class="project-cover">
+        <img src="work-assets/tracking.jpg?v=77183cb1d5b0" alt="Container tracking and shipment status views" loading="lazy" decoding="async">
+        <img src="work-assets/tracking-hover.jpg?v=fb03744008e7" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="tracking-title">Container Tracking Dashboard</h3>
+      <p class="category">B2B | SaaS | Web</p>
+      <p>Empower efficient cargo container status tracking and management for freight forwarders to enhance user experience</p>
+    </a>
+  </div>
+</section>
+<section id="passion" aria-labelledby="passion-title">
+  <h2 id="passion-title">Passion Projects</h2>
+  <div class="projects">
+    <a class="project" href="https://heartie.webflow.io/" aria-labelledby="heartie-title">
+      <figure class="project-cover">
+        <img src="work-assets/heartie.png?v=9deaab2512b7" alt="Heartie on a watch, tablet and phone with Red Dot and iF Design Award badges" loading="lazy" decoding="async">
+        <img src="work-assets/heartie-hover.png?v=d52714d56d73" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="heartie-title">Heartie</h3>
+      <p class="category">Child-centered Care | Connected Health | Wearables</p>
+      <p>A gamified ecosystem combining wearable monitoring and emotional support for children with heart conditions.</p>
+    </a>
+    <a class="project" href="https://hiveai-official.webflow.io/" aria-labelledby="hiveai-title">
+      <figure class="project-cover">
+        <img src="work-assets/hiveai.png?v=9ee43d5d7af6" alt="A connected knowledge map on a desktop display with a Red Dot Award badge" loading="lazy" decoding="async">
+        <img src="work-assets/hiveai-hover.png?v=264afe39b65b" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="hiveai-title">HiveAI</h3>
+      <p class="category">Data Visualization | Knowledge Management | Learning</p>
+      <p>An AI-powered knowledge mapping platform that connects fragmented information into visual networks.</p>
+    </a>
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/works/clubhouse" aria-labelledby="clubhouse-title">
+      <figure class="project-cover">
+        <img src="work-assets/clubhouse.jpg?v=84b8fc7e2ed9" alt="Clubhouse mobile audio room concept" loading="lazy" decoding="async">
+        <img src="work-assets/clubhouse-hover.jpg?v=cea61d65f2cc" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="clubhouse-title">AI-powered Clubhouse</h3>
+      <p class="category">B2C | Social Media | Mobile App</p>
+      <p>Reimagine remote audio party with an AI Assistant</p>
+    </a>
+    <a class="project" href="https://storyforge-design.pages.dev/" aria-labelledby="storyforge-title">
+      <figure class="project-cover">
+        <img src="work-assets/storyforge.png?v=3f5f7de05fbf" alt="StoryForge for parents and children" loading="lazy" decoding="async">
+        <img src="work-assets/storyforge-hover.png?v=55c6cb6ed843" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="storyforge-title">StoryForge</h3>
+      <p class="category">Parent–Child Connection | B2C | Mobile &amp; Web</p>
+      <p>Turning little moments into meaningful stories that help parents and children navigate big feelings together.</p>
+    </a>
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/works/3bx" aria-labelledby="3bx-title">
+      <figure class="project-cover">
+        <img src="work-assets/3bx.png?v=e21a913ad6a9" alt="3BX creator marketplace on tablet and mobile" loading="lazy" decoding="async">
+        <img src="work-assets/3bx-hover.png?v=547191d53f93" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="3bx-title">3BX Design System</h3>
+      <p class="category">Design System | NFT Marketplace | Social Media</p>
+      <p>A social platform and NFT marketplace where independent creators collaborate, connect with fans, and monetize their work.</p>
+    </a>
+  </div>
+</section>
+<footer class="row"><button data-page="about">Clara</button><button data-page="archive">Archive ↗</button><a href="#">Back to top ↑</a></footer>
+</div>
+</main>
+<dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
+<figure class="close-up" hidden>
+<img id="detail" alt="">
+<figcaption role="group" aria-label="Compare close-up styles">
+<button data-sample="-1">Base</button><button data-sample="2">Screen Print</button>
+<select class="other-styles" aria-label="Earlier styles"><option value="" disabled selected>More ↓</option></select></figcaption>
+<label class="detail-colors">Palette <select id="detail-palette" aria-label="Detail palette"></select></label>
+<div class="sitter" id="fence-views" role="group" aria-label="Fence angle" hidden><span>View</span><button data-view="front">Front</button><button data-view="oblique">Along the rails</button></div>
+<div class="sitter" role="group" aria-label="Change character"><span>Clara</span><button data-look="0">Studio</button><button data-look="1">Sunday</button><button data-look="2">Daisy</button></div></figure>
+<article>
+<h2 id="title"></h2><div class="info"></div></article></dialog>
+<script defer src="app.js?v=83801d6e64a1"></script><!--
+Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 The Vollkorn Project Authors (https://github.com/FAlthausen/Vollkorn-Typeface)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+</body></html>
