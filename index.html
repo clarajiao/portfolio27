@@ -28,6 +28,9 @@ nav>*:hover:after,.places button:hover:after{transform:scaleX(1)}
 .stage{isolation:isolate}
 .map{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
 @media(min-width:741px){
+ header{padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0}
+ nav{justify-content:flex-end;gap:clamp(28px,3vw,44px);font-size:clamp(14px,1.1vw,16px)}
+ .intro{margin-top:clamp(16px,5svh,42px)}
  .cover{display:flex;flex-direction:column;min-height:min(100svh,calc(52vw + 165px))}
  .frame{flex:1 0 clamp(350px,100svh - 215px,39vw + 56px);container-type:size;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}
  /* Fit the islands by height. The camera extends the floor to fill wider screens. */
@@ -111,47 +114,40 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .tip{position:absolute;transform:translate(-50%,-100%);border:1px solid var(--line);background:#fffffff5;padding:10px 13px 10px 29px;border-radius:11px;box-shadow:0 6px 30px #2123310e;pointer-events:none;width:max-content;max-width:226px;font-size:clamp(12px,.91vw,14px);line-height:1.42}
 .tip:before{content:"";position:absolute;top:15px;left:11px;border-radius:50%;width:9px;height:9px;background:var(--tone)}
 .tip b{font-weight:550}.tip span{display:block;font-size:12px;letter-spacing:0;color:#62656b}
-@font-face{font-family:Vollkorn;src:url("work-assets/vollkorn-400.woff2?v=3c28668e90e3") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Vollkorn;src:url("work-assets/vollkorn.woff2?v=9378262a1abc") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Lato;src:url("work-assets/lato-400.woff2?v=d4ae5188a653") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Lato;src:url("work-assets/lato-300.woff2?v=7bb29c58eadc") format("woff2");font-weight:300;font-display:swap}
 .portfolio{
- --column-gap:48px;--row-gap:60px;
- background:linear-gradient(#fff,#fffdf6 32px);padding:0 clamp(40px,50vw - 456px,100px) 40px;
- text-align:center;letter-spacing:normal;color:#333;font:400 16px/1.5 Lato,Arial,sans-serif
+ --column-gap:clamp(32px,8vw - 40px,80px);
+ background:var(--paper);padding:0 clamp(5vw,25vw - 192px,180px) 40px;
+ text-align:center;letter-spacing:normal;color:#333;font:400 clamp(14px,1.4vw,16px)/1.25 Lato,Arial,sans-serif
 }
-.portfolio section,.portfolio footer{max-width:1200px;margin-inline:auto}
-.portfolio :is(h2,h3){font:400 28px/1.5 Vollkorn,Georgia,serif;letter-spacing:normal}
-#work{padding-top:30px}
-#passion{padding-top:20px;margin-top:50px}
-.portfolio h2{padding-bottom:10px}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--row-gap) var(--column-gap);align-items:start}
+.portfolio section,.portfolio footer{max-width:1180px;margin-inline:auto}
+#work{padding-top:clamp(48px,6vw,80px)}
+#passion{padding-top:clamp(68px,8vw,100px)}
+.portfolio h2{font:700 clamp(28px,3vw,36px)/1.389 Vollkorn,Georgia,serif;letter-spacing:normal;margin-bottom:24px}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px var(--column-gap);align-items:start}
 .project{display:block;min-width:0;color:inherit}
-.project-cover{display:grid;aspect-ratio:1080/857;width:100%;margin:0}
-.project-cover img{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;display:block;transition:opacity .24s ease}
+.project-cover{position:relative;aspect-ratio:550/436.35;margin:0 0 8px}
+.project-cover img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .project-cover img+img{opacity:0}
-.project:focus-visible img:first-child{opacity:0}
+@media(prefers-reduced-motion:no-preference){.project-cover img+img{transition:opacity .24s ease}}
+@media(hover:hover){.project:hover img+img{opacity:1}}
 .project:focus-visible img+img{opacity:1}
-@media(hover:hover){
- .project:hover img:first-child{opacity:0}
- .project:hover img+img{opacity:1}
-}
-.project h3{padding-bottom:4px;border-bottom:1.2px solid #999;margin-bottom:4px}
-.project p{color:#666}
-.project .category{color:#6e6d6a;font-weight:300;margin-bottom:4px}
-.portfolio footer{margin-top:76px;font-family:var(--type);font-weight:300}
-@media(max-width:991px){
- .portfolio{--column-gap:32px;--row-gap:36px;padding-inline:40px;font-size:14px}
- .portfolio h2{font-size:24px}
- .project h3{margin-top:4px;font-size:22px}
-}
+.project h3{font:500 clamp(22px,2vw + 6px,36px)/1 Vollkorn,Georgia,serif;text-wrap:balance}
+.project p{max-width:496px;margin:4px auto 0;text-wrap:pretty}
+.project .category{line-height:1.2;color:#767676;text-wrap:balance}
+#edge-node-title~p{max-width:420px}
+#vizzy-title~p{max-width:456px}
+#synckitchen-title~p{max-width:458px}
+#passion .project p{max-width:482px}
+.portfolio footer{margin-top:80px;font:300 16px/1.5 var(--type)}
 @media(max-width:767px){
- .portfolio{padding-inline:clamp(16px,calc(14vw - 40px),40px)}
- .projects{grid-template-columns:minmax(0,1fr);max-width:576px;margin:auto}
- .portfolio h2{font-size:22px;padding-bottom:6px}
- .project h3{font-size:20px}
- .project p{text-wrap:pretty}
- .project .category{font-size:clamp(12px,3.75vw,14px);text-wrap:balance}
- .portfolio footer{margin-top:48px}
+ .portfolio{padding-inline:5vw;font-size:clamp(14px,3.85vw,16px);line-height:1.4}
+ .projects{grid-template-columns:minmax(0,1fr);max-width:550px;margin:auto;row-gap:44px}
+ .portfolio h2{margin-bottom:16px}
+ .project h3{font-size:clamp(22px,6vw,32px);line-height:1.12}
+ .project .category{font-size:clamp(13px,3.5vw,16px);line-height:1.35}
+ .portfolio footer{margin-top:48px;font-size:14px}
 }
 .row{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
 h2{font-size:clamp(34px,3.6vw,68px);line-height:1.14;letter-spacing:-.055em}
@@ -295,8 +291,8 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
   <div class="projects">
     <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/edge-node-companion-app" aria-labelledby="edge-node-title">
       <figure class="project-cover">
-        <img src="work-assets/edge-node.png?v=ed36b1b0925c" alt="Two views of the mobile setup wizard with an iF Design Award badge" loading="lazy" decoding="async">
-        <img src="work-assets/edge-node-hover.png?v=657d2f4b4ff7" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/edge-node.png?v=be55358e1973" alt="Two views of the mobile setup wizard with an iF Design Award badge" loading="lazy" decoding="async">
+        <img src="work-assets/edge-node-hover.png?v=35ccae31ab22" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="edge-node-title">Edge Node Companion App</h3>
       <p class="category">B2B | Mobile | Public Safety</p>
@@ -304,8 +300,8 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </a>
     <article class="project">
       <figure class="project-cover">
-        <img src="work-assets/vizzy.png?v=ec1014c1bc5d" alt="Creator discovery, trends and performance insights in the Vizzy Labs dashboard" loading="lazy" decoding="async">
-        <img src="work-assets/vizzy-hover.png?v=48ce040c8c36" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/vizzy.png?v=d5e59f4fb687" alt="Creator discovery, trends and performance insights in the Vizzy Labs dashboard" loading="lazy" decoding="async">
+        <img src="work-assets/vizzy-hover.png?v=6b4b119eb11e" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="vizzy-title">Vizzy Labs</h3>
       <p class="category">B2C | SaaS | Web | Marketing Intelligence</p>
@@ -313,8 +309,8 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </article>
     <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/synckitchen" aria-labelledby="synckitchen-title">
       <figure class="project-cover">
-        <img src="work-assets/synckitchen.jpg?v=36f1daf346b0" alt="SyncKitchen inventory and ingredient management interface" loading="lazy" decoding="async">
-        <img src="work-assets/synckitchen-hover.jpg?v=02a0c17ec168" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/synckitchen.jpg?v=1eea947183b3" alt="SyncKitchen inventory and ingredient management interface" loading="lazy" decoding="async">
+        <img src="work-assets/synckitchen-hover.jpg?v=4953d4aa1737" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="synckitchen-title">SyncKitchen</h3>
       <p class="category">B2B | SaaS | Web | Inventory Management</p>
@@ -322,8 +318,8 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </a>
     <a class="project" href="https://clara-ux-portfolio.webflow.io/protected-projects/container-tracking-dashboard" aria-labelledby="tracking-title">
       <figure class="project-cover">
-        <img src="work-assets/tracking.jpg?v=77183cb1d5b0" alt="Container tracking and shipment status views" loading="lazy" decoding="async">
-        <img src="work-assets/tracking-hover.jpg?v=fb03744008e7" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/tracking.jpg?v=ef64824f78e6" alt="Container tracking and shipment status views" loading="lazy" decoding="async">
+        <img src="work-assets/tracking-hover.jpg?v=7c56dd8c5212" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="tracking-title">Container Tracking Dashboard</h3>
       <p class="category">B2B | SaaS | Web</p>
@@ -334,10 +330,19 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
 <section id="passion" aria-labelledby="passion-title">
   <h2 id="passion-title">Passion Projects</h2>
   <div class="projects">
+    <a class="project" href="https://clara-ux-portfolio.webflow.io/works/clubhouse" aria-labelledby="clubhouse-title">
+      <figure class="project-cover">
+        <img src="work-assets/clubhouse.jpg?v=c1ed6de61142" alt="Clubhouse mobile audio room concept" loading="lazy" decoding="async">
+        <img src="work-assets/clubhouse-hover.jpg?v=6d42c7a294f4" alt="" loading="lazy" decoding="async">
+      </figure>
+      <h3 id="clubhouse-title">AI-powered Clubhouse</h3>
+      <p class="category">B2C | Social Media | Mobile App</p>
+      <p>Reimagine remote audio party with an AI Assistant</p>
+    </a>
     <a class="project" href="https://heartie.webflow.io/" aria-labelledby="heartie-title">
       <figure class="project-cover">
-        <img src="work-assets/heartie.png?v=9deaab2512b7" alt="Heartie on a watch, tablet and phone with Red Dot and iF Design Award badges" loading="lazy" decoding="async">
-        <img src="work-assets/heartie-hover.png?v=d52714d56d73" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/heartie.png?v=15a41b56ee6b" alt="Heartie on a watch, tablet and phone with Red Dot and iF Design Award badges" loading="lazy" decoding="async">
+        <img src="work-assets/heartie-hover.png?v=63327857e957" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="heartie-title">Heartie</h3>
       <p class="category">Child-centered Care | Connected Health | Wearables</p>
@@ -345,26 +350,17 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </a>
     <a class="project" href="https://hiveai-official.webflow.io/" aria-labelledby="hiveai-title">
       <figure class="project-cover">
-        <img src="work-assets/hiveai.png?v=9ee43d5d7af6" alt="A connected knowledge map on a desktop display with a Red Dot Award badge" loading="lazy" decoding="async">
-        <img src="work-assets/hiveai-hover.png?v=264afe39b65b" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/hiveai.png?v=ad937e9eaf25" alt="A connected knowledge map on a desktop display with a Red Dot Award badge" loading="lazy" decoding="async">
+        <img src="work-assets/hiveai-hover.png?v=8e802744bd98" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="hiveai-title">HiveAI</h3>
       <p class="category">Data Visualization | Knowledge Management | Learning</p>
       <p>An AI-powered knowledge mapping platform that connects fragmented information into visual networks.</p>
     </a>
-    <a class="project" href="https://clara-ux-portfolio.webflow.io/works/clubhouse" aria-labelledby="clubhouse-title">
-      <figure class="project-cover">
-        <img src="work-assets/clubhouse.jpg?v=84b8fc7e2ed9" alt="Clubhouse mobile audio room concept" loading="lazy" decoding="async">
-        <img src="work-assets/clubhouse-hover.jpg?v=cea61d65f2cc" alt="" loading="lazy" decoding="async">
-      </figure>
-      <h3 id="clubhouse-title">AI-powered Clubhouse</h3>
-      <p class="category">B2C | Social Media | Mobile App</p>
-      <p>Reimagine remote audio party with an AI Assistant</p>
-    </a>
     <a class="project" href="https://storyforge-design.pages.dev/" aria-labelledby="storyforge-title">
       <figure class="project-cover">
-        <img src="work-assets/storyforge.png?v=3f5f7de05fbf" alt="StoryForge for parents and children" loading="lazy" decoding="async">
-        <img src="work-assets/storyforge-hover.png?v=55c6cb6ed843" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/storyforge.png?v=3088ed8485e5" alt="StoryForge for parents and children" loading="lazy" decoding="async">
+        <img src="work-assets/storyforge-hover.png?v=1749b26f8e3a" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="storyforge-title">StoryForge</h3>
       <p class="category">Parent–Child Connection | B2C | Mobile &amp; Web</p>
@@ -372,8 +368,8 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </a>
     <a class="project" href="https://clara-ux-portfolio.webflow.io/works/3bx" aria-labelledby="3bx-title">
       <figure class="project-cover">
-        <img src="work-assets/3bx.png?v=e21a913ad6a9" alt="3BX creator marketplace on tablet and mobile" loading="lazy" decoding="async">
-        <img src="work-assets/3bx-hover.png?v=547191d53f93" alt="" loading="lazy" decoding="async">
+        <img src="work-assets/3bx.png?v=d2a4518909ef" alt="3BX creator marketplace on tablet and mobile" loading="lazy" decoding="async">
+        <img src="work-assets/3bx-hover.png?v=2e475af4edf8" alt="" loading="lazy" decoding="async">
       </figure>
       <h3 id="3bx-title">3BX Design System</h3>
       <p class="category">Design System | NFT Marketplace | Social Media</p>
