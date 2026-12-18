@@ -126,7 +126,6 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .portfolio h2{padding-bottom:10px}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--row-gap) var(--column-gap);align-items:start}
 .project{display:block;min-width:0;color:inherit}
-.project:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - var(--column-gap)) / 2)}
 .project-cover{display:grid;aspect-ratio:1080/857;width:100%;margin:0}
 .project-cover img{grid-area:1/1;width:100%;height:100%;min-width:0;min-height:0;display:block;transition:opacity .24s ease}
 .project-cover img+img{opacity:0}
@@ -148,7 +147,6 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 @media(max-width:767px){
  .portfolio{padding-inline:clamp(16px,calc(14vw - 40px),40px)}
  .projects{grid-template-columns:minmax(0,1fr);max-width:576px;margin:auto}
- .project:last-child:nth-child(odd){width:100%}
  .portfolio h2{font-size:22px;padding-bottom:6px}
  .project h3{font-size:20px}
  .project p{text-wrap:pretty}
