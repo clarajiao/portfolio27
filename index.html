@@ -17,22 +17,25 @@ html{scroll-behavior:smooth}
 .site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
 .site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
 .site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
-.site-header nav{
+.site-header nav,.site-footer{
   font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  color:#505050;letter-spacing:.026em;gap:clamp(28px,3vw,44px)
+  color:#505050;letter-spacing:.026em
 }
+.site-header nav{gap:clamp(28px,3vw,44px)}
 .site-header nav a{padding:5px 0;position:relative}
 .site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
 .site-header nav a[aria-current],.site-header nav a:hover{color:#111}
 .site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
 @media(max-width:760px){
   .site-header{padding:17px 5% 0}
-  .site-header nav{gap:16px;font-size:13px}
+  .site-header nav{gap:16px}
+  .site-header nav,.site-footer{font-size:13px}
   .site-header .wordmark{font-size:20px}
 }
 @media(max-width:385px){
   .site-header .wordmark{font-size:18px}
-  .site-header nav{gap:12px;font-size:12px}
+  .site-header nav{gap:12px}
+  .site-header nav,.site-footer{font-size:12px}
 }
 @media(max-width:319px){
   .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
@@ -145,7 +148,7 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .portfolio{
  --column-gap:clamp(32px,8vw - 40px,80px);
  --title-type:Vollkorn,Georgia,serif;
- background:var(--paper);padding:0 clamp(5vw,25vw - 192px,180px) 40px;
+ background:var(--paper);padding:0 clamp(5vw,25vw - 192px,180px);
  text-align:center;letter-spacing:.02em;color:#494949;font:300 clamp(14px,1.05vw,15px)/1.6 var(--type)
 }
 .portfolio section,.portfolio footer{max-width:1180px;margin-inline:auto}
@@ -163,14 +166,13 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .project :is(h2,h3){font:400 clamp(20px,1.6vw,23px)/1.3 var(--title-type);letter-spacing:normal;color:#292929;text-wrap:balance}
 .project p{max-width:31em;margin:5px auto 0;font-weight:inherit;text-wrap:balance}
 .project .category{max-width:none;margin-top:4px;font-size:13px;line-height:1.5;letter-spacing:.026em;color:#686868}
-.portfolio footer{margin-top:80px;letter-spacing:.026em}
+.portfolio footer{margin-top:80px}
 @media(max-width:767px){
  .portfolio{padding-inline:5vw}
  .projects{grid-template-columns:minmax(0,1fr);max-width:550px;margin:auto;row-gap:44px}
  .portfolio section > :is(h1,h2){margin-bottom:16px}
  .portfolio footer{margin-top:48px}
 }
-.row{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
 h2{font-size:clamp(34px,3.6vw,68px);line-height:1.14;letter-spacing:-.055em}
 dialog{border:0;border-radius:22px;color:inherit;max-width:min(480px,85vw);padding:48px 40px 31px;width:100%;overflow:auto}
 dialog::backdrop{background:#22283138;backdrop-filter:blur(6px)}
@@ -189,7 +191,7 @@ dialog h2{font-size:clamp(32px,3.1vw,40px);margin-bottom:18px}
 dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em}
 dialog #close{position:absolute;right:18px;top:15px;font-size:26px;line-height:1;width:30px;height:30px;justify-content:center}
 dialog .info>*:not(p){width:100%;display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
-dialog .info :is(button,a):hover,.row a:hover,.row button:hover{text-decoration:underline;text-underline-offset:4px}
+dialog .info :is(button,a):hover{text-decoration:underline;text-underline-offset:4px}
 body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -245,7 +247,6 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
  #palette-menu button{height:clamp(40px,var(--row,42px),44px)}
  #palette .inks i{width:6px;height:12px}
  h2{font-size:29px}
- .row{font-size:14px}
  dialog:has(figure:not([hidden]))[open]{display:block}
  dialog figure:not([hidden])+article{padding:16px 24px 32px}
  dialog figure{padding:18px 0}
@@ -265,29 +266,90 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
  .tools #palette{gap:4px}
  #palette .inks{display:none}
 }
-footer.site-footer, .footer-pages, .social-links {
+/* Font and tracking follow the navigation rules for the current page. */
+.site-footer {
+  --footer-paper:#fff;
+  --footer-ink:#252526;
+  --footer-accent:#41598a;
+  position:relative;
   display:flex;
+  flex-direction:column;
   align-items:center;
-  flex-wrap:wrap;
-  gap:4px clamp(16px,2vw,32px);
+  justify-content:center;
+  gap:5px;
+  padding:37px 0 32px;
+  border-top:1px solid var(--footer-line,#e2e3e3);
+  text-align:center;
+  -webkit-font-smoothing:antialiased;
 }
-footer.site-footer {justify-content:space-between}
-.site-footer a, .social-links a {
+.site-footer p {
+  margin:0;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-wrap:balance;
+}
+.site-footer .footer-thanks {
+  color:var(--footer-ink);
+  font-weight:500;
+}
+.site-footer a {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:28px;
-  min-height:32px;
-  white-space:nowrap;
-  text-underline-offset:4px;
+  min-height:44px;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-decoration:none;
 }
-.social-links a {text-decoration:none;color:inherit}
-.social-links a:is(:hover,:focus-visible) {text-decoration:underline}
-.social-links a:focus-visible {outline:2px solid #435a96;outline-offset:2px}
-@media(max-width:800px){
-  .site-footer .social-links {order:1;width:100%;justify-content:space-between}
-  .site-footer .footer-pages, .social-links {column-gap:clamp(10px,3.5vw,20px)}
-  .site-footer a, .social-links a {min-height:40px}
+.site-footer .social-links {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 clamp(14px,3vw,30px);
+  color:var(--footer-ink);
+  font-weight:400;
+}
+.site-footer .social-links a {text-underline-offset:.27em}
+.site-footer .social-links a:is(:hover,:focus-visible) {
+  color:var(--footer-accent);
+  text-decoration:underline;
+}
+.site-footer a:focus-visible {outline:2px solid var(--footer-accent);outline-offset:2px}
+.site-footer .footer-flight, .site-footer .footer-top {
+  position:absolute;
+  background:var(--footer-paper);
+  top:-1px;
+}
+.site-footer .footer-flight {
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:125px;
+  height:47px;
+}
+.footer-flight svg {width:110px;height:44px;overflow:visible;stroke:none}
+.site-footer .footer-top {
+  right:0;
+  width:44px;
+  transform:translateY(-50%);
+}
+.footer-top svg {width:19px;height:19px}
+.site-footer .footer-top:is(:hover,:focus-visible) {color:var(--footer-accent)}
+.footer-break {display:none}
+.project-pager + .site-footer {width:min(86.8%,1180px);margin-inline:auto}
+@media(max-width:680px) {
+  .project-pager + .site-footer {width:90%}
+  .site-footer {padding:32px 0 22px}
+}
+@media(max-width:520px) {
+  .footer-break {display:block}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .site-footer a {transition:color .2s}
+  .footer-flight g {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .footer-flight:is(:hover,:focus-visible) g {transform:translate(6px,-4px)}
 }
 </style></head>
 <body id="top">
@@ -426,10 +488,26 @@ footer.site-footer {justify-content:space-between}
     </a>
   </div>
 </section>
-<footer class="row site-footer">
-  <div class="footer-pages"><a href="about/">Clara</a><a href="archive/">Archive ↗</a></div>
-  <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-  <a href="#top">Back to top ↑</a>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  <a class="footer-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M10 17V3m-6 6 6-6 6 6"/>
+    </svg>
+  </a>
 </footer>
 </div>
 </main>

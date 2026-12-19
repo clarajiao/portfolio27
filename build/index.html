@@ -17,7 +17,7 @@ button{cursor:pointer}
 .cj-page .cj-shell{font:400 16px/1.45 var(--ui);width:88%;max-width:1344px;margin:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;text-align:left}
 .cj-shell a{color:inherit;text-decoration:none;transition:color .18s}
 .cj-shell a:hover{color:var(--lime);text-decoration:none}
-.site-header,.cj-footer{display:flex;align-items:center;justify-content:space-between}
+.site-header{display:flex;align-items:center;justify-content:space-between}
 .site-header{min-height:clamp(74px,7.7cqw,116px);border-bottom:1px solid var(--hair)}
 .site-header .wordmark{font:630 clamp(18px,1.65cqw,24px)/1 var(--ui);letter-spacing:-.055em;display:flex;align-items:center;white-space:nowrap}
 .site-header .wordmark{position:relative;padding-left:1.85em}
@@ -26,12 +26,13 @@ button{cursor:pointer}
 .wordmark::after{mask-image:url("../build/assets/eyes.svg?v=90f22898939c");transform-origin:50% 65%;animation:cj-blink 6.2s infinite}
 .wordmark:hover::before,.wordmark:hover::after{translate:0 -61%}
 @keyframes cj-blink{0%,85%,90%,100%{transform:scaleY(1)}87%,88%{transform:scaleY(.05)}}
-.site-header nav,.cj-footer{color:var(--soft);font:450 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
+.site-header nav,.site-footer{color:var(--soft);font:450 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
 .site-header nav{display:flex;align-items:center;gap:clamp(18px,3cqw,46px)}
 .site-header nav [aria-current]{color:var(--ink);font-weight:550}
 .site-header nav [aria-current]:before,.site-header nav [aria-current]:after{color:var(--lime);font-weight:400}
 .site-header nav [aria-current]:before{content:'[ '}.site-header nav [aria-current]:after{content:' ]'}
-.cj-footer{padding:34px 0 48px}
+.cj-page .site-footer{--footer-paper:var(--paper);--footer-line:var(--hair);--footer-ink:var(--ink);--footer-accent:var(--lime)}
+.cj-piece:last-child{border-bottom:0}
 .cj-projects{display:grid;grid-template-columns:1fr}
 .cj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:center;border-bottom:1px solid var(--hair);padding:clamp(40px,4.35cqw,70px) 0;min-width:0}
 .cj-copy{padding-right:12%}
@@ -72,24 +73,23 @@ button{cursor:pointer}
   .cj-copy p{max-width:52ch;font-size:15px}
   .cj-copy h2{font-size:32px;margin:.35em 0 .3em}
   .cj-page .site-header nav{gap:15px}
-  .cj-page .cj-footer{font-size:11px;letter-spacing:-.045em}
 }
 @container (max-width:540px){
   .cj-page .site-header{flex-wrap:wrap;min-height:69px;gap:8px}
   .cj-page .site-header .wordmark{font-size:16px}
-  .cj-page .site-header nav{gap:clamp(9px,3cqw,16px);font-size:clamp(11px,3cqw,14px)}
+  .cj-page .site-header nav{gap:clamp(9px,3cqw,16px)}
+  .cj-page .site-header nav,.cj-page .site-footer{font-size:clamp(11px,3cqw,14px)}
   .site-header nav [aria-current]:before{content:'['}.site-header nav [aria-current]:after{content:']'}
-  .cj-page .cj-footer{padding:24px 0}
   .cj-page .cj-shell .cj-piece .cj-index{font-size:11px}
 }
 @container (max-width:375px){
+  .cj-page .footer-break{display:none}
   .cj-page .site-header{padding:16px 0;row-gap:13px}
   .cj-page .site-header nav{gap:8px}
-  .cj-page .cj-footer{font-size:10px}
 }
 @media (pointer:coarse){
   .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
-  .site-header a,.cj-footer a,.cj-copy .cj-visit{padding:12px 0}
+  .site-header a,.cj-copy .cj-visit{padding:12px 0}
 }
 @media (prefers-reduced-motion:reduce){.wordmark::after{animation:none}}
 .cj-doc{background:radial-gradient(ellipse at 47% 63%,#5753ae,#292a49 56%,#1d1c33)}
@@ -130,8 +130,6 @@ button{cursor:pointer}
 .cj-open{position:absolute;inset:0;z-index:2;border-radius:inherit}
 .cj-open:focus-visible{outline:2px solid white;outline-offset:-4px}
 
-.cj-links,.social-links{display:flex;gap:clamp(12px,2.1cqw,32px)}
-.cj-links a,.social-links a,.cj-footer>a{display:inline-flex;align-items:center;min-height:36px}
 .cj-page :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
 .cj-frame .cj-pause[hidden]{display:none}
 .cj-frame .cj-pause.is-paused::before{border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor;width:0;height:0;transform:translateX(1px)}
@@ -168,14 +166,11 @@ button{cursor:pointer}
 .k-options svg{width:5.1cqw;height:5.1cqw}
 .k-options .chosen{background:#efeee7;color:#191b19}
 @container (max-width:720px){
- .cj-footer{flex-wrap:wrap;gap:8px 18px}
- .cj-links,.social-links{gap:19px}
- .social-links{order:1;width:100%}
- .cj-page .cj-footer{font-size:12px}
  .cj-page .site-header{padding-block:14px;row-gap:5px}
 }
 @container (max-width:410px){
- .cj-page .site-header nav{width:100%;justify-content:space-between;font-size:13px}
+ .cj-page .site-header nav{width:100%;justify-content:space-between}
+ .cj-page .site-header nav,.cj-page .site-footer{font-size:13px}
  .cj-page .site-header .wordmark{font-size:17px}
  .cj-page .site-header{padding-block:14px 7px}
  .site-header a{padding-block:6px}
@@ -183,6 +178,91 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
  .wordmark::before,.wordmark::after{transition:none}
  .cj-frame:not(.is-playing) .cj-still *{animation-play-state:paused}
+}
+/* Font and tracking follow the navigation rules for the current page. */
+.site-footer {
+  --footer-paper:#fff;
+  --footer-ink:#252526;
+  --footer-accent:#41598a;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:37px 0 32px;
+  border-top:1px solid var(--footer-line,#e2e3e3);
+  text-align:center;
+  -webkit-font-smoothing:antialiased;
+}
+.site-footer p {
+  margin:0;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-wrap:balance;
+}
+.site-footer .footer-thanks {
+  color:var(--footer-ink);
+  font-weight:500;
+}
+.site-footer a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-decoration:none;
+}
+.site-footer .social-links {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 clamp(14px,3vw,30px);
+  color:var(--footer-ink);
+  font-weight:400;
+}
+.site-footer .social-links a {text-underline-offset:.27em}
+.site-footer .social-links a:is(:hover,:focus-visible) {
+  color:var(--footer-accent);
+  text-decoration:underline;
+}
+.site-footer a:focus-visible {outline:2px solid var(--footer-accent);outline-offset:2px}
+.site-footer .footer-flight, .site-footer .footer-top {
+  position:absolute;
+  background:var(--footer-paper);
+  top:-1px;
+}
+.site-footer .footer-flight {
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:125px;
+  height:47px;
+}
+.footer-flight svg {width:110px;height:44px;overflow:visible;stroke:none}
+.site-footer .footer-top {
+  right:0;
+  width:44px;
+  transform:translateY(-50%);
+}
+.footer-top svg {width:19px;height:19px}
+.site-footer .footer-top:is(:hover,:focus-visible) {color:var(--footer-accent)}
+.footer-break {display:none}
+.project-pager + .site-footer {width:min(86.8%,1180px);margin-inline:auto}
+@media(max-width:680px) {
+  .project-pager + .site-footer {width:90%}
+  .site-footer {padding:32px 0 22px}
+}
+@media(max-width:520px) {
+  .footer-break {display:block}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .site-footer a {transition:color .2s}
+  .footer-flight g {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .footer-flight:is(:hover,:focus-visible) g {transform:translate(6px,-4px)}
 }
 </style>
 </head>
@@ -342,11 +422,26 @@ button{cursor:pointer}
     </div>
   </article>
 </main>
-<footer class="cj-footer">
-  <div class="cj-links"><a href="../#work">Selected Work</a>
-  <a href="../archive/">Archive</a></div>
-  <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-  <a href="#top">Back to top ↑</a>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  <a class="footer-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M10 17V3m-6 6 6-6 6 6"/>
+    </svg>
+  </a>
 </footer>
 </div>
 </div>

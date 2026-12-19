@@ -20,8 +20,8 @@ button{background:none;border:0;padding:0;text-align:inherit}
 :is(a,button):focus-visible{outline:2px solid #435a96;outline-offset:4px}
 h1,h2,p{margin:0;font-weight:400}
 svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;flex:none}
-footer,.toolbar,.filters,.switch,.results,.tags,.format,.switch button{display:flex;align-items:center}
-footer,.toolbar,.results{justify-content:space-between}
+.toolbar,.filters,.switch,.results,.tags,.format,.switch button{display:flex;align-items:center}
+.toolbar,.results{justify-content:space-between}
 .site-header,.site-header nav{display:flex;align-items:center}
 .site-header{
   justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
@@ -30,22 +30,25 @@ footer,.toolbar,.results{justify-content:space-between}
 .site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
 .site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
 .site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
-.site-header nav{
+.site-header nav,.site-footer{
   font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  color:#505050;letter-spacing:.026em;gap:clamp(28px,3vw,44px)
+  color:#505050;letter-spacing:.026em
 }
+.site-header nav{gap:clamp(28px,3vw,44px)}
 .site-header nav a{padding:5px 0;position:relative}
 .site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
 .site-header nav a[aria-current],.site-header nav a:hover{color:#111}
 .site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
 @media(max-width:760px){
   .site-header{padding:17px 5% 0}
-  .site-header nav{gap:16px;font-size:13px}
+  .site-header nav{gap:16px}
+  .site-header nav,.site-footer{font-size:13px}
   .site-header .wordmark{font-size:20px}
 }
 @media(max-width:385px){
   .site-header .wordmark{font-size:18px}
-  .site-header nav{gap:12px;font-size:12px}
+  .site-header nav{gap:12px}
+  .site-header nav,.site-footer{font-size:12px}
 }
 @media(max-width:319px){
   .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
@@ -55,7 +58,7 @@ footer,.toolbar,.results{justify-content:space-between}
 }
 main,footer{width:min(86%,1100px);margin:auto}
 .intro{padding:clamp(45px,5vw,78px) 0 25px}
-.intro p,.results,footer,.note,.head,.format,.year,dialog p{color:var(--muted)}
+.intro p,.results,.note,.head,.format,.year,dialog p{color:var(--muted)}
 .eyebrow,.head{text-transform:uppercase;font-size:11px;letter-spacing:.13em}
 h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin:10px 0 6px}
 .toolbar{position:sticky;z-index:2;top:0;padding:13px 0;background:white;gap:12px;border-bottom:1px solid var(--line)}
@@ -135,8 +138,6 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 [data-view=index] .note{font-size:13px;margin-top:3px}
 [data-view=index] .tags{margin:0}
 [data-view=index] .format{font-size:13px;padding:0}
-footer{padding:22px 0 36px;font-size:14px;border-top:1px solid var(--line)}
-footer a:hover{text-decoration:underline;text-underline-offset:4px}
 body:has(dialog[open]){overflow:hidden}
 dialog{position:fixed;border:0;width:min(90vw,810px);max-height:90svh;border-radius:14px;padding:0;color:inherit;background:white}
 dialog::backdrop{background:#171c1ab3}
@@ -203,7 +204,6 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   [data-view=index] .format svg{width:13px;height:13px}
   [data-view=index] .name{font-size:16px}
   [data-view=index] .note{font-size:12px}
-  footer{font-size:13px}
 }
 @media(max-width:570px){
   .wall{grid-template-columns:100%}
@@ -218,29 +218,90 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   [data-view=index] .project{column-gap:6px}
   [data-view=timeline] .format{font-size:0;gap:0}
 }
-footer.site-footer, .footer-pages, .social-links {
+/* Font and tracking follow the navigation rules for the current page. */
+.site-footer {
+  --footer-paper:#fff;
+  --footer-ink:#252526;
+  --footer-accent:#41598a;
+  position:relative;
   display:flex;
+  flex-direction:column;
   align-items:center;
-  flex-wrap:wrap;
-  gap:4px clamp(16px,2vw,32px);
+  justify-content:center;
+  gap:5px;
+  padding:37px 0 32px;
+  border-top:1px solid var(--footer-line,#e2e3e3);
+  text-align:center;
+  -webkit-font-smoothing:antialiased;
 }
-footer.site-footer {justify-content:space-between}
-.site-footer a, .social-links a {
+.site-footer p {
+  margin:0;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-wrap:balance;
+}
+.site-footer .footer-thanks {
+  color:var(--footer-ink);
+  font-weight:500;
+}
+.site-footer a {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  min-width:28px;
-  min-height:32px;
-  white-space:nowrap;
-  text-underline-offset:4px;
+  min-height:44px;
+  color:inherit;
+  font:inherit;
+  letter-spacing:inherit;
+  text-decoration:none;
 }
-.social-links a {text-decoration:none;color:inherit}
-.social-links a:is(:hover,:focus-visible) {text-decoration:underline}
-.social-links a:focus-visible {outline:2px solid #435a96;outline-offset:2px}
-@media(max-width:800px){
-  .site-footer .social-links {order:1;width:100%;justify-content:space-between}
-  .site-footer .footer-pages, .social-links {column-gap:clamp(10px,3.5vw,20px)}
-  .site-footer a, .social-links a {min-height:40px}
+.site-footer .social-links {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 clamp(14px,3vw,30px);
+  color:var(--footer-ink);
+  font-weight:400;
+}
+.site-footer .social-links a {text-underline-offset:.27em}
+.site-footer .social-links a:is(:hover,:focus-visible) {
+  color:var(--footer-accent);
+  text-decoration:underline;
+}
+.site-footer a:focus-visible {outline:2px solid var(--footer-accent);outline-offset:2px}
+.site-footer .footer-flight, .site-footer .footer-top {
+  position:absolute;
+  background:var(--footer-paper);
+  top:-1px;
+}
+.site-footer .footer-flight {
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:125px;
+  height:47px;
+}
+.footer-flight svg {width:110px;height:44px;overflow:visible;stroke:none}
+.site-footer .footer-top {
+  right:0;
+  width:44px;
+  transform:translateY(-50%);
+}
+.footer-top svg {width:19px;height:19px}
+.site-footer .footer-top:is(:hover,:focus-visible) {color:var(--footer-accent)}
+.footer-break {display:none}
+.project-pager + .site-footer {width:min(86.8%,1180px);margin-inline:auto}
+@media(max-width:680px) {
+  .project-pager + .site-footer {width:90%}
+  .site-footer {padding:32px 0 22px}
+}
+@media(max-width:520px) {
+  .footer-break {display:block}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .site-footer a {transition:color .2s}
+  .footer-flight g {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
+  .footer-flight:is(:hover,:focus-visible) g {transform:translate(6px,-4px)}
 }
 </style>
 </head>
@@ -576,9 +637,25 @@ footer.site-footer {justify-content:space-between}
   </div>
 </main>
 <footer class="site-footer">
-  <a href="../">← Back to Clara’s portfolio</a>
-  <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-  <a href="#top">Back to top ↑</a>
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  <a class="footer-top" href="#top" aria-label="Back to top" title="Back to top">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+      <path d="M10 17V3m-6 6 6-6 6 6"/>
+    </svg>
+  </a>
 </footer>
 <dialog aria-labelledby="preview-name">
   <form method="dialog"><button aria-label="Close preview" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M4 16 16 4"/></svg></button></form>
