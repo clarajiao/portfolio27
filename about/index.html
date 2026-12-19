@@ -117,6 +117,30 @@ footer a:hover{text-decoration:underline}
 @media(prefers-reduced-motion:no-preference){
   .site-header nav a:after{transition:transform .24s}
 }
+footer.site-footer, .footer-pages, .social-links {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px clamp(16px,2vw,32px);
+}
+footer.site-footer {justify-content:space-between}
+.site-footer a, .social-links a {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:28px;
+  min-height:32px;
+  white-space:nowrap;
+  text-underline-offset:4px;
+}
+.social-links a {text-decoration:none;color:inherit}
+.social-links a:is(:hover,:focus-visible) {text-decoration:underline}
+.social-links a:focus-visible {outline:2px solid #435a96;outline-offset:2px}
+@media(max-width:800px){
+  .site-footer .social-links {order:1;width:100%;justify-content:space-between}
+  .site-footer .footer-pages, .social-links {column-gap:clamp(10px,3.5vw,20px)}
+  .site-footer a, .social-links a {min-height:40px}
+}
 </style>
 </head>
 <body id="top">
@@ -265,7 +289,11 @@ footer a:hover{text-decoration:underline}
   </li>
   </ol>
   <p class="thanks">Thanks for reading this far.</p>
-  <footer><a href="../#work">Selected Work</a><a href="../archive/">Archive ↗</a><a href="#top">Back to top ↑</a></footer>
+  <footer class="site-footer">
+    <div class="footer-pages"><a href="../#work">Selected Work</a><a href="../archive/">Archive ↗</a></div>
+    <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </main>
 <script>
   // Without JavaScript the complete stories remain readable at any width.
