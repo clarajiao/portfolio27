@@ -11,7 +11,7 @@ button{cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @font-face{font-family:CJGeist;src:url("../build/assets/geist-latin.woff2?v=1b5ebfb3a01a") format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:CJMono;src:url("../build/assets/geist-mono-latin.woff2?v=b7ac144b394c") format('woff2');font-weight:100 900;font-display:swap}
-#cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace;--atlas:url("../work-assets/design-atlas.jpg?v=d0035ae2f6ab");--book:url("../archive/assets/storyforge.webp?v=c4facca0a27a")}
+#cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace;--book:url("../archive/assets/storyforge.webp?v=c4facca0a27a")}
 .cj-page{--paper:#08090a;--ink:#f6f6f4;--soft:#acafb3;--detail:#a3a6ac;--hair:#292a2c;--lime:#c1fc69;--r:9px;background:var(--paper);color:var(--ink);color-scheme:dark;container-type:inline-size}
 .cj-page *,.cj-page *::before,.cj-page *::after{box-sizing:border-box}
 .cj-page .cj-shell{font:400 16px/1.45 var(--ui);width:88%;max-width:1344px;margin:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;text-align:left}
@@ -103,19 +103,6 @@ button{cursor:pointer}
 @keyframes cj-pointer{0%,100%{transform:translateY(-9cqw)}35%,75%{transform:translate(14cqw,5cqw)}}
 @keyframes cj-drag{0%,100%{translate:66px -54px}38%{translate:-77px 46px}63%{translate:14px 60px}78%{translate:30px 40px}}
 @keyframes cj-box{0%,29%,86%,100%{opacity:0}36%,80%{opacity:1}}
-.cj-atlas .cj-still{background:#0d0b0b}
-.cj-library{position:absolute;inset:0;background:var(--atlas) 91.5% 40.5%/182% auto no-repeat;animation:cj-blur 8s ease-in-out infinite}
-.cj-search{position:absolute;width:74%;top:33%;left:13%;border:1px solid #d4c9ac99;background:#1d1c18;color:#fff8e9;border-radius:1.4cqw;padding:1.1cqw;box-shadow:0 5cqw 12cqw #000b;animation:cj-find 8s ease-in-out infinite}
-.cj-search>div{display:flex;align-items:center;gap:2.1cqw;padding:2.7cqw 2cqw;font:400 3.3cqw/1.15 var(--code)}
-.cj-search svg{width:3.8cqw;fill:none;stroke:currentColor;stroke-width:1.7}
-.cj-search span{white-space:nowrap;overflow:hidden;border-right:1px solid;width:11ch;animation:cj-type 8s steps(10,end) infinite}
-.cj-search i{font-style:normal;font-size:2.6cqw;opacity:.68;margin-left:auto}
-.cj-search .cj-result{background:#f9f1d8;color:#191919;border-radius:.5cqw;font:400 3.65cqw/1 Georgia,serif;animation:cj-answer 8s infinite}
-.cj-result small{margin-left:auto;font:450 2.2cqw/1.1 var(--ui)}
-@keyframes cj-blur{0%,17%,88%,100%{transform:scale(1);filter:none}30%,77%{transform:scale(1.08);filter:blur(.32cqw) brightness(.5)}}
-@keyframes cj-find{0%,17%,88%,100%{opacity:0;transform:translateY(3cqw)}27%,77%{opacity:1;transform:none}}
-@keyframes cj-type{0%,27%{width:0}54%,100%{width:10.2ch}}
-@keyframes cj-answer{0%,48%,87%,100%{opacity:0}55%,79%{opacity:1}}
 .cj-book{position:absolute;inset:0;background:var(--book) 53% 35.5%/182% auto no-repeat;animation:cj-scroll 9s infinite}
 .cj-prompt{position:absolute;left:9%;bottom:9%;display:flex;align-items:center;padding:2.35cqw 4cqw 2.35cqw 2cqw;gap:2cqw;border-radius:2.5cqw;width:76%;background:#fffdf7f7;box-shadow:0 1cqw 2cqw #3c210527;color:#37281a;font:450 3cqw/1.28 var(--ui);animation:cj-prompt 9s infinite}
 .cj-prompt strong{display:block;font-weight:680}
@@ -253,6 +240,83 @@ button{cursor:pointer}
   .k-row span{display:none}
   .k-row strong{font-size:2.8cqw}
   .k-row i{width:5.5cqw}
+}
+/* Miniature of Atlas in its dark theme. Keep the masthead and categories
+   outside the scrolling track, including when the viewport changes size. */
+.cj-atlas .cj-still{
+  --ink:#f4ecd9;--rule:#645f54;--accent:#ed3154;--serif:Georgia,"Times New Roman",serif;
+  background:radial-gradient(#f0e8d709 .55px,transparent .85px) 0 0/.7cqw .7cqw,#0c0b0b;
+  color:var(--ink);font:500 1.6cqw/1.3 var(--ui)
+}
+.cj-atlas [hidden],.cj-atlas:not(.at-ready) .at-home{display:none}
+.at-head,.at-nav,.at-categories div,.at-title,.at-notes>div:first-child{display:flex;align-items:center;justify-content:space-between}
+.at-head,.at-nav,.at-summary>div,.at-summary span,.at-notes>div:first-child{text-transform:uppercase;letter-spacing:.06em}
+.at-head{margin-inline:3.6cqw;position:relative;height:8cqw;border-bottom:3px double var(--rule);font-size:1.32cqw;color:#c4bcad}
+.at-head b{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.3cqw;text-transform:none;white-space:nowrap;font:bold 5.3cqw/1 var(--serif);letter-spacing:-.055em;color:var(--ink)}
+.at-head b:before,.at-head b:after{content:"";width:.42cqw;height:3.1cqw;background:var(--accent)}
+.cj-atlas:not(.at-ready) .at-head{height:100%;border:0;justify-content:center}
+.cj-atlas:not(.at-ready) .at-head b{font-size:8cqw}
+.cj-atlas:not(.at-ready) .at-head span:first-child{display:none}
+.cj-atlas:not(.at-ready) .at-head span:last-child{transform:translateY(7cqw);font-size:1.8cqw}
+.at-nav{height:7cqw;padding-inline:3.6cqw;border-bottom:1px solid var(--rule);font-size:1.47cqw;letter-spacing:.025em;font-weight:600}
+.at-nav svg{width:4.55cqw;height:4.55cqw;padding:1.1cqw;background:var(--ink);stroke:#151310;stroke-width:1.8;fill:none}
+.at-categories{width:85cqw;overflow:hidden}
+.at-categories div{width:100%;white-space:nowrap}
+.at-categories b{position:relative;font-weight:700;line-height:2.4}
+.at-categories b:after{position:absolute;bottom:.1cqw;left:0;right:0;height:.23cqw;content:'';background:currentColor}
+.at-window{overflow:hidden;height:45cqw}
+.at-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.3cqw 3cqw;padding:2.8cqw 3.6cqw 3.2cqw;transform:translateY(calc((45cqw - 100%) * var(--browse,0)))}
+.at-grid>div{font:700 2.55cqw/1.08 var(--serif);letter-spacing:-.026em}
+.at-grid i,.at-hero{display:block;background-image:var(--atlas-art);background-repeat:no-repeat}
+.at-grid i{aspect-ratio:1.6;background-size:300% 700%;margin-bottom:1.22cqw;box-shadow:0 0 0 1px #f6f0d51c}
+.at-search{position:absolute;inset:0;background:#000a;display:grid;place-items:center;animation:at-enter .22s ease-out}
+.at-dialog{width:72%;background:#0e0d0d;border:1px solid #726e65;box-shadow:0 3cqw 7cqw #0008;letter-spacing:0}
+.at-title{padding:2cqw 2.6cqw;border-bottom:1px solid #383530;font:700 3.8cqw/1.2 var(--serif);letter-spacing:-.03em}
+.at-title span{display:grid;place-items:center;width:4cqw;aspect-ratio:1;font:400 3cqw/1 var(--ui);border:1px solid #48443f}
+.at-input,.at-result{margin:2.65cqw;padding:1.55cqw 2cqw;border:1px solid #48443f}
+.at-input{font-size:2.65cqw;line-height:1.15;background:#171616;outline:.28cqw solid var(--accent);outline-offset:.42cqw}
+.at-input span{border-right:.23cqw solid currentColor;padding-right:.23cqw}
+.at-placeholder{margin:3.3cqw 2.65cqw 2.5cqw;font-size:2.05cqw;color:#ccc3b2}
+.at-result,.at-placeholder{height:14cqw}
+.at-result{font:400 2.15cqw/1.3 var(--serif);color:#c6beaf;margin-bottom:2cqw}
+.at-result b{display:block;color:var(--ink);font-size:3cqw;line-height:1.16;margin-bottom:.55cqw}
+.at-result.at-hover{background:#201e1b;border-color:#bcb4a5}
+.at-count{border-top:1px solid #383530;padding:1.2cqw 2.65cqw;color:#c6beaf;font-size:1.86cqw}
+.at-result[hidden]+.at-count{visibility:hidden}
+.at-detail{height:52cqw;overflow:hidden;animation:at-enter .25s ease-out}
+.at-page{transform:translateY(calc((52cqw - 100%) * var(--read,0)))}
+.at-hero{background-size:100% 700%;background-position:center bottom;aspect-ratio:4.8}
+.at-summary{padding:2cqw 4.3cqw 3.6cqw}
+.at-summary strong{display:block;font:700 5.5cqw/1.1 var(--serif);letter-spacing:-.038em;margin-top:.75cqw;border-bottom:1px solid currentColor;padding-bottom:1cqw}
+.at-summary p{font:400 2.4cqw/1.28 var(--serif);margin:1.3cqw 0 1.55cqw;color:#d1c8b9;max-width:90%}
+.at-summary span{display:inline-block;padding:1cqw 1.6cqw;background:var(--ink);color:#121111;font-weight:600}
+.at-notes{display:grid;grid-template-rows:3.8cqw repeat(4,minmax(0,1fr)) 5cqw;gap:1.1cqw;padding:2.2cqw 4.3cqw 2.6cqw;height:52cqw}
+.at-notes>div:first-child{font-size:2cqw;letter-spacing:.07em}
+.at-notes span{font-size:1.55cqw;color:#b1a999}
+.at-notes p{display:flex;flex-direction:column;justify-content:center;margin:0;background:#161515;border:1px solid #383431;padding:0 1.9cqw;font:400 2.48cqw/1.22 var(--serif)}
+.at-notes p:first-of-type{border-left:.45cqw solid var(--accent)}
+.at-notes p b{display:block;font:650 1.95cqw/1.2 var(--ui);margin-bottom:.32cqw}
+.at-compose{display:flex;align-items:center;color:#baafa2;margin-right:10cqw;border:1px dashed #615c56;padding-inline:1.9cqw;font-size:1.9cqw}
+@keyframes at-enter{from{opacity:0}}
+@container(max-width:520px){
+  .at-head{font-size:1.78cqw;border-bottom-width:1px}
+  .at-head span:last-child{width:22cqw;text-align:right;line-height:1.23}
+  .at-head b{font-size:5.9cqw}
+  .at-nav{font-size:2.03cqw;height:10cqw}
+  .at-nav svg{width:5.5cqw;height:5.5cqw;padding:1.2cqw}
+  .at-categories div{display:grid;grid-template-columns:repeat(4,auto);row-gap:1.45cqw}
+  .at-categories b{justify-self:start;line-height:1.3}
+  .at-categories b:after{bottom:-.45cqw}
+  .at-window{height:42cqw}
+  .at-grid{transform:translateY(calc((42cqw - 100%) * var(--browse,0)))}
+  .at-grid>div{font-size:3cqw}
+  .at-dialog{width:82%}
+  .at-input,.at-result b{font-size:3.2cqw}
+  .at-result,.at-placeholder{height:16.4cqw;font-size:2.55cqw}
+  .at-count,.at-summary>div,.at-summary span,.at-notes span{font-size:2cqw}
+  .at-summary p{font-size:2.8cqw;max-width:100%}
+  .at-notes p{font-size:2.76cqw}
+  .at-notes p b,.at-compose{font-size:2.24cqw}
 }
 /* Font and tracking follow the navigation rules for the current page. */
 .site-footer {
@@ -540,9 +604,57 @@ button{cursor:pointer}
       <a class="cj-visit" href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer">Browse the library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
     </div>
     <div class="cj-frame cj-atlas">
-      <div class="cj-still" role="img" aria-label="Opening search in the Design Atlas library to find Impeccable">
-        <div class="cj-library"></div>
-        <div class="cj-search"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Impeccable</span><i>⌘ K</i></div><div class="cj-result"><b>Impeccable</b><small>Design tools</small> ↵</div></div>
+      <div class="cj-still" role="img" aria-label="Design Atlas scrolls through 18 resources in seven collections, searches for Impeccable, then opens the resource and a sample discussion about mobile filters.">
+        <img class="at-sheet" src="../build/assets/atlas-resources.webp?v=83b617433f49" fetchpriority="low" decoding="async" alt="" hidden>
+        <div class="at-head">
+          <span>Toronto, Canada</span>
+          <b>Design Atlas</b>
+          <span>62 resources · 7 collections</span>
+        </div>
+        <div class="at-home">
+          <div class="at-nav">
+            <div class="at-categories"><div><b>All</b><span>AI for Designers</span><span>Design Systems</span><span>Design Archives</span><span>Case Studies</span><span>Learning</span><span>Tools</span><span>Portfolios</span></div></div>
+            <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+          </div>
+          <div class="at-window"><div class="at-grid"><div><i style="background-position:0% 0%"></i>Eye on Design</div><div><i style="background-position:50% 0%"></i>Thiings</div><div><i style="background-position:100% 0%"></i>Type Department</div>
+<div><i style="background-position:0% 16.666666666666668%"></i>eigendrum</div><div><i style="background-position:50% 16.666666666666668%"></i>Endless Tools</div><div><i style="background-position:100% 16.666666666666668%"></i>Design Spells</div>
+<div><i style="background-position:0% 33.333333333333336%"></i>Nyola: Draw on Clouds</div><div><i style="background-position:50% 33.333333333333336%"></i>Pablo Stanley</div><div><i style="background-position:100% 33.333333333333336%"></i>Gradientor</div>
+<div><i style="background-position:0% 50%"></i>AI Design Field Guide</div><div><i style="background-position:50% 50%"></i>Pigment</div><div><i style="background-position:100% 50%"></i>Radiooooo</div>
+<div><i style="background-position:0% 66.66666666666667%"></i>two much studio</div><div><i style="background-position:50% 66.66666666666667%"></i>CX AI Playbook</div><div><i style="background-position:100% 66.66666666666667%"></i>Fonts in use</div>
+<div><i style="background-position:0% 83.33333333333333%"></i>Typographic Posters</div><div><i style="background-position:50% 83.33333333333333%"></i>The People + AI Guidebook</div><div><i style="background-position:100% 83.33333333333333%"></i>Window Swap</div></div></div>
+        </div>
+        <div class="at-search" hidden>
+          <div class="at-dialog">
+            <div class="at-title">Search resources<span>×</span></div>
+            <div class="at-input"><span></span></div>
+            <div class="at-placeholder">Search by name, topic or description.</div>
+            <div class="at-result" hidden>
+              <b>Impeccable</b>
+              <div>Design skills and commands for AI coding agents, covering typography, layout, interaction and interface copy.</div>
+            </div>
+            <div class="at-count">1 result</div>
+          </div>
+        </div>
+        <div class="at-detail" hidden>
+          <div class="at-page">
+            <div class="at-hero"></div>
+            <div class="at-summary">
+              <div>Tools &nbsp;·&nbsp; AI for Designers</div>
+              <strong>Impeccable</strong>
+              <p>Design skills and commands for AI coding agents, covering typography, layout, interaction and interface copy. Useful for refining generated UI around an existing design system.</p>
+              <span>Visit website ↗</span>
+            </div>
+            <div class="at-notes">
+              <div>Notes (4)<span>Sample discussion</span></div>
+              <p><b>June</b>Did you try it on our mobile filters?</p>
+              <p><b>Eli</b>Yes! It flagged the tiny tap targets.</p>
+              <p><b>June</b>Can we keep the icons this size?</p>
+              <p><b>Eli</b>Yep. I added padding and kept the icons at 16px.</p>
+              <div class="at-compose">Share a thought, tip, or question…</div>
+            </div>
+          </div>
+        </div>
+        <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
       </div>
       <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Design Atlas in a new tab" href="https://clarajiao.github.io/design-atlas-site/"></a>
       <button type="button" class="cj-pause" aria-label="Pause Design Atlas demo" hidden></button>
@@ -778,15 +890,57 @@ function katchDemo(frame) {
   }
 }
 
+function atlasDemo(frame) {
+  const find = selector => frame.querySelector(selector)
+  const home = find('.at-home'), dialog = find('.at-search'), detail = find('.at-detail')
+  const input = find('.at-input span'), result = find('.at-result'), placeholder = find('.at-placeholder')
+  const query = result.querySelector('b').textContent
+  const searchAt = 9.1, openAt = 12.45, end = 26
+  const move = pointer(frame, [
+    [0, 50, 6.6, false], [7.7, 72, 63, false], [searchAt, 94, 21],
+    [10, 39, 41, false], [openAt, 44, 62], [14, 73, 62, false], [end, 50, 6.6]
+  ])
+  const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : u*u*(3 - 2*u)
+  let stage, letters
+  return elapsed => {
+    const t = elapsed % end
+    move(t)
+    const next = t < searchAt ? home : t < openAt ? dialog : detail
+    if (stage !== next) {
+      home.hidden = next === detail
+      dialog.hidden = next !== dialog
+      detail.hidden = next !== detail
+      stage = next
+    }
+    if (stage === home) {
+      home.style.setProperty('--browse', ease((t - 1.2) / 6.8))
+    } else if (stage === dialog) {
+      const count = Math.min(query.length, Math.max(0, Math.floor((t - searchAt - .35) * 7.5)))
+      if (count !== letters) {
+        letters = count
+        input.textContent = query.slice(0, letters)
+        result.hidden = letters < 3
+        placeholder.hidden = !result.hidden
+      }
+      result.classList.toggle('at-hover', t >= openAt - .32)
+    } else {
+      // Drift past the banner, linger on the description, then reveal the conversation.
+      const read = .16 * ease((t - openAt - .8) / 1.35) + .84 * ease((t - openAt - 3.6) / 2.35)
+      detail.style.setProperty('--read', read)
+    }
+  }
+}
+
 // A demo keeps its position when scrolled away, paused, or in a background tab.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.cj-frame').forEach(frame => {
   const button = frame.querySelector('.cj-pause')
   const isMap = frame.classList.contains('cj-map')
-  const render = isMap ? mapDemo(frame) : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
-  let paused = reduce.matches, visible = false, ready = !isMap
+  const sheet = frame.querySelector('.at-sheet')
+  const render = isMap ? mapDemo(frame) : sheet ? atlasDemo(frame) : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
+  let paused = reduce.matches, visible = false, ready = !isMap && !sheet
   // With reduced motion, show a completed match instead of the opening prompt.
-  let request, last, elapsed = paused ? 2.5 : 0
+  let request, last, elapsed = paused && !sheet ? 2.5 : 0
   function tick(now) {
     if (!last) last = now
     if (now - last >= 32) {
@@ -812,7 +966,17 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
   reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
   document.addEventListener('visibilitychange', sync)
   new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .2; sync() }, { threshold: .2 }).observe(frame)
-  if (isMap) {
+  if (sheet) {
+    // Use one decoded image for the entire grid and the detail banner.
+    // On a failed request the title cover remains a working link to Atlas.
+    sheet.decode().then(() => {
+      frame.style.setProperty('--atlas-art', 'url(' + JSON.stringify(sheet.currentSrc) + ')')
+      frame.classList.add('at-ready')
+      ready = true
+      render(elapsed)
+      sync()
+    }, () => {})
+  } else if (isMap) {
     const images = Array.from(frame.querySelectorAll('img'))
     Promise.all(images.map(img => img.complete ? img.naturalWidth > 0 : new Promise(resolve => {
       img.onload = () => resolve(true)
