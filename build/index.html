@@ -3,133 +3,192 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090a">
 <title>Build — Clara Jiao</title>
-<meta name="description" content="Clara Jiao’s vibe coding projects, from K-pop discovery and a pixel map of Hong Kong to tools for designers.">
-<style>@font-face{font-family:Vollkorn;src:url("../work-assets/vollkorn.woff2?v=9378262a1abc") format("woff2");font-weight:400 700;font-display:swap}
-:root{--paper:#fff;--ink:#222;--line:#e4e4e4;--serif:Vollkorn,Georgia,serif;--type:"Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--type);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid #435a96;outline-offset:5px}
-h1,h2,p{margin:0}
-#build h1{margin-bottom:6px}
-.intro{margin-bottom:22px;color:#616161}
-.row a:hover{text-decoration:underline;text-underline-offset:4px}
-a.project h2::after{content:"";display:inline-block;width:.55em;height:.55em;margin:0 0 .16em .32em;background:linear-gradient(135deg,transparent 45%,currentColor 46% 54%,transparent 55%),linear-gradient(currentColor,currentColor) top right/100% 1.3px no-repeat,linear-gradient(currentColor,currentColor) top right/1.3px 100% no-repeat;color:#727272}
-#katch{--tint:#ffdad1;--active:#ff7b58}
-#pixel{--tint:#d1f0e6;--active:#60c6ac}
-#docpilot{--tint:#e4e1ff;--active:#aba1fc}
-#design-atlas{--tint:#f5e6d6;--active:#dfa979}
-.ink,.doc-art{display:block;position:absolute;inset:0;width:100%;height:100%}
-.ink{fill:var(--tint)}
-.project-cover .print{width:86%;height:auto;margin:auto;border-radius:2.4% / 4%;box-shadow:0 1px 2px #23262815,0 6px 16px -4px #302c2530}
-#katch .print{top:8%;outline:1px solid #38333118;outline-offset:-1px}
-.vinyl{
-  position:absolute;top:4%;left:44%;width:42%;aspect-ratio:1;border-radius:50%;transform:rotate(11deg);
-  background:radial-gradient(circle,#fff 2%,#ff5435 2.5% 33%,transparent 34%),
-    repeating-radial-gradient(circle,transparent 0 1.3%,#ffffff20 1.7% 2%),
-    repeating-conic-gradient(#181819,#545458 32deg,#202022 65deg,#141414 105deg,#181819 180deg);
-  border:2px solid #242325
+<meta name="description" content="Explore Clara Jiao’s AI-assisted side projects, from a K-pop discovery app to an interactive pixel map of Hong Kong.">
+<style>html,body{margin:0;background:#08090a}
+button{cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@font-face{font-family:CJGeist;src:url("../build/assets/geist-latin.woff2?v=1b5ebfb3a01a") format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:CJMono;src:url("../build/assets/geist-mono-latin.woff2?v=b7ac144b394c") format('woff2');font-weight:100 900;font-display:swap}
+#cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace;--atlas:url("../work-assets/design-atlas.jpg?v=d0035ae2f6ab");--book:url("../archive/assets/storyforge.webp?v=c4facca0a27a")}
+.cj-page{--paper:#08090a;--ink:#f6f6f4;--soft:#acafb3;--detail:#a3a6ac;--hair:#292a2c;--lime:#c1fc69;--r:9px;background:var(--paper);color:var(--ink);color-scheme:dark;container-type:inline-size}
+.cj-page *,.cj-page *::before,.cj-page *::after{box-sizing:border-box}
+.cj-page .cj-shell{font:400 16px/1.45 var(--ui);width:88%;max-width:1344px;margin:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;text-align:left}
+.cj-shell a{color:inherit;text-decoration:none;transition:color .18s}
+.cj-shell a:hover{color:var(--lime);text-decoration:none}
+.site-header,.cj-footer{display:flex;align-items:center;justify-content:space-between}
+.site-header{min-height:clamp(74px,7.7cqw,116px);border-bottom:1px solid var(--hair)}
+.site-header .wordmark{font:630 clamp(18px,1.65cqw,24px)/1 var(--ui);letter-spacing:-.055em;display:flex;align-items:center;white-space:nowrap}
+.site-header .wordmark{position:relative;padding-left:1.85em}
+.wordmark::before,.wordmark::after{content:"";position:absolute;left:0;top:50%;translate:0 -50%;width:1.3em;aspect-ratio:18/17;background:var(--lime);mask:center/contain no-repeat;transition:translate .2s}
+.wordmark::before{mask-image:url("../build/assets/face.svg?v=20e5259076a5")}
+.wordmark::after{mask-image:url("../build/assets/eyes.svg?v=90f22898939c");transform-origin:50% 65%;animation:cj-blink 6.2s infinite}
+.wordmark:hover::before,.wordmark:hover::after{translate:0 -61%}
+@keyframes cj-blink{0%,85%,90%,100%{transform:scaleY(1)}87%,88%{transform:scaleY(.05)}}
+.site-header nav,.cj-footer{color:var(--soft);font:450 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
+.site-header nav{display:flex;align-items:center;gap:clamp(18px,3cqw,46px)}
+.site-header nav [aria-current]{color:var(--ink);font-weight:550}
+.site-header nav [aria-current]:before,.site-header nav [aria-current]:after{color:var(--lime);font-weight:400}
+.site-header nav [aria-current]:before{content:'[ '}.site-header nav [aria-current]:after{content:' ]'}
+.cj-footer{padding:34px 0 48px}
+.cj-projects{display:grid;grid-template-columns:1fr}
+.cj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:center;border-bottom:1px solid var(--hair);padding:clamp(40px,4.35cqw,70px) 0;min-width:0}
+.cj-copy{padding-right:12%}
+.cj-copy .cj-index{display:flex;align-items:center;gap:12px;font:450 clamp(10px,.89cqw,13px)/1.4 var(--code);letter-spacing:.08em;text-transform:uppercase;color:var(--detail)}
+.cj-index span{display:flex;align-items:center;gap:12px;color:var(--lime);font-weight:500}
+.cj-index span:after{content:'';width:26px;height:1px;background:var(--detail);opacity:.6}
+.cj-copy h2{font:540 clamp(35px,4.35cqw,66px)/1.05 var(--ui);letter-spacing:-.062em;color:var(--ink);margin:.4em 0 .31em}
+.cj-copy h2 a{display:inline-flex;justify-content:space-between;align-items:center;width:100%}
+.cj-copy h2 svg{display:none}
+.cj-copy p{font:400 clamp(14px,1.24cqw,18px)/1.54 var(--ui);letter-spacing:-.012em;max-width:39ch;color:var(--soft);margin:0;text-wrap:pretty}
+.cj-copy .cj-visit,.cj-private{display:inline-flex;align-items:center;gap:.68em;margin-top:clamp(19px,2.1cqw,32px);font:500 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
+.cj-copy .cj-visit{position:relative}
+.cj-copy .cj-visit:after{content:'';position:absolute;bottom:-5px;left:0;width:100%;height:1px;background:var(--lime);transform-origin:left;transform:scaleX(0);transition:transform .24s}
+.cj-copy .cj-visit:hover:after{transform:scaleX(1)}
+.cj-private{color:var(--detail)}
+.cj-copy svg{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.35}
+.cj-copy a svg{stroke:var(--lime);stroke-width:1.6;transition:transform .2s}
+.cj-copy a:hover svg{transform:translate(2px,-2px)}
+.cj-frame{aspect-ratio:5/3;position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;border-radius:var(--r);width:100%;background:#171819;min-width:0}
+.cj-still{position:absolute;inset:0;overflow:hidden;line-height:1;font:400 2.25cqw/1.2 var(--code);letter-spacing:0;color:#fff}
+.cj-frame::after{content:'';position:absolute;inset:0;border:1px solid #b8b9bf38;border-radius:inherit;pointer-events:none;z-index:3}
+.cj-frame .cj-pause{display:grid;place-items:center;position:absolute;right:2.5%;bottom:4%;width:clamp(26px,6cqw,36px);height:auto;aspect-ratio:1;background:rgba(10,11,14,.78);color:white;border:1px solid #ffffff38;border-radius:50%;padding:0;z-index:4;transition:background .15s;box-shadow:none}
+.cj-frame .cj-pause:before{content:'';border-left:2px solid;border-right:2px solid;width:23%;height:35%}
+.cj-frame .cj-pause:hover{background:#090909}
+@container (max-width:920px){
+  .cj-page .cj-shell{width:92%}
+  .cj-piece{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+  .cj-copy{padding-right:8%}
+  .cj-copy .cj-index{gap:8px;letter-spacing:.035em}
+  .cj-index span{gap:8px}
+  .cj-index span:after{width:17px}
+  .cj-copy p{font-size:14px}
 }
-#pixel .print{width:81%;border-radius:0;transform:rotate(-4deg)}
-.doc-art{filter:drop-shadow(0 5px 6px #25235120)}
-@media(prefers-reduced-motion:no-preference){
-  html{scroll-behavior:smooth}
-  .ink{transition:fill .24s ease}
+@container (max-width:720px){
+  .cj-page .cj-shell{width:90%}
+  .cj-page .cj-piece{display:flex;align-items:stretch;flex-direction:column-reverse;gap:22px;padding:32px 0}
+  .cj-page .cj-copy{padding:0}
+  .cj-copy p{max-width:52ch;font-size:15px}
+  .cj-copy h2{font-size:32px;margin:.35em 0 .3em}
+  .cj-page .site-header nav{gap:15px}
+  .cj-page .cj-footer{font-size:11px;letter-spacing:-.045em}
 }
-@media(hover:hover){.project:hover .ink{fill:var(--active)}}
-.project:focus-visible .ink{fill:var(--active)}
-@media(max-width:385px){footer.row{font-size:12px}}
+@container (max-width:540px){
+  .cj-page .site-header{flex-wrap:wrap;min-height:69px;gap:8px}
+  .cj-page .site-header .wordmark{font-size:16px}
+  .cj-page .site-header nav{gap:clamp(9px,3cqw,16px);font-size:clamp(11px,3cqw,14px)}
+  .site-header nav [aria-current]:before{content:'['}.site-header nav [aria-current]:after{content:']'}
+  .cj-page .cj-footer{padding:24px 0}
+  .cj-page .cj-shell .cj-piece .cj-index{font-size:11px}
+}
+@container (max-width:375px){
+  .cj-page .site-header{padding:16px 0;row-gap:13px}
+  .cj-page .site-header nav{gap:8px}
+  .cj-page .cj-footer{font-size:10px}
+}
+@media (pointer:coarse){
+  .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
+  .site-header a,.cj-footer a,.cj-copy .cj-visit{padding:12px 0}
+}
+@media (prefers-reduced-motion:reduce){.wordmark::after{animation:none}}
+.cj-doc{background:radial-gradient(ellipse at 47% 63%,#5753ae,#292a49 56%,#1d1c33)}
+.cj-doc .cj-still{background-image:linear-gradient(#cac5ff18 1px,transparent 1px),linear-gradient(90deg,#cac5ff18 1px,transparent 1px);background-size:6cqw 6cqw;background-position:center}
+.cj-doc .doc-art{position:absolute;width:82%;left:9%;top:50%;translate:0 -50%;font-family:var(--ui);filter:drop-shadow(1.5cqw 1.8cqw 2cqw #130e4d4f)}
+.doc-art>g:last-child{animation:cj-drag 7s infinite}
+.doc-art>g:nth-last-child(4){animation:cj-box 7s infinite;transform-origin:171px 243px}
+.cj-editor{position:absolute;left:20%;top:59%;animation:cj-pointer 7s infinite}
+.cj-editor svg{width:4cqw;fill:#745bf0;stroke:#fff;stroke-width:1.6}
+.cj-editor span{font:500 2.75cqw/1 var(--ui);background:#745bf0;color:#fff;position:absolute;left:70%;top:58%;padding:1.1cqw 1.8cqw;border-radius:.4cqw 1cqw 1cqw 1cqw}
+@keyframes cj-pointer{0%,100%{transform:translateY(-9cqw)}35%,75%{transform:translate(14cqw,5cqw)}}
+@keyframes cj-drag{0%,100%{translate:66px -54px}38%{translate:-77px 46px}63%{translate:14px 60px}78%{translate:30px 40px}}
+@keyframes cj-box{0%,29%,86%,100%{opacity:0}36%,80%{opacity:1}}
+.cj-atlas .cj-still{background:#0d0b0b}
+.cj-library{position:absolute;inset:0;background:var(--atlas) 91.5% 40.5%/182% auto no-repeat;animation:cj-blur 8s ease-in-out infinite}
+.cj-search{position:absolute;width:74%;top:33%;left:13%;border:1px solid #d4c9ac99;background:#1d1c18;color:#fff8e9;border-radius:1.4cqw;padding:1.1cqw;box-shadow:0 5cqw 12cqw #000b;animation:cj-find 8s ease-in-out infinite}
+.cj-search>div{display:flex;align-items:center;gap:2.1cqw;padding:2.7cqw 2cqw;font:400 3.3cqw/1.15 var(--code)}
+.cj-search svg{width:3.8cqw;fill:none;stroke:currentColor;stroke-width:1.7}
+.cj-search span{white-space:nowrap;overflow:hidden;border-right:1px solid;width:11ch;animation:cj-type 8s steps(10,end) infinite}
+.cj-search i{font-style:normal;font-size:2.6cqw;opacity:.68;margin-left:auto}
+.cj-search .cj-result{background:#f9f1d8;color:#191919;border-radius:.5cqw;font:400 3.65cqw/1 Georgia,serif;animation:cj-answer 8s infinite}
+.cj-result small{margin-left:auto;font:450 2.2cqw/1.1 var(--ui)}
+@keyframes cj-blur{0%,17%,88%,100%{transform:scale(1);filter:none}30%,77%{transform:scale(1.08);filter:blur(.32cqw) brightness(.5)}}
+@keyframes cj-find{0%,17%,88%,100%{opacity:0;transform:translateY(3cqw)}27%,77%{opacity:1;transform:none}}
+@keyframes cj-type{0%,27%{width:0}54%,100%{width:10.2ch}}
+@keyframes cj-answer{0%,48%,87%,100%{opacity:0}55%,79%{opacity:1}}
+.cj-book{position:absolute;inset:0;background:var(--book) 53% 35.5%/182% auto no-repeat;animation:cj-scroll 9s infinite}
+.cj-prompt{position:absolute;left:9%;bottom:9%;display:flex;align-items:center;padding:2.35cqw 4cqw 2.35cqw 2cqw;gap:2cqw;border-radius:2.5cqw;width:76%;background:#fffdf7f7;box-shadow:0 1cqw 2cqw #3c210527;color:#37281a;font:450 3cqw/1.28 var(--ui);animation:cj-prompt 9s infinite}
+.cj-prompt strong{display:block;font-weight:680}
+.cj-prompt b,.cj-guide{color:#ffba27;font:400 8cqw/1 var(--ui)}
+.cj-guide{position:absolute;left:5%;bottom:12%;background:#fffcf6;border-radius:50%;display:grid;place-items:center;width:10cqw;height:10cqw;animation:cj-guide 9s infinite}
+.cj-hand{position:absolute;width:4.5cqw;left:12%;bottom:9%;animation:cj-hand 9s infinite}
+.cj-hand svg{fill:white;stroke:#231713;stroke-width:1.45}
+@keyframes cj-scroll{0%,100%{transform:scale(1.03)}50%,75%{transform:scale(1.15)}}
+@keyframes cj-hand{0%,75%,100%{opacity:0;transform:translate(25cqw,1cqw)}16%,29%{opacity:1;transform:none}42%{opacity:0}}
+@keyframes cj-guide{0%,25%,90%,100%{scale:1}32%,81%{scale:0}}
+@keyframes cj-prompt{0%,25%,90%,100%{transform:translateY(3cqw);opacity:0}36%,81%{transform:none;opacity:1}}
+.cj-open{position:absolute;inset:0;z-index:2;border-radius:inherit}
+.cj-open:focus-visible{outline:2px solid white;outline-offset:-4px}
 
-.site-header,.site-header nav{display:flex;align-items:center}
-.site-header{
-  justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
-  color:#222;background:#fff;-webkit-font-smoothing:antialiased
-}
-.site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
-.site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
-.site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
-.site-header nav{
-  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  color:#505050;letter-spacing:.026em;gap:clamp(28px,3vw,44px)
-}
-.site-header nav a{padding:5px 0;position:relative}
-.site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
-.site-header nav a[aria-current],.site-header nav a:hover{color:#111}
-.site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
-@media(max-width:760px){
-  .site-header{padding:17px 5% 0}
-  .site-header nav{gap:16px;font-size:13px}
-  .site-header .wordmark{font-size:20px}
-}
-@media(max-width:385px){
-  .site-header .wordmark{font-size:18px}
-  .site-header nav{gap:12px;font-size:12px}
-}
-@media(max-width:319px){
-  .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .site-header nav a:after{transition:transform .24s}
-}
+.cj-links,.social-links{display:flex;gap:clamp(12px,2.1cqw,32px)}
+.cj-links a,.social-links a,.cj-footer>a{display:inline-flex;align-items:center;min-height:36px}
+.cj-page :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+.cj-frame .cj-pause[hidden]{display:none}
+.cj-frame .cj-pause.is-paused::before{border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor;width:0;height:0;transform:translateX(1px)}
+.cj-frame button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.cj-paused .cj-still *,.cj-away .cj-still *{animation-play-state:paused!important}
+.cj-map .cj-pause{left:56%;top:89%;translate:-50% -50%;bottom:auto;right:auto}
+.cj-map .cj-still{background:#278eae}
+.cj-map .cj-still img{position:absolute;width:100%;height:100%;opacity:0}
+.cj-map .cj-still img:first-child{opacity:1}
+.cj-map .cj-still img.active:not(:first-child){opacity:1;z-index:1;animation:show-layer .18s ease-out}
+.cj-map.cj-paused .cj-still img.active{animation:none}
+@keyframes show-layer{from{opacity:0}}
+.cj-cursor{width:3.9cqw;position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 1px 1.5px #0008);transform-origin:8% 8%;translate:-8% -8%}
+.cj-cursor svg{display:block;fill:#fff;stroke:#121416;stroke-width:1.5;stroke-linejoin:round}
+.cj-cursor:empty,.cj-cursor:not([style]){display:none}
+.cj-click::after{content:"";position:absolute;left:8%;top:8%;width:115%;aspect-ratio:1;border:2px solid #fff;border-radius:100%;box-shadow:0 0 2px #121416;animation:tap .38s ease-out both}
+@keyframes tap{from{transform:translate(-50%,-50%) scale(.1);opacity:1}to{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
 
-.portfolio{
- --column-gap:clamp(32px,8vw - 40px,80px);
- --title-type:Vollkorn,Georgia,serif;
- background:var(--paper);padding:0 clamp(5vw,25vw - 192px,180px) 40px;
- text-align:center;letter-spacing:.02em;color:#494949;font:300 clamp(14px,1.05vw,15px)/1.6 var(--type)
+/* A close crop of the Feeling Field and its first row of presets. */
+.cj-katch .cj-still{background:#191b19;color:#efeee7;padding:0 4%;font:450 1.92cqw/1.2 var(--ui)}
+.k-top{display:flex;align-items:center;gap:3cqw;height:12%;padding-top:.4cqw}
+.k-top strong{letter-spacing:.12em;font-size:1.84cqw;font-weight:620;margin-right:auto}
+.k-top span{text-decoration:underline;text-underline-offset:.24em}
+.k-stage{position:relative;background-color:#232720;border:1px solid #4d5147;height:69%;display:grid;place-items:center;color:#bbc3b3;background-image:linear-gradient(#3b423668 1px,transparent 1px),linear-gradient(90deg,#3b423668 1px,transparent 1px);background-size:3.45cqw 3.45cqw;background-position:50% 50%}
+.k-note,.k-left,.k-right{position:absolute;font-size:1.48cqw;letter-spacing:.14em}
+.k-note{top:6%;left:2.6%}
+.k-left,.k-right{bottom:7%;writing-mode:vertical-rl}
+.k-left{left:2.6%;transform:rotate(180deg)}
+.k-right{right:2.6%}
+.k-hint{position:absolute;bottom:4%;font-size:1.74cqw}
+.k-shape{position:absolute;height:95%;width:100%;top:-1.5%;overflow:visible}
+.k-options{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;width:92%;height:19%;color:#c4c9bd}
+.k-options span{display:grid;place-items:center;font-size:1.84cqw;padding:.65cqw 0 .95cqw;gap:.22cqw}
+.k-options svg{width:5.1cqw;height:5.1cqw}
+.k-options .chosen{background:#efeee7;color:#191b19}
+@container (max-width:720px){
+ .cj-footer{flex-wrap:wrap;gap:8px 18px}
+ .cj-links,.social-links{gap:19px}
+ .social-links{order:1;width:100%}
+ .cj-page .cj-footer{font-size:12px}
+ .cj-page .site-header{padding-block:14px;row-gap:5px}
 }
-.portfolio section,.portfolio footer{max-width:1180px;margin-inline:auto}
-#work,#build{padding-top:clamp(48px,6vw,80px)}
-#passion{padding-top:clamp(68px,8vw,100px)}
-.portfolio section > :is(h1,h2){font:500 clamp(23px,2vw,28px)/1.3 var(--title-type);letter-spacing:-.015em;color:var(--ink);margin-bottom:24px}
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px var(--column-gap);align-items:start}
-.project{display:block;min-width:0;color:inherit}
-.project-cover{position:relative;aspect-ratio:550/436.35;margin:0 0 8px}
-.project-cover img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.project-cover img+img{opacity:0}
-@media(prefers-reduced-motion:no-preference){.project-cover img+img{transition:opacity .24s ease}}
-@media(hover:hover){.project:hover img+img{opacity:1}}
-.project:focus-visible img+img{opacity:1}
-.project :is(h2,h3){font:400 clamp(20px,1.6vw,23px)/1.3 var(--title-type);letter-spacing:normal;color:#292929;text-wrap:balance}
-.project p{max-width:31em;margin:5px auto 0;font-weight:inherit;text-wrap:balance}
-.project .category{max-width:none;margin-top:4px;font-size:13px;line-height:1.5;letter-spacing:.026em;color:#686868}
-.portfolio footer{margin-top:80px;letter-spacing:.026em}
-@media(max-width:767px){
- .portfolio{padding-inline:5vw}
- .projects{grid-template-columns:minmax(0,1fr);max-width:550px;margin:auto;row-gap:44px}
- .portfolio section > :is(h1,h2){margin-bottom:16px}
- .portfolio footer{margin-top:48px}
+@container (max-width:410px){
+ .cj-page .site-header nav{width:100%;justify-content:space-between;font-size:13px}
+ .cj-page .site-header .wordmark{font-size:17px}
+ .cj-page .site-header{padding-block:14px 7px}
+ .site-header a{padding-block:6px}
 }
-.row{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
-
-footer.site-footer, .footer-pages, .social-links {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:4px clamp(16px,2vw,32px);
-}
-footer.site-footer {justify-content:space-between}
-.site-footer a, .social-links a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:28px;
-  min-height:32px;
-  white-space:nowrap;
-  text-underline-offset:4px;
-}
-.social-links a {text-decoration:none;color:inherit}
-.social-links a:is(:hover,:focus-visible) {text-decoration:underline}
-.social-links a:focus-visible {outline:2px solid #435a96;outline-offset:2px}
-@media(max-width:800px){
-  .site-footer .social-links {order:1;width:100%;justify-content:space-between}
-  .site-footer .footer-pages, .social-links {column-gap:clamp(10px,3.5vw,20px)}
-  .site-footer a, .social-links a {min-height:40px}
+@media(prefers-reduced-motion:reduce){
+ .wordmark::before,.wordmark::after{transition:none}
+ .cj-frame:not(.is-playing) .cj-still *{animation-play-state:paused}
 }
 </style>
 </head>
 <body id="top">
+<div class="cj-page" id="cj-build">
+<div class="cj-shell">
 <header class="site-header">
   <a class="wordmark" href="../">Clara Jiao.</a>
   <nav aria-label="Main">
@@ -139,40 +198,70 @@ footer.site-footer {justify-content:space-between}
     <a href="../about/">About</a>
   </nav>
 </header>
-<main class="portfolio">
-  <section id="build" aria-labelledby="build-title">
-    <h1 id="build-title">Build</h1>
-    <p class="intro">Things I’ve been vibe coding.</p>
-    <div class="projects">
-      <a class="project" id="katch" href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer" aria-labelledby="katch-title">
-        <figure class="project-cover">
-          <svg class="ink" viewBox="0 0 550 436" aria-hidden="true">
-            <path d="M110 122C144 51 207 24 266 51C346 87 378 19 445 67C503 109 477 172 499 231C524 300 479 372 404 371C339 370 324 429 249 402C194 382 183 347 127 345C34 342 3 227 70 171Q96 150 110 122Z"/>
+<main class="cj-projects">
+  <h1 class="sr-only">Build</h1>
+  <article class="cj-piece" id="katch" data-name="Katch">
+    <div class="cj-copy">
+      <div class="cj-index"><span>01</span> Music discovery</div>
+      <h2><a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>What does a feeling sound like? Draw your mood and I’ll match it to a K-pop song from my collection.</p>
+      <a class="cj-visit" href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Try Katch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-katch">
+      <div class="cj-still" role="img" aria-label="Katch’s Feeling Field animates a bloom, a hand-drawn heart and a wave.">
+        <div class="k-top"><strong>THE FEELING FIELD</strong><span>How to play</span><span>Clear</span></div>
+        <div class="k-stage">
+          <span class="k-note">NO RIGHT WAY TO FEEL.</span>
+          <span class="k-left">SOFT / LOUD</span><span class="k-right">YOUR OWN FREQUENCY</span>
+          <svg class="k-shape" viewBox="0 0 500 430" aria-hidden="true">
+            <g class="k-ink"></g>
+            <path class="k-pen" stroke="#efeee7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span class="vinyl" aria-hidden="true"></span>
-          <img class="print" src="../archive/assets/katch.webp?v=d7ac988745eb" alt="Katch’s red waveform and music discovery prompt">
-        </figure>
-        <h2 id="katch-title">Katch</h2>
-        <p class="category">K-pop | Music Discovery | Web</p>
-        <p>Draw the shape of your mood and find a K-pop song from my collection.</p>
-      </a>
-      <a class="project" id="pixel" href="https://clarajiao.github.io/pixel-hong-kong-site/" target="_blank" rel="noopener noreferrer" aria-labelledby="pixel-title">
-        <figure class="project-cover">
-          <svg class="ink" viewBox="0 0 550 436" aria-hidden="true">
-            <path d="M93 81C161 53 197 97 259 55C323 12 409 19 441 98C466 162 528 166 514 247C499 330 438 308 399 367C356 432 296 414 235 385C169 353 114 410 68 339C37 290 76 257 47 195C25 148 43 102 93 81Z"/>
-          </svg>
-          <img class="print" src="../archive/assets/pixel.webp?v=2f9f91a79ba8" alt="A pixel-art postcard of Victoria Harbour, Hong Kong">
-        </figure>
-        <h2 id="pixel-title">Pixel Hong Kong</h2>
-        <p class="category">Pixel Art | Interactive Map | Web</p>
-        <p>I’m rebuilding Hong Kong one pixel at a time. Explore the city on an interactive map.</p>
-      </a>
-      <article class="project" id="docpilot" aria-labelledby="docpilot-title">
-        <figure class="project-cover">
-          <svg class="ink" viewBox="0 0 550 436" aria-hidden="true">
-            <path d="M64 214C90 161 51 97 143 56C193 34 250 75 312 46C391 9 469 65 468 147C468 206 541 244 492 323C450 391 402 356 336 392C285 420 229 415 192 377C147 331 90 366 57 313C36 279 47 249 64 214Z"/>
-          </svg>
-          <svg class="doc-art" viewBox="0 0 550 436" aria-hidden="true">
+          <span class="k-hint">Tap the shape to play. Watch the colors move.</span>
+        </div>
+        <div class="k-options">          <span data-shape="draw"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M5 21.5V27h5.5L25.7 11.8l-5.5-5.5L5 21.5ZM22 4.5l1.8-1.8a2.2 2.2 0 0 1 3.1 0l2.4 2.4a2.2 2.2 0 0 1 0 3.1L27.5 10 22 4.5Z"/></svg>Draw a beat</span>
+          <span data-shape="flower"><svg viewBox="0 0 32 32" fill="currentColor"><path fill-rule="evenodd" d="M16.000,2.800L16.345,2.811L16.689,2.846L17.031,2.903L17.368,2.983L17.700,3.086L18.026,3.211L18.343,3.358L18.651,3.527L18.949,3.717L19.235,3.928L19.507,4.161L19.765,4.413L20.007,4.685L20.231,4.977L20.437,5.288L20.622,5.618L20.786,5.966L20.926,6.333L21.040,6.718L21.125,7.123L21.180,7.547L21.200,7.993L21.179,8.464L21.109,8.968L21.567,8.746L22.008,8.580L22.439,8.461L22.859,8.382L23.270,8.339L23.672,8.328L24.064,8.348L24.445,8.396L24.816,8.470L25.176,8.570L25.523,8.693L25.856,8.839L26.176,9.006L26.481,9.193L26.771,9.400L27.044,9.624L27.299,9.865L27.537,10.121L27.757,10.392L27.957,10.676L28.137,10.973L28.297,11.280L28.436,11.596L28.554,11.921L28.650,12.253L28.723,12.591L28.774,12.933L28.802,13.279L28.808,13.626L28.789,13.974L28.747,14.322L28.682,14.667L28.593,15.009L28.480,15.346L28.344,15.677L28.183,16.000L27.999,16.314L27.791,16.618L27.559,16.910L27.302,17.188L27.022,17.451L26.716,17.697L26.385,17.925L26.027,18.131L25.640,18.314L25.222,18.471L24.767,18.597L24.267,18.686L24.620,19.052L24.913,19.422L25.160,19.794L25.365,20.169L25.533,20.547L25.667,20.926L25.769,21.304L25.842,21.682L25.886,22.058L25.902,22.431L25.892,22.799L25.856,23.161L25.796,23.517L25.712,23.865L25.605,24.204L25.477,24.533L25.326,24.851L25.156,25.156L24.966,25.448L24.758,25.727L24.532,25.990L24.290,26.237L24.031,26.467L23.759,26.679L23.473,26.873L23.174,27.047L22.864,27.201L22.544,27.335L22.215,27.447L21.879,27.537L21.535,27.605L21.187,27.650L20.834,27.670L20.479,27.667L20.122,27.640L19.765,27.587L19.409,27.509L19.056,27.405L18.707,27.274L18.363,27.116L18.026,26.930L17.697,26.716L17.379,26.471L17.072,26.195L16.778,25.884L16.500,25.535L16.239,25.141L16.000,24.692L15.761,25.141L15.500,25.535L15.222,25.884L14.928,26.195L14.621,26.471L14.303,26.716L13.974,26.930L13.637,27.116L13.293,27.274L12.944,27.405L12.591,27.509L12.235,27.587L11.878,27.640L11.521,27.667L11.166,27.670L10.813,27.650L10.465,27.605L10.121,27.537L9.785,27.447L9.456,27.335L9.136,27.201L8.826,27.047L8.527,26.873L8.241,26.679L7.969,26.467L7.710,26.237L7.468,25.990L7.242,25.727L7.034,25.448L6.844,25.156L6.674,24.851L6.523,24.533L6.395,24.204L6.288,23.865L6.204,23.517L6.144,23.161L6.108,22.799L6.098,22.431L6.114,22.058L6.158,21.682L6.231,21.304L6.333,20.926L6.467,20.547L6.635,20.169L6.840,19.794L7.087,19.422L7.380,19.052L7.733,18.686L7.233,18.597L6.778,18.471L6.360,18.314L5.973,18.131L5.615,17.925L5.284,17.697L4.978,17.451L4.698,17.188L4.441,16.910L4.209,16.618L4.001,16.314L3.817,16.000L3.656,15.677L3.520,15.346L3.407,15.009L3.318,14.667L3.253,14.322L3.211,13.974L3.192,13.626L3.198,13.279L3.226,12.933L3.277,12.591L3.350,12.253L3.446,11.921L3.564,11.596L3.703,11.280L3.863,10.973L4.043,10.676L4.243,10.392L4.463,10.121L4.701,9.865L4.956,9.624L5.229,9.400L5.519,9.193L5.824,9.006L6.144,8.839L6.477,8.693L6.824,8.570L7.184,8.470L7.555,8.396L7.936,8.348L8.328,8.328L8.730,8.339L9.141,8.382L9.561,8.461L9.992,8.580L10.433,8.746L10.891,8.968L10.821,8.464L10.800,7.993L10.820,7.547L10.875,7.123L10.960,6.718L11.074,6.333L11.214,5.966L11.378,5.618L11.563,5.288L11.769,4.977L11.993,4.685L12.235,4.413L12.493,4.161L12.765,3.928L13.051,3.717L13.349,3.527L13.657,3.358L13.974,3.211L14.300,3.086L14.632,2.983L14.969,2.903L15.311,2.846L15.655,2.811Z M19.5 16a3.5 3.5 0 1 0-7 0a3.5 3.5 0 1 0 7 0Z"/></svg>Bloom</span>
+          <span data-shape="circle"><svg viewBox="0 0 32 32" fill="currentColor"><circle cx="16" cy="16" r="10.5"/></svg>Circle</span>
+          <span data-shape="star"><svg viewBox="0 0 32 32" fill="currentColor"><path d="m16 2.8 4.1 8.5 9.4 1.4-6.8 6.6 1.6 9.3-8.3-4.4-8.3 4.4 1.6-9.3-6.8-6.6 9.4-1.4Z"/></svg>Star</span>
+          <span data-shape="heart"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M16 28C14.5 26.5 4 19 4 11.5 4 5 11.5 2.5 16 8c4.5-5.5 12-3 12 3.5C28 19 17.5 26.5 16 28Z"/></svg>Heart</span>
+          <span data-shape="wave"><svg viewBox="0 0 32 32" fill="currentColor"><path d="M2.5 18.2C5.4 7.5 9.8 5.9 13.6 9c2.3 1.9 3 5 4.8 9 1.9 4.1 4 5.9 5.7 1.7l1.6-4.2q1.2-3.2 3.3-1.5 1 .8.2 3.1c-2.9 10.6-7.6 11.9-11.5 8.7-2.7-2.4-3.7-5.9-5.4-9.3-2.2-4.5-4.1-5-5.6 2.3q-.9 3.4-3.3 2.4-1.5-.5-.9-3Z"/></svg>Wave</span>
+</div>
+        <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Katch in a new tab" href="https://katchpop.github.io/"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Katch demo" hidden></button>
+    </div>
+  </article>
+  <article class="cj-piece" id="pixel" data-name="Pixel Hong Kong">
+    <div class="cj-copy">
+      <div class="cj-index"><span>02</span> Interactive map</div>
+      <h2><a href="https://clarajiao.github.io/pixel-hong-kong-site/?lang=en" target="_blank" rel="noopener noreferrer">Pixel Hong Kong<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>I’m rebuilding Hong Kong one pixel at a time. Find a bite to eat, explore the sights and trace ferry and MTR routes across the harbour.</p>
+      <a class="cj-visit" href="https://clarajiao.github.io/pixel-hong-kong-site/?lang=en" target="_blank" rel="noopener noreferrer">Explore the map<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-map">
+      <div class="cj-still" role="img" aria-label="The Pixel Hong Kong map switches between food spots, sights, ferry routes and MTR lines around Victoria Harbour.">
+        <img src="../build/assets/hk-base.webp?v=cac4cce444ae" width="1380" height="828" loading="lazy" decoding="async" alt="">
+        <img src="../build/assets/hk-food.webp?v=ed9189f758da" width="1380" height="828" loading="lazy" decoding="async" alt="">
+        <img src="../build/assets/hk-sights.webp?v=f53f22aa605e" width="1380" height="828" loading="lazy" decoding="async" alt="">
+        <img src="../build/assets/hk-transit.webp?v=1f0eafc04726" width="1380" height="828" loading="lazy" decoding="async" alt="">
+        <img src="../build/assets/hk-mtr.webp?v=ae101578ddd4" width="1380" height="828" loading="lazy" decoding="async" alt="">
+        <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Pixel Hong Kong in a new tab" href="https://clarajiao.github.io/pixel-hong-kong-site/?lang=en"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Pixel Hong Kong demo" hidden></button>
+    </div>
+  </article>
+  <article class="cj-piece" id="docpilot" data-name="UBS DocPilot">
+    <div class="cj-copy">
+      <div class="cj-index"><span>03</span> Figma plugin</div>
+      <h2>UBS DocPilot</h2>
+      <p>A design tool my teammates and I built inside Figma.</p>
+      <span class="cj-private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg> Internal project</span>
+    </div>
+    <div class="cj-frame cj-doc">
+      <div class="cj-still" role="img" aria-label="Concept illustration of two collaborators selecting a design layer in Figma">
+        <svg class="doc-art" viewBox="0 0 550 436" aria-hidden="true">
   <g transform="rotate(-11 275 218)">
     <rect x="108" y="78" width="246" height="289" rx="12" fill="#c0baf4" stroke="#9790d9"/>
     <rect x="119" y="90" width="224" height="266" rx="7" fill="#edeafe"/>
@@ -214,38 +303,259 @@ footer.site-footer {justify-content:space-between}
     <text x="66" y="51" text-anchor="middle" fill="white" font-size="19" font-weight="500" stroke="none">Clara</text>
   </g>
 </svg>
-        </figure>
-        <h2 id="docpilot-title">UBS DocPilot</h2>
-        <p class="category">Design Tools | Team Project</p>
-        <p>A Figma plugin I built with teammates.</p>
-      </article>
-      <a class="project" id="design-atlas" href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer" aria-labelledby="atlas-title">
-        <figure class="project-cover">
-          <svg class="ink" viewBox="0 0 550 436" aria-hidden="true">
-            <path d="M91 118C136 110 160 29 238 35C301 40 311 91 397 72C462 58 508 118 488 183C473 235 532 264 495 329C456 396 398 363 348 377C276 398 247 439 181 376C138 335 55 357 47 283C42 237 70 221 53 186C38 155 53 127 91 118Z"/>
-          </svg>
-          <img class="print" src="../work-assets/design-atlas.jpg?v=d0035ae2f6ab" alt="Design Atlas library of curated design resources" loading="lazy">
-        </figure>
-        <h2 id="atlas-title">Design Atlas</h2>
-        <p class="category">Design Resources | Library | Web</p>
-        <p>A place to collect and share the design tools, archives and case studies I keep coming back to.</p>
-      </a>
-      <a class="project" id="storyforge" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer" aria-labelledby="storyforge-title">
-        <figure class="project-cover">
-          <img src="../archive/assets/storyforge.webp?v=c4facca0a27a" alt="StoryForge illustrated stories for parents and children" loading="lazy">
-          <img src="../archive/assets/storyforge-hover.webp?v=b4e0030a00ae" alt="" loading="lazy">
-        </figure>
-        <h2 id="storyforge-title">StoryForge</h2>
-        <p class="category">Family Storytelling | Mobile &amp; Web</p>
-        <p>Parents and children turn everyday moments into stories they can read together.</p>
-      </a>
+        <div class="cj-editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg><span>Design</span></div>
+      </div>
+      <button type="button" class="cj-pause" aria-label="Pause UBS DocPilot demo" hidden></button>
     </div>
-  </section>
-  <footer class="row site-footer">
-    <div class="footer-pages"><a href="../#work">Selected Work</a><a href="../archive/">Archive ↗</a></div>
-    <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
-    <a href="#top">Back to top ↑</a>
-  </footer>
+  </article>
+  <article class="cj-piece" id="design-atlas" data-name="Design Atlas">
+    <div class="cj-copy">
+      <div class="cj-index"><span>04</span> Resource library</div>
+      <h2><a href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer">Design Atlas<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>My design bookmarks outgrew a folder. Now you can search the tools, archives and case studies I keep coming back to.</p>
+      <a class="cj-visit" href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer">Browse the library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-atlas">
+      <div class="cj-still" role="img" aria-label="Opening search in the Design Atlas library to find Impeccable">
+        <div class="cj-library"></div>
+        <div class="cj-search"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Impeccable</span><i>⌘ K</i></div><div class="cj-result"><b>Impeccable</b><small>Design tools</small> ↵</div></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Design Atlas in a new tab" href="https://clarajiao.github.io/design-atlas-site/"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Design Atlas demo" hidden></button>
+    </div>
+  </article>
+  <article class="cj-piece" id="storyforge" data-name="StoryForge">
+    <div class="cj-copy">
+      <div class="cj-index"><span>05</span> AI storytelling</div>
+      <h2><a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>Two kids, one toppled tower. Turn an everyday disagreement into a picture book families can read together.</p>
+      <a class="cj-visit" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">Meet StoryForge<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-story">
+      <div class="cj-still" role="img" aria-label="An illustrated story about a fallen block tower with a reading prompt for Mia">
+        <div class="cj-book"></div><div class="cj-prompt"><b>✿</b><span><strong>Ask Mia</strong>What were you thinking when Robert came over?</span></div>
+        <div class="cj-guide"><span>✿</span></div>
+        <div class="cj-hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open StoryForge in a new tab" href="https://storyforge-design.pages.dev/"></a>
+      <button type="button" class="cj-pause" aria-label="Pause StoryForge demo" hidden></button>
+    </div>
+  </article>
 </main>
+<footer class="cj-footer">
+  <div class="cj-links"><a href="../#work">Selected Work</a>
+  <a href="../archive/">Archive</a></div>
+  <div class="social-links" role="group" aria-label="Social links"><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</div>
+</div>
+<script>(() => {
+// From the Katch renderer. Keep the shape geometry, palette stops and playback motion in sync with Katch.
+function makePresetPoints(name){
+ if(name==='wave'){
+  // One continuous stroke. Widen the bends so the six nested strokes turn smoothly.
+  return Array.from({length:97},(_,i)=>{
+   const u=i/96,t=u*2*Math.PI;
+   return {x:90+320*u-10*Math.sin(2*t),y:215-92*Math.sin(t)};
+  });
+ }
+ return Array.from({length:144},(_,i)=>{
+  const t=i/144*Math.PI*2;
+  if(name==='heart')return {x:250+160*Math.sin(t)**3,y:215-10*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))};
+  const r=name==='flower'?140+27*Math.cos(t*5):155;
+  return {x:250+Math.cos(t)*r,y:210+Math.sin(t)*r};
+ });
+}
+function prepareDrawing(input) {
+ const points=input.filter((p,i)=>!i||Math.hypot(p.x-input[i-1].x,p.y-input[i-1].y)>.1);
+ if(points.length<2)return {points,closed:false};
+ const xs=points.map(p=>p.x),ys=points.map(p=>p.y),w=Math.max(...xs)-Math.min(...xs),h=Math.max(...ys)-Math.min(...ys);
+ const closed=points.length>5&&Math.hypot(points[0].x-points.at(-1).x,points[0].y-points.at(-1).y)<Math.hypot(w,h)*.18;
+ const cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2,scale=Math.min(320/(w||1),280/(h||1));
+ return {closed,points:points.map(p=>({x:250+(p.x-cx)*scale,y:215+(p.y-cy)*scale}))};
+}
+function smoothPath(points,closed=false) {
+ if(points.length<2)return '';
+ const mid=(a,b)=>`${((a.x+b.x)/2).toFixed(2)},${((a.y+b.y)/2).toFixed(2)}`;
+ if(closed)return 'M'+mid(points.at(-1),points[0])+points.map((p,i)=>`Q${p.x.toFixed(2)},${p.y.toFixed(2)} ${mid(p,points[(i+1)%points.length])}`).join('')+'Z';
+ return `M${points[0].x},${points[0].y}`+points.slice(1,-1).map((p,i)=>`Q${p.x.toFixed(2)},${p.y.toFixed(2)} ${mid(p,points[i+2])}`).join('')+`L${points.at(-1).x},${points.at(-1).y}`;
+}
+function morphLayer(points,{time=0,layer=1,energy=65,closed=true,impulse=0}={}) {
+ if(layer===0)return points.map(p=>({...p}));
+ const intensity=.45+Math.max(0,Math.min(100,energy))/180;
+ const phase=time*(.9+energy/150)+layer*.8;
+ if(!closed)return points.map((p,i)=>{
+  const before=points[Math.max(0,i-1)],after=points[Math.min(points.length-1,i+1)],dx=after.x-before.x,dy=after.y-before.y,length=Math.hypot(dx,dy)||1;
+  const envelope=Math.sin(i/Math.max(1,points.length-1)*Math.PI);
+  const offset=Math.sin(i/Math.max(1,points.length-1)*Math.PI*4-phase)*Math.min(layer*6.5-2,12)*intensity*envelope;
+  return {x:p.x-dy/length*offset,y:p.y+dx/length*offset};
+ });
+ const scale=1-layer*.125;
+ return points.map(p=>{
+  const dx=p.x-250,dy=p.y-215,angle=Math.atan2(dy,dx),r=Math.hypot(dx,dy);
+  const wave=Math.sin(angle*3+phase)*.095+Math.sin(angle*5-phase*.77)*.045;
+  const radial=scale*(1+wave*intensity+Math.sin(phase*1.5)*.035+impulse*.035);
+  const twist=Math.sin(phase*.6)*.11*(layer/5),a=angle+twist;
+  return {x:250+Math.cos(a)*r*radial+Math.sin(phase*.8)*layer*2.7,y:215+Math.sin(a)*r*radial+Math.cos(phase*.67)*layer*2.2};
+ });
+}
+const palettes={
+ pink:['#f9cfdf','#f5aac9','#ee80b0','#df5792','#bf3476','#912454'],
+ red:['#f8d0c5','#f4aca0','#ee8577','#e55c4e','#c93d32','#9e2926'],
+ cyan:['#c6ede8','#9bdcd6','#6ac6c2','#3eaaa9','#268d91','#196a73'],
+}
+
+// Coordinates in each demo are percentages of its 5:3 viewport.
+function pointer(frame, stops) {
+  const cursor = frame.querySelector('.cj-cursor')
+  return function move(t, drawingPoint) {
+    let i = 0
+    while (stops[i + 1][0] <= t) i++
+    const [start, x, y, click = true] = stops[i]
+    const [end, tx, ty] = stops[i + 1]
+    const u = Math.min(1, (end - t) / Math.min(.72, end - start))
+    const p = u * u * (3 - 2 * u)
+    const [left, top] = drawingPoint || [tx + (x - tx) * p, ty + (y - ty) * p]
+    cursor.style.left = left + '%'
+    cursor.style.top = top + '%'
+    const afterClick = click ? 1 - (t - start) : 0
+    const approaching = stops[i + 1][3] === false ? 0 : 1 - (end - t)
+    cursor.style.opacity = drawingPoint ? 1 : Math.min(1, 3 * Math.max(0, afterClick, approaching))
+    cursor.classList.toggle('cj-click', click && t - start < .4)
+    return i
+  }
+}
+
+function mapDemo(frame) {
+  const layers = [...frame.querySelectorAll('img')]
+  // The native English Food, Sights, Transit (Ferry), MTR and Close controls.
+  const move = pointer(frame, [
+    [0, 40, 50, false], [1.2, 19.4, 89], [3.9, 26.5, 89], [6.6, 12.2, 89],
+    [9.6, 73.5, 33.3], [12.6, 95.7, 39.5], [14, 40, 50, false]
+  ])
+  let current
+  return t => {
+    const i = move(t % 14)
+    const next = layers[i] || layers[0]
+    if (next === current) return
+    current?.classList.remove('active')
+    next.classList.add('active')
+    current = next
+  }
+}
+
+function katchDemo(frame) {
+  const ink = frame.querySelector('.k-ink')
+  const pen = frame.querySelector('.k-pen')
+  const hint = frame.querySelector('.k-hint')
+  const controls = frame.querySelectorAll('[data-shape]')
+  const stroke = makePresetPoints('heart').map(({x, y}, i) => ({
+    x: x + 5 * Math.sin(i / 6) - (y - 215) * .08, y: y + 4 * Math.sin(i / 4)
+  }))
+  stroke.push(stroke[0])
+  const paper = ({x,y}) => [50 + (x - 250) * 60 * .69 * .95 / 430, 12 + 69 * (.95 * y / 430 - .015)]
+  const move = pointer(frame, [
+    [0, 25.2, 90], [2.7, 11, 90], [3.6, ...paper(stroke[0])],
+    [8.3, 81.6, 90], [11.5, 25.2, 90]
+  ])
+  const shapes = {
+    flower: { points: makePresetPoints('flower'), closed: true, colors: palettes.red, energy: 76 },
+    heart: { ...prepareDrawing(stroke), colors: palettes.pink, energy: 66 },
+    wave: { points: makePresetPoints('wave'), closed: false, colors: palettes.cyan, energy: 40 }
+  }
+  let current, sampled, paths
+  function select(name) {
+    current = name
+    controls.forEach(el => el.classList.toggle('chosen', el.dataset.shape === (name === 'heart' || name === 'pen' ? 'draw' : name)))
+    pen.setAttribute('d', '')
+    if (!shapes[name]) {
+      hint.textContent = name === 'draw' ? 'Draw a shape here. Lift your finger to find a song.' : 'Let the line wander.'
+      ink.replaceChildren()
+      return
+    }
+    hint.textContent = name === 'heart' ? 'Your shape. Your soundtrack. Draw again anytime.' : 'Tap the shape to play. Watch the colors move.'
+    const {points, closed, colors} = shapes[name]
+    const d = smoothPath(points, closed)
+    // Use the same fixed outer edge, clipped fills and nested strokes as Katch.
+    ink.innerHTML = closed
+      ? '<defs><clipPath id="draw-clip"><path d="'+d+'"/></clipPath></defs><g clip-path="url(#draw-clip)">' +
+        colors.map(c => '<path class="layer" d="'+d+'" fill="'+c+'"/>').join('') +
+        '</g><path d="'+d+'" stroke="#d6dccd" stroke-width="1.5" fill="none"/>'
+      : colors.map((c,i) => '<path class="layer" d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(78-i*13)+'" stroke-linecap="round" stroke-linejoin="round"/>').join('')
+    paths = ink.querySelectorAll('.layer')
+    sampled = points.filter((_, i) => i % Math.ceil(points.length / 120) === 0)
+    if (sampled.at(-1) !== points.at(-1)) sampled.push(points.at(-1))
+  }
+  return elapsed => {
+    const t = elapsed % 11.5
+    const [name, start] = t < 2.7 ? ['flower',0] : t < 3.6 ? ['draw',2.7] : t < 5.25 ? ['pen',3.6] : t < 8.3 ? ['heart',5.25] : ['wave',8.3]
+    if (name !== current) select(name)
+    const time = t - start
+    if (name === 'pen') {
+      const tip = Math.round(time / 1.65 * (stroke.length - 1))
+      pen.setAttribute('d', smoothPath(stroke.slice(0, tip + 1)))
+      move(t, paper(stroke[tip]))
+      return
+    }
+    move(t)
+    if (!shapes[name]) return
+    const {closed, energy} = shapes[name]
+    for (let layer = 1; layer < paths.length; layer++) {
+      const points = morphLayer(sampled, { time, layer, closed, energy, impulse: Math.exp(-time * 4) })
+      paths[layer].setAttribute('d', smoothPath(points, closed))
+    }
+  }
+}
+
+// A demo keeps its position when scrolled away, paused, or in a background tab.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+document.querySelectorAll('.cj-frame').forEach(frame => {
+  const button = frame.querySelector('.cj-pause')
+  const isMap = frame.classList.contains('cj-map')
+  const render = isMap ? mapDemo(frame) : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
+  let paused = reduce.matches, visible = false, ready = !isMap
+  let request, last, elapsed = isMap && paused ? 2.5 : 0
+  function tick(now) {
+    if (!last) last = now
+    if (now - last >= 32) {
+      elapsed += Math.min(now - last, 100) / 1000
+      last = now
+      render(elapsed)
+    }
+    request = requestAnimationFrame(tick)
+  }
+  function sync() {
+    const away = !visible || document.hidden
+    frame.classList.toggle('cj-away', away)
+    frame.classList.toggle('cj-paused', paused)
+    frame.classList.toggle('is-playing', !paused)
+    button.classList.toggle('is-paused', paused)
+    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + frame.closest('article').dataset.name + ' demo')
+    button.hidden = !ready
+    cancelAnimationFrame(request)
+    last = 0
+    if (ready && render && !away && !paused) request = requestAnimationFrame(tick)
+  }
+  button.addEventListener('click', () => { paused = !paused; sync() })
+  reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
+  document.addEventListener('visibilitychange', sync)
+  new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .2; sync() }, { threshold: .2 }).observe(frame)
+  if (isMap) {
+    const images = Array.from(frame.querySelectorAll('img'))
+    Promise.all(images.map(img => img.complete ? img.naturalWidth > 0 : new Promise(resolve => {
+      img.onload = () => resolve(true)
+      img.onerror = () => resolve(false)
+    }))).then(loaded => {
+      if (!loaded.every(Boolean)) return
+      ready = true
+      render(elapsed)
+      sync()
+    })
+  } else if (render) render(0)
+  sync()
+})
+
+})()</script>
 </body>
 </html>
