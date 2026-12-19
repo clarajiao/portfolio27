@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About — Clara Jiao</title>
+<meta name="description" content="Clara Jiao’s journey from architecture in Hong Kong to product design in Toronto, with a stop behind the mic at Carnegie Mellon.">
+<style>@font-face{font-family:Vollkorn;src:url("../work-assets/vollkorn.woff2?v=9378262a1abc") format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  --ink:#242622;--copy:#494b47;--muted:#686b65;--green:#425e50;--line:#e2e4df;
+  --type:"Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --serif:Vollkorn,Georgia,serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:300 clamp(14px,1.05vw,15px)/1.66 var(--type);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
+h1,h2,p,ol,ul{margin:0;padding:0}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#a0aaa3}
+a:hover{color:var(--green);text-decoration-color:currentColor}
+:focus-visible{outline:2px solid #435a96;outline-offset:4px}
+main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
+.heading,footer,.meta{display:flex;align-items:center;justify-content:space-between}
+.heading{margin-bottom:28px;gap:8px;flex-wrap:wrap}
+h1{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);letter-spacing:-.02em}
+.heading span,.meta{font-size:13px;color:var(--muted);letter-spacing:.026em}
+.heading span{display:flex;align-items:center;gap:14px}
+.heading i{height:1px;width:22px;background:#a0a49e;position:relative}
+.heading i::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid #a0a49e;border-right:1px solid #a0a49e;transform:rotate(45deg)}
+.timeline{list-style:none;position:relative;padding-left:var(--inset)}
+.timeline::before,.timeline>li::before{content:"";position:absolute}
+.timeline::before{top:6px;left:7px;bottom:0;width:1px;background:linear-gradient(var(--line) 97%,transparent)}
+.timeline>li{position:relative}
+.timeline>li+li{margin-top:clamp(22px,2.5vw,34px)}
+.timeline>li::before{left:calc(1px - var(--inset));top:0;width:9px;height:9px;background:white;border:2px solid #98aba1;border-radius:50%}
+.timeline>li:last-child::before{background:var(--green);border-color:var(--green)}
+article{container-type:inline-size;border:1px solid var(--line);border-radius:13px;background:#fff;padding:var(--pad)}
+.meta{gap:8px;flex-wrap:wrap}
+.meta span{background:#f1f4f1;color:#405a4b;border-radius:5px;font-weight:400;line-height:1.45;padding:4px 9px}
+h2{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin:16px 0 6px;text-wrap:balance}
+.story{color:var(--copy);max-width:52em;text-wrap:balance}
+.short,.story button{display:none}
+.album{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:clamp(10px,1.1vw,15px);margin-top:20px}
+.placeholder{
+  position:relative;display:grid;place-items:center;width:100%;min-width:0;aspect-ratio:1.62;border-radius:7px;
+  padding:12px;text-align:center;background:#f5f4f1;color:#686b65;font-size:12.5px;line-height:1.4;letter-spacing:.035em;
+}
+.placeholder:nth-child(2){background:#f0f3f2}
+.placeholder:nth-child(3){background:#f3f3f5}
+.placeholder:nth-child(4){background:#f6f3ef}
+.placeholder::before,.placeholder::after{content:"";position:absolute;width:9px;height:9px;border:solid #d5d6d1}
+.placeholder::before{top:11px;left:11px;border-width:1px 0 0 1px}
+.placeholder::after{right:11px;bottom:11px;border-width:0 1px 1px 0}
+.tools{margin-top:18px;border-top:1px solid var(--line);font-size:13px}
+summary{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:15px 0 0;cursor:pointer;color:var(--green);font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:12px;height:12px;flex-shrink:0;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
+details[open] summary::after{background-size:100% 1px,0 0}
+.tools ul{display:flex;list-style:none;gap:8px 20px;flex-wrap:wrap;margin-top:10px;color:var(--copy)}
+.thanks{margin:38px 0 68px var(--inset);font:400 clamp(21px,1.6vw,23px)/1.4 var(--serif);letter-spacing:-.01em}
+footer{color:var(--copy);border-top:1px solid var(--line);padding:24px 0 40px;gap:12px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+@container (max-width:640px){
+  .story:has(button[aria-expanded=false]:not([hidden])) .short{display:block}
+  .story:has(button[aria-expanded=false]:not([hidden])) .full{display:none}
+  .story button:not([hidden]){display:block;padding:8px 10px 8px 0;border:0;background:none;font:400 13px/1.6 var(--type);letter-spacing:inherit;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .album{margin-top:12px;gap:9px}
+  .placeholder{aspect-ratio:1.25;font-size:12px;letter-spacing:.02em}
+}
+@container (max-width:500px){
+  .album:has(:nth-child(4)){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .album:has(:nth-child(4)) .placeholder{aspect-ratio:1.65}
+  .placeholder{aspect-ratio:1;min-height:76px;padding:10px 5px;font-size:11.5px;letter-spacing:0;overflow-wrap:anywhere}
+  .placeholder::before,.placeholder::after{width:5px;height:5px}
+  .placeholder::before{top:6px;left:6px}
+  .placeholder::after{bottom:6px;right:6px}
+}
+@media(max-width:650px){
+  main{--inset:22px;--pad:15px;margin-top:36px}
+  .heading{align-items:start;flex-direction:column;margin-bottom:20px}
+  .heading span,.meta{font-size:12px}
+  .heading span{gap:10px}
+  .timeline::before{left:4px}
+  .timeline>li::before{left:calc(-1 * var(--inset) - 1px);width:7px;height:7px}
+  article{border-radius:10px}
+  h2{margin-top:13px}
+  .thanks{margin-block:26px 48px}
+  footer{font-size:13px}
+}
+.site-header,.site-header nav{display:flex;align-items:center}
+.site-header{
+  justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
+  color:#222;background:#fff;-webkit-font-smoothing:antialiased
+}
+.site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+.site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
+.site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
+.site-header nav{
+  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color:#505050;letter-spacing:.026em;gap:clamp(28px,3vw,44px)
+}
+.site-header nav a{padding:5px 0;position:relative}
+.site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.site-header nav a[aria-current],.site-header nav a:hover{color:#111}
+.site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
+@media(max-width:760px){
+  .site-header{padding:17px 5% 0}
+  .site-header nav{gap:16px;font-size:13px}
+  .site-header .wordmark{font-size:20px}
+}
+@media(max-width:385px){
+  .site-header .wordmark{font-size:18px}
+  .site-header nav{gap:12px;font-size:12px}
+}
+@media(max-width:319px){
+  .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .site-header nav a:after{transition:transform .24s}
+}
+</style>
+</head>
+<body id="top">
+<header class="site-header">
+  <a class="wordmark" href="../">Clara Jiao.</a>
+  <nav aria-label="Main">
+    <a href="../#work">Work</a>
+    <a href="../build/">Build</a>
+    <a href="../archive/">Archive</a>
+    <a href="./" aria-current="page">About</a>
+  </nav>
+</header>
+<main>
+  <div class="heading">
+    <h1>My journey</h1>
+    <span>Hong Kong <i aria-hidden="true"></i> Pittsburgh <i aria-hidden="true"></i> Toronto</span>
+  </div>
+  <ol class="timeline" role="list">
+  <li>
+    <article aria-labelledby="chapter-1">
+      <div class="meta"><span>2016–17</span>Hong Kong &amp; Berkeley</div>
+      <h2 id="chapter-1">When a line became a room</h2>
+      <div class="story">
+        <p class="short">I fell for architecture at CUHK. Summer school at UC Berkeley took me to the US.</p>
+        <p id="chapter-1-story" class="full">I fell in love with architecture and urban planning at the Chinese University of Hong Kong. Sketching by hand and building models taught me to see a room in a few lines. That summer, I went to the US for the first time to study at UC Berkeley.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-1-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Hand sketches</div>
+        <div class="placeholder">First models</div>
+        <div class="placeholder">UC Berkeley</div>
+      </div>
+
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-2">
+      <div class="meta"><span>2017–18</span>Hong Kong</div>
+      <h2 id="chapter-2">Finding my rhythm in studio</h2>
+      <div class="story">
+        <p class="short">My first studio overwhelmed me. Balancing models and deadlines taught me to plan ahead.</p>
+        <p id="chapter-2-story" class="full">How wide should a hallway be for two people to pass? My first architecture studio at CUHK made human scale tangible. The workload overwhelmed me at first, but I learned to plan ahead and juggle drawings, models and reviews.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-2-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Studio life</div>
+        <div class="placeholder">Scale studies</div>
+        <div class="placeholder">Floor plans</div>
+      </div>
+
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-3">
+      <div class="meta"><span>2018–20</span>Hong Kong, Italy &amp; Hunan</div>
+      <h2 id="chapter-3">From Italian piazzas to timber joints</h2>
+      <div class="story">
+        <p class="short">I studied daily life in Italian piazzas and learned Dong joinery in Gaobu.</p>
+        <p id="chapter-3-story" class="full">Studio taught me to think in systems and tell a story at each review. On an L&amp;O Travel Scholarship, I studied how Italy’s narrow streets open onto <a href="https://drive.google.com/file/d/1InUa_DHipfjoVORje54lKnBe_14RrJ_G/view?usp=sharing" target="_blank" rel="noopener noreferrer">piazzas</a> where people linger. In <a href="https://drive.google.com/file/d/1Q8kJsgg3Ku2dVonO8kgTyRD5YZAvRtsa/view?usp=sharing" target="_blank" rel="noopener noreferrer">Gaobu</a>, I learned traditional Dong timber joinery from local carpenters.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-3-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Design reviews</div>
+        <div class="placeholder">3D renders</div>
+        <div class="placeholder">Piazzas in Italy</div>
+        <div class="placeholder">Mortise and tenon</div>
+      </div>
+
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-4">
+      <div class="meta"><span>2020–21</span>Hong Kong</div>
+      <h2 id="chapter-4">Weekdays at Aedas, Sundays in Central</h2>
+      <div class="story">
+        <p class="short">Outside work, I studied how Filipino domestic workers gathered in Central on Sundays.</p>
+        <p id="chapter-4-story" class="full">At Aedas, I grew confident explaining design decisions to clients. As work slowed, I began to rethink my path. For my Cambridge MPhil application, I studied how Filipino domestic workers made <a href="https://drive.google.com/file/d/1bkYwFXha_M6sxMmBxbcT6QM7WqXQEyGE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Central’s public spaces</a> their own on Sundays.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-4-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Aedas</div>
+        <div class="placeholder">Client work</div>
+        <div class="placeholder">Little Manila</div>
+      </div>
+      <details class="tools">
+        <summary>Architecture, 3D modeling and rendering</summary>
+        <ul><li>Rhinoceros</li><li>SketchUp</li><li>Grasshopper</li><li>Revit</li><li>AutoCAD</li><li>Lumion</li><li>V-Ray</li><li>Enscape</li><li>Premiere</li><li>Procreate</li></ul>
+      </details>
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-5">
+      <div class="meta"><span>2021–22</span>Hong Kong</div>
+      <h2 id="chapter-5">A podcast changed my plans</h2>
+      <div class="story">
+        <p class="short">I discovered UX Coffee while researching robotic bricklaying at CUHK.</p>
+        <p id="chapter-5-story" class="full">UX Coffee introduced me to product design. I wanted to put an idea in someone’s hands, hear what they thought and try again. Back at CUHK, I taught myself UX while researching how a cable-driven robot could lay bricks for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-5-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">UX Coffee</div>
+        <div class="placeholder">YES Pavilion</div>
+        <div class="placeholder">CMU admission</div>
+      </div>
+
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-6">
+      <div class="meta"><span>2022–24</span>Pittsburgh</div>
+      <h2 id="chapter-6">My turn behind the mic</h2>
+      <div class="story">
+        <p class="short">At CMU, I started <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> to give others the nudge a podcast once gave me.</p>
+        <p id="chapter-6-story" class="full">At Carnegie Mellon, I used my M.Arch electives to explore HCI, from learning design to AI products. I worked as Marti Louw’s research assistant. Raelin Musuraca inspired me to start <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a>. Maybe a podcast could change someone else’s plans, too.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-6-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Learning design</div>
+        <div class="placeholder">Web prototypes</div>
+        <div class="placeholder">A/B testing</div>
+        <div class="placeholder">HCI Insiders</div>
+      </div>
+      <details class="tools">
+        <summary>Product design and front-end coding</summary>
+        <ul><li>Figma</li><li>Sketch</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li><li>Miro</li><li>Webflow</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+      </details>
+    </article>
+  </li>
+  <li>
+    <article aria-labelledby="chapter-7">
+      <div class="meta"><span>2024–Present</span>Toronto</div>
+      <h2 id="chapter-7">From Pittsburgh to Toronto</h2>
+      <div class="story">
+        <p class="short">I’m a Senior Product Designer at Motorola Solutions. After work, I build <a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge</a>.</p>
+        <p id="chapter-7-story" class="full">I’m now a Senior Product Designer at Motorola Solutions. My side projects have earned Red Dot, iF and A’ Design awards. I spend my evenings turning old ideas into websites with Codex and building <a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge</a> with friends so families can tell stories together.</p>
+        <button type="button" hidden aria-expanded="false" aria-controls="chapter-7-story">Read more</button>
+      </div>
+      <div class="album">
+        <div class="placeholder">Toronto</div>
+        <div class="placeholder">Design awards</div>
+        <div class="placeholder">Built with Codex</div>
+        <div class="placeholder">StoryForge</div>
+      </div>
+
+    </article>
+  </li>
+  </ol>
+  <p class="thanks">Thanks for reading this far.</p>
+  <footer><a href="../#work">Selected Work</a><a href="../archive/">Archive ↗</a><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>
+  // Without JavaScript the complete stories remain readable at any width.
+  for (const button of document.querySelectorAll('.story button')) {
+    button.hidden = false
+    button.addEventListener('click', () => {
+      const expanded = button.getAttribute('aria-expanded') === 'true'
+      button.setAttribute('aria-expanded', String(!expanded))
+      button.textContent = expanded ? 'Read more' : 'Show less'
+    })
+  }
+</script>
+</body>
+</html>
