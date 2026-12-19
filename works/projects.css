@@ -1091,18 +1091,8 @@ p {
   width: 100%;
 }
 
-.div-block-8 {
-  background-position: 0 0;
-  background-size: cover;
-  background-attachment: fixed;
-  width: 100%;
-  height: 1000px;
-}
-
-.div-block-8.clubhouse {
+.div-block-8.clubhouse::before {
   background-image: url("assets/clubhouse-cover.jpg");
-  background-position: 0 0;
-  background-size: cover;
 }
 
 .image-12 {
@@ -2226,14 +2216,9 @@ p {
   line-height: 1.5;
 }
 
-.bx-hero-fixed-background {
+.bx-hero-fixed-background::before {
   background-image: url("assets/3bx-cover.webp");
-  background-position: 50%;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
-  width: 100%;
-  height: 1000px;
+  background-position: center;
 }
 
 .bx-hero-original-asset {
