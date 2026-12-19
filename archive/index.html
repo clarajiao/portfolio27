@@ -88,7 +88,9 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .visual:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #25292218;pointer-events:none}
 .visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .layered img+img{opacity:0}
-.visual:not(.layered,.katch,.pixel,.cards,.hyacinths,.haxd,.nexusai){background:#fffcf5}
+.visual:not(.layered,.katch,.pixel,.cards,.hyacinths,.haxd,.nexusai,.docpilot){background:#fffcf5}
+.docpilot{background:#e4e1ff}
+.doc-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1;font-family:var(--type);filter:drop-shadow(0 5px 6px #25235120)}
 .haxd,.nexusai{container-type:inline-size}
 .haxd{background:#f1eefb;color:#453c6e}
 .nexusai{background:#e5f3f0;color:#21554d}
@@ -147,7 +149,7 @@ dialog h2{font:500 28px/1.25 var(--serif)}
 dialog .byline{font-size:14px;margin-top:4px}
 dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
-  .project .visual img,.format svg{transition:scale .3s,opacity .24s,transform .24s}
+  .project .visual :is(img,.doc-art),.format svg{transition:scale .3s,opacity .24s,transform .24s}
   .toolbar button{transition:background .2s,color .2s}
 }
 .project:focus-visible .layered img+img{opacity:1}
@@ -155,7 +157,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .filters button[aria-pressed=false]:hover,.switch button[aria-pressed=false]:hover,dialog button:hover{background:var(--wash);color:var(--ink)}
   .project:hover .layered img+img{opacity:1}
   .project:hover :is(.name,.format){color:var(--green)}
-  .project:hover .visual img{scale:1.025}
+  .project:hover .visual :is(img,.doc-art){scale:1.025}
   .project:hover .format svg{transform:translate(2px,-2px)}
   [data-view=index] .project:hover{background:#fafbf9}
 }
@@ -246,7 +248,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </div>
   </div>
   <div class="results">
-    <span role="status" aria-live="polite" aria-atomic="true">31 projects</span>
+    <span role="status" aria-live="polite" aria-atomic="true">32 projects</span>
     <span id="order">Newest first</span>
   </div>
   <div id="projects" data-view="timeline">
@@ -287,7 +289,55 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="copy"><span class="name">Central Tendency Bias in Human Selection of AI-Generated Design Variations</span><span class="note">HAXD 2026 · arXiv</span></span>
       <span class="tags"><span data-tag="Research">Research</span></span>
       <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-    </a></div>
+    </a>
+<button class="project" id="docpilot" type="button" aria-haspopup="dialog" data-preview="A Figma plugin I built with teammates.">
+      <span class="year index-only">2026</span>
+      <span class="visual docpilot" aria-hidden="true"><svg class="doc-art" viewBox="0 0 550 436" aria-hidden="true">
+  <g transform="rotate(-11 275 218)">
+    <rect x="108" y="78" width="246" height="289" rx="12" fill="#c0baf4" stroke="#9790d9"/>
+    <rect x="119" y="90" width="224" height="266" rx="7" fill="#edeafe"/>
+  </g>
+  <g transform="rotate(6 275 218)">
+    <rect x="205" y="68" width="235" height="279" rx="12" fill="#5951ad"/>
+    <path d="M400 97h17v132h-17z" fill="#8d83ea"/>
+  </g>
+  <rect x="149" y="76" width="248" height="287" rx="11" fill="white" stroke="#d1cfea"/>
+  <g transform="translate(174 103)">
+    <rect width="39" height="39" rx="10" fill="#1f1e21"/>
+    <path fill="#f24e1e" d="M19.5 6H15a4.5 4.5 0 0 0 0 9h4.5z"/>
+    <path fill="#ff7262" d="M19.5 6H24a4.5 4.5 0 0 1 0 9h-4.5z"/>
+    <path fill="#a259ff" d="M19.5 15H15a4.5 4.5 0 0 0 0 9h4.5z"/>
+    <circle cx="24" cy="19.5" r="4.5" fill="#1abcfe"/>
+    <path fill="#0acf83" d="M19.5 24H15a4.5 4.5 0 1 0 4.5 4.5z"/>
+    <text x="54" y="30" font-size="32" font-weight="600" letter-spacing="-1.35" fill="#242336">DocPilot</text>
+  </g>
+  <path d="M175 164H371" stroke="#e6e5eb" stroke-width="2"/>
+  <g fill="#e8e8ed">
+    <rect x="175" y="187" width="78" height="9" rx="3" fill="#393751"/>
+    <rect x="175" y="207" width="171" height="7" rx="3"/>
+    <rect x="175" y="222" width="128" height="7" rx="3"/>
+    <rect x="176" y="248" width="85" height="67" rx="4" fill="#eeecff"/>
+    <rect x="276" y="249" width="54" height="8" rx="3" fill="#9289ed"/>
+    <rect x="276" y="267" width="94" height="7" rx="3"/>
+    <rect x="276" y="282" width="81" height="7" rx="3"/>
+    <rect x="276" y="297" width="65" height="7" rx="3"/>
+  </g>
+  <g fill="white" stroke="#7161db" stroke-width="1.8">
+    <path fill="none" d="M171 243H266V320H171Z"/>
+    <path d="M168 240h6v6h-6zM263 240h6v6h-6zM168 317h6v6h-6zM263 317h6v6h-6z"/>
+  </g>
+  <path fill="#9389f9" d="m192 279 52-20-15 43-15-13-9 12v-16z"/>
+  <path fill="#5042ad" d="m205 285 39-26-30 30-9 12z"/>
+  <g transform="translate(341 204) rotate(-8)" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+    <path fill="#f45944" d="M0 0l43 15-20 7-8 20z"/>
+    <rect x="30" y="27" width="73" height="36" rx="8" fill="#f45944" stroke="none"/>
+    <text x="66" y="51" text-anchor="middle" fill="white" font-size="19" font-weight="500" stroke="none">Clara</text>
+  </g>
+</svg></span>
+      <span class="copy"><span class="name">UBS DocPilot</span><span class="note">Design tools · Figma plugin</span></span>
+      <span class="tags"><span data-tag="UX">UX</span></span>
+      <span class="format">Preview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></span>
+    </button></div>
     </section>
 <section class="chapter compact" aria-labelledby="year-2025">
       <h2 id="year-2025">2025</h2>
