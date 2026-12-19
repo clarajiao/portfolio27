@@ -13,14 +13,21 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:300 clamp(14px,1.05vw,15px)/1.66 var(--type);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
-h1,h2,p,ol,ul{margin:0;padding:0}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#a0aaa3}
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
+.intro,.notes{display:grid;align-items:center;gap:6%;color:var(--copy);text-wrap:pretty}
+.intro{grid-template-columns:1fr 35%}
+.intro p{max-width:32em;margin-top:12px}
+.intro a,.notes a{white-space:nowrap}
+.intro img{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;object-position:50% 11%;border-radius:10px}
+.notes{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin:clamp(48px,5vw,76px) 0}
+.notes dt{font-size:12px;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.055em;margin-bottom:5px}
 .heading,.meta{display:flex;align-items:center;justify-content:space-between}
 .heading{margin-bottom:28px;gap:8px;flex-wrap:wrap}
-h1{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);letter-spacing:-.02em}
+h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.02em}
 .heading span,.meta{font-size:13px;color:var(--muted);letter-spacing:.026em}
 .heading span{display:flex;align-items:center;gap:14px}
 .heading i{height:1px;width:22px;background:#a0a49e;position:relative}
@@ -35,7 +42,7 @@ h1{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);letter-spacing:-.02em}
 article{container-type:inline-size;border:1px solid var(--line);border-radius:13px;background:#fff;padding:var(--pad)}
 .meta{gap:8px;flex-wrap:wrap}
 .meta span{background:#f1f4f1;color:#405a4b;border-radius:5px;font-weight:400;line-height:1.45;padding:4px 9px}
-h2{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin:16px 0 6px;text-wrap:balance}
+h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin:16px 0 6px;text-wrap:balance}
 .story{color:var(--copy);max-width:52em;text-wrap:balance}
 .short,.story button{display:none}
 .album{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:clamp(10px,1.1vw,15px);margin-top:20px}
@@ -73,13 +80,17 @@ details[open] summary::after{background-size:100% 1px,0 0}
 }
 @media(max-width:650px){
   main{--inset:22px;--pad:15px;margin-top:36px}
+  .intro,.notes{grid-template-columns:1fr;gap:24px}
+  .intro p{max-width:none}
+  .intro img{max-width:390px;aspect-ratio:1.2;justify-self:center}
+  .notes{margin:40px 0}
   .heading{align-items:start;flex-direction:column;margin-bottom:20px}
   .heading span,.meta{font-size:12px}
   .heading span{gap:10px}
   .timeline::before{left:4px}
   .timeline>li::before{left:calc(-1 * var(--inset) - 1px);width:7px;height:7px}
   article{border-radius:10px}
-  h2{margin-top:13px}
+  h3{margin-top:13px}
   .timeline + .site-footer{margin-top:52px}
 }
 .site-header,.site-header nav{display:flex;align-items:center}
@@ -214,15 +225,37 @@ details[open] summary::after{background-size:100% 1px,0 0}
   </nav>
 </header>
 <main>
+  <section class="intro" aria-labelledby="hello">
+    <div>
+      <h1 id="hello">Hi, I’m Clara Jiao.</h1>
+      <p>I’m a Senior Product Designer at <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">Motorola Solutions</a> in Toronto, working on mission-critical software.</p>
+      <p>I got my start in architecture. These days I draw more workflows than floor plans, but I’m still asking, “How will people know where to go next?”</p>
+    </div>
+    <img src="../work-assets/clara-jiao.jpg?v=1d74e963507a" width="920" height="1380" alt="Clara Jiao wearing glasses and a black tie, resting her cheek on her hand.">
+  </section>
+  <dl class="notes">
+    <div>
+      <dt>What I’m building</dt>
+      <dd>Draw a flower or a wave in <a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch</a> and get a K-pop song to match.</dd>
+    </div>
+    <div>
+      <dt>Behind the mic</dt>
+      <dd>I started <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> after a podcast helped me find my way into design.</dd>
+    </div>
+    <div>
+      <dt>Off screen</dt>
+      <dd>I paint tiny flowers and swans on jewelry I make from clay.</dd>
+    </div>
+  </dl>
   <div class="heading">
-    <h1>My journey</h1>
+    <h2>My journey</h2>
     <span>Hong Kong <i aria-hidden="true"></i> Pittsburgh <i aria-hidden="true"></i> Toronto</span>
   </div>
   <ol class="timeline" role="list">
   <li>
     <article aria-labelledby="chapter-1">
       <div class="meta"><span>2016–17</span>Hong Kong &amp; Berkeley</div>
-      <h2 id="chapter-1">When a line became a room</h2>
+      <h3 id="chapter-1">When a line became a room</h3>
       <div class="story">
         <p class="short">I fell for architecture at CUHK. Summer school at UC Berkeley took me to the US.</p>
         <p id="chapter-1-story" class="full">I fell in love with architecture and urban planning at the Chinese University of Hong Kong. Sketching by hand and building models taught me to see a room in a few lines. That summer, I went to the US for the first time to study at UC Berkeley.</p>
@@ -239,7 +272,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-2">
       <div class="meta"><span>2017–18</span>Hong Kong</div>
-      <h2 id="chapter-2">Finding my rhythm in studio</h2>
+      <h3 id="chapter-2">Finding my rhythm in studio</h3>
       <div class="story">
         <p class="short">My first studio overwhelmed me. Balancing models and deadlines taught me to plan ahead.</p>
         <p id="chapter-2-story" class="full">How wide should a hallway be for two people to pass? My first architecture studio at CUHK made human scale tangible. The workload overwhelmed me at first, but I learned to plan ahead and juggle drawings, models and reviews.</p>
@@ -256,7 +289,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-3">
       <div class="meta"><span>2018–20</span>Hong Kong, Italy &amp; Hunan</div>
-      <h2 id="chapter-3">From Italian piazzas to timber joints</h2>
+      <h3 id="chapter-3">From Italian piazzas to timber joints</h3>
       <div class="story">
         <p class="short">I studied daily life in Italian piazzas and learned Dong joinery in Gaobu.</p>
         <p id="chapter-3-story" class="full">Studio taught me to think in systems and tell a story at each review. On an L&amp;O Travel Scholarship, I studied how Italy’s narrow streets open onto <a href="https://drive.google.com/file/d/1InUa_DHipfjoVORje54lKnBe_14RrJ_G/view?usp=sharing" target="_blank" rel="noopener noreferrer">piazzas</a> where people linger. In <a href="https://drive.google.com/file/d/1Q8kJsgg3Ku2dVonO8kgTyRD5YZAvRtsa/view?usp=sharing" target="_blank" rel="noopener noreferrer">Gaobu</a>, I learned traditional Dong timber joinery from local carpenters.</p>
@@ -274,7 +307,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-4">
       <div class="meta"><span>2020–21</span>Hong Kong</div>
-      <h2 id="chapter-4">Weekdays at Aedas, Sundays in Central</h2>
+      <h3 id="chapter-4">Weekdays at Aedas, Sundays in Central</h3>
       <div class="story">
         <p class="short">Outside work, I studied how Filipino domestic workers gathered in Central on Sundays.</p>
         <p id="chapter-4-story" class="full">At Aedas, I grew confident explaining design decisions to clients. As work slowed, I began to rethink my path. For my Cambridge MPhil application, I studied how Filipino domestic workers made <a href="https://drive.google.com/file/d/1bkYwFXha_M6sxMmBxbcT6QM7WqXQEyGE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Central’s public spaces</a> their own on Sundays.</p>
@@ -294,7 +327,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-5">
       <div class="meta"><span>2021–22</span>Hong Kong</div>
-      <h2 id="chapter-5">A podcast changed my plans</h2>
+      <h3 id="chapter-5">A podcast changed my plans</h3>
       <div class="story">
         <p class="short">I discovered UX Coffee while researching robotic bricklaying at CUHK.</p>
         <p id="chapter-5-story" class="full">UX Coffee introduced me to product design. I wanted to put an idea in someone’s hands, hear what they thought and try again. Back at CUHK, I taught myself UX while researching how a cable-driven robot could lay bricks for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p>
@@ -311,7 +344,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-6">
       <div class="meta"><span>2022–24</span>Pittsburgh</div>
-      <h2 id="chapter-6">My turn behind the mic</h2>
+      <h3 id="chapter-6">My turn behind the mic</h3>
       <div class="story">
         <p class="short">At CMU, I started <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> to give others the nudge a podcast once gave me.</p>
         <p id="chapter-6-story" class="full">At Carnegie Mellon, I used my M.Arch electives to explore HCI, from learning design to AI products. I worked as Marti Louw’s research assistant. Raelin Musuraca inspired me to start <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a>. Maybe a podcast could change someone else’s plans, too.</p>
@@ -332,7 +365,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   <li>
     <article aria-labelledby="chapter-7">
       <div class="meta"><span>2024–Present</span>Toronto</div>
-      <h2 id="chapter-7">From Pittsburgh to Toronto</h2>
+      <h3 id="chapter-7">From Pittsburgh to Toronto</h3>
       <div class="story">
         <p class="short">I’m a Senior Product Designer at Motorola Solutions. After work, I build <a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge</a>.</p>
         <p id="chapter-7-story" class="full">I’m now a Senior Product Designer at Motorola Solutions. My side projects have earned Red Dot, iF and A’ Design awards. I spend my evenings turning old ideas into websites with Codex and building <a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge</a> with friends so families can tell stories together.</p>
