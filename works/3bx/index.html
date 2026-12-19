@@ -13,10 +13,11 @@
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <link href="../assets/shared-010-web-logo.png" rel="shortcut icon" type="image/x-icon"/>
   <link href="../assets/shared-011-capture.jpg" rel="apple-touch-icon"/>
-  <link rel="stylesheet" href="../hero.css">
-  <link rel="stylesheet" href="../projects.css">
+  <link rel="stylesheet" href="../hero.css?v=2ac5802863da">
+  <link rel="stylesheet" href="../projects.css?v=26bcfcf9b023">
   <link rel="stylesheet" href="../navigation.css">
-  <script defer src="../navigation.js"></script>
+  <link rel="stylesheet" href="../project-pager.css?v=bd21e0bc5190">
+  <script defer src="../navigation.js?v=5270d85d367f"></script>
 </head>
 <body>
   <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease-out-quart" data-easing2="ease" role="banner" class="navbar w-nav">
@@ -434,6 +435,20 @@
       </div>
     </div>
   </div>
+  <nav class="project-pager" aria-label="Case studies">
+    <a rel="prev" href="../clubhouse/">
+      <span class="pager-label"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M25 8H1m6-6L1 8l6 6"/></svg>Previous</span>
+      <span class="pager-title">Clubhouse</span>
+    </a>
+    <a class="pager-work" aria-label="All work" title="All work" href="../../#work">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="12" y="12" width="7" height="7" rx="1"/></svg>
+      All work
+    </a>
+    <a rel="next" href="../edge-node-companion-app/">
+      <span class="pager-label">Next<svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h24m-6-6 6 6-6 6"/></svg></span>
+      <span class="pager-title">Edge Node Companion App</span>
+    </a>
+  </nav>
   <section class="footer">
     <div class="w-layout-blockcontainer navbarcontainer w-container">
       <div class="div-block">

@@ -1091,10 +1091,6 @@ p {
   width: 100%;
 }
 
-.div-block-8.clubhouse::before {
-  background-image: url("assets/clubhouse-cover.jpg");
-}
-
 .image-12 {
   width: 100%;
   margin-top: 4px;
@@ -1328,102 +1324,6 @@ p {
   display: flex;
 }
 
-.previous-nextproject {
-  grid-column-gap: 32px;
-  grid-row-gap: 32px;
-  background-color: #fff;
-  flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-  width: 100%;
-  max-width: 1500px;
-  padding: 24px 60px;
-  display: flex;
-}
-
-.previous-nextproject.fullscreen {
-  padding: 24px 0;
-}
-
-.previous-nextproject.fullscreen.blue {
-  grid-column-gap: 12px;
-  grid-row-gap: 12px;
-  background-color: #ecf6ff;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.previous-nextproject.fullscreen.black {
-  grid-column-gap: 16px;
-  grid-row-gap: 16px;
-  background-color: #333;
-  padding-top: 60px;
-  padding-bottom: 60px;
-}
-
-.previous-nextproject.fullscreen.green {
-  background-color: #f5fcef;
-  padding-top: 16px;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.previous-nextproject.fullscreen.black {
-  grid-column-gap: 12px;
-  grid-row-gap: 12px;
-  background-color: #333;
-  padding-bottom: 60px;
-  padding-left: 20px;
-  padding-right: 20px;
-}
-
-.previous-nextproject.fullscreen.black.nomargin {
-  background-color: #000;
-  padding-top: 20px;
-  padding-bottom: 20px;
-}
-
-.p-n-container {
-  grid-column-gap: 0%;
-  grid-row-gap: 0%;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-self: auto;
-  align-items: stretch;
-  width: 100%;
-  max-width: 1200px;
-  margin-top: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  display: flex;
-}
-
-.previousproject {
-  grid-column-gap: 12px;
-  grid-row-gap: 12px;
-  flex-direction: row;
-  justify-content: flex-start;
-  align-items: center;
-  width: 50%;
-  display: flex;
-}
-
-.nextproject {
-  grid-column-gap: 12px;
-  grid-row-gap: 12px;
-  flex-direction: row-reverse;
-  flex: 0 auto;
-  justify-content: flex-start;
-  align-items: center;
-  width: 50%;
-  display: flex;
-}
-
-.image-28 {
-  width: 40px;
-  margin-right: 0;
-}
-
 .finalprototypingdivision {
   color: #333;
   background-color: #666;
@@ -1462,13 +1362,6 @@ p {
   grid-column-gap: 8px;
   grid-row-gap: 8px;
   width: 40%;
-}
-
-.div-block-31 {
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-end;
-  display: flex;
 }
 
 .bx-visual-direction-content-028-fidelity {
@@ -2475,9 +2368,6 @@ p {
     display: flex;
   }
 
-  .previous-nextproject {
-    max-width: none;
-  }
 }
 
 @media screen and (max-width: 991px) {
@@ -2687,11 +2577,6 @@ p {
 
   .div-block-8.clubhouse {
     height: 600px;
-  }
-
-  .p-n-container {
-    grid-column-gap: 3%;
-    grid-row-gap: 3%;
   }
 
   .projecttitle {
@@ -3207,22 +3092,6 @@ p {
     grid-template-columns: 1fr 1fr 1fr;
   }
 
-  .previous-nextproject {
-    margin-bottom: 8px;
-    padding: 0 40px;
-  }
-
-  .previous-nextproject.fullscreen.black {
-    padding-top: 40px;
-    padding-bottom: 40px;
-  }
-
-  .p-n-container {
-    grid-column-gap: 0%;
-    grid-row-gap: 0%;
-    margin-top: 0;
-  }
-
   .projecttitle {
     font-size: 24px;
   }
@@ -3533,37 +3402,6 @@ p {
 
   .grid-13 {
     grid-column-gap: 8px;
-  }
-
-  .previous-nextproject {
-    grid-column-gap: 0px;
-    grid-row-gap: 0px;
-    padding-top: 10px;
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .previous-nextproject.fullscreen {
-    padding-top: 8px;
-  }
-
-  .previous-nextproject.fullscreen.black {
-    grid-column-gap: 8px;
-    grid-row-gap: 8px;
-    padding: 20px 10px;
-  }
-
-  .previous-nextproject.fullscreen.green {
-    grid-column-gap: 8px;
-    grid-row-gap: 8px;
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-
-  .p-n-container {
-    margin-bottom: 8px;
-    padding-top: 0;
-    display: block;
   }
 
   .projecttitle {

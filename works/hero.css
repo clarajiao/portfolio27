@@ -7,11 +7,30 @@
 
 .project-hero::before {
   content: "";
-  position: absolute;
-  inset: 0;
   background-size: cover;
   background-repeat: no-repeat;
+}
+
+.project-hero::before, .clubhouse-art {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
+}
+
+.project-hero.clubhouse {
+  overflow: hidden;
+}
+
+.project-hero.clubhouse::before {
+  content: none;
+}
+
+.clubhouse-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
@@ -26,9 +45,24 @@
       clip-path: inset(0);
     }
 
-    .project-hero::before {
+    .clubhouse-art, .project-hero::before {
       position: fixed;
       background-attachment: scroll;
     }
+  }
+}
+
+/* Keep the phones on the left in frame. On touch screens the artwork lives
+   inside the cover, independent of fixed-background and clip-path support. */
+@media (max-width: 767px), (hover: none) {
+  .project-hero.clubhouse {
+    clip-path: none;
+  }
+
+  .clubhouse-art {
+    position: absolute;
+    object-position: left center;
+    min-height: var(--cover-height, 100%);
+    transform: translateY(var(--cover-offset, 0px));
   }
 }
