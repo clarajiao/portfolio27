@@ -1,68 +1,56 @@
-/* The cover scrolls with the article. Its image stays aligned to the viewport. */
+/* A moving window onto the artwork. Without sticky support, or with reduced
+   motion, the full-width image still fills this window in normal flow. */
 .project-hero {
   position: relative;
   width: 100%;
   height: 1000px;
-}
-
-.project-hero::before {
-  content: "";
-  background-size: cover;
-  background-repeat: no-repeat;
-}
-
-.project-hero::before, .clubhouse-art {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.project-hero.clubhouse {
   overflow: hidden;
 }
 
-.project-hero.clubhouse::before {
-  content: none;
+@media (max-width: 991px) {
+  .project-hero { height: 600px; }
 }
 
-.clubhouse-art {
+@media (max-width: 767px) {
+  .project-hero { height: 400px; }
+}
+
+@media (max-width: 479px) {
+  .project-hero { height: 200px; }
+}
+
+.hero-track {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-art {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
 }
+
+.focus-left .hero-art { object-position: left center; }
+.focus-top-left .hero-art { object-position: left top; }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .project-hero::before {
-    background-attachment: fixed;
-  }
-
-  /* Clip a fixed layer to the moving cover, including on touch browsers
-     that scroll fixed background attachments with the document. */
-  @supports (clip-path: inset(0)) {
-    .project-hero {
-      clip-path: inset(0);
+  @supports (overflow: clip) and (position: sticky) {
+    /* Clip without creating a scroll container. One extra viewport on each
+       end keeps the image pinned from the first visible pixel to the last.
+       Large viewport units stay stable as the mobile toolbar retracts. */
+    .project-hero { overflow: clip; }
+    .hero-track {
+      top: -100vh;
+      bottom: -100vh;
+      top: -100lvh;
+      bottom: -100lvh;
     }
-
-    .clubhouse-art, .project-hero::before {
-      position: fixed;
-      background-attachment: scroll;
+    .hero-art {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100lvh;
     }
-  }
-}
-
-/* Keep the phones on the left in frame. On touch screens the artwork lives
-   inside the cover, independent of fixed-background and clip-path support. */
-@media (max-width: 767px), (hover: none) {
-  .project-hero.clubhouse {
-    clip-path: none;
-  }
-
-  .clubhouse-art {
-    position: absolute;
-    object-position: left center;
-    min-height: var(--cover-height, 100%);
-    transform: translateY(var(--cover-offset, 0px));
   }
 }
