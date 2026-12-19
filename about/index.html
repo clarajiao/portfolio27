@@ -18,12 +18,13 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-de
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-.intro,.notes{display:grid;align-items:center;gap:6%;color:var(--copy);text-wrap:pretty}
-.intro{grid-template-columns:1fr 35%}
+.intro,.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;color:var(--copy);text-wrap:pretty}
+.intro{align-items:center}
+.intro>div{grid-column:span 2}
 .intro p{max-width:32em;margin-top:12px}
 .intro a,.notes a{white-space:nowrap}
-.intro img{display:block;width:100%;height:auto;aspect-ratio:1.06;object-fit:cover;object-position:50% 11%;border-radius:10px}
-.notes{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;margin:clamp(48px,5vw,76px) 0}
+.intro img{display:block;width:100%;max-width:280px;height:auto;border-radius:10px}
+.notes{align-items:start;margin:clamp(48px,5vw,76px) 0}
 .notes dt{font-size:12px;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.055em;margin-bottom:5px}
 .heading,.meta{display:flex;align-items:center;justify-content:space-between}
 .heading{margin-bottom:28px;gap:8px;flex-wrap:wrap}
@@ -81,8 +82,9 @@ details[open] summary::after{background-size:100% 1px,0 0}
 @media(max-width:650px){
   main{--inset:22px;--pad:15px;margin-top:36px}
   .intro,.notes{grid-template-columns:1fr;gap:24px}
+  .intro>div{grid-column:auto}
   .intro p{max-width:none}
-  .intro img{max-width:390px;aspect-ratio:1.2;justify-self:center}
+  .intro img{max-width:min(50vw,200px)}
   .notes{margin:40px 0}
   .heading{align-items:start;flex-direction:column;margin-bottom:20px}
   .heading span,.meta{font-size:12px}
@@ -226,12 +228,12 @@ details[open] summary::after{background-size:100% 1px,0 0}
 </header>
 <main>
   <section class="intro" aria-labelledby="hello">
+    <img src="../work-assets/clara-jiao.jpg?v=1d74e963507a" width="920" height="1380" alt="Clara Jiao wearing glasses and a black tie, resting her cheek on her hand.">
     <div>
       <h1 id="hello">Hi, I’m Clara Jiao.</h1>
       <p>I’m a Senior Product Designer at <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">Motorola Solutions</a> in Toronto, working on mission-critical software.</p>
       <p>I got my start in architecture. These days I draw more workflows than floor plans, but I’m still asking, “How will people know where to go next?”</p>
     </div>
-    <img src="../work-assets/clara-jiao.jpg?v=1d74e963507a" width="920" height="1380" alt="Clara Jiao wearing glasses and a black tie, resting her cheek on her hand.">
   </section>
   <dl class="notes">
     <div>
