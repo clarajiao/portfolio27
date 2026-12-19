@@ -168,7 +168,7 @@ dialog h2{font-size:clamp(32px,3.1vw,40px);margin-bottom:18px}
 dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em}
 dialog #close{position:absolute;right:18px;top:15px;font-size:26px;line-height:1;width:30px;height:30px;justify-content:center}
 dialog .info>*:not(p){width:100%;display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
-dialog .info button:hover,.row a:hover,.row button:hover{text-decoration:underline;text-underline-offset:4px}
+dialog .info :is(button,a):hover,.row a:hover,.row button:hover{text-decoration:underline;text-underline-offset:4px}
 body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -252,7 +252,7 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
 <section class="stage" aria-label="Introduction and interactive island map">
 <div class="cover">
 <header>
-<nav><a href="#work">Work</a><button data-page="build">Build</button><button data-page="archive">Archive</button><button data-page="about">About</button></nav>
+<nav><a href="#work">Work</a><button data-page="build">Build</button><a href="archive/" id="archive-link">Archive</a><button data-page="about">About</button></nav>
 <div class="intro">
 <h1><strong>Clara Jiao</strong> is a product designer.</h1>
 <p>Currently <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">@Motorola Solutions</a> <span>making complex</span> workflows intuitive for <span>mission-critical</span> softwares.</p>
@@ -377,7 +377,7 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
     </a>
   </div>
 </section>
-<footer class="row"><button data-page="about">Clara</button><button data-page="archive">Archive ↗</button><a href="#">Back to top ↑</a></footer>
+<footer class="row"><button data-page="about">Clara</button><a href="archive/">Archive ↗</a><a href="#">Back to top ↑</a></footer>
 </div>
 </main>
 <dialog aria-labelledby="title"><button id="close" aria-label="Close">×</button>
@@ -391,7 +391,7 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
 <div class="sitter" role="group" aria-label="Change character"><span>Clara</span><button data-look="0">Studio</button><button data-look="1">Sunday</button><button data-look="2">Daisy</button></div></figure>
 <article>
 <h2 id="title"></h2><div class="info"></div></article></dialog>
-<script defer src="app.js?v=e3c0c1991d27"></script><!--
+<script defer src="app.js?v=3a85f260832e"></script><!--
 Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
