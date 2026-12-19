@@ -64,7 +64,17 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .visual:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #25292218;pointer-events:none}
 .visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .layered img+img{opacity:0}
-.visual:not(.layered,.katch,.pixel,.cards,.hyacinths){background:#fffcf5}
+.visual:not(.layered,.katch,.pixel,.cards,.hyacinths,.haxd,.nexusai){background:#fffcf5}
+.haxd,.nexusai{container-type:inline-size}
+.haxd{background:#f1eefb;color:#453c6e}
+.nexusai{background:#e5f3f0;color:#21554d}
+.paper{display:grid;justify-items:center;font:500 7.8cqi/1.2 var(--serif);letter-spacing:.015em}
+.paper svg{width:51cqi;height:auto;stroke-width:1.65}
+.haxd circle{fill:#8074d426;stroke:#7365b6}
+.haxd circle:nth-child(5){fill:#f7a07bab;stroke:#ba6248}
+.nexusai ellipse{stroke:#31776c;fill:#69baa408}
+[data-view=index] .paper{font-size:13cqi}
+[data-view=index] .paper svg{width:56cqi;stroke-width:3}
 .pixel{background:#f7f5e9}
 .pixel img,.katch img{padding:7% 8%;filter:drop-shadow(0 4px 5px #221d111f)}
 .katch{background:#f3f1ec}
@@ -217,7 +227,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </div>
   </div>
   <div class="results">
-    <span role="status" aria-live="polite" aria-atomic="true">29 projects</span>
+    <span role="status" aria-live="polite" aria-atomic="true">31 projects</span>
     <span id="order">Newest first</span>
   </div>
   <div id="projects" data-view="timeline">
@@ -251,9 +261,16 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="copy"><span class="name">Edge Node Companion App</span><span class="note">Product design · Motorola Solutions</span></span>
       <span class="tags"><span data-tag="UX">UX</span></span>
       <span class="format">Case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+    </a>
+<a class="project" id="haxd" href="https://arxiv.org/abs/2607.09018" target="_blank" rel="noopener noreferrer">
+      <span class="year index-only">2026</span>
+      <span class="visual haxd" aria-hidden="true"><span class="paper"><svg viewBox="-120 -92 240 184"><circle cx="-64" cy="0" r="48"/><circle cx="-48" cy="0" r="48"/><circle cx="-32" cy="0" r="48"/><circle cx="-16" cy="0" r="48"/><circle cx="0" cy="0" r="48"/><circle cx="16" cy="0" r="48"/><circle cx="32" cy="0" r="48"/><circle cx="48" cy="0" r="48"/><circle cx="64" cy="0" r="48"/></svg>HAXD</span></span>
+      <span class="copy"><span class="name">Central Tendency Bias in Human Selection of AI-Generated Design Variations</span><span class="note">HAXD 2026 · arXiv</span></span>
+      <span class="tags"><span data-tag="Research">Research</span></span>
+      <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a></div>
     </section>
-<section class="chapter" aria-labelledby="year-2025">
+<section class="chapter compact" aria-labelledby="year-2025">
       <h2 id="year-2025">2025</h2>
       <div class="wall"><button class="project" id="vizzy" type="button" aria-haspopup="dialog" data-preview="A dashboard for discovering creators, tracking trends and comparing content performance. The full case study is in progress.">
       <span class="year index-only">2025</span>
@@ -268,6 +285,13 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="copy"><span class="name">Heartie</span><span class="note">Competition project · Connected health</span></span>
       <span class="tags"><span data-tag="UX">UX</span></span>
       <span class="format">Case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+    </a>
+<a class="project" id="nexusai" href="https://dl.acm.org/doi/10.1145/3715070.3749234" target="_blank" rel="noopener noreferrer">
+      <span class="year index-only">2025</span>
+      <span class="visual nexusai" aria-hidden="true"><span class="paper"><svg viewBox="-120 -92 240 184"><ellipse rx="87" ry="38" transform="rotate(0)"/><ellipse rx="87" ry="38" transform="rotate(11.25)"/><ellipse rx="87" ry="38" transform="rotate(22.5)"/><ellipse rx="87" ry="38" transform="rotate(33.75)"/><ellipse rx="87" ry="38" transform="rotate(45)"/><ellipse rx="87" ry="38" transform="rotate(56.25)"/><ellipse rx="87" ry="38" transform="rotate(67.5)"/><ellipse rx="87" ry="38" transform="rotate(78.75)"/><ellipse rx="87" ry="38" transform="rotate(90)"/><ellipse rx="87" ry="38" transform="rotate(101.25)"/><ellipse rx="87" ry="38" transform="rotate(112.5)"/><ellipse rx="87" ry="38" transform="rotate(123.75)"/><ellipse rx="87" ry="38" transform="rotate(135)"/><ellipse rx="87" ry="38" transform="rotate(146.25)"/><ellipse rx="87" ry="38" transform="rotate(157.5)"/><ellipse rx="87" ry="38" transform="rotate(168.75)"/></svg>CSCW</span></span>
+      <span class="copy"><span class="name">Pinning “Reflection” on the Agenda: Investigating Reflection in Human–LLM Co-Creation for Creative Coding</span><span class="note">NexusAI · CSCW Companion 2025</span></span>
+      <span class="tags"><span data-tag="UX">UX</span><span data-tag="Research">Research</span></span>
+      <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a></div>
     </section>
 <section class="chapter compact" aria-labelledby="year-2024">
