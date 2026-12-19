@@ -9,14 +9,43 @@ a,button{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:0
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 h1,h2,h3,p{margin:0;font-weight:400}
 html{scroll-behavior:smooth}
-header{position:relative;z-index:1;padding:clamp(14px,2.2svh,38px) var(--side) 0;text-align:center}
-nav{display:flex;align-items:center;justify-content:center;gap:clamp(24px,2.45vw,42px);font-size:14px;font-weight:300;letter-spacing:.026em;color:#505050}
-nav>*{position:relative;padding:5px 0}
-nav>*:after,.places button:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .22s;transform-origin:left}
-nav>*:hover:after,.places button:hover:after{transform:scaleX(1)}
+.site-header,.site-header nav{display:flex;align-items:center}
+.site-header{
+  justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
+  color:#222;background:#fff;-webkit-font-smoothing:antialiased
+}
+.site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
+.site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
+.site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
+.site-header nav{
+  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  color:#505050;letter-spacing:.026em;gap:clamp(28px,3vw,44px)
+}
+.site-header nav a{padding:5px 0;position:relative}
+.site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
+.site-header nav a[aria-current],.site-header nav a:hover{color:#111}
+.site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
+@media(max-width:760px){
+  .site-header{padding:17px 5% 0}
+  .site-header nav{gap:16px;font-size:13px}
+  .site-header .wordmark{font-size:20px}
+}
+@media(max-width:385px){
+  .site-header .wordmark{font-size:18px}
+  .site-header nav{gap:12px;font-size:12px}
+}
+@media(max-width:319px){
+  .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .site-header nav a:after{transition:transform .24s}
+}
+.site-header,.intro{position:relative;z-index:1}
+.places button:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .22s;transform-origin:left}
+.places button:hover:after{transform:scaleX(1)}
 .intro{
  margin:clamp(15px,3svh,52px) auto 0;
- max-width:39em;
+ max-width:39em;text-align:center;
  font:300 clamp(15.5px,min(1.14vw,2svh),19px)/1.68 var(--type);
  letter-spacing:.02em;color:#494949;text-wrap:balance
 }
@@ -24,12 +53,10 @@ nav>*:hover:after,.places button:hover:after{transform:scaleX(1)}
 .intro span{white-space:nowrap}
 .intro strong{font-weight:700;letter-spacing:.01em;color:#161616;white-space:nowrap}
 .intro a{display:inline;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.intro a:hover,nav>*:hover{color:#131313}
+.intro a:hover{color:#131313}
 .stage{isolation:isolate}
 .map{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
 @media(min-width:741px){
- header{padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0}
- nav{justify-content:flex-end;gap:clamp(28px,3vw,44px);font-size:clamp(14px,1.1vw,16px)}
  .intro{margin-top:clamp(16px,5svh,42px)}
  .cover{display:flex;flex-direction:column;min-height:min(100svh,calc(52vw + 165px))}
  .frame{flex:1 0 clamp(350px,100svh - 215px,39vw + 56px);container-type:size;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}
@@ -205,9 +232,7 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
  #palette-label{min-width:0}
 }
 @media(max-width:740px){
- header{padding:24px 20px 0}
- nav{font-size:13px;gap:clamp(20px,6vw,32px)}
- .intro{margin-top:32px;font-size:clamp(15px,3.9vw,16px);max-width:32em;line-height:1.62}
+ .intro{margin-top:32px;font-size:clamp(15px,3.9vw,16px);width:calc(100% - 40px);max-width:32em;line-height:1.62}
  .frame{overflow-x:clip;padding-top:16px}
  .map{width:110%;margin-left:-5%}
  .bottom{grid-template-columns:1fr auto;gap:18px 0;margin:0 6vw;padding-bottom:10px}
@@ -241,17 +266,23 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
  #palette .inks{display:none}
 }
 </style></head>
-<body>
+<body id="top">
 <main>
 <section class="stage" aria-label="Introduction and interactive island map">
 <div class="cover">
-<header>
-<nav aria-label="Main"><a href="#work">Work</a><a href="build/" id="build-link">Build</a><a href="archive/" id="archive-link">Archive</a><a href="about/" id="about-link">About</a></nav>
+<header class="site-header">
+  <a class="wordmark" href="#top">Clara Jiao.</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="build/" id="build-link">Build</a>
+    <a href="archive/" id="archive-link">Archive</a>
+    <a href="about/" id="about-link">About</a>
+  </nav>
+</header>
 <div class="intro">
 <h1><strong>Clara Jiao</strong> is a product designer.</h1>
 <p>Currently <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">@Motorola Solutions</a> <span>making complex</span> workflows intuitive for <span>mission-critical</span> softwares.</p>
 </div>
-</header>
 <div class="frame">
 <div class="map">
 <img fetchpriority="high" class="poster" alt="A grayscale architectural model of Hong Kong, Pittsburgh and Toronto linked by a tram line, with a hot air balloon, a travel island and three studios." src="line.jpg?v=5a7c47eb828d">
