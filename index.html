@@ -115,16 +115,16 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .tip:before{content:"";position:absolute;top:15px;left:11px;border-radius:50%;width:9px;height:9px;background:var(--tone)}
 .tip b{font-weight:550}.tip span{display:block;font-size:12px;letter-spacing:0;color:#62656b}
 @font-face{font-family:Vollkorn;src:url("work-assets/vollkorn.woff2?v=9378262a1abc") format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:Lato;src:url("work-assets/lato-400.woff2?v=d4ae5188a653") format("woff2");font-weight:400;font-display:swap}
 .portfolio{
  --column-gap:clamp(32px,8vw - 40px,80px);
+ --title-type:Vollkorn,Georgia,serif;
  background:var(--paper);padding:0 clamp(5vw,25vw - 192px,180px) 40px;
- text-align:center;letter-spacing:normal;color:#333;font:400 clamp(14px,1.4vw,16px)/1.25 Lato,Arial,sans-serif
+ text-align:center;letter-spacing:.02em;color:#494949;font:300 clamp(14px,1.05vw,15px)/1.6 var(--type)
 }
 .portfolio section,.portfolio footer{max-width:1180px;margin-inline:auto}
 #work{padding-top:clamp(48px,6vw,80px)}
 #passion{padding-top:clamp(68px,8vw,100px)}
-.portfolio h2{font:700 clamp(28px,3vw,36px)/1.389 Vollkorn,Georgia,serif;letter-spacing:normal;margin-bottom:24px}
+.portfolio h2{font:500 clamp(23px,2vw,28px)/1.3 var(--title-type);letter-spacing:-.015em;color:var(--ink);margin-bottom:24px}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px var(--column-gap);align-items:start}
 .project{display:block;min-width:0;color:inherit}
 .project-cover{position:relative;aspect-ratio:550/436.35;margin:0 0 8px}
@@ -133,21 +133,15 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 @media(prefers-reduced-motion:no-preference){.project-cover img+img{transition:opacity .24s ease}}
 @media(hover:hover){.project:hover img+img{opacity:1}}
 .project:focus-visible img+img{opacity:1}
-.project h3{font:500 clamp(22px,2vw + 6px,36px)/1 Vollkorn,Georgia,serif;text-wrap:balance}
-.project p{max-width:496px;margin:4px auto 0;text-wrap:pretty}
-.project .category{line-height:1.2;color:#767676;text-wrap:balance}
-#edge-node-title~p{max-width:420px}
-#vizzy-title~p{max-width:456px}
-#synckitchen-title~p{max-width:458px}
-#passion .project p{max-width:482px}
-.portfolio footer{margin-top:80px;font:300 16px/1.5 var(--type)}
+.project h3{font:400 clamp(20px,1.6vw,23px)/1.3 var(--title-type);letter-spacing:normal;color:#292929;text-wrap:balance}
+.project p{max-width:31em;margin:5px auto 0;font-weight:inherit;text-wrap:balance}
+.project .category{max-width:none;margin-top:4px;font-size:13px;line-height:1.5;letter-spacing:.026em;color:#686868}
+.portfolio footer{margin-top:80px;letter-spacing:.026em}
 @media(max-width:767px){
- .portfolio{padding-inline:5vw;font-size:clamp(14px,3.85vw,16px);line-height:1.4}
+ .portfolio{padding-inline:5vw}
  .projects{grid-template-columns:minmax(0,1fr);max-width:550px;margin:auto;row-gap:44px}
  .portfolio h2{margin-bottom:16px}
- .project h3{font-size:clamp(22px,6vw,32px);line-height:1.12}
- .project .category{font-size:clamp(13px,3.5vw,16px);line-height:1.35}
- .portfolio footer{margin-top:48px;font-size:14px}
+ .portfolio footer{margin-top:48px}
 }
 .row{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--line)}
 h2{font-size:clamp(34px,3.6vw,68px);line-height:1.14;letter-spacing:-.055em}
