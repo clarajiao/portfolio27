@@ -28,7 +28,7 @@
 <style>html,body{margin:0;background:#08090a}
 button{cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace;--book:url("../archive/assets/storyforge.webp?v=c4facca0a27a")}
+#cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace}
 .cj-page{--paper:#08090a;--ink:#f6f6f4;--soft:#acafb3;--detail:#a3a6ac;--hair:#292a2c;--lime:#c1fc69;--r:9px;background:var(--paper);color:var(--ink);color-scheme:dark;container-type:inline-size}
 .cj-page *,.cj-page *::before,.cj-page *::after{box-sizing:border-box}
 .cj-page .cj-shell{font:400 16px/1.45 var(--ui);width:88%;max-width:1344px;margin:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;text-align:left}
@@ -104,17 +104,25 @@ button{cursor:pointer}
 @keyframes cj-pointer{0%,100%{transform:translateY(-9cqw)}35%,75%{transform:translate(14cqw,5cqw)}}
 @keyframes cj-drag{0%,100%{translate:66px -54px}38%{translate:-77px 46px}63%{translate:14px 60px}78%{translate:30px 40px}}
 @keyframes cj-box{0%,29%,86%,100%{opacity:0}36%,80%{opacity:1}}
-.cj-book{position:absolute;inset:0;background:var(--book) 53% 35.5%/182% auto no-repeat;animation:cj-scroll 9s infinite}
-.cj-prompt{position:absolute;left:9%;bottom:9%;display:flex;align-items:center;padding:2.35cqw 4cqw 2.35cqw 2cqw;gap:2cqw;border-radius:2.5cqw;width:76%;background:#fffdf7f7;box-shadow:0 1cqw 2cqw #3c210527;color:#37281a;font:450 3cqw/1.28 var(--ui);animation:cj-prompt 9s infinite}
-.cj-prompt strong{display:block;font-weight:680}
-.cj-prompt b,.cj-guide{color:#ffba27;font:400 8cqw/1 var(--ui)}
-.cj-guide{position:absolute;left:5%;bottom:12%;background:#fffcf6;border-radius:50%;display:grid;place-items:center;width:10cqw;height:10cqw;animation:cj-guide 9s infinite}
-.cj-hand{position:absolute;width:4.5cqw;left:12%;bottom:9%;animation:cj-hand 9s infinite}
-.cj-hand svg{fill:white;stroke:#231713;stroke-width:1.45}
-@keyframes cj-scroll{0%,100%{transform:scale(1.03)}50%,75%{transform:scale(1.15)}}
-@keyframes cj-hand{0%,75%,100%{opacity:0;transform:translate(25cqw,1cqw)}16%,29%{opacity:1;transform:none}42%{opacity:0}}
-@keyframes cj-guide{0%,25%,90%,100%{scale:1}32%,81%{scale:0}}
-@keyframes cj-prompt{0%,25%,90%,100%{transform:translateY(3cqw);opacity:0}36%,81%{transform:none;opacity:1}}
+.cj-story{aspect-ratio:1432/1000}
+.cj-story video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cj-story .cj-pause{bottom:3%;left:2.5%;right:auto;margin-bottom:9px}
+.sf-scrub{
+  --p:0%;position:absolute;z-index:5;bottom:0;left:0;right:0;
+  box-sizing:border-box;margin:0;padding:0 2%;width:100%;height:18px;
+  appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;
+  opacity:0;transition:opacity .18s;touch-action:pan-y;
+}
+.sf-scrub::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--lime) var(--p),#1b1c21a6 var(--p));border-radius:6px;box-shadow:0 0 1px 1px #1b1c2144}
+.sf-scrub::-webkit-slider-thumb{appearance:none;width:10px;height:10px;margin-top:-3.5px;background:#fff;border-radius:50%;box-shadow:0 1px 4px #0008}
+.sf-scrub::-moz-range-track{height:3px;background:#1b1c21a6}
+.sf-scrub::-moz-range-progress{height:3px;background:var(--lime)}
+.sf-scrub::-moz-range-thumb{width:10px;height:10px;background:white;border-radius:50%;box-shadow:0 1px 4px #0008;border:0}
+.cj-story:is(:hover,:focus-within,.cj-paused) .sf-scrub{opacity:1}
+#storyforge .sf-scrub:focus-visible{outline:none}
+.sf-scrub:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 2px #101010,0 0 0 4px var(--lime)}
+.sf-scrub:focus-visible::-moz-range-thumb{box-shadow:0 0 0 2px #101010,0 0 0 4px var(--lime)}
+@media (hover:none){.sf-scrub{height:24px;opacity:1}.cj-story .cj-pause{margin-bottom:15px}}
 .cj-open{position:absolute;inset:0;z-index:2;border-radius:inherit}
 .cj-open:focus-visible{outline:2px solid white;outline-offset:-4px}
 
@@ -682,11 +690,10 @@ button{cursor:pointer}
       <a class="cj-visit" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">Meet StoryForge<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
     </div>
     <div class="cj-frame cj-story">
-      <div class="cj-still" role="img" aria-label="An illustrated story about a fallen block tower with a reading prompt for Mia">
-        <div class="cj-book"></div><div class="cj-prompt"><b>✿</b><span><strong>Ask Mia</strong>What were you thinking when Robert came over?</span></div>
-        <div class="cj-guide"><span>✿</span></div>
-        <div class="cj-hand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
-      </div>
+      <video muted playsinline loop preload="none" loading="lazy" width="1432" height="1000"
+        poster="../build/assets/storyforge-poster.jpg?v=cfe102b178df" src="../build/assets/storyforge.mp4?v=0d6e8fd8dece"
+        aria-label="A Tower for Two. A blue block reveals Robert’s thoughts. A question for Mia leads to an Express Needs badge."></video>
+      <input class="sf-scrub" aria-label="StoryForge playback position" type="range" min="0" step="0.1" value="0" hidden>
       <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open StoryForge in a new tab" href="https://storyforge-design.pages.dev/"></a>
       <button type="button" class="cj-pause" aria-label="Pause StoryForge demo" hidden></button>
     </div>
@@ -1093,6 +1100,7 @@ function atlasDemo(frame) {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 document.querySelectorAll('.cj-frame').forEach(frame => {
   const button = frame.querySelector('.cj-pause')
+  const video = frame.querySelector('video')
   const isMap = frame.classList.contains('cj-map')
   const sheet = frame.querySelector('.at-sheet')
   const photos = frame.classList.contains('cj-photos')
@@ -1102,6 +1110,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
     : frame.classList.contains('cj-lingua') ? linguaDemo(frame)
     : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
   let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
+  let scrubbing = false
   // With reduced motion, show a completed match instead of the opening prompt.
   let request, last, elapsed = paused && !sheet ? 2.5 : 0
   function tick(now) {
@@ -1123,13 +1132,56 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
     button.hidden = !ready
     cancelAnimationFrame(request)
     last = 0
-    if (ready && render && !away && !paused) request = requestAnimationFrame(tick)
+    const playing = ready && !away && !paused && !scrubbing
+    if (playing && render) request = requestAnimationFrame(tick)
+    if (video) {
+      if (!playing) video.pause()
+      else video.play().catch(error => {
+        // A pause during loading interrupts play. A blocked autoplay needs a tap.
+        if (error.name === 'AbortError') return
+        paused = true
+        sync()
+      })
+    }
   }
   button.addEventListener('click', () => { paused = !paused; sync() })
   reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
   document.addEventListener('visibilitychange', sync)
   new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .2; sync() }, { threshold: .2 }).observe(frame)
-  if (sheet) {
+  if (video) {
+    const range = frame.querySelector('.sf-scrub')
+    video.muted = true
+    function progress() {
+      if (!video.duration) return
+      if (!scrubbing) range.value = video.currentTime
+      range.style.setProperty('--p', 100 * range.valueAsNumber / video.duration + '%')
+      range.setAttribute('aria-valuetext', Math.round(range.valueAsNumber) + ' seconds')
+    }
+    video.addEventListener('loadedmetadata', () => {
+      range.max = video.duration
+      range.hidden = false
+      progress()
+    })
+    video.addEventListener('timeupdate', progress)
+    video.addEventListener('error', () => {
+      ready = false
+      range.hidden = true
+      sync()
+    })
+    range.addEventListener('pointerdown', event => {
+      range.setPointerCapture(event.pointerId)
+      scrubbing = true
+      video.pause()
+    })
+    range.addEventListener('input', () => {
+      video.currentTime = Math.min(range.valueAsNumber, video.duration - .04)
+      progress()
+    })
+    range.addEventListener('lostpointercapture', () => {
+      scrubbing = false
+      sync()
+    })
+  } else if (sheet) {
     // Use one decoded image for the entire grid and the detail banner.
     // On a failed request the title cover remains a working link to Atlas.
     sheet.decode().then(() => {
