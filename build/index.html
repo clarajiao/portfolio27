@@ -97,17 +97,12 @@ button{cursor:pointer}
   .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
   .cj-copy .cj-visit{padding:12px 0}
 }
-.cj-doc{background:radial-gradient(ellipse at 47% 63%,#5753ae,#292a49 56%,#1d1c33)}
-.cj-doc .cj-still{background-image:linear-gradient(#cac5ff18 1px,transparent 1px),linear-gradient(90deg,#cac5ff18 1px,transparent 1px);background-size:6cqw 6cqw;background-position:center}
-.cj-doc .doc-art{position:absolute;width:82%;left:9%;top:50%;translate:0 -50%;font-family:var(--ui);filter:drop-shadow(1.5cqw 1.8cqw 2cqw #130e4d4f)}
-.doc-art>g:last-child{animation:cj-drag 7s infinite}
-.doc-art>g:nth-last-child(4){animation:cj-box 7s infinite;transform-origin:171px 243px}
-.cj-editor{position:absolute;left:20%;top:59%;animation:cj-pointer 7s infinite}
-.cj-editor svg{width:4cqw;fill:#745bf0;stroke:#fff;stroke-width:1.6}
-.cj-editor span{font:500 2.75cqw/1 var(--ui);background:#745bf0;color:#fff;position:absolute;left:70%;top:58%;padding:1.1cqw 1.8cqw;border-radius:.4cqw 1cqw 1cqw 1cqw}
-@keyframes cj-pointer{0%,100%{transform:translateY(-9cqw)}35%,75%{transform:translate(14cqw,5cqw)}}
-@keyframes cj-drag{0%,100%{translate:66px -54px}38%{translate:-77px 46px}63%{translate:14px 60px}78%{translate:30px 40px}}
-@keyframes cj-box{0%,29%,86%,100%{opacity:0}36%,80%{opacity:1}}
+.cj-doc{background:#202123 radial-gradient(#ffffff18 .85px,transparent 1px) center / 2.5cqw 2.5cqw}
+.cj-doc .doc-art{display:block;width:100%;height:100%;font-family:AtlasInter,var(--ui);letter-spacing:-.25px}
+.cj-doc .dp-panel{filter:drop-shadow(0 8px 12px #0004)}
+.cj-doc .dp-pointer{filter:drop-shadow(0 2px 2px #0005)}
+.cj-doc .dp-outline{stroke-width:2}
+.cj-doc .cj-pause{left:2.5%;right:auto}
 .cj-story{aspect-ratio:1432/1000}
 .cj-story video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cj-story .cj-pause{bottom:3%;left:2.5%;right:auto;margin-bottom:9px}
@@ -592,54 +587,65 @@ button{cursor:pointer}
     <div class="cj-copy">
       <div class="cj-index"><span>03</span> Figma plugin <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/><path d="M12.6 2.6a3 3 0 0 1 0 5.8M13.4 10.4c2.5.2 4 1.8 4 4.1"/></svg>Team of 2</small></div>
       <h2>UBS DocPilot</h2>
-      <p>A teammate and I built this plugin for designers working in Figma.</p>
-      <span class="cj-private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg> Internal project</span>
+      <p>We’re building DocPilot to help designers document user flows in Figma. AI drafts handoff notes on interactions and edge cases for each screen, ready to review and place on the canvas.</p>
+      <span class="cj-private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg> Internal project · In progress</span>
     </div>
     <div class="cj-frame cj-doc">
-      <div class="cj-still" role="img" aria-label="Concept illustration of two collaborators selecting a design layer in Figma">
-        <svg class="doc-art" viewBox="0 0 550 436" aria-hidden="true">
-  <g transform="rotate(-11 275 218)">
-    <rect x="108" y="78" width="246" height="289" rx="12" fill="#c0baf4" stroke="#9790d9"/>
-    <rect x="119" y="90" width="224" height="266" rx="7" fill="#edeafe"/>
+      <div class="cj-still" role="img" aria-label="DocPilot drafts handoff notes for three selected Figma screens. A designer reviews the rules and places each note above its screen.">
+        <svg class="doc-art" viewBox="0 0 1000 600" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+    <g class="dp-stage">
+      <g class="dp-tools"><g transform="translate(111 501)"><rect x="0" y="0" width="302" height="57" rx="13" fill="#292a2c" stroke="#ffffff35"/><rect x="8" y="7" width="43" height="43" rx="9" fill="#128cef" stroke="none"/><path fill="white" d="M20 17l20 11-9 2-5 10z"/><path d="M73 17v23m13-23v23m-18-17h23m-23 11h23M116 19h19v19h-19zM162 37l6-18 13 13zM162 37l10-10M207 21v-3h21v3m-10-3v21m-6 0h12M263 19a10 10 0 0 0-9 16v6l7-3a10 10 0 1 0 2-19z" fill="none" stroke="#eee" stroke-width="2.2"/></g></g>
+      <g class="dp-frame" transform="translate(103 164)">
+    <g class="dp-note" transform="translate(-135 -190)" opacity="0">
+    <rect x="0" y="0" width="270" height="164" rx="8" fill="white" stroke="none"/>
+    <path d="M0 8Q0 0 8 0H262Q270 0 270 8V46H0Z" fill="#3178ac"/>
+    <text x="15" y="30" font-size="21" font-weight="600" fill="white" text-anchor="start">Scan setup code</text>
+    <text x="15" y="74" font-size="16" font-weight="650" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text>
+    <circle cx="18" cy="92" r="2.4" fill="#383d42"/><text x="31" y="98" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Scan now to open</text><text x="31" y="121" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">the camera.</text><circle cx="18" cy="138" r="2.4" fill="#383d42"/><text x="31" y="144" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Allow manual entry.</text>
   </g>
-  <g transform="rotate(6 275 218)">
-    <rect x="205" y="68" width="235" height="279" rx="12" fill="#5951ad"/>
-    <path d="M400 97h17v132h-17z" fill="#8d83ea"/>
+    <g class="dp-name"><text x="-68" y="-13" font-size="15" font-weight="500" fill="#c3c7cf" text-anchor="start">01  Scan code</text></g>
+    <g transform="translate(-68 0)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="10" y="51" width="116" height="3" rx="1" fill="#dae1e8" stroke="none"/><rect x="10" y="51" width="39" height="3" rx="1" fill="#3178ac" stroke="none"/><text x="68" y="76" font-size="11" font-weight="650" fill="#1c1d20" text-anchor="middle">Scan setup code</text><rect x="12" y="91" width="112" height="86" rx="4" fill="#e3eef6" stroke="none"/><rect x="24" y="103" width="88" height="62" rx="3" fill="white" stroke="#b9cddc"/><g transform="translate(46 112) scale(2)" color="#173854"><path fill="currentColor" fill-rule="evenodd" d="M0 0h9v9H0zM2 2v5h5V2zM12 0h9v9h-9zM14 2v5h5V2zM0 12h9v9H0zM2 14v5h5v-5zM3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM11 11h4v2h-2v2h-2zM17 11h2v2h2v2h-4zM11 17h2v2h2v2h-4zM15 15h2v2h-2zM19 17h2v4h-4v-2h2z"/></g><text x="68" y="192" font-size="8" font-weight="400" fill="#62666b" text-anchor="middle">Find the code on the</text><text x="68" y="203" font-size="8" font-weight="400" fill="#62666b" text-anchor="middle">back of your device.</text><text x="68" y="233" font-size="8" font-weight="600" fill="#3178ac" text-anchor="middle">Enter code manually</text><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Scan now</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g>
+    <g class="dp-outline" opacity="0">
+      <rect x="-71" y="-3" width="142" height="294" rx="0" fill="none" stroke="#28adff"/>
+      <rect x="-75" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="-75" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/>
+    </g>
+  </g><g class="dp-frame" transform="translate(262 164)">
+    <g class="dp-note" transform="translate(-135 -190)" opacity="0">
+    <rect x="0" y="0" width="270" height="164" rx="8" fill="white" stroke="none"/>
+    <path d="M0 8Q0 0 8 0H262Q270 0 270 8V46H0Z" fill="#358c58"/>
+    <text x="15" y="30" font-size="21" font-weight="600" fill="white" text-anchor="start">Code scanned</text>
+    <text x="15" y="74" font-size="16" font-weight="650" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text>
+    <circle cx="18" cy="92" r="2.4" fill="#383d42"/><text x="31" y="98" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Show a success message</text><text x="31" y="121" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">after a valid scan.</text><circle cx="18" cy="138" r="2.4" fill="#383d42"/><text x="31" y="144" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Confirm to continue.</text>
   </g>
-  <rect x="149" y="76" width="248" height="287" rx="11" fill="white" stroke="#d1cfea"/>
-  <g transform="translate(174 103)">
-    <rect width="39" height="39" rx="10" fill="#1f1e21"/>
-    <path fill="#f24e1e" d="M19.5 6H15a4.5 4.5 0 0 0 0 9h4.5z"/>
-    <path fill="#ff7262" d="M19.5 6H24a4.5 4.5 0 0 1 0 9h-4.5z"/>
-    <path fill="#a259ff" d="M19.5 15H15a4.5 4.5 0 0 0 0 9h4.5z"/>
-    <circle cx="24" cy="19.5" r="4.5" fill="#1abcfe"/>
-    <path fill="#0acf83" d="M19.5 24H15a4.5 4.5 0 1 0 4.5 4.5z"/>
-    <text x="54" y="30" font-size="32" font-weight="600" letter-spacing="-1.35" fill="#242336">DocPilot</text>
+    <g class="dp-name"><text x="-68" y="-13" font-size="15" font-weight="500" fill="#c3c7cf" text-anchor="start">02  Success</text></g>
+    <g transform="translate(-68 0)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="0" y="39" width="136" height="197" rx="0" fill="#263746" stroke="none"/><rect x="22" y="94" width="92" height="92" rx="2" fill="#eef2f3" stroke="none"/><g transform="translate(31 103) scale(3.5)" color="#1c2836"><path fill="currentColor" fill-rule="evenodd" d="M0 0h9v9H0zM2 2v5h5V2zM12 0h9v9h-9zM14 2v5h5V2zM0 12h9v9H0zM2 14v5h5v-5zM3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM11 11h4v2h-2v2h-2zM17 11h2v2h2v2h-4zM11 17h2v2h2v2h-4zM15 15h2v2h-2zM19 17h2v4h-4v-2h2z"/></g><path d="M14 103V86H31M105 86h17v17M14 177v17h17M105 194h17v-17" fill="none" stroke="white" stroke-width="2.5"/><rect x="7" y="206" width="122" height="25" rx="3" fill="white" stroke="none"/><rect x="7" y="206" width="24" height="25" rx="3" fill="#358c58" stroke="none"/><path d="M14 218l4 4 7-8" fill="none" stroke="white" stroke-width="2"/><text x="37" y="221" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Code scanned</text><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Confirm</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g>
+    <g class="dp-outline" opacity="0">
+      <rect x="-71" y="-3" width="142" height="294" rx="0" fill="none" stroke="#28adff"/>
+      <rect x="-75" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="-75" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/>
+    </g>
+  </g><g class="dp-frame" transform="translate(421 164)">
+    <g class="dp-note" transform="translate(-135 -190)" opacity="0">
+    <rect x="0" y="0" width="270" height="164" rx="8" fill="white" stroke="none"/>
+    <path d="M0 8Q0 0 8 0H262Q270 0 270 8V46H0Z" fill="#3178ac"/>
+    <text x="15" y="30" font-size="21" font-weight="600" fill="white" text-anchor="start">Confirm device</text>
+    <text x="15" y="74" font-size="16" font-weight="650" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text>
+    <circle cx="18" cy="92" r="2.4" fill="#383d42"/><text x="31" y="98" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Connect to finish</text><text x="31" y="121" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">setting up the device.</text><circle cx="18" cy="138" r="2.4" fill="#383d42"/><text x="31" y="144" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Go back to scan again.</text>
   </g>
-  <path d="M175 164H371" stroke="#e6e5eb" stroke-width="2"/>
-  <g fill="#e8e8ed">
-    <rect x="175" y="187" width="78" height="9" rx="3" fill="#393751"/>
-    <rect x="175" y="207" width="171" height="7" rx="3"/>
-    <rect x="175" y="222" width="128" height="7" rx="3"/>
-    <rect x="176" y="248" width="85" height="67" rx="4" fill="#eeecff"/>
-    <rect x="276" y="249" width="54" height="8" rx="3" fill="#9289ed"/>
-    <rect x="276" y="267" width="94" height="7" rx="3"/>
-    <rect x="276" y="282" width="81" height="7" rx="3"/>
-    <rect x="276" y="297" width="65" height="7" rx="3"/>
+    <g class="dp-name"><text x="-68" y="-13" font-size="15" font-weight="500" fill="#c3c7cf" text-anchor="start">03  Confirm</text></g>
+    <g transform="translate(-68 0)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="10" y="51" width="116" height="3" rx="1" fill="#dae1e8" stroke="none"/><rect x="10" y="51" width="116" height="3" rx="1" fill="#3178ac" stroke="none"/><text x="68" y="76" font-size="11" font-weight="650" fill="#1c1d20" text-anchor="middle">Confirm device</text><text x="12" y="102" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Device name</text><rect x="12" y="109" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="123" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Studio speaker</text><text x="12" y="147" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Model</text><rect x="12" y="154" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="168" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Mini</text><text x="12" y="192" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Location</text><rect x="12" y="199" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="213" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Living room</text><path d="M112 208l4 4 4-4" fill="none" stroke="#62666b" stroke-width="1.2"/><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Connect</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g>
+    <g class="dp-outline" opacity="0">
+      <rect x="-71" y="-3" width="142" height="294" rx="0" fill="none" stroke="#28adff"/>
+      <rect x="-75" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="-75" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="-7" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/><rect x="67" y="287" width="8" height="8" rx="0" fill="white" stroke="#169ff7"/>
+    </g>
   </g>
-  <g fill="white" stroke="#7161db" stroke-width="1.8">
-    <path fill="none" d="M171 243H266V320H171Z"/>
-    <path d="M168 240h6v6h-6zM263 240h6v6h-6zM168 317h6v6h-6zM263 317h6v6h-6z"/>
+      <rect class="dp-drag" fill="#209bff" fill-opacity=".17" stroke="#1c9fff" stroke-width="2" width="0" height="0"/>
+      <g class="dp-panel" transform="translate(522 67)"><rect x="0" y="0" width="456" height="466" rx="13" fill="white" stroke="#0002"/><path d="M0 13Q0 0 13 0H443Q456 0 456 13V43H0Z" fill="#2c2c2c"/><rect x="18" y="11" width="22" height="22" rx="5" fill="white" stroke="none"/><path d="M25 18l-4 4 4 4m8-8 4 4-4 4m-3-10-2 12" fill="none" stroke="#2c2c2c" stroke-width="1.6"/><text x="51" y="28" font-size="18" font-weight="550" fill="white" text-anchor="start">UBS DocPilot</text><path d="M422 15l13 13m0-13-13 13" fill="none" stroke="#ccc" stroke-width="1.6"/><path d="M0 397h456" fill="none" stroke="#d9dde1" stroke-width="1"/>
+    <g class="dp-view" opacity="1"><text x="22" y="92" font-size="26" font-weight="700" fill="#1c1d20" text-anchor="start">Choose what to document</text><text x="22" y="123" font-size="17" font-weight="400" fill="#62666b" text-anchor="start">Start with a screen, a flow, or an element.</text><rect x="22" y="150" width="412" height="101" rx="7" fill="#edf5ff" stroke="#3178ac"/><path d="M43 174h19v19H43zM43 180h19m-12 0v13" fill="none" stroke="#3178ac" stroke-width="2"/><text x="76" y="189" font-size="18" font-weight="600" fill="#1c1d20" text-anchor="start">Document a user flow or scenario</text><text x="76" y="215" font-size="16" font-weight="400" fill="#62666b" text-anchor="start">Draft rules and user behavior for</text><text x="76" y="236" font-size="16" font-weight="400" fill="#62666b" text-anchor="start">selected screens on the canvas.</text><circle cx="409" cy="182" r="11" fill="white" stroke="#3178ac"/><circle cx="409" cy="182" r="6" fill="#3178ac"/><rect x="22" y="267" width="412" height="101" rx="7" fill="white" stroke="#d9dde1"/><path d="M52 285l4 4-4 4-4-4zM45 292l4 4-4 4-4-4zM59 292l4 4-4 4-4-4zM52 299l4 4-4 4-4-4z" fill="none" stroke="#62666b" stroke-width="1.5"/><text x="76" y="304" font-size="18" font-weight="600" fill="#1c1d20" text-anchor="start">Annotate elements in a screen</text><text x="76" y="330" font-size="16" font-weight="400" fill="#62666b" text-anchor="start">Add notes for custom components</text><text x="76" y="351" font-size="16" font-weight="400" fill="#62666b" text-anchor="start">or one-off behaviors.</text><circle cx="409" cy="298" r="11" fill="white" stroke="#acb0b5"/><rect x="350" y="411" width="84" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="392" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Next</text></g><g class="dp-view" opacity="0"><text x="22" y="75" font-size="14" font-weight="500" fill="#62666b" text-anchor="start">STEP 1</text><rect x="22" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="126" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><rect x="230" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><rect x="334" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><text x="22" y="125" font-size="23" font-weight="700" fill="#1c1d20" text-anchor="start">Select frames on canvas</text><text x="22" y="155" font-size="17" font-weight="400" fill="#62666b" text-anchor="start">Select the screens you want to document.</text><g class="dp-empty"><rect x="22" y="190" width="412" height="174" rx="6" fill="#f6f8fa" stroke="none"/><text x="228" y="284" font-size="19" font-weight="500" fill="#62666b" text-anchor="middle">No screens selected</text></g><g class="dp-selected" opacity="0"><text x="22" y="192" font-size="17" font-weight="600" fill="#1c1d20" text-anchor="start">3 selected screens</text><g transform="translate(22 204)"><rect x="0" y="0" width="412" height="55" rx="4" fill="white" stroke="#d9dde1"/><text x="14" y="34" font-size="16" font-weight="500" fill="#62666b" text-anchor="start">1</text><g transform="translate(43 6) scale(.15)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="10" y="51" width="116" height="3" rx="1" fill="#dae1e8" stroke="none"/><rect x="10" y="51" width="39" height="3" rx="1" fill="#3178ac" stroke="none"/><text x="68" y="76" font-size="11" font-weight="650" fill="#1c1d20" text-anchor="middle">Scan setup code</text><rect x="12" y="91" width="112" height="86" rx="4" fill="#e3eef6" stroke="none"/><rect x="24" y="103" width="88" height="62" rx="3" fill="white" stroke="#b9cddc"/><g transform="translate(46 112) scale(2)" color="#173854"><path fill="currentColor" fill-rule="evenodd" d="M0 0h9v9H0zM2 2v5h5V2zM12 0h9v9h-9zM14 2v5h5V2zM0 12h9v9H0zM2 14v5h5v-5zM3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM11 11h4v2h-2v2h-2zM17 11h2v2h2v2h-4zM11 17h2v2h2v2h-4zM15 15h2v2h-2zM19 17h2v4h-4v-2h2z"/></g><text x="68" y="192" font-size="8" font-weight="400" fill="#62666b" text-anchor="middle">Find the code on the</text><text x="68" y="203" font-size="8" font-weight="400" fill="#62666b" text-anchor="middle">back of your device.</text><text x="68" y="233" font-size="8" font-weight="600" fill="#3178ac" text-anchor="middle">Enter code manually</text><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Scan now</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g><text x="85" y="34" font-size="17" font-weight="550" fill="#1c1d20" text-anchor="start">Scan setup code</text></g><g transform="translate(22 264)"><rect x="0" y="0" width="412" height="55" rx="4" fill="white" stroke="#d9dde1"/><text x="14" y="34" font-size="16" font-weight="500" fill="#62666b" text-anchor="start">2</text><g transform="translate(43 6) scale(.15)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="0" y="39" width="136" height="197" rx="0" fill="#263746" stroke="none"/><rect x="22" y="94" width="92" height="92" rx="2" fill="#eef2f3" stroke="none"/><g transform="translate(31 103) scale(3.5)" color="#1c2836"><path fill="currentColor" fill-rule="evenodd" d="M0 0h9v9H0zM2 2v5h5V2zM12 0h9v9h-9zM14 2v5h5V2zM0 12h9v9H0zM2 14v5h5v-5zM3 3h3v3H3zM15 3h3v3h-3zM3 15h3v3H3zM11 11h4v2h-2v2h-2zM17 11h2v2h2v2h-4zM11 17h2v2h2v2h-4zM15 15h2v2h-2zM19 17h2v4h-4v-2h2z"/></g><path d="M14 103V86H31M105 86h17v17M14 177v17h17M105 194h17v-17" fill="none" stroke="white" stroke-width="2.5"/><rect x="7" y="206" width="122" height="25" rx="3" fill="white" stroke="none"/><rect x="7" y="206" width="24" height="25" rx="3" fill="#358c58" stroke="none"/><path d="M14 218l4 4 7-8" fill="none" stroke="white" stroke-width="2"/><text x="37" y="221" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Code scanned</text><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Confirm</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g><text x="85" y="34" font-size="17" font-weight="550" fill="#1c1d20" text-anchor="start">Code scanned</text></g><g transform="translate(22 324)"><rect x="0" y="0" width="412" height="55" rx="4" fill="white" stroke="#d9dde1"/><text x="14" y="34" font-size="16" font-weight="500" fill="#62666b" text-anchor="start">3</text><g transform="translate(43 6) scale(.15)"><rect x="0" y="0" width="136" height="288" rx="12" fill="#fafbfc" stroke="none"/><path fill="#173854" d="M0 12Q0 0 12 0H124Q136 0 136 12V39H0Z"/><text x="10" y="12" font-size="7" font-weight="600" fill="white" text-anchor="start">9:41</text><rect x="49" y="0" width="38" height="9" rx="5" fill="#101822" stroke="none"/><path d="M107 10v1m3-3v3m3-5v5m5-2h8" fill="none" stroke="white" stroke-width="2"/><path d="M14 24l-4 4 4 4m-4-4h9" fill="none" stroke="white" stroke-width="1.4"/><text x="68" y="31" font-size="10" font-weight="600" fill="white" text-anchor="middle">Device setup</text><rect x="10" y="51" width="116" height="3" rx="1" fill="#dae1e8" stroke="none"/><rect x="10" y="51" width="116" height="3" rx="1" fill="#3178ac" stroke="none"/><text x="68" y="76" font-size="11" font-weight="650" fill="#1c1d20" text-anchor="middle">Confirm device</text><text x="12" y="102" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Device name</text><rect x="12" y="109" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="123" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Studio speaker</text><text x="12" y="147" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Model</text><rect x="12" y="154" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="168" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Mini</text><text x="12" y="192" font-size="9" font-weight="600" fill="#1c1d20" text-anchor="start">Location</text><rect x="12" y="199" width="112" height="22" rx="2" fill="white" stroke="#d9dde1"/><text x="17" y="213" font-size="9" font-weight="400" fill="#1c1d20" text-anchor="start">Living room</text><path d="M112 208l4 4 4-4" fill="none" stroke="#62666b" stroke-width="1.2"/><rect x="9" y="242" width="118" height="28" rx="3" fill="#276c97" stroke="none"/><text x="68" y="260" font-size="10" font-weight="600" fill="white" text-anchor="middle">Connect</text><rect x="48" y="280" width="40" height="3" rx="1.5" fill="#1c1d20" stroke="none"/></g><text x="85" y="34" font-size="17" font-weight="550" fill="#1c1d20" text-anchor="start">Confirm device</text></g></g><rect x="240" y="411" width="76" height="40" rx="6" fill="white" stroke="#3178ac"/><text x="278" y="437" font-size="17" font-weight="550" fill="#3178ac" text-anchor="middle">Back</text><rect x="326" y="411" width="108" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="380" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Next</text></g><g class="dp-view" opacity="0"><text x="22" y="75" font-size="14" font-weight="500" fill="#62666b" text-anchor="start">STEP 2</text><rect x="22" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="126" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="230" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><rect x="334" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><text x="22" y="125" font-size="23" font-weight="700" fill="#1c1d20" text-anchor="start">Set Project Context &amp; Writing Style</text><text x="22" y="163" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Additional Context (Optional)</text><rect x="22" y="176" width="412" height="59" rx="5" fill="white" stroke="#d9dde1"/><text x="34" y="211" font-size="17" font-weight="400" fill="#62666b" text-anchor="start">Device setup for first-time users.</text><text x="22" y="269" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Tone &amp; Writing Style</text><rect x="22" y="286" width="118" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M33 304l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="51" y="309" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Be concise</text><rect x="149" y="286" width="186" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M160 304l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="178" y="309" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Use plain language</text><rect x="22" y="331" width="153" height="35" rx="4" fill="white" stroke="#d9dde1"/><text x="33" y="354" font-size="15" font-weight="500" fill="#62666b" text-anchor="start">Use bullet points</text><g class="dp-bullets" opacity="0"><rect x="22" y="331" width="172" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M33 349l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="51" y="354" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Use bullet points</text></g><rect x="204" y="331" width="197" height="35" rx="4" fill="white" stroke="#d9dde1"/><text x="215" y="354" font-size="15" font-weight="500" fill="#62666b" text-anchor="start">Focus on state changes</text><rect x="240" y="411" width="76" height="40" rx="6" fill="white" stroke="#3178ac"/><text x="278" y="437" font-size="17" font-weight="550" fill="#3178ac" text-anchor="middle">Back</text><rect x="326" y="411" width="108" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="380" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Generate</text><g class="dp-generating" opacity="0"><rect x="225" y="405" width="217" height="50" rx="0" fill="white" stroke="none"/><text x="432" y="437" font-size="18" font-weight="550" fill="#3178ac" text-anchor="end">Generating draft…</text><rect class="dp-progress" x="230" y="449" width="0" height="3" fill="#3178ac"/></g></g><g class="dp-view" opacity="0"><text x="22" y="75" font-size="14" font-weight="500" fill="#62666b" text-anchor="start">STEP 3</text><rect x="22" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="126" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="230" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="334" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><text x="22" y="125" font-size="23" font-weight="700" fill="#1c1d20" text-anchor="start">Review &amp; Edit · Screen 1/3</text><text x="22" y="163" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Title</text><rect x="22" y="174" width="412" height="41" rx="4" fill="white" stroke="#d9dde1"/><text x="34" y="201" font-size="18" font-weight="500" fill="#1c1d20" text-anchor="start">Scan setup code</text><text x="22" y="244" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text><rect x="22" y="255" width="412" height="82" rx="4" fill="white" stroke="#d9dde1"/><circle cx="38" cy="272" r="2.4" fill="#383d42"/><text x="51" y="278" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Scan now to open</text><text x="51" y="301" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">the camera.</text><circle cx="38" cy="318" r="2.4" fill="#383d42"/><text x="51" y="324" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Allow manual entry.</text><text x="22" y="375" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Placement</text><rect x="128" y="351" width="140" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M139 369l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="157" y="374" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Above screen</text><rect x="278" y="351" width="135" height="35" rx="4" fill="white" stroke="#d9dde1"/><text x="289" y="374" font-size="15" font-weight="500" fill="#62666b" text-anchor="start">Below screen</text><rect x="212" y="411" width="76" height="40" rx="6" fill="white" stroke="#3178ac"/><text x="250" y="437" font-size="17" font-weight="550" fill="#3178ac" text-anchor="middle">Back</text><rect x="298" y="411" width="136" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="366" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Next Screen</text></g><g class="dp-view" opacity="0"><text x="22" y="75" font-size="14" font-weight="500" fill="#62666b" text-anchor="start">STEP 3</text><rect x="22" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="126" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="230" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="334" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><text x="22" y="125" font-size="23" font-weight="700" fill="#1c1d20" text-anchor="start">Review &amp; Edit · Screen 2/3</text><text x="22" y="163" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Title</text><rect x="22" y="174" width="412" height="41" rx="4" fill="white" stroke="#d9dde1"/><text x="34" y="201" font-size="18" font-weight="500" fill="#1c1d20" text-anchor="start">Code scanned</text><text x="22" y="244" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text><rect x="22" y="255" width="412" height="82" rx="4" fill="white" stroke="#d9dde1"/><circle cx="38" cy="272" r="2.4" fill="#383d42"/><text x="51" y="278" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Show a success message</text><text x="51" y="301" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">after a valid scan.</text><circle cx="38" cy="318" r="2.4" fill="#383d42"/><text x="51" y="324" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Confirm to continue.</text><text x="22" y="375" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Placement</text><rect x="128" y="351" width="140" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M139 369l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="157" y="374" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Above screen</text><rect x="278" y="351" width="135" height="35" rx="4" fill="white" stroke="#d9dde1"/><text x="289" y="374" font-size="15" font-weight="500" fill="#62666b" text-anchor="start">Below screen</text><rect x="212" y="411" width="76" height="40" rx="6" fill="white" stroke="#3178ac"/><text x="250" y="437" font-size="17" font-weight="550" fill="#3178ac" text-anchor="middle">Back</text><rect x="298" y="411" width="136" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="366" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Next Screen</text></g><g class="dp-view" opacity="0"><text x="22" y="75" font-size="14" font-weight="500" fill="#62666b" text-anchor="start">STEP 3</text><rect x="22" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="126" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="230" y="86" width="98" height="4" rx="2" fill="#3178ac" stroke="none"/><rect x="334" y="86" width="98" height="4" rx="2" fill="#e5e6e9" stroke="none"/><text x="22" y="125" font-size="23" font-weight="700" fill="#1c1d20" text-anchor="start">Review &amp; Edit · Screen 3/3</text><text x="22" y="163" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Title</text><rect x="22" y="174" width="412" height="41" rx="4" fill="white" stroke="#d9dde1"/><text x="34" y="201" font-size="18" font-weight="500" fill="#1c1d20" text-anchor="start">Confirm device</text><text x="22" y="244" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Behavior &amp; Rule</text><rect x="22" y="255" width="412" height="82" rx="4" fill="white" stroke="#d9dde1"/><circle cx="38" cy="272" r="2.4" fill="#383d42"/><text x="51" y="278" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Tap Connect to finish</text><text x="51" y="301" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">setting up the device.</text><circle cx="38" cy="318" r="2.4" fill="#383d42"/><text x="51" y="324" font-size="18" font-weight="400" fill="#383d42" text-anchor="start">Go back to scan again.</text><text x="22" y="375" font-size="16" font-weight="600" fill="#1c1d20" text-anchor="start">Placement</text><rect x="128" y="351" width="140" height="35" rx="4" fill="#edf6ff" stroke="#3178ac"/><path d="M139 369l4 4 7-9" fill="none" stroke="#3178ac" stroke-width="2"/><text x="157" y="374" font-size="15" font-weight="500" fill="#3178ac" text-anchor="start">Above screen</text><rect x="278" y="351" width="135" height="35" rx="4" fill="white" stroke="#d9dde1"/><text x="289" y="374" font-size="15" font-weight="500" fill="#62666b" text-anchor="start">Below screen</text><rect x="240" y="411" width="76" height="40" rx="6" fill="white" stroke="#3178ac"/><text x="278" y="437" font-size="17" font-weight="550" fill="#3178ac" text-anchor="middle">Back</text><rect x="326" y="411" width="108" height="40" rx="6" fill="#3178ac" stroke="#3178ac"/><text x="380" y="437" font-size="17" font-weight="550" fill="white" text-anchor="middle">Insert</text></g>
   </g>
-  <path fill="#9389f9" d="m192 279 52-20-15 43-15-13-9 12v-16z"/>
-  <path fill="#5042ad" d="m205 285 39-26-30 30-9 12z"/>
-  <g transform="translate(341 204) rotate(-8)" stroke="#fff" stroke-width="3" stroke-linejoin="round">
-    <path fill="#f45944" d="M0 0l43 15-20 7-8 20z"/>
-    <rect x="30" y="27" width="73" height="36" rx="8" fill="#f45944" stroke="none"/>
-    <text x="66" y="51" text-anchor="middle" fill="white" font-size="19" font-weight="500" stroke="none">Clara</text>
-  </g>
-</svg>
-        <div class="cj-editor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg><span>Design</span></div>
+    </g>
+    <g class="dp-pointer" opacity="0"><circle r="21" fill="none" stroke="#2496ff" stroke-width="3"/>
+      <path fill="#15171b" stroke="white" stroke-width="2.8" d="M0 0L31 14L18 18L12 31Z"/></g>
+  </svg>
       </div>
       <button type="button" class="cj-pause" aria-label="Pause UBS DocPilot demo" hidden></button>
     </div>
@@ -957,6 +963,92 @@ function photoDemo(frame) {
     print.style.opacity = zoom
   }
 }
+// Everything (including the cursor) is evaluated on the same clock as the
+// other Build demos. Pausing mid-drag, mid-zoom or mid-insert freezes it all.
+function docPilotDemo(frame) {
+  const get = name => frame.querySelector('.dp-'+name)
+  const screens = [...frame.querySelectorAll('.dp-frame')].map(el => ({
+    el, x:el.transform.baseVal[0].matrix.e, name:el.querySelector('.dp-name'),
+    outline:el.querySelector('.dp-outline'), note:el.querySelector('.dp-note')
+  }))
+  const panel = get('panel'), views = [...frame.querySelectorAll('.dp-view')]
+  const pointer = get('pointer'), ring = pointer.querySelector('circle')
+  const tools = get('tools'), drag = get('drag'), empty = get('empty'), selected = get('selected')
+  const bullets = get('bullets'), progress = get('progress'), generating = get('generating')
+  const pose = (el,x,y,s=1) => el.setAttribute('transform', 'translate('+x+' '+y+') scale('+s+')')
+  const fade = (el,value) => el.setAttribute('opacity',value)
+  const ease = v => {const x = Math.max(0,Math.min(1,v));return x*x*(3-2*x)}
+  const mix = (a,b,t) => a+(b-a)*t
+  const choose=1.55, down=2.55, up=3.75, next=4.85, tone=6.45, generate=7.65
+  const review=8.85, second=10.65, third=12.65, insert=14.6, reset=18.65
+  // Button targets are relative to the panel. Drag targets are in canvas space.
+  const stops = [
+    [0,250,200,'idle'],[choose,395,431],[down,24,115,'drag'],[up,497,461,'drag'],
+    [next,380,431],[tone,126,348],[generate,380,431],[review+.15,329,232,'idle'],
+    [second,385,431],[second+.83,286,312,'idle'],[third,385,431],
+    [third+.83,244,355,'idle'],[insert,391,431],[insert+.7,405,462,'idle']
+  ]
+  const steps = [0,choose,next,review,second,third]
+  return elapsed => {
+    const t = elapsed % 20
+    const ramp = (start,duration) => ease((t-start)/duration)
+    const out = ramp(reset,.88)
+    const show = ramp(insert+.08,.7)-out
+    const zoom = ramp(next,.74)-ramp(insert,.65)
+    const panelScale = 1+.19*zoom-.09*show
+    const px = 522-127*zoom+117*show, py = 300-233*panelScale
+    pose(panel,px,py,panelScale)
+    fade(panel,1-ramp(insert+.08,.45)+ramp(reset+.34,.62))
+    fade(tools,(1-zoom)*(1-show))
+    const step = t>=reset ? 0 : steps.findLastIndex(time=>t>=time)
+    const enter = step ? ramp(steps[step],.22) : 1
+    views.forEach((el,i)=>{
+      fade(el,step===i?enter:i===step-1?1-enter:0)
+      if (step===i) pose(el,9*(1-enter),0)
+    })
+    const n = ramp(up,.18)
+    fade(empty,1-n)
+    fade(selected,n)
+    fade(bullets,ramp(tone,.16)*(1-ramp(review,.25)))
+    fade(generating,ramp(generate,.14))
+    progress.setAttribute('width',200*ramp(generate,review-generate))
+    const selecting = t>=down && t<up
+    for (const [i,screen] of screens.entries()) {
+      const slide = i-ramp(second,.38)-ramp(third,.38)
+      const size = 1+.47*zoom
+      const x = mix(screen.x,201+slide*320,zoom)+(190+310*i-screen.x)*show
+      const y = 164-66*zoom+108*show
+      pose(screen.el,x,y,size)
+      fade(screen.el,1-zoom*Math.min(1,Math.abs(slide)))
+      fade(screen.name,(1-show)*(1-zoom))
+      fade(screen.outline,ramp(up,.12)*(1-ramp(insert,.23)))
+      const card = ramp(insert+.61+.23*i,.53)-ramp(reset,.3)
+      fade(screen.note,card)
+      pose(screen.note,-135,-156-34*card)
+    }
+    // Keep the drag rectangle attached to the pointer, even at low frame rates.
+    const index = stops.findLastIndex(s=>t>=s[0])
+    const [start,x,y,kind] = stops[index]
+    const [end,tx,ty,nextKind] = stops[index+1] || stops[index]
+    const target = (x,y,type) => type==='drag' ? [x,y] : [px+panelScale*x,py+panelScale*y]
+    const [x1,y1] = target(x,y,kind), [x2,y2] = target(tx,ty,nextKind)
+    const u = selecting ? ramp(down,up-down) : ramp(end-.68,.68)
+    const dx = mix(x1,x2,u), dy = mix(y1,y2,u)
+    if (selecting) {
+      drag.setAttribute('x',x1)
+      drag.setAttribute('y',y1)
+      drag.setAttribute('width',dx-x1)
+      drag.setAttribute('height',dy-y1)
+    }
+    fade(drag,Number(selecting))
+    const click = !kind ? ramp(start,.4) : 1
+    ring.setAttribute('r',6+23*click)
+    fade(ring,1-click)
+    pose(pointer,dx,dy,1-.23*Math.sin(click*Math.PI))
+    fade(pointer,ramp(.4,.5)*(1-ramp(insert+.08,.34))*
+      (1-ramp(generate+.18,.33)+ramp(second-.9,.35)))
+  }
+}
 
 // Coordinates in each demo are percentages of its 5:3 viewport.
 function pointer(frame, stops) {
@@ -1157,6 +1249,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
   const sheet = frame.querySelector('.at-sheet')
   const photos = frame.classList.contains('cj-photos')
   const render = isMap ? mapDemo(frame)
+    : frame.classList.contains('cj-doc') ? docPilotDemo(frame)
     : sheet ? atlasDemo(frame)
     : photos ? photoDemo(frame)
     : frame.classList.contains('cj-lingua') ? linguaDemo(frame)
@@ -1164,7 +1257,8 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
   let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
   let scrubbing = false
   // Keep the journal at its Pittsburgh cover, and show a completed Katch match.
-  let request, last, elapsed = paused && !sheet && !photos ? 2.5 : 0
+  let request, last, elapsed = paused && frame.classList.contains('cj-doc') ? 17
+    : paused && !sheet && !photos ? 2.5 : 0
   function tick(now) {
     if (!last) last = now
     if (now - last >= 32) {
