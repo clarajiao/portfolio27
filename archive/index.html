@@ -95,11 +95,14 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 [data-view=index] .paper{font-size:13cqi}
 [data-view=index] .paper svg{width:56cqi;stroke-width:3}
 .cover-cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--pastel);stroke:none}
-.cards{background:#faf8f4}
-.cards img{width:38%;height:76%;margin:auto;filter:drop-shadow(1px 3px 4px #21211c1c)}
-.cards img:first-child{transform:translate(-59%,6%) rotate(-14deg)}
-.cards img:nth-child(2){transform:translate(59%,6%) rotate(14deg)}
-.cards img:last-child{transform:translateY(-2%)}
+.cards{container-type:inline-size}
+.cards img{
+  inset:auto;height:auto;aspect-ratio:390/651;translate:-50% -50%;border-radius:.68cqw;
+  box-shadow:0 .16cqw .22cqw #2d27221c,0 .75cqw 1.45cqw -.3cqw #40344830
+}
+.cards img:nth-of-type(1){left:29.8%;top:41%;width:18.6%;rotate:-12deg}
+.cards img:nth-of-type(2){left:70.5%;top:58.5%;width:19%;rotate:13deg}
+.cards img:nth-of-type(3){left:49.8%;top:50%;width:21.8%;rotate:-2deg}
 .hyacinths{background:#eaf2ee;color:#37584e;text-align:center;container-type:inline-size}
 .title-plate{font:400 9cqi/1.1 var(--serif);letter-spacing:-.04em}
 .copy{grid-area:copy;min-width:0}
@@ -432,7 +435,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </a>
 <a class="project" id="cards" href="https://cmulearningprinciplecards.framer.website/" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2024</span>
-      <span class="visual cards" aria-hidden="true"><img src="../archive/assets/card3.webp?v=d85c4b8fb321" alt="" loading="lazy" decoding="async"><img src="../archive/assets/card11.webp?v=fd58451d9c68" alt="" loading="lazy" decoding="async"><img src="../archive/assets/card29.webp?v=b6fed94da168" alt="" loading="lazy" decoding="async"></span>
+      <span class="visual cards" aria-hidden="true"><svg class="cover-cloud" viewBox="0 0 1000 685" preserveAspectRatio="none" style="--pastel:#fff3bc;--deep:#ffdb69"><path d="M124 212C150 141 271 164 329 86C405 -17 529 75 638 77C774 79 854 143 856 274C858 381 929 387 864 478C795 574 692 620 567 614C443 608 401 680 295 622C194 565 76 357 124 212Z"/></svg><img src="../archive/assets/card3.webp?v=d85c4b8fb321" alt="" loading="lazy" decoding="async"><img src="../archive/assets/card11.webp?v=fd58451d9c68" alt="" loading="lazy" decoding="async"><img src="../archive/assets/card29.webp?v=b6fed94da168" alt="" loading="lazy" decoding="async"></span>
       <span class="copy"><span class="name">Learning Sciences Principles Cards</span><span class="note">Research assistant · CMU Africa</span></span>
       <span class="tags"><span data-tag="UX">UX</span><span>CMU HCII</span></span>
       <span class="format">Live site <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
