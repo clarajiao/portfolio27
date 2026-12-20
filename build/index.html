@@ -398,29 +398,48 @@ button{cursor:pointer}
 .lj-grid .lj-lang{justify-content:start;font-size:1.2cqw}
 .lj-grid .lj-lang:before{background:var(--tone)}
 
-/* The journal uses the original burgundy album wall and published photo captions. */
-.cj-photos .cj-still{color:#fffaf6;background:#5c1715;font:400 2.38cqw/1.12 Cambria,Georgia,serif}
-.tj-nav{position:relative;z-index:1;display:flex;align-items:center;gap:2.15cqw;padding:0 4.3cqw;height:8.5cqw;font:600 1.48cqw/1 Arial,sans-serif;text-transform:uppercase;border-bottom:1px solid #ffffff60;background:#5c1715}
-.tj-nav span:first-child{margin-right:auto;font:400 3.68cqw/1 Cambria,Georgia,serif;letter-spacing:-.04em;text-transform:none}
+/* Scale the album wall and notebook with the same 5:3 viewport as the demo cursor. */
+.cj-photos .cj-still{--wine:#5c1715;--gold:#edc48e;--serif:Cambria,Cochin,Georgia,serif;color:#fff3e2;background:var(--wine);font:400 2.38cqw/1.12 var(--serif)}
+.cj-photos img{display:block;width:100%;height:auto}
+.tj-nav{position:relative;display:flex;align-items:center;gap:2.15cqw;padding:0 4.3cqw;height:7.1cqw;font:600 1.38cqw/1 Arial,sans-serif;text-transform:uppercase;border-bottom:1px solid #ffffff60;background:var(--wine)}
+.tj-nav span:first-child{margin-right:auto;font:400 3.32cqw/1 var(--serif);letter-spacing:-.04em;text-transform:none}
 .tj-nav span:not(:first-child){opacity:.7}
-.tj-covers,.tj-view{position:absolute;inset:8.5cqw 0 0}
+.tj-covers{position:absolute;inset:7.1cqw 0 0}
 .tj-covers>div{position:absolute;color:#fffbf4}
-.tj-covers>div:nth-child(1){left:12%;top:5.6cqw;width:33%}
-.tj-covers>div:nth-child(2){left:54%;top:18.4cqw;width:36%}
-.tj-covers>div:nth-child(3){left:7%;top:54cqw;width:38%}
-.tj-covers img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-top:.65cqw}
-.tj-view{background:#5c1715;opacity:0;padding:5.2cqw 7.8cqw}
-.tj-back,.tj-next{font:400 1.74cqw/1 var(--ui)}
-.tj-region{font-size:5.6cqw;margin-top:3.6cqw}
-.tj-cities{font-size:1.95cqw;word-spacing:.77cqw;margin-top:1.4cqw}
-.tj-cities u{text-underline-offset:.65cqw}
-.tj-slide{position:absolute;right:12.7cqw;top:3.1cqw;height:45.25cqw;aspect-ratio:3/4;overflow:hidden}
-.tj-slide img{display:block;width:100%;height:100%;object-fit:cover}
-.tj-slide+.tj-slide{opacity:0;right:5.6cqw;width:48.1cqw;aspect-ratio:auto;display:grid;align-items:center;background:#5c1715}
-.tj-slide+.tj-slide img{height:auto}
-.tj-caption,.tj-next{position:absolute;left:7.8cqw;bottom:12cqw}
-.tj-caption i{font:400 1.67cqw/2 var(--ui);opacity:.8}
-.tj-next{bottom:6cqw;letter-spacing:.06em}
+.tj-covers>div:nth-child(1){left:11.5%;top:3.8cqw;width:34%}
+.tj-covers>div:nth-child(2){left:57.5%;top:14.1cqw;width:30.8%}
+.tj-covers>div:nth-child(3){left:7.8%;top:46.6cqw;width:33%}
+.tj-covers>div:nth-child(4){left:53%;top:57.6cqw;width:36.3%}
+.tj-covers img{margin-top:.65cqw}
+.tj-view{position:absolute;inset:0;opacity:0}
+.tj-opening,.tj-autumn{position:relative;height:100%;padding:9.2cqw 7.6cqw 0;background:var(--wine);font:400 1.23cqw/1.25 var(--ui)}
+.tj-meta,.tj-contents small{font:500 1.16cqw/1.35 var(--ui);color:var(--gold);text-transform:uppercase;letter-spacing:.07em}
+.tj-title{font:italic 8.65cqw/1 var(--serif);letter-spacing:-.05em;margin:.55cqw 0 0 -.25cqw}
+.tj-contents{position:absolute;right:7.6%;top:11.5cqw;display:grid;grid-template-columns:auto auto;gap:1cqw 2.2cqw;border-top:1px solid #ffefd96a;padding-top:1.1cqw;font:400 1.69cqw/1.15 var(--serif)}
+.tj-contents small{margin-right:.28cqw}
+.tj-bridge,.tj-avenue,.tj-incline,.tj-quote{position:absolute}
+.tj-bridge{left:7.6%;top:21.6cqw;width:44.8%}
+.tj-avenue{right:7.6%;top:24.1cqw;width:17.7%;text-align:right}
+.tj-incline{left:55.5%;top:37.9cqw;width:21.1%}
+.tj-opening img{margin-bottom:.68cqw}
+.tj-opening i{font:italic 1.38cqw var(--serif);color:var(--gold);margin-right:.35cqw}
+.tj-quote{left:55.5%;top:22.4cqw;width:17.5%;font:italic 1.62cqw/1.24 var(--serif);text-wrap:pretty}
+.tj-quote .tj-meta{margin-bottom:1cqw}
+.tj-autumn{padding:3.2cqw 7.6cqw;background:#191715}
+.tj-autumn .tj-title{font-size:4.8cqw;margin-bottom:.6cqw}
+.tj-autumn em{font:italic 1.65cqw var(--serif);opacity:.8}
+.tj-spacing{position:absolute;right:7.6%;top:7cqw;font-size:1.4cqw}
+.tj-spacing span{color:var(--gold);text-decoration:underline;text-underline-offset:.5cqw;margin-right:2cqw}
+.tj-gallery{position:absolute;inset:15.3cqw 7.6% auto;display:grid;gap:2.7cqw;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,14.9cqw)}
+.tj-gallery img:nth-child(3){grid-column:3;grid-row:span 2}
+.tj-print{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:1.5cqw;opacity:0;background:#150e0bef;font-size:1.85cqw}
+.tj-print span{position:absolute;top:1cqw;right:1.7cqw;font:300 3cqw/1 var(--ui)}
+.tj-print img{width:83cqw}
+.cj-photos .cj-pause{right:1.4%;bottom:2.75%}
+@container (max-width:480px){
+ .tj-avenue{text-align:left}
+ .tj-avenue i{margin-left:1.5cqw}
+}
 </style>
 <link rel="stylesheet" href="../works/navigation.css?v=e097e6568a9a">
 <script defer src="../works/navigation.js?v=a5c4da757fab"></script>
@@ -743,34 +762,59 @@ button{cursor:pointer}
       <button type="button" class="cj-pause" aria-label="Pause Lingua Journey demo" hidden></button>
     </div>
   </article>
-  <article class="cj-piece" id="photography" data-name="Clara’s Travel Photography Journal">
+  <article class="cj-piece" id="photography" data-name="Clara’s Travel Journal">
     <div class="cj-copy">
       <div class="cj-index"><span>07</span> Photography <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Personal project</small></div>
-      <h2><a href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh" target="_blank" rel="noopener noreferrer">Clara’s Travel Photography Journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
-      <p>I remember Madrid by its rooftops and Hitoyoshi by a red bridge in the rain. Explore my travel photos by album or on a map.</p>
-      <a class="cj-visit" href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh" target="_blank" rel="noopener noreferrer">Explore the journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+      <h2><a href="https://clarajiao.github.io/clara-photography/html/albums.html?lang=en#pitts" target="_blank" rel="noopener noreferrer">Clara’s Travel Journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>I remember Pittsburgh in shades of yellow, from the bridges downtown to the trees along Morewood Avenue. Browse my photos and travel notes by album or on a map.</p>
+      <a class="cj-visit" href="https://clarajiao.github.io/clara-photography/html/albums.html?lang=en#pitts" target="_blank" rel="noopener noreferrer">Explore the journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
     </div>
     <div class="cj-frame cj-photos">
-      <div class="cj-still" role="img" aria-label="Clara’s photographs from Spain, Charleston and Japan, followed by a look inside the Madrid album.">
-        <div class="tj-nav"><span>Clara’s Photographs</span> Albums <span>Places</span> <span>About</span> EN</div>
+      <div class="cj-still" role="img" aria-label="The album wall scrolls from Pittsburgh to Boston, New York City and Hong Kong. Clara opens her Pittsburgh notebook and enlarges a photograph of Carnegie Mellon in autumn.">
         <div class="tj-covers">
-          <div>Spain, Oct 2026<img loading="lazy" decoding="async" src="../build/assets/journal-madrid-tower.webp?v=7eda4b1cad25" width="1275" height="1700" alt=""></div>
-          <div>Charleston, Sep 2026<img loading="lazy" decoding="async" src="../build/assets/journal-charleston.webp?v=da9b9ce5c03d" width="1275" height="1700" alt=""></div>
-          <div>Japan, Apr 2026<img loading="lazy" decoding="async" src="../build/assets/journal-hitoyoshi-torii.webp?v=6bbb99f1c9d7" width="1440" height="810" alt=""></div>
+          <div>Pittsburgh, 2022 – 2024<img loading="lazy" decoding="async" src="../build/assets/journal-pittsburgh.webp?v=ca1cad036aa1" width="540" height="526" alt=""></div>
+          <div>Boston, Jan 2023<img loading="lazy" decoding="async" src="../build/assets/journal-boston.webp?v=fd677f80f7e9" width="470" height="537" alt=""></div>
+          <div>New York City, Dec 2022<img loading="lazy" decoding="async" src="../build/assets/journal-nyc.webp?v=04bce9b459cd" width="510" height="542" alt=""></div>
+          <div>Hong Kong, 2016 – 2022<img loading="lazy" decoding="async" src="../build/assets/journal-hk.webp?v=da442928a5e0" width="570" height="425" alt=""></div>
         </div>
         <div class="tj-view">
-          <div class="tj-back">← Albums</div>
-          <div class="tj-region">Spain</div>
-          <div class="tj-cities"><u>Madrid</u> Seville Malaga Granada</div>
-          <div class="tj-slide"><img loading="lazy" decoding="async" src="../build/assets/journal-madrid-tower.webp?v=7eda4b1cad25" width="1275" height="1700" alt=""></div>
-          <div class="tj-slide"><img loading="lazy" decoding="async" src="../build/assets/journal-madrid.webp?v=00116e44bbc9" width="1700" height="1275" alt=""></div>
-          <div class="tj-caption">Madrid ↗<br><i>Looking up from a street corner</i></div>
-          <div class="tj-next">← &nbsp; <span>02</span> / 26 &nbsp; →</div>
+          <div class="tj-opening">
+            <div class="tj-meta">Travel notebook &nbsp; / &nbsp; Pennsylvania &nbsp; 2022 – 2024</div>
+            <div class="tj-title">Pittsburgh</div>
+            <div class="tj-contents">
+              <span><small>01</small> Yellow autumn ↓</span>
+              <span><small>02</small> Little houses ↓</span>
+              <span><small>03</small> Spring flowers ↓</span>
+            </div>
+            <div class="tj-bridge"><img loading="lazy" decoding="async" src="../build/assets/journal-bridges.webp?v=1b256c70b2b0" width="720" height="515" alt=""><i>01</i> City of Bridges</div>
+            <div class="tj-quote"><div class="tj-meta">01 &nbsp; / &nbsp; Places</div>It seems that yellow is not just the color of autumn, but also the color of Pittsburgh!</div>
+            <div class="tj-avenue"><img loading="lazy" decoding="async" src="../build/assets/journal-morewood.webp?v=356b4d35944e" width="320" height="535" alt=""><i>02</i> Morewood Ave.</div>
+            <div class="tj-incline"><img loading="lazy" decoding="async" src="../build/assets/journal-incline.webp?v=519bbf6421b6" width="360" height="270" alt=""><i>03</i> Duquesne Incline</div>
+          </div>
+          <div class="tj-autumn">
+            <div class="tj-meta">01 &nbsp; / &nbsp; Places</div>
+            <div class="tj-title">Yellow autumn</div>
+            <em>Downtown / Duquesne Incline</em>
+            <div class="tj-spacing"><span>Roomy</span> Compact</div>
+            <div class="tj-gallery">
+              <img loading="lazy" decoding="async" src="../build/assets/journal-cmu.webp?v=acf5611715cb" width="1180" height="665" alt="">
+              <img loading="lazy" decoding="async" src="../build/assets/journal-trees.webp?v=b42f5ae1959d" width="450" height="253" alt="">
+              <img loading="lazy" decoding="async" src="../build/assets/journal-downtown.webp?v=64569e08753f" width="450" height="752" alt="">
+              <img loading="lazy" decoding="async" src="../build/assets/journal-skyline.webp?v=dfb96657fe6c" width="450" height="253" alt="">
+              <img loading="lazy" decoding="async" src="../build/assets/journal-street.webp?v=bbd70f32b307" width="450" height="253" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="tj-nav"><span>Clara’s Travel Journal</span> Albums <span>Places</span> <span>About</span> English ⌄</div>
+        <div class="tj-print">
+          <span>×</span>
+          <img loading="lazy" decoding="async" src="../build/assets/journal-cmu.webp?v=acf5611715cb" width="1180" height="665" alt="">
+          04 &nbsp; / &nbsp; Autumn at Carnegie Mellon
         </div>
         <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
       </div>
-      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Clara’s Travel Photography Journal in a new tab" href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh"></a>
-      <button type="button" class="cj-pause" aria-label="Pause Clara’s Travel Photography Journal demo" hidden></button>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Clara’s Travel Journal in a new tab" href="https://clarajiao.github.io/clara-photography/html/albums.html?lang=en#pitts"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Clara’s Travel Journal demo" hidden></button>
     </div>
   </article>
 </main>
@@ -882,27 +926,28 @@ function linguaDemo(frame) {
   }
 }
 function photoDemo(frame) {
-  const move = pointer(frame,[[0,60,60,false],[2.65,46,61,false],[5.6,31,39],[9,8.6,88.6],[12.3,13,24],[13.7,60,60,false]])
+  const move = pointer(frame, [
+    [0,58,64,false], [3.5,44,55,false], [5.1,28,51],
+    [8.5,69,23], [11.7,22,38], [14.8,97,4.5],
+    [17.1,68.3,6], [18.6,58,64,false]
+  ])
   const wall = frame.querySelector('.tj-covers')
-  const viewer = frame.querySelector('.tj-view')
-  const second = frame.querySelector('.tj-slide + .tj-slide')
-  const index = frame.querySelector('.tj-next span')
-  const note = frame.querySelector('.tj-caption i')
-  let lastPhoto
+  const nav = frame.querySelector('.tj-nav')
+  const notebook = frame.querySelector('.tj-view')
+  const print = frame.querySelector('.tj-print')
   return elapsed => {
-    const t = elapsed % 13.7
+    const t = elapsed % 18.6
     move(t)
-    const scroll = journalEase((t-.9)/2)*(1-journalEase((t-3.5)/1.48))
-    const inside = journalEase((t-5.6)/.6)*(1-journalEase((t-12.3)/.6))
-    const next = journalEase((t-9)/.54)*(1-journalEase((t-13)/.5))
-    wall.style.transform = 'translateY('+(-34*scroll)+'cqw)'
-    viewer.style.opacity = inside
-    second.style.opacity = next
-    if (lastPhoto !== (next>.5)) {
-      lastPhoto = next>.5
-      index.textContent = lastPhoto ? '01' : '02'
-      note.textContent = lastPhoto ? 'The Madrid skyline in the last light of day' : 'Looking up from a street corner'
-    }
+    // Scroll back to the bridge cover before opening the Pittsburgh notebook.
+    const scroll = journalEase((t-1.1)/1.75) * (1-journalEase((t-3.55)/1.2))
+    const inside = journalEase((t-5.1)/.3) * (1-journalEase((t-17.1)/.3))
+    const autumn = journalEase((t-8.5)/1.1) * (1-journalEase((t-15.35)/1))
+    const zoom = journalEase((t-11.7)/.4) * (1-journalEase((t-14.8)/.35))
+    wall.style.transform = 'translateY('+(-42*scroll)+'cqw)'
+    notebook.style.opacity = inside
+    notebook.style.transform = 'translateY('+(-100*autumn)+'%)'
+    nav.style.transform = 'translateY('+(-100*autumn)+'%)'
+    print.style.opacity = zoom
   }
 }
 
@@ -1111,8 +1156,8 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
     : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
   let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
   let scrubbing = false
-  // With reduced motion, show a completed match instead of the opening prompt.
-  let request, last, elapsed = paused && !sheet ? 2.5 : 0
+  // Keep the journal at its Pittsburgh cover, and show a completed Katch match.
+  let request, last, elapsed = paused && !sheet && !photos ? 2.5 : 0
   function tick(now) {
     if (!last) last = now
     if (now - last >= 32) {
@@ -1147,7 +1192,11 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
   button.addEventListener('click', () => { paused = !paused; sync() })
   reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
   document.addEventListener('visibilitychange', sync)
-  new IntersectionObserver(([entry]) => { visible = entry.intersectionRatio >= .2; sync() }, { threshold: .2 }).observe(frame)
+  new IntersectionObserver(entries => {
+    // A hash jump or scroll restoration can queue both the old and new position.
+    visible = entries[entries.length - 1].intersectionRatio >= .2
+    sync()
+  }, {threshold: .2}).observe(frame)
   if (video) {
     const range = frame.querySelector('.sf-scrub')
     video.muted = true
