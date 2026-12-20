@@ -61,7 +61,7 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .results{gap:12px;font-size:13px;padding:15px 0 28px}
 #order{flex-shrink:0}
 .chapter{display:grid;position:relative;grid-template-columns:var(--rail) minmax(0,1fr);column-gap:var(--gutter);padding-bottom:clamp(50px,5.5vw,80px)}
-.chapter h2{font:400 27px/1.2 var(--serif);letter-spacing:-.04em;padding-top:2px}
+.chapter h2{font:400 27px/1.2 var(--serif);letter-spacing:-.04em;padding-top:2px;scroll-margin-top:calc(var(--bar-height) + 86px)}
 .chapter:before,.chapter:after{content:"";position:absolute;left:var(--rail);top:16px}
 .chapter:before{bottom:-16px;width:1px;background:var(--line)}
 .chapter:last-child:before,.chapter:not(:has(~ .chapter:not([hidden]))):before{display:none}
@@ -70,7 +70,7 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .blank{padding-bottom:44px}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gutter);align-items:start}
 @media(min-width:1000px){
-  .compact .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .project{
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"image image" "copy action" "tags tags";
@@ -152,9 +152,9 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .project:hover .format svg{transform:translate(2px,-2px)}
   [data-view=index] .project:hover{background:#fafbf9}
 }
-@media(min-width:1000px) and (max-width:1200px){
-  [data-view=timeline] .compact .format{font-size:0;gap:0}
-  [data-view=timeline] .compact .format svg{width:14px;height:14px}
+@media(max-width:1200px){
+  [data-view=timeline] .format{font-size:0;gap:0}
+  [data-view=timeline] .format svg{width:14px;height:14px}
 }
 @media(max-width:990px){
   :root{--rail:70px;--gutter:20px}
@@ -164,8 +164,6 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .chapter h2{font-size:23px}
   .note{font-size:13px}
   [data-view=index] :is(.head,.project){grid-template-columns:52px 64px minmax(0,1fr) 177px 93px;gap:10px}
-  [data-view=timeline] .format{font-size:0;gap:0}
-  [data-view=timeline] .format svg{width:14px;height:14px}
 }
 @media(max-width:760px){
   main,footer{width:90%}
@@ -182,7 +180,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .chapter{display:block;padding:0 0 36px 24px}
   .chapter:before,.chapter:after{left:0;top:14px}
   .chapter:before{bottom:-14px}
-  .chapter h2{padding:0;margin-bottom:12px}
+  .chapter h2{padding:0;margin-bottom:12px;scroll-margin-top:calc(var(--bar-height) + 120px)}
   .blank h2{margin:0}
   .wall{gap:28px 16px}
   .visual{margin-bottom:12px}
@@ -247,7 +245,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   </div>
   <div id="projects" data-view="timeline">
     <div class="head index-only" aria-hidden="true"><span>Year</span><span>Project</span><span>Fields</span><span>Open as</span></div>
-    <section class="chapter compact" aria-labelledby="year-2026">
+    <section class="chapter" aria-labelledby="year-2026">
       <h2 id="year-2026">2026</h2>
       <div class="wall"><a class="project" id="pixel" href="https://clarajiao.github.io/pixel-hong-kong-site/" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2026</span>
@@ -333,7 +331,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="format">Preview <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></span>
     </button></div>
     </section>
-<section class="chapter compact" aria-labelledby="year-2025">
+<section class="chapter" aria-labelledby="year-2025">
       <h2 id="year-2025">2025</h2>
       <div class="wall"><button class="project" id="vizzy" type="button" aria-haspopup="dialog" data-preview="A dashboard for discovering creators, tracking trends and comparing content performance. The full case study is in progress.">
       <span class="year index-only">2025</span>
@@ -357,7 +355,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a></div>
     </section>
-<section class="chapter compact" aria-labelledby="year-2024">
+<section class="chapter" aria-labelledby="year-2024">
       <h2 id="year-2024">2024</h2>
       <div class="wall"><a class="project" id="hiveai" href="https://hiveai-official.webflow.io/" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2024</span>
@@ -381,7 +379,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="format">Project note <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></span>
     </button></div>
     </section>
-<section class="chapter compact" aria-labelledby="year-2023">
+<section class="chapter" aria-labelledby="year-2023">
       <h2 id="year-2023">2023</h2>
       <div class="wall"><a class="project" id="hci" href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2023</span>
@@ -426,7 +424,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="format">YouTube <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a></div>
     </section>
-<section class="chapter compact" aria-labelledby="year-2022">
+<section class="chapter" aria-labelledby="year-2022">
       <h2 id="year-2022">2022</h2>
       <div class="wall"><a class="project" id="yes" href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2022</span>
@@ -498,7 +496,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
       <span class="format">PDF <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
     </a></div>
     </section>
-<section class="chapter compact" aria-labelledby="year-2019">
+<section class="chapter" aria-labelledby="year-2019">
       <h2 id="year-2019">2019</h2>
       <div class="wall"><a class="project" id="drop" href="https://drive.google.com/file/d/1zwja8niqIzINHWO5l8inUx6jJ1YG_H3B/view?usp=sharing" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2019</span>
