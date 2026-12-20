@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>DynaLens — Clara Jiao</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clara Jiao">
+<meta property="og:url" content="https://clarajiao.github.io/portfolio27/works/dynalens/">
+<meta property="og:title" content="DynaLens — Clara Jiao">
+<meta property="og:description" content="A personal AR field guide for children. A two-week design sprint at Carnegie Mellon inspired by Alan Kay’s Dynabook.">
+<meta property="og:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DynaLens — Clara Jiao">
+<meta name="twitter:description" content="A personal AR field guide for children. A two-week design sprint at Carnegie Mellon inspired by Alan Kay’s Dynabook.">
+<meta name="twitter:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta name="twitter:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<link rel="icon" type="image/png" sizes="96x96" href="../../share/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
+  <meta name="description" content="A personal AR field guide for children. A two-week design sprint at Carnegie Mellon inspired by Alan Kay’s Dynabook.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="../hero.css?v=e9b3b5a708a6">
+  <link rel="stylesheet" href="../projects.css?v=dc4a3e65a337">
+  <link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
+  <script defer src="../navigation.js?v=a5c4da757fab"></script>
+  <style>
+    body { background: #fff; color: #282b29; }
+    main {
+      --rule: 1px solid #dcdeda;
+      --gap: clamp(28px, 4.4vw, 64px);
+      --section: clamp(48px, 6vw, 84px);
+      font: 400 16px/1.6 Lato, sans-serif;
+    }
+    .wrap, .site-footer { width: min(88%, 1200px); margin-inline: auto; }
+    main :is(h1,h2,h3,h4,p,dl,dd,figure,ul,ol) { margin: 0; }
+    main :is(h1,h2,h3,dt) { font-family: Vollkorn, Georgia, serif; line-height: 1.25; }
+    main h1 { font-size: clamp(32px, 3.2vw, 40px); font-weight: 700; }
+    main h2 { font-size: clamp(26px, 2.6vw, 32px); font-weight: 500; }
+    .chapter > h2 { padding-bottom: 12px; border-bottom: var(--rule); }
+    main h3, .split h2 { font-size: clamp(21px, 2vw, 24px); font-weight: 500; }
+    main h4 { font: 700 20px/1.4 Lato, sans-serif; }
+    main :is(p,li,dd,figcaption) { color: #515552; text-wrap: pretty; }
+    main :is(ul,ol) { padding-inline-start: 1.2em; }
+    main li + li { margin-top: 6px; }
+    main :is(p,ol,ul) + :is(p,ol,ul,img,a), main figcaption { margin-top: 14px; }
+    main strong { color: #282b29; }
+    .intro { padding: clamp(30px, 4vw, 56px) 0 clamp(26px, 3vw, 44px); }
+    .intro > p { font-size: clamp(20px, 1.9vw, 24px); font-weight: 300; margin-top: 4px; line-height: 1.4; color: #333; }
+    .intro dl { display: grid; grid-template-columns: .78fr 1.24fr 1.1fr 1fr; gap: 24px 4%; border-top: var(--rule); padding-top: 26px; margin-top: 32px; }
+    .intro dt { font-size: 20px; font-weight: 500; margin-bottom: 6px; }
+    .intro dd { line-height: 1.5; }
+    /* Keep the upright field-guide screens in view on portrait displays. */
+    .hero-art { object-position: 10% top; }
+    .chapter { margin-top: var(--section); }
+    .chapter img { display: block; height: auto; }
+    .chapter :is(a, img) { max-width: 100%; }
+    .chapter a { display: block; cursor: zoom-in; }
+    .chapter a:focus-visible { outline: 2px solid #305a32; outline-offset: 4px; }
+    .chapter > h2 + * { margin-top: 28px; }
+    .split, .study-pair, .prototype, .demo {
+      display: grid;
+      gap: 24px clamp(24px, 3vw, 46px);
+      grid-template-columns: minmax(0,1fr) minmax(0,2fr);
+      align-items: start;
+    }
+    .chapter > * + * { margin-top: var(--gap); }
+    .lead { font-size: clamp(18px, 1.6vw, 20px); line-height: 1.5; color: #292d29; }
+    .dynabook { width: 70%; }
+    .demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+    .demo > div { max-width: 440px; justify-self: center; }
+    .demo h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    /* The artwork uses white strokes on black. Reverse the tones on white paper. */
+    .demo h3 img { width: 28px; filter: invert(1); clip-path: circle(50%); }
+    .demo picture { display: block; justify-self: center; max-width: 100%; }
+    .demo picture img { width: auto; max-height: 590px; }
+    .lens { clip-path: inset(2.6% 5.4% round 14% / 7%); }
+    .garden { clip-path: inset(3.7% 2.6% round 7% / 14%); }
+    .study-pair { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 28px; margin-top: 26px; }
+    .study-pair > div { border-top: var(--rule); padding-top: 18px; }
+    .study-pair h4 { margin-bottom: 10px; }
+    .statement { text-align: center; border-block: var(--rule); padding: clamp(32px, 4vw, 54px) 0; }
+    .statement h3 { color: #305a32; }
+    .statement p { font: 400 clamp(20px, 1.9vw, 25px)/1.5 Vollkorn, Georgia, serif; color: #282b29; max-width: 800px; margin: 12px auto 0; text-wrap: balance; }
+    .statement strong { font-weight: 600; }
+    .structure { width: 80%; margin: 28px auto 0; }
+    .journeys h4 { margin: 25px 0 14px; }
+    .visual-system h3, .highfi h3 { margin-bottom: 26px; }
+    .prototype { grid-template-columns: minmax(0,2fr) minmax(0,1fr); align-items: center; }
+    .prototype + .prototype { margin-top: var(--gap); }
+    .site-footer { margin-top: 80px; }
+    @media (max-width: 1000px) {
+      .intro dl { grid-template-columns: 1fr 1fr; }
+      .split { grid-template-columns: minmax(0,1fr) minmax(0,2.2fr); }
+      .prototype { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+    }
+    @media (max-width: 760px) {
+      .wrap, .site-footer { width: 90%; }
+      .split, .demo, .prototype, .study-pair { grid-template-columns: minmax(0,1fr); gap: 16px; }
+      .demo > div { max-width: none; justify-self: start; }
+      .demo picture { grid-row: 2; }
+      .demo picture img { max-height: 490px; }
+      .study-pair { gap: 28px; }
+      .dynabook, .structure { width: 100%; }
+      .chapter > h2 + * { margin-top: 22px; }
+      .site-footer { margin-top: 56px; }
+    }
+    @media (max-width: 560px) {
+      .intro dl { grid-template-columns: 1fr; gap: 15px; margin-top: 22px; padding-top: 20px; }
+      .intro dl > div { display: grid; grid-template-columns: 29% minmax(0,1fr); gap: 3%; }
+      .intro dt { font-size: 17px; margin: 0; line-height: 1.4; }
+      .intro dd { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .demo picture img { clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+<header class="site-header work-header">
+  <div class="header-row">
+    <a class="wordmark" href="../../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="../../#work" aria-current="location">Work</a>
+      <a href="../../build/">Build</a>
+      <a href="../../archive/">Archive</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="intro wrap">
+    <h1>DynaLens</h1>
+    <p>Personal AR Field Guide for Children’s Inquiry-based Learning</p>
+    <dl>
+      <div><dt>Timeline</dt><dd>Oct 2022 (2 weeks)</dd></div>
+      <div><dt>Project Type</dt><dd>CMU 48-709 History and Future of Interaction Design, instructed by Paul Pangaro</dd></div>
+      <div><dt>Our Team</dt><dd>Clara Keqing Jiao (Design)<br>Jason Zixiong Wei (Design)<br>Ben Ying-Jun Tseng (Design)</dd></div>
+      <div><dt>My Role</dt><dd>I led the visual design and high-fidelity prototyping of the app.</dd></div>
+    </dl>
+  </div>
+  <div class="project-hero">
+    <div class="hero-track">
+      <img class="hero-art" src="../assets/dynalens-cover.jpg" width="2268" height="1760" alt="DynaLens screens showing a field guide, nature collections and virtual gardens" fetchpriority="high">
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="chapter" aria-labelledby="goal">
+      <div class="split">
+        <h2 id="goal">Goal</h2>
+        <p class="lead">Help children explore nature by capturing the plants and animals they see, then discovering how they interact in a virtual garden of their own.</p>
+      </div>
+      <div class="demo">
+        <div>
+          <h3><img src="../assets/dynalens-lens-icon.png" width="72" height="72" alt="">Magic Lens</h3>
+          <ul>
+            <li>Automatically identifies each object within the frame, providing its name, roles and properties.</li>
+            <li>Children can capture and organize these objects in a personal gallery for easy reference and tracking.</li>
+          </ul>
+        </div>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/dynalens-gallery.jpg">
+          <img class="lens" src="../assets/dynalens-lens.gif" width="476" height="948" loading="lazy" alt="Magic Lens identifies a tree and shows how to save a discovery to the gallery.">
+        </picture>
+      </div>
+      <div class="demo">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="../assets/dynalens-gardens.jpg">
+          <img class="garden" src="../assets/dynalens-garden.gif" width="946" height="489" loading="lazy" alt="Magic Garden shows how to arrange collected objects in a virtual garden.">
+        </picture>
+        <div>
+          <h3><img src="../assets/dynalens-garden-icon.png" width="72" height="73" alt="">Magic Garden</h3>
+          <ul>
+            <li>Children can customize gardens with objects collected through Magic Lens.</li>
+            <li>A library of 3D models turns 2D images into objects in the garden.</li>
+            <li>Children can place, delete and rotate the objects to design their own gardens.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Overview</h2>
+      <div class="split">
+        <h3>Project Brief</h3>
+        <div>
+          <p class="lead">This was a two-week design sprint. We were asked to learn from a historical prototype, discover its overlooked strengths and use it as a basis for designing a completely new product.</p>
+          <p>We chose to research Alan Kay’s Dynabook, which encouraged children to learn by programming the computer themselves. Inspired by this approach to active learning, we envisioned an AR mobile app for children to explore nature by collecting objects in the real world and learning about their relationships in a virtual garden they design and build themselves.</p>
+        </div>
+      </div>
+      <div class="split">
+        <h3>Dynabook</h3>
+        <div>
+          <p class="lead">Dynabook, envisioned by Alan Kay in 1968, is a personal computer for children of all ages.</p>
+          <p>Kay imagined a thin, portable computer weighing no more than two pounds. He saw each child as an active agent, a creator and an explorer, capable of far more than adults generally assumed. He wanted technology to give children a better kind of “book” that they could actively shape.</p>
+          <p>Dynabook would encourage children to create programmable objects, play with them through a programming language called Smalltalk and share them with others. Kay wanted to redefine how children learn with computers.</p>
+          <img class="dynabook" src="../assets/dynalens-dynabook.jpg" width="1080" height="608" loading="lazy" alt="Sketches of children sharing a Dynabook and a portable computer with a display, keyboard and stylus.">
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Research</h2>
+      <div class="split">
+        <h3>Inspiration</h3>
+        <div>
+          <p class="lead">What could children learn from changing the behavior of objects they encounter every day?</p>
+          <p>Dynabook gave children a way to test their own ideas by programming objects. We looked at how other learning tools responded when a child tried something unexpected.</p>
+        </div>
+      </div>
+      <div class="split">
+        <h3>Reflect on Current Learning Media</h3>
+        <div>
+          <p class="lead">We identified three gaps in the learning experiences we examined.</p>
+          <ol>
+            <li><strong>Passive learning</strong> often lacks real-time interaction between the material and the learner. Even at the active end of the spectrum, self-directed discoveries don’t guarantee feedback from the learning environment.</li>
+            <li><strong>Active learning</strong> in virtual environments like educational games can limit knowledge transfer. Children often find it hard to apply the skills and knowledge they gain in a game to real-life situations.</li>
+            <li><strong>Inquiry-based learning</strong> depends on a child’s ability to ask questions. Without a teacher nearby, children have few ways to get answers that go beyond a tool’s predefined inputs.</li>
+          </ol>
+        </div>
+      </div>
+      <a href="../assets/dynalens-learning-media.jpg"><img src="../assets/dynalens-learning-media.jpg" width="2000" height="434" loading="lazy" alt="Learning activities from passive to active, including lectures, reading, observation and field trips."></a>
+      <div class="split">
+        <h3>Competitor Analysis</h3>
+        <div>
+          <p class="lead">We decided to use mixed reality to give children a more immersive learning environment. Before designing our own prototype, we researched existing products.</p>
+          <p>One inspiring case was Alive Studios Zoo. It brings learning to life through a series of interactive cards that pair virtual animal characters with English words.</p>
+        </div>
+      </div>
+      <div class="study-pair">
+        <figure>
+          <img src="../assets/dynalens-bear.jpg" width="1080" height="604" loading="lazy" alt="A bear walks across four word cards.">
+          <figcaption>When the cards spell “The bear can walk,” the bear walks. Replace “walk” with “fly” and the bear shakes its head.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/dynalens-frog.jpg" width="1080" height="604" loading="lazy" alt="A brown frog appears over the sentence formed by the cards.">
+          <figcaption>When the cards spell “The frog is brown,” a brown frog appears. Swap “brown” for “green” and the frog changes color in real time.</figcaption>
+        </figure>
+        <div>
+          <h4>Pros</h4>
+          <ol>
+            <li>Children decide where each card goes and see the effect of their choices.</li>
+            <li>Pairing words with images helps children remember what they mean.</li>
+          </ol>
+        </div>
+        <div>
+          <h4>Cons</h4>
+          <ol>
+            <li>A fixed set of cards limits what children can explore.</li>
+            <li>It can be hard to connect virtual examples to everyday experiences.</li>
+            <li>The sentence format limits more complex interactions beyond language learning.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="statement">
+        <h3>How Might We</h3>
+        <p>design an AR mobile app that gives children a safe environment to connect learning to the real world, customize their learning materials and interact with them creatively?</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Ideation</h2>
+      <div class="split">
+        <h3>Object + ___ = ?</h3>
+        <div>
+          <p class="lead">We kept the card format and explored more complex relationships between cards.</p>
+          <p>Inspired by Smalltalk, the object-oriented programming language used in Dynabook, we imagined that each object could respond to a property, a stimulus or another object. Children could learn about natural phenomena by changing one factor at a time and observing the result.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h3>Object-Oriented Approach</h3>
+          <p>Give a car a speed and direction, and it moves accordingly. Put a bee on a flower and pollination takes place.</p>
+        </div>
+        <a href="../assets/dynalens-object-sketch.jpg"><img src="../assets/dynalens-object-sketch.jpg" width="1600" height="518" loading="lazy" alt="Sketches of a car in motion and a bee pollinating a flower."></a>
+      </div>
+      <div class="split">
+        <div>
+          <h3>Inquiry-Based Learning</h3>
+          <p>Pair a monkey with a banana tree and it climbs the tree to eat a banana. Pair a sheep with the same tree and it walks past.</p>
+        </div>
+        <div>
+          <a href="../assets/dynalens-inquiry-sketch.jpg"><img src="../assets/dynalens-inquiry-sketch.jpg" width="1600" height="730" loading="lazy" alt="A sketch comparing what happens when a monkey or a sheep meets a banana tree."></a>
+          <p class="lead">What if children could customize the objects with DynaLens? What if we could display the results in real time through augmented reality?</p>
+          <p>Hands-on activities can increase engagement and stimulate inquiry-based learning. We decided that children would collect all the object cards themselves by taking pictures of nature, their gardens and their homes. Each photo becomes part of a personal gallery.</p>
+          <p>By comparing collections and exchanging cards with friends, children could try combinations they hadn’t thought of and share what they discovered.</p>
+        </div>
+      </div>
+      <div class="statement">
+        <h3>Value Proposition</h3>
+        <p><strong>Contextualized learning.</strong> Discover and capture objects in the real world.</p>
+        <p><strong>Personal gallery.</strong> Collect, organize and exchange objects with others.</p>
+        <p><strong>Interactive garden.</strong> Build a garden and observe how its inhabitants interact.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h2>Prototype</h2>
+      <div class="split">
+        <h3>Information Structure</h3>
+        <div>
+          <p class="lead">After getting feedback from an in-class peer review, we consolidated our idea into two key features.</p>
+          <ol>
+            <li><strong>Magic Lens</strong> gives children a way to explore nature and get feedback in real time.</li>
+            <li><strong>Magic Garden</strong> gives children a personal lab where they can experiment safely and discover relationships between objects.</li>
+          </ol>
+          <a class="structure" href="../assets/dynalens-structure.png"><img src="../assets/dynalens-structure.png" width="1500" height="870" loading="lazy" alt="Magic Lens supports a self-directed field trip, while Magic Garden provides a personal interactive lab."></a>
+        </div>
+      </div>
+      <div class="journeys">
+        <h3>Brainstorming the User Journey</h3>
+        <h4>Magic Lens</h4>
+        <a href="../assets/dynalens-lens-journey.jpg"><img src="../assets/dynalens-lens-journey.jpg" width="2600" height="575" loading="lazy" alt="Paul finds a tree, explores how it changes with the seasons and saves it to his gallery."></a>
+        <h4>Magic Garden</h4>
+        <a href="../assets/dynalens-garden-journey.jpg"><img src="../assets/dynalens-garden-journey.jpg" width="2600" height="534" loading="lazy" alt="Paul plants his tree, discovers that a squirrel can live in it and shares his discovery."></a>
+      </div>
+      <div class="visual-system">
+        <h3>Visual System</h3>
+        <a href="../assets/dynalens-visual-system.png"><img src="../assets/dynalens-visual-system.png" width="3636" height="1173" loading="lazy" alt="DynaLens interface palette, Roboto type scale and icons for objects and interactions."></a>
+      </div>
+      <div class="highfi">
+        <h3>High-Fidelity Prototypes</h3>
+        <div class="prototype">
+          <a href="../assets/dynalens-gardens.jpg"><img src="../assets/dynalens-gardens.jpg" width="1600" height="1061" loading="lazy" alt="Spring and tropical gardens, the object tray and controls for placing objects."></a>
+          <div>
+            <p>In <strong>Magic Garden</strong>, children can build their own gardens using objects they collected through Magic Lens.</p>
+            <p>Our concept assumes a library of <strong>3D models</strong>. When a child drags a photo into the garden, the matching model appears. They can place, rotate or delete it. <strong>Silhouettes</strong> suggest which objects to collect next to trigger an interaction.</p>
+          </div>
+        </div>
+        <div class="prototype">
+          <a href="../assets/dynalens-gallery.jpg"><img src="../assets/dynalens-gallery.jpg" width="1600" height="1083" loading="lazy" alt="Magic Lens identifies a pine tree and a squirrel, then organizes photos in My Gallery."></a>
+          <div>
+            <p><strong>Magic Lens</strong> identifies the objects in the frame and shows their names, roles and properties.</p>
+            <p><strong>Properties</strong> describe an object’s attributes, such as how a tree grows. <strong>Roles</strong> describe its relationships with other objects. The <strong>AR features</strong> highlighted with red outlines show these relationships in context.</p>
+            <p>Children can capture and categorize objects in their personal galleries.</p>
+          </div>
+        </div>
+        <div class="prototype">
+          <a href="../assets/dynalens-achievements.png"><img src="../assets/dynalens-achievements.png" width="1600" height="1061" loading="lazy" alt="Achievements records a new relationship between a squirrel and a pine tree."></a>
+          <div>
+            <p>In <strong>Achievements</strong>, learners can revisit the relationships they discovered, the objects in their galleries and the properties they experimented with.</p>
+            <p>This record could also serve as a learning portfolio. Children could compare discoveries with friends and challenge each other to find new connections.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="split">
+        <h2>Reflection</h2>
+        <div>
+          <p>In developing our prototype, we constantly questioned whether our approach was effective in inspiring inquiry-based learning. We were careful to keep text from dominating the Magic Lens experience and focused on facilitating discovery through a visual menu of commands.</p>
+          <p>When evaluating our user flow, we debated whether to prioritize one feature and make the other a supporting tool. Eventually, we agreed that both features should support the overall experience without either one dominating the child’s self-directed learning process.</p>
+          <p>We also learned that when designing AR applications, it’s important to balance creating a world full of possibilities with reflecting the richness of reality. This is especially relevant when the goal is to help children learn through interaction and transfer what they learn in augmented reality to real life.</p>
+        </div>
+      </div>
+      <div class="split">
+        <h2>Next Steps</h2>
+        <p>Given more time, we would build a functional AR prototype and create 3D animations to make the demo more realistic. We would also test our concept with AR development tools to see how well our design works with current object recognition technologies.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+</footer>
+</body>
+</html>
