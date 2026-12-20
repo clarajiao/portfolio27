@@ -43,6 +43,10 @@ button{cursor:pointer}
 .cj-page .footer-flight g path:nth-child(3){fill:var(--lime)}
 .cj-piece:last-child{border-bottom:0}
 .cj-projects{display:grid;grid-template-columns:1fr}
+.cj-intro{padding:clamp(27px,3.1vw,46px) 0;border-bottom:1px solid var(--hair)}
+.cj-intro p{font:400 clamp(16px,1.5vw,22px)/1.52 var(--ui);letter-spacing:-.022em;color:var(--soft);margin:0;max-width:68ch;text-wrap:pretty}
+.cj-intro strong{font-weight:540;color:var(--ink)}
+.cj-intro strong::before{content:'> ';color:var(--lime);font-family:var(--code)}
 .cj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:center;border-bottom:1px solid var(--hair);padding:clamp(40px,4.35cqw,70px) 0;min-width:0}
 .cj-copy{padding-right:12%}
 .cj-copy .cj-index{display:flex;align-items:center;gap:12px;font:450 clamp(10px,.89cqw,13px)/1.4 var(--code);letter-spacing:.08em;text-transform:uppercase;color:var(--detail)}
@@ -460,6 +464,9 @@ button{cursor:pointer}
 <div class="cj-shell">
 <main class="cj-projects">
   <h1 class="sr-only">Build</h1>
+  <div class="cj-intro">
+    <p><strong>Welcome to my vibe coding playground.</strong> I design and build each project from the first sketch to working code with Claude and Codex.</p>
+  </div>
   <article class="cj-piece" id="katch" data-name="Katch">
     <div class="cj-copy">
       <div class="cj-index"><span>01</span> Music discovery <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
@@ -719,7 +726,7 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="lingua" data-name="Lingua Journey">
     <div class="cj-copy">
-      <div class="cj-index"><span>06</span> Study tracker <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Personal project</small></div>
+      <div class="cj-index"><span>06</span> Study tracker <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
       <h2><a href="https://lingua-hours-journal.claudiastuart.chatgpt.site/" target="_blank" rel="noopener noreferrer">Lingua Journey<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>I’m learning Japanese, Korean and Cantonese. I built this journal to see how a few minutes of practice here and there add up over time.</p>
       <a class="cj-visit" href="https://lingua-hours-journal.claudiastuart.chatgpt.site/" target="_blank" rel="noopener noreferrer">See my progress<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
@@ -764,7 +771,7 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="photography" data-name="Clara’s Travel Journal">
     <div class="cj-copy">
-      <div class="cj-index"><span>07</span> Photography <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Personal project</small></div>
+      <div class="cj-index"><span>07</span> Photography <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
       <h2><a href="https://clarajiao.github.io/clara-photography/html/albums.html?lang=en#pitts" target="_blank" rel="noopener noreferrer">Clara’s Travel Journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>I remember Pittsburgh in shades of yellow, from the bridges downtown to the trees along Morewood Avenue. Browse my photos and travel notes by album or on a map.</p>
       <a class="cj-visit" href="https://clarajiao.github.io/clara-photography/html/albums.html?lang=en#pitts" target="_blank" rel="noopener noreferrer">Explore the journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
