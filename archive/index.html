@@ -76,6 +76,7 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 .project{
+  --project-accent:#ee4e38;
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"image image" "copy action" "tags tags";
   width:100%;align-items:start;text-align:left;min-width:0;column-gap:10px;scroll-margin-top:150px
 }
@@ -187,11 +188,12 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
 }
 .project:focus-visible .layered img+img{opacity:1}
 .project:focus-visible .cover-cloud{fill:var(--deep)}
+.project:focus-visible :is(.name,.format){color:var(--project-accent)}
 @media(hover:hover){
   .project:hover .cover-cloud{fill:var(--deep)}
   .filters button[aria-pressed=false]:hover,.switch button[aria-pressed=false]:hover,dialog button:hover{background:var(--wash);color:var(--ink)}
   .project:hover .layered img+img{opacity:1}
-  .project:hover :is(.name,.format){color:var(--green)}
+  .project:hover :is(.name,.format){color:var(--project-accent)}
   .project:hover .visual:not(.cards)>:is(img,.doc-art,.poster-art,.lake-art){scale:1.025}
   .project:hover .format svg{transform:translate(2px,-2px)}
   [data-view=index] .project:hover{background:#fafbf9}
