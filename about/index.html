@@ -32,19 +32,16 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:300 clamp(14px,1.05vw,15px)/1.66 var(--type);letter-spacing:.02em;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ol,ul,dl,dd{margin:0;padding:0}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#a0aaa3}
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-.intro,.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;color:var(--copy);text-wrap:pretty}
-.intro{align-items:center}
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center;margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
 .intro>div{grid-column:span 2}
 .intro p{max-width:32em;margin-top:12px}
-.intro a,.notes a{white-space:nowrap}
+.intro a{white-space:nowrap}
 .intro img{display:block;width:100%;max-width:280px;height:auto;border-radius:10px}
-.notes{align-items:start;margin:clamp(48px,5vw,76px) 0}
-.notes dt{font-size:12px;font-weight:400;color:var(--muted);text-transform:uppercase;letter-spacing:.055em;margin-bottom:5px}
 h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.02em}
 .timeline{list-style:none;position:relative;padding-left:var(--inset);margin-top:28px}
 .timeline::before,.timeline>li::before{content:"";position:absolute}
@@ -106,11 +103,10 @@ details[open] summary::after{background-size:100% 1px,0 0}
 }
 @media(max-width:650px){
   main{--inset:22px;--pad:15px;margin-top:36px}
-  .intro,.notes{grid-template-columns:1fr;gap:24px}
+  .intro{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
   .intro>div{grid-column:auto}
   .intro p{max-width:none}
   .intro img{max-width:min(50vw,200px)}
-  .notes{margin:40px 0}
   .meta{font-size:12px}
   .timeline{margin-top:20px}
   .timeline::before{left:4px}
@@ -144,20 +140,6 @@ details[open] summary::after{background-size:100% 1px,0 0}
       <p>I got my start in architecture. These days I draw more workflows than floor plans, but I’m still asking, “How will people know where to go next?”</p>
     </div>
   </section>
-  <dl class="notes">
-    <div>
-      <dt>What I’m building</dt>
-      <dd>Draw a flower or a wave in <a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch</a> and get a K-pop song to match.</dd>
-    </div>
-    <div>
-      <dt>Behind the mic</dt>
-      <dd>I started <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> after a podcast helped me find my way into design.</dd>
-    </div>
-    <div>
-      <dt>Off screen</dt>
-      <dd>I paint tiny flowers and swans on jewelry I make from clay.</dd>
-    </div>
-  </dl>
   <h2>My journey</h2>
   <ol class="timeline" role="list">
   <li>
