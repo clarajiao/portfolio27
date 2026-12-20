@@ -87,6 +87,31 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .docpilot{background:#e4e1ff}
 .doc-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1;font-family:var(--type);filter:drop-shadow(0 5px 6px #25235120)}
 .poster-art,.lake-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:#262627}
+@media(prefers-reduced-motion:no-preference){
+  /* Anchor each scale at its own centre and pivot the arrow at its tip. */
+  .poster-left{transform-origin:258px 342px}
+  .poster-right{transform-origin:742px 342px}
+  .poster-middle,.poster-selection{transform-origin:500px 342px}
+  .poster-left,.poster-right,.poster-middle,.poster-selection{transition:transform .25s ease,opacity .12s ease}
+  .poster-pointer{transform-origin:581px 449px;transition:transform .23s ease-out}
+  [data-pick=left] .poster-pointer{transform:translate(-306px,-74px) rotate(-9deg);transition-duration:.34s}
+  [data-pick=right] .poster-pointer{transform:translate(162px,-104px) rotate(9deg);transition:transform .41s cubic-bezier(.45,.05,.2,1)}
+  [data-pick=middle] .poster-pointer{transform:translate(-29px,-48px);transition-duration:.28s}
+  [data-pick=press] .poster-pointer{transform:translate(-29px,-48px) scale(.76);transition-duration:.1s}
+  [data-pick=left] .poster-left,[data-pick=right] .poster-right{
+    transform:translateY(-17px) scale(1.08);transition-delay:.15s
+  }
+  [data-pick]:not([data-pick=chosen]) .poster-selection{opacity:0;transform:scale(.8)}
+  :is([data-pick=left],[data-pick=right],[data-pick=press]) .poster-middle{transform:scale(.8)}
+  [data-pick=middle] .poster-middle{transform:translateY(-10px) scale(.89);transition-delay:.12s}
+  [data-pick=press] .poster-middle{transition-duration:.1s}
+  [data-pick=chosen] :is(.poster-selection,.poster-middle,.poster-pointer){transition:transform .35s cubic-bezier(.2,1.45,.46,1),opacity .13s}
+  [data-pick=chosen] .poster-click{transform-origin:552px 401px;animation:poster-click .36s ease-out}
+}
+@keyframes poster-click{
+  from{opacity:1;transform:scale(.18)}
+  to{opacity:0;transform:scale(1.15)}
+}
 .lake-art .lake-shadow{filter:drop-shadow(0 3px 3px #23183a17) drop-shadow(0 10px 13px #23183a27)}
 .lake-art text{font:500 36px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.75px;fill:#28243e}
 .cover-cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--pastel);stroke:none}
@@ -312,12 +337,12 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     <rect id="haxd-handle" width="15" height="15" x="-7.5" y="-7.5" fill="white" stroke="#6246ab" stroke-width="4"/>
   </defs>
   <g filter="url(#haxd-shadow)">
-    <g transform="translate(164 201) scale(.94)">
+    <g class="poster-left"><g transform="translate(164 201) scale(.94)">
       <use href="#haxd-sheet"/>
       <path d="M92 144h108v86H92z"/>
       <path d="M8 248h65m-65 13h36" fill="none" stroke="#262627" stroke-width="6"/>
-    </g>
-    <g transform="translate(648 201) scale(.94)">
+    </g></g>
+    <g class="poster-right"><g transform="translate(648 201) scale(.94)">
       <use href="#haxd-sheet"/>
       <use href="#haxd-detail"/>
       <path fill="#13a472" d="M92 25L116 0l10 42zm34 17 34 13-24 29z"/>
@@ -329,18 +354,21 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
         <circle cx="123" cy="160" r="5"/><circle cx="146" cy="160" r="5"/><circle cx="169" cy="160" r="5"/>
         <circle cx="80" cy="190" r="11"/>
       </g>
-    </g>
-    <g transform="translate(382 165) scale(1.18)">
+    </g></g>
+    <g class="poster-middle"><g transform="translate(382 165) scale(1.18)">
       <use href="#haxd-sheet"/>
       <use href="#haxd-detail"/>
       <circle cx="175" cy="114" r="18"/>
       <path d="M0 149h68a68 68 0 0 1-68 58z" fill="#13a472"/>
-    </g>
+    </g></g>
   </g>
-  <path fill="none" stroke="#6246ab" stroke-width="5" d="M372 155h256v374H372z"/>
-  <use href="#haxd-handle" x="372" y="155"/><use href="#haxd-handle" x="628" y="155"/>
-  <use href="#haxd-handle" x="372" y="529"/><use href="#haxd-handle" x="628" y="529"/>
-  <path d="M581 449l84 51-38 6 21 39-20 11-21-40-26 28z" fill="#27232e" stroke="white" stroke-width="6" filter="url(#haxd-shadow)"/>
+  <g class="poster-selection">
+    <path fill="none" stroke="#6246ab" stroke-width="5" d="M372 155h256v374H372z"/>
+    <use href="#haxd-handle" x="372" y="155"/><use href="#haxd-handle" x="628" y="155"/>
+    <use href="#haxd-handle" x="372" y="529"/><use href="#haxd-handle" x="628" y="529"/>
+  </g>
+  <circle class="poster-click" cx="552" cy="401" r="52" fill="none" opacity="0" stroke="white" stroke-width="9"/>
+  <path class="poster-pointer" d="M581 449l84 51-38 6 21 39-20 11-21-40-26 28z" fill="#27232e" stroke="white" stroke-width="6" filter="url(#haxd-shadow)"/>
 </svg></span>
       <span class="copy"><span class="name">Central Tendency Bias in Human Selection of AI-Generated Design Variations</span><span class="note">HAXD 2026 · arXiv</span></span>
       <span class="tags"><span data-tag="Research">Research</span></span>
@@ -812,14 +840,37 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   })
   toolbar.hidden = false
   render()
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const hover = matchMedia('(any-hover: hover)')
+
+  // One pass per visit. Clearing the pose lets CSS ease back from any point.
+  const posters = document.querySelector('#haxd .poster-art')
+  if (posters) {
+    const link = posters.closest('a')
+    let timers = []
+    function previewSelection() {
+      const active = !reduced.matches && !document.hidden &&
+        ((hover.matches && link.matches(':hover')) || link.matches(':focus-visible'))
+      if (!active) {
+        timers.forEach(clearTimeout)
+        timers = []
+        delete posters.dataset.pick
+      } else if (!posters.dataset.pick) {
+        posters.dataset.pick = 'left'
+        timers = [[540,'right'], [1180,'middle'], [1580,'press'], [1700,'chosen']]
+          .map(([delay, pose]) => setTimeout(() => { posters.dataset.pick = pose }, delay))
+      }
+    }
+    for (const event of ['pointerenter','pointerleave','focus','blur']) link.addEventListener(event, previewSelection)
+    reduced.addEventListener('change', previewSelection)
+    document.addEventListener('visibilitychange', previewSelection)
+  }
 
   // Move only the reflected light. Accumulate phase so changes of speed never jump.
   const paper = document.getElementById('nexusai')
   const lake = paper?.querySelector('.lake-art')
   if (!lake || !window.IntersectionObserver) return
   const ripples = [...lake.querySelectorAll('.lake-ripple')]
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const hover = matchMedia('(any-hover: hover)')
   let inView = false, frame = 0, lastTime = 0, speed = .5, phase = 0
 
   function drawLake(now) {
