@@ -137,6 +137,21 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){
  .cj-frame:not(.is-playing) .cj-still *{animation-play-state:paused}
 }
+
+/* Keep authorship beside the category so the same line works across all demos. */
+.cj-copy .cj-index{flex-wrap:wrap;row-gap:6px}
+.cj-team{display:inline-flex;align-items:center;gap:.35em;font:inherit;color:#c7cacc;letter-spacing:.01em;text-transform:none;white-space:nowrap}
+.cj-team::before{content:"";width:1px;height:1em;background:#47494c;margin-right:.55em}
+.cj-team svg{width:1.35em;height:1.2em;stroke:var(--lime);stroke-linecap:round}
+#photography h2{font-size:clamp(28px,3.67cqw,55px);text-wrap:balance}
+@container (max-width:720px){
+  #photography h2{font-size:clamp(27px,8cqw,32px)}
+}
+@container (max-width:375px){
+  .cj-copy .cj-index{gap:6px;letter-spacing:0}
+  .cj-index span:after{width:10px}
+  .cj-team::before{margin-right:.25em}
+}
 /* A 100 × 60 crop. Keep the player in place as Discover switches to Clara’s Picks. */
 .cj-katch{--red:#ee503a;--cream:#efeee7;--dark:#191b19}
 /* Use the demo width, not the full Build viewport. Keep compact labels readable on phones. */
@@ -321,6 +336,78 @@ button{cursor:pointer}
   .at-notes p{font-size:2.35cqw;line-height:1.33;padding-block:.75cqw}
   .at-compose{margin-right:10cqw}
 }
+/* Lingua Journey */
+.cj-lingua .cj-still{--purple:#85739b;--jp:#96b09a;--kr:#a796c4;--ct:#dba983;color:#453e51;background:#f8f9fc;display:grid;grid-template-columns:22% 78%;font:400 1.56cqw/1.25 var(--ui)}
+.cj-lingua .cj-pause{left:2.5%;right:auto}
+.lj-rail{background:#fff;border-right:1px solid #e9e7ee;padding:3cqw 1.15cqw}
+.lj-brand{display:flex;align-items:center;gap:1cqw;margin:0 1cqw 5cqw;font:600 2.55cqw/1.1 Georgia,serif;letter-spacing:.03em}
+.lj-brand svg{width:4cqw;height:5cqw;flex:none;background:var(--purple);color:white;border-radius:2cqw;padding:.55cqw}
+.lj-space{color:#9792a1;margin:3cqw 1.2cqw 1.3cqw;font-size:1.32cqw}
+.lj-menu{display:flex;align-items:center;gap:.65cqw;border-radius:.7cqw;padding:1.1cqw 1cqw;font-size:1.48cqw;margin-bottom:.5cqw}
+.lj-menu svg{width:1.8cqw;fill:none;stroke:currentColor;stroke-width:1.5}
+.cj-lingua:not(.show-tracker) .lj-menu:nth-child(3),.show-tracker .lj-menu:nth-child(4){background:#eeeaf4;color:#745f90;font-weight:550}
+.lj-lang{display:inline-flex;align-items:center;gap:.62cqw}
+.lj-rail .lj-lang{display:flex;padding:1cqw}
+.lj-lang:before{content:"";width:.83cqw;height:.83cqw;background:var(--jp);border-radius:50%}
+.lj-lang:nth-last-child(2):before,.lj-col i:nth-child(2){background:var(--kr)}
+.lj-lang:last-child:before,.lj-col i:last-child{background:var(--ct)}
+.lj-main{padding:3.1cqw 3cqw;position:relative}
+.lj-kicker{text-transform:uppercase;font:500 1.12cqw/1.1 var(--ui);letter-spacing:.16em;color:#8e849e}
+.lj-hero{font:400 4.95cqw/.99 Georgia,serif;color:#3a3443;margin:1.18cqw 0 2.5cqw;letter-spacing:-.02em}
+.lj-hero span{color:var(--purple)}
+.lj-tags{position:absolute;right:5.7cqw;top:4cqw;display:flex;gap:.7cqw;color:#879781;font-family:Georgia,serif}
+.lj-tags:before,.lj-tags:after{content:"";position:absolute;inset:0;border:1px dashed #e2dde9;border-radius:50%;rotate:-20deg}
+.lj-tags:after{rotate:22deg}
+.lj-tags i{z-index:1;display:grid;place-items:center;width:6.1cqw;height:6.7cqw;border-radius:1.45cqw;background:#ebf1e9;border:.33cqw solid white;box-shadow:0 .5cqw 1.3cqw #57546910;font:400 3cqw/1 serif;rotate:-13deg;translate:0 2cqw}
+.lj-tags i:nth-child(2){color:#88759a;background:#eee8f6;rotate:8deg;translate:0 -1cqw}
+.lj-tags i:nth-child(3){color:#b39373;background:#fbf1dd;rotate:14deg;translate:0 2.5cqw}
+.lj-tags em{position:absolute;top:10cqw;left:2.2cqw;color:#847a8e;font-size:1.55cqw;rotate:-6deg}
+.lj-summary{display:grid;grid-template-columns:1.14fr repeat(3,1fr);gap:1.1cqw}
+.lj-summary>div,.lj-panel{background:white;box-shadow:0 .3cqw .75cqw #66527b06;border:1px solid #ecebef;border-radius:1.55cqw}
+.lj-summary>div{padding:1.35cqw;font-size:1.43cqw}
+.lj-summary>div:first-child{color:#6d5b83;background:#efedf6}
+.lj-summary strong{display:block;font:400 3.25cqw/1 Georgia,serif;margin-top:1.3cqw;white-space:nowrap}
+.lj-summary small{font:400 1.14cqw/1 var(--ui);color:#736b7f}
+.lj-panel{position:absolute;left:3cqw;right:3cqw;top:30cqw;height:27cqw;padding:1.95cqw 2.35cqw}
+.lj-panel b{font:550 1.94cqw/1.1 var(--ui)}
+.lj-switch{position:absolute;right:2.2cqw;top:1.45cqw;padding:.27cqw;background:#f5f4f8;border-radius:.8cqw;display:flex}
+.lj-switch span{font-size:1.36cqw;color:#8d8699;padding:.52cqw 1cqw;border-radius:.65cqw}
+.cj-lingua:not(.summed) .lj-switch span:first-child,.summed .lj-switch span:last-child{background:white;color:#443a53;box-shadow:0 .1cqw .6cqw #64557824}
+.lj-legend,.lj-sub{display:flex;gap:1.8cqw;font-size:1.32cqw;margin-top:1.2cqw;color:#777080}
+.lj-plot{display:flex;justify-content:space-around;height:13.4cqw;margin-top:2.4cqw;background:repeating-linear-gradient(#eeedf1 0 1px,transparent 1px 33.33%);border-bottom:1px solid #eeedf1}
+.lj-col{position:relative;width:5.4cqw;display:flex;flex-direction:column-reverse;border-radius:.47cqw .47cqw 0 0;overflow:hidden;align-self:flex-end;height:var(--bar)}
+.lj-col i{flex:var(--weight);background:var(--jp)}
+.lj-bin{text-align:center;font-size:1.26cqw;color:#746d81}
+.lj-bin>div{height:100%;display:flex;margin-bottom:.55cqw}
+.lj-months{opacity:0}
+.lj-grid{margin-top:2.3cqw;display:grid;grid-template-columns:9cqw repeat(12,1fr);gap:.62cqw .4cqw;font-size:1.26cqw;align-items:center;text-align:center}
+.lj-grid>i{height:3.55cqw;border-radius:.48cqw;display:grid;place-items:center;font:500 1.6cqw/1 var(--ui);color:white;background:var(--tone)}
+.lj-grid .lj-lang{justify-content:start;font-size:1.2cqw}
+.lj-grid .lj-lang:before{background:var(--tone)}
+
+/* The journal uses the original burgundy album wall and published photo captions. */
+.cj-photos .cj-still{color:#fffaf6;background:#5c1715;font:400 2.38cqw/1.12 Cambria,Georgia,serif}
+.tj-nav{position:relative;z-index:1;display:flex;align-items:center;gap:2.15cqw;padding:0 4.3cqw;height:8.5cqw;font:600 1.48cqw/1 Arial,sans-serif;text-transform:uppercase;border-bottom:1px solid #ffffff60;background:#5c1715}
+.tj-nav span:first-child{margin-right:auto;font:400 3.68cqw/1 Cambria,Georgia,serif;letter-spacing:-.04em;text-transform:none}
+.tj-nav span:not(:first-child){opacity:.7}
+.tj-covers,.tj-view{position:absolute;inset:8.5cqw 0 0}
+.tj-covers>div{position:absolute;color:#fffbf4}
+.tj-covers>div:nth-child(1){left:12%;top:5.6cqw;width:33%}
+.tj-covers>div:nth-child(2){left:54%;top:18.4cqw;width:36%}
+.tj-covers>div:nth-child(3){left:7%;top:54cqw;width:38%}
+.tj-covers img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-top:.65cqw}
+.tj-view{background:#5c1715;opacity:0;padding:5.2cqw 7.8cqw}
+.tj-back,.tj-next{font:400 1.74cqw/1 var(--ui)}
+.tj-region{font-size:5.6cqw;margin-top:3.6cqw}
+.tj-cities{font-size:1.95cqw;word-spacing:.77cqw;margin-top:1.4cqw}
+.tj-cities u{text-underline-offset:.65cqw}
+.tj-slide{position:absolute;right:12.7cqw;top:3.1cqw;height:45.25cqw;aspect-ratio:3/4;overflow:hidden}
+.tj-slide img{display:block;width:100%;height:100%;object-fit:cover}
+.tj-slide+.tj-slide{opacity:0;right:5.6cqw;width:48.1cqw;aspect-ratio:auto;display:grid;align-items:center;background:#5c1715}
+.tj-slide+.tj-slide img{height:auto}
+.tj-caption,.tj-next{position:absolute;left:7.8cqw;bottom:12cqw}
+.tj-caption i{font:400 1.67cqw/2 var(--ui);opacity:.8}
+.tj-next{bottom:6cqw;letter-spacing:.06em}
 </style>
 <link rel="stylesheet" href="../works/navigation.css?v=e097e6568a9a">
 <script defer src="../works/navigation.js?v=a5c4da757fab"></script>
@@ -343,7 +430,7 @@ button{cursor:pointer}
   <h1 class="sr-only">Build</h1>
   <article class="cj-piece" id="katch" data-name="Katch">
     <div class="cj-copy">
-      <div class="cj-index"><span>01</span> Music discovery</div>
+      <div class="cj-index"><span>01</span> Music discovery <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
       <h2><a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>What does a feeling sound like? Draw your mood and I’ll match it to a K-pop song from my collection.</p>
       <a class="cj-visit" href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Try Katch<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
@@ -444,7 +531,7 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="pixel" data-name="Pixel Hong Kong">
     <div class="cj-copy">
-      <div class="cj-index"><span>02</span> Interactive map</div>
+      <div class="cj-index"><span>02</span> Interactive map <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
       <h2><a href="https://clarajiao.github.io/pixel-hong-kong-site/?lang=en" target="_blank" rel="noopener noreferrer">Pixel Hong Kong<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>I’m rebuilding Hong Kong one pixel at a time. Find a bite to eat, explore the sights and trace ferry and MTR routes across the harbour.</p>
       <a class="cj-visit" href="https://clarajiao.github.io/pixel-hong-kong-site/?lang=en" target="_blank" rel="noopener noreferrer">Explore the map<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
@@ -464,9 +551,9 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="docpilot" data-name="UBS DocPilot">
     <div class="cj-copy">
-      <div class="cj-index"><span>03</span> Figma plugin</div>
+      <div class="cj-index"><span>03</span> Figma plugin <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/><path d="M12.6 2.6a3 3 0 0 1 0 5.8M13.4 10.4c2.5.2 4 1.8 4 4.1"/></svg>Team of 2</small></div>
       <h2>UBS DocPilot</h2>
-      <p>A design tool my teammates and I built inside Figma.</p>
+      <p>A teammate and I built this plugin for designers working in Figma.</p>
       <span class="cj-private"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.25" y="7" width="9.5" height="7" rx="1"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg> Internal project</span>
     </div>
     <div class="cj-frame cj-doc">
@@ -520,7 +607,7 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="design-atlas" data-name="Design Atlas">
     <div class="cj-copy">
-      <div class="cj-index"><span>04</span> Resource library</div>
+      <div class="cj-index"><span>04</span> Resource library <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
       <h2><a href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer">Design Atlas<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>My design bookmarks outgrew a folder. Now you can search the tools, archives and case studies I keep coming back to.</p>
       <a class="cj-visit" href="https://clarajiao.github.io/design-atlas-site/" target="_blank" rel="noopener noreferrer">Browse the library<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
@@ -584,7 +671,7 @@ button{cursor:pointer}
   </article>
   <article class="cj-piece" id="storyforge" data-name="StoryForge">
     <div class="cj-copy">
-      <div class="cj-index"><span>05</span> AI storytelling</div>
+      <div class="cj-index"><span>05</span> AI storytelling <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/><path d="M12.6 2.6a3 3 0 0 1 0 5.8M13.4 10.4c2.5.2 4 1.8 4 4.1"/></svg>Team of 2</small></div>
       <h2><a href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">StoryForge<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
       <p>Two kids, one toppled tower. Turn an everyday disagreement into a picture book families can read together.</p>
       <a class="cj-visit" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">Meet StoryForge<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
@@ -597,6 +684,81 @@ button{cursor:pointer}
       </div>
       <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open StoryForge in a new tab" href="https://storyforge-design.pages.dev/"></a>
       <button type="button" class="cj-pause" aria-label="Pause StoryForge demo" hidden></button>
+    </div>
+  </article>
+  <article class="cj-piece" id="lingua" data-name="Lingua Journey">
+    <div class="cj-copy">
+      <div class="cj-index"><span>06</span> Study tracker <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Personal project</small></div>
+      <h2><a href="https://lingua-hours-journal.claudiastuart.chatgpt.site/" target="_blank" rel="noopener noreferrer">Lingua Journey<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>I’m learning Japanese, Korean and Cantonese. I built this journal to see how a few minutes of practice here and there add up over time.</p>
+      <a class="cj-visit" href="https://lingua-hours-journal.claudiastuart.chatgpt.site/" target="_blank" rel="noopener noreferrer">See my progress<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-lingua">
+      <div class="cj-still" role="img" aria-label="Lingua Journey compares monthly and cumulative practice across three languages, then shows a color-coded monthly tracker.">
+        <div class="lj-rail">
+          <div class="lj-brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Lingua<br>Journey</div>
+          <div class="lj-space">Clara’s learning space</div>
+          <div class="lj-menu"><svg viewBox="0 0 18 18"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/></svg>Overview</div>
+          <div class="lj-menu"><svg viewBox="0 0 18 18"><rect x="2" y="4" width="14" height="12" rx="2"/><path d="M2 8h14M5 2v4m8-4v4"/></svg>Monthly tracker</div>
+          <div class="lj-menu"><svg viewBox="0 0 18 18"><path d="M9 3H2v13h13V9m-8 2 1-3 6-6 2 2-6 6z"/></svg>Study records</div>
+          <div class="lj-space">Languages I’m exploring</div>
+          <div class="lj-lang">Japanese</div><div class="lj-lang">Korean</div><div class="lj-lang">Cantonese</div>
+        </div>
+        <div class="lj-main">
+          <div class="lj-tags"><i>&#x3042;</i><i>&#xD55C;</i><i>&#x7CB5;</i><em>one word at a time</em></div>
+          <div class="lj-kicker">My language journey</div>
+          <div class="lj-hero">Every moment,<br><span>a little closer.</span></div>
+          <div class="lj-summary">
+            <div>Total study time<strong>57<small> hours </small>18<small> min</small></strong></div>
+            <div>Japanese<strong>17<small> h </small>54<small> m</small></strong></div>
+            <div>Korean<strong>26<small> h </small>03<small> m</small></strong></div>
+            <div>Cantonese<strong>13<small> h </small>21<small> m</small></strong></div>
+          </div>
+          <div class="lj-panel lj-chart">
+            <b>Learning rhythm</b><div class="lj-switch"><span>Monthly</span><span>Cumulative</span></div>
+            <div class="lj-legend"><span class="lj-lang">Japanese</span><span class="lj-lang">Korean</span><span class="lj-lang">Cantonese</span></div>
+            <div class="lj-plot"><div class="lj-bin"><div><div class="lj-col" style="--bar:97%" data-single="97" data-total="32.33333333333333"><i data-single="8" data-total="8" style="--weight:8"></i><i data-single="8" data-total="8" style="--weight:8"></i><i data-single="3.4" data-total="3.4" style="--weight:3.4"></i></div></div>Aug</div><div class="lj-bin"><div><div class="lj-col" style="--bar:68%" data-single="68" data-total="55"><i data-single="4" data-total="12" style="--weight:4"></i><i data-single="5" data-total="13" style="--weight:5"></i><i data-single="4.6" data-total="8" style="--weight:4.6"></i></div></div>Sep</div><div class="lj-bin"><div><div class="lj-col" style="--bar:33%" data-single="33" data-total="66"><i data-single="1.9" data-total="13.9" style="--weight:1.9"></i><i data-single="2.2" data-total="15.2" style="--weight:2.2"></i><i data-single="2.5" data-total="10.5" style="--weight:2.5"></i></div></div>Oct</div><div class="lj-bin"><div><div class="lj-col" style="--bar:85%" data-single="85" data-total="94.33333333333333"><i data-single="4" data-total="17.9" style="--weight:4"></i><i data-single="10.4" data-total="25.6" style="--weight:10.4"></i><i data-single="2.6" data-total="13.1" style="--weight:2.6"></i></div></div>Nov</div><div class="lj-bin"><div><div class="lj-col" style="--bar:3.5%" data-single="3.5" data-total="95.5"><i data-single="0" data-total="17.9" style="--weight:0"></i><i data-single="0.45" data-total="26.05" style="--weight:0.45"></i><i data-single="0.25" data-total="13.35" style="--weight:0.25"></i></div></div>Dec</div></div>
+          </div>
+          <div class="lj-panel lj-months">
+            <b>Monthly tracker</b>
+            <div class="lj-sub">Darker colors mean more time.</div>
+            <div class="lj-grid"><span></span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span><span class="lj-lang" style="--tone:var(--jp)">Japanese</span><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i data-month="0" data-strength="1" style="--tone:var(--jp)">✓</i><i data-month="1" data-strength="0.62" style="--tone:var(--jp)"></i><i data-month="2" data-strength="0.41000000000000003" style="--tone:var(--jp)"></i><i data-month="3" data-strength="0.62" style="--tone:var(--jp)"></i><i data-month="4" data-strength="0.22" style="--tone:var(--jp)"></i><span class="lj-lang" style="--tone:var(--kr)">Korean</span><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i data-month="0" data-strength="1" style="--tone:var(--kr)">✓</i><i data-month="1" data-strength="0.72" style="--tone:var(--kr)">✓</i><i data-month="2" data-strength="0.44000000000000006" style="--tone:var(--kr)"></i><i data-month="3" data-strength="1" style="--tone:var(--kr)">✓</i><i data-month="4" data-strength="0.265" style="--tone:var(--kr)"></i><span class="lj-lang" style="--tone:var(--ct)">Cantonese</span><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i style="--tone:#f1eff5"></i><i data-month="0" data-strength="0.5599999999999999" style="--tone:var(--ct)"></i><i data-month="1" data-strength="0.6799999999999999" style="--tone:var(--ct)"></i><i data-month="2" data-strength="0.47" style="--tone:var(--ct)"></i><i data-month="3" data-strength="0.48" style="--tone:var(--ct)"></i><i data-month="4" data-strength="0.245" style="--tone:var(--ct)"></i></div>
+          </div>
+        </div>
+        <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Lingua Journey in a new tab" href="https://lingua-hours-journal.claudiastuart.chatgpt.site/"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Lingua Journey demo" hidden></button>
+    </div>
+  </article>
+  <article class="cj-piece" id="photography" data-name="Clara’s Travel Photography Journal">
+    <div class="cj-copy">
+      <div class="cj-index"><span>07</span> Photography <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Personal project</small></div>
+      <h2><a href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh" target="_blank" rel="noopener noreferrer">Clara’s Travel Photography Journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></h2>
+      <p>I remember Madrid by its rooftops and Hitoyoshi by a red bridge in the rain. Explore my travel photos by album or on a map.</p>
+      <a class="cj-visit" href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh" target="_blank" rel="noopener noreferrer">Explore the journal<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a>
+    </div>
+    <div class="cj-frame cj-photos">
+      <div class="cj-still" role="img" aria-label="Clara’s photographs from Spain, Charleston and Japan, followed by a look inside the Madrid album.">
+        <div class="tj-nav"><span>Clara’s Photographs</span> Albums <span>Places</span> <span>About</span> EN</div>
+        <div class="tj-covers">
+          <div>Spain, Oct 2026<img loading="lazy" decoding="async" src="../build/assets/journal-madrid-tower.webp?v=7eda4b1cad25" width="1275" height="1700" alt=""></div>
+          <div>Charleston, Sep 2026<img loading="lazy" decoding="async" src="../build/assets/journal-charleston.webp?v=da9b9ce5c03d" width="1275" height="1700" alt=""></div>
+          <div>Japan, Apr 2026<img loading="lazy" decoding="async" src="../build/assets/journal-hitoyoshi-torii.webp?v=6bbb99f1c9d7" width="1440" height="810" alt=""></div>
+        </div>
+        <div class="tj-view">
+          <div class="tj-back">← Albums</div>
+          <div class="tj-region">Spain</div>
+          <div class="tj-cities"><u>Madrid</u> Seville Malaga Granada</div>
+          <div class="tj-slide"><img loading="lazy" decoding="async" src="../build/assets/journal-madrid-tower.webp?v=7eda4b1cad25" width="1275" height="1700" alt=""></div>
+          <div class="tj-slide"><img loading="lazy" decoding="async" src="../build/assets/journal-madrid.webp?v=00116e44bbc9" width="1700" height="1275" alt=""></div>
+          <div class="tj-caption">Madrid ↗<br><i>Looking up from a street corner</i></div>
+          <div class="tj-next">← &nbsp; <span>02</span> / 26 &nbsp; →</div>
+        </div>
+        <div class="cj-cursor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2L23 11L13 13L10 22Z"/></svg></div>
+      </div>
+      <a class="cj-open" target="_blank" rel="noopener noreferrer" aria-label="Open Clara’s Travel Photography Journal in a new tab" href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=zh"></a>
+      <button type="button" class="cj-pause" aria-label="Pause Clara’s Travel Photography Journal demo" hidden></button>
     </div>
   </article>
 </main>
@@ -668,6 +830,68 @@ function morphLayer(points,{time=0,layer=1,energy=65,closed=true,impulse=0}={}) 
 const palettes={
  red:['#f8d0c5','#f4aca0','#ee8577','#e55c4e','#c93d32','#9e2926'],
  cyan:['#c6ede8','#9bdcd6','#6ac6c2','#3eaaa9','#268d91','#196a73'],
+}
+// Keep both journals on the Build page's shared, pausable demo clock.
+function journalEase(t) {
+  const f = Math.min(1, Math.max(0,t))
+  return f*f*(3-2*f)
+}
+function linguaDemo(frame) {
+  const move = pointer(frame,[[0,61,73,false],[3.1,87,56],[6.6,13,39],[10.75,11,31],[12.6,61,73,false]])
+  const bars = [...frame.querySelectorAll('.lj-col')]
+  const tags = [...frame.querySelectorAll('.lj-tags i')]
+  const panel = frame.querySelector('.lj-months')
+  const chart = frame.querySelector('.lj-chart')
+  const months = [...panel.querySelectorAll('i[data-month]')]
+  return elapsed => {
+    const t = elapsed % 12.6
+    move(t)
+    const total = journalEase((t-3.1)/.82)*(1-journalEase((t-7.4)/.7))
+    const tracker = journalEase((t-6.6)/.42)*(1-journalEase((t-10.75)/.48))
+    frame.classList.toggle('summed',t>=3.1 && t<7.7)
+    frame.classList.toggle('show-tracker',tracker>.5)
+    tags.forEach((tag,i) => {
+      tag.style.transform = 'translateY('+(.47*Math.sin(t*Math.PI*4/12.6+i*1.9))+'cqw)'
+    })
+    if (tracker < 1) bars.forEach((bar,i) => {
+      const opening = .32+.68*journalEase((t-.09*i)/.88)
+      const closing = .32+.68*journalEase((12.6-t)/.65)
+      const height = bar.dataset.single*(1-total)+bar.dataset.total*total
+      bar.style.height = height*opening*closing+'%'
+      for (const part of bar.children) part.style.flexGrow = part.dataset.single*(1-total)+part.dataset.total*total
+    })
+    panel.style.opacity = tracker
+    panel.style.transform = 'translateY('+(1-tracker)*1.5+'cqw)'
+    chart.style.opacity = 1-tracker
+    if (tracker) months.forEach(cell => {
+      const appear = journalEase((t-6.76-.13*cell.dataset.month)/.36)
+      cell.style.opacity = .12 + (cell.dataset.strength-.12)*appear
+    })
+  }
+}
+function photoDemo(frame) {
+  const move = pointer(frame,[[0,60,60,false],[2.65,46,61,false],[5.6,31,39],[9,8.6,88.6],[12.3,13,24],[13.7,60,60,false]])
+  const wall = frame.querySelector('.tj-covers')
+  const viewer = frame.querySelector('.tj-view')
+  const second = frame.querySelector('.tj-slide + .tj-slide')
+  const index = frame.querySelector('.tj-next span')
+  const note = frame.querySelector('.tj-caption i')
+  let lastPhoto
+  return elapsed => {
+    const t = elapsed % 13.7
+    move(t)
+    const scroll = journalEase((t-.9)/2)*(1-journalEase((t-3.5)/1.48))
+    const inside = journalEase((t-5.6)/.6)*(1-journalEase((t-12.3)/.6))
+    const next = journalEase((t-9)/.54)*(1-journalEase((t-13)/.5))
+    wall.style.transform = 'translateY('+(-34*scroll)+'cqw)'
+    viewer.style.opacity = inside
+    second.style.opacity = next
+    if (lastPhoto !== (next>.5)) {
+      lastPhoto = next>.5
+      index.textContent = lastPhoto ? '01' : '02'
+      note.textContent = lastPhoto ? 'The Madrid skyline in the last light of day' : 'Looking up from a street corner'
+    }
+  }
 }
 
 // Coordinates in each demo are percentages of its 5:3 viewport.
@@ -866,8 +1090,13 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
   const button = frame.querySelector('.cj-pause')
   const isMap = frame.classList.contains('cj-map')
   const sheet = frame.querySelector('.at-sheet')
-  const render = isMap ? mapDemo(frame) : sheet ? atlasDemo(frame) : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
-  let paused = reduce.matches, visible = false, ready = !isMap && !sheet
+  const photos = frame.classList.contains('cj-photos')
+  const render = isMap ? mapDemo(frame)
+    : sheet ? atlasDemo(frame)
+    : photos ? photoDemo(frame)
+    : frame.classList.contains('cj-lingua') ? linguaDemo(frame)
+    : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
+  let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
   // With reduced motion, show a completed match instead of the opening prompt.
   let request, last, elapsed = paused && !sheet ? 2.5 : 0
   function tick(now) {
@@ -905,7 +1134,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => {
       render(elapsed)
       sync()
     }, () => {})
-  } else if (isMap) {
+  } else if (isMap || photos) {
     const images = Array.from(frame.querySelectorAll('img'))
     Promise.all(images.map(img => img.complete ? img.naturalWidth > 0 : new Promise(resolve => {
       img.onload = () => resolve(true)
