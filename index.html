@@ -9,41 +9,7 @@ a,button{display:inline-flex;align-items:center;gap:.5em;cursor:pointer;border:0
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 h1,h2,h3,p{margin:0;font-weight:400}
 html{scroll-behavior:smooth}
-.site-header,.site-header nav{display:flex;align-items:center}
-.site-header{
-  justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
-  color:#222;background:#fff;-webkit-font-smoothing:antialiased
-}
-.site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
-.site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
-.site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
-.site-header nav,.site-footer{
-  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  color:#505050;letter-spacing:.026em
-}
-.site-header nav{gap:clamp(28px,3vw,44px)}
-.site-header nav a{padding:5px 0;position:relative}
-.site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
-.site-header nav a[aria-current],.site-header nav a:hover{color:#111}
-.site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
-@media(max-width:760px){
-  .site-header{padding:17px 5% 0}
-  .site-header nav{gap:16px}
-  .site-header nav,.site-footer{font-size:13px}
-  .site-header .wordmark{font-size:20px}
-}
-@media(max-width:385px){
-  .site-header .wordmark{font-size:18px}
-  .site-header nav{gap:12px}
-  .site-header nav,.site-footer{font-size:12px}
-}
-@media(max-width:319px){
-  .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
-}
-@media(prefers-reduced-motion:no-preference){
-  .site-header nav a:after{transition:transform .24s}
-}
-.site-header,.intro{position:relative;z-index:1}
+.intro{position:relative;z-index:1}
 .places button:after{content:"";position:absolute;bottom:2px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transition:transform .22s;transform-origin:left}
 .places button:hover:after{transform:scaleX(1)}
 .intro{
@@ -61,8 +27,8 @@ html{scroll-behavior:smooth}
 .map{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
 @media(min-width:741px){
  .intro{margin-top:clamp(16px,5svh,42px)}
- .cover{display:flex;flex-direction:column;min-height:min(100svh,calc(52vw + 165px))}
- .frame{flex:1 0 clamp(350px,100svh - 215px,39vw + 56px);container-type:size;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}
+ .cover{display:flex;flex-direction:column;min-height:calc(min(100svh,52vw + 165px) - var(--bar-height))}
+ .frame{flex:1 0 clamp(320px,100svh - var(--bar-height) - 176px,39vw + 56px);container-type:size;display:grid;grid-template:minmax(0,1fr)/100%;place-items:center}
  /* Fit the islands by height. The camera extends the floor to fill wider screens. */
  .map{aspect-ratio:auto;height:min(56.25vw,calc((100cqh - clamp(48px,8svh,90px)) / .79));margin-top:calc(1.9vw + 2svh)}
 }
@@ -152,7 +118,9 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
  text-align:center;letter-spacing:.02em;color:#494949;font:300 clamp(14px,1.05vw,15px)/1.6 var(--type)
 }
 .portfolio section,.portfolio footer{max-width:1180px;margin-inline:auto}
-#work,#build{padding-top:clamp(48px,6vw,80px)}
+#build{padding-top:clamp(48px,6vw,80px)}
+/* The work section already has space for the sticky header. Don't expose the island controls above it. */
+#work{scroll-margin-top:calc(0px - var(--bar-height));padding-top:clamp(var(--bar-height) + 12px,6vw,80px)}
 #passion{padding-top:clamp(68px,8vw,100px)}
 .portfolio section > :is(h1,h2){font:500 clamp(23px,2vw,28px)/1.3 var(--title-type);letter-spacing:-.015em;color:var(--ink);margin-bottom:24px}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px var(--column-gap);align-items:start}
@@ -266,105 +234,25 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
  .tools #palette{gap:4px}
  #palette .inks{display:none}
 }
-/* Font and tracking follow the navigation rules for the current page. */
-.site-footer {
-  --footer-paper:#fff;
-  --footer-ink:#252526;
-  --footer-accent:#41598a;
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:37px 0 32px;
-  border-top:1px solid var(--footer-line,#e2e3e3);
-  text-align:center;
-  -webkit-font-smoothing:antialiased;
-}
-.site-footer p {
-  margin:0;
-  color:inherit;
-  font:inherit;
-  letter-spacing:inherit;
-  text-wrap:balance;
-}
-.site-footer .footer-thanks {
-  color:var(--footer-ink);
-  font-weight:500;
-}
-.site-footer a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  color:inherit;
-  font:inherit;
-  letter-spacing:inherit;
-  text-decoration:none;
-}
-.site-footer .social-links {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:0 clamp(14px,3vw,30px);
-  color:var(--footer-ink);
-  font-weight:400;
-}
-.site-footer .social-links a {text-underline-offset:.27em}
-.site-footer .social-links a:is(:hover,:focus-visible) {
-  color:var(--footer-accent);
-  text-decoration:underline;
-}
-.site-footer a:focus-visible {outline:2px solid var(--footer-accent);outline-offset:2px}
-.site-footer .footer-flight, .site-footer .footer-top {
-  position:absolute;
-  background:var(--footer-paper);
-  top:-1px;
-}
-.site-footer .footer-flight {
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:125px;
-  height:47px;
-}
-.footer-flight svg {width:110px;height:44px;overflow:visible;stroke:none}
-.site-footer .footer-top {
-  right:0;
-  width:44px;
-  transform:translateY(-50%);
-}
-.footer-top svg {width:19px;height:19px}
-.site-footer .footer-top:is(:hover,:focus-visible) {color:var(--footer-accent)}
-.footer-break {display:none}
-.project-pager + .site-footer {width:min(86.8%,1180px);margin-inline:auto}
-@media(max-width:680px) {
-  .project-pager + .site-footer {width:90%}
-  .site-footer {padding:32px 0 22px}
-}
-@media(max-width:520px) {
-  .footer-break {display:block}
-}
-@media(prefers-reduced-motion:no-preference) {
-  .site-footer a {transition:color .2s}
-  .footer-flight g {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-  .footer-flight:is(:hover,:focus-visible) g {transform:translate(6px,-4px)}
-}
-</style></head>
+</style>
+<link rel="stylesheet" href="works/navigation.css?v=e097e6568a9a">
+<script defer src="works/navigation.js?v=a5c4da757fab"></script>
+</head>
 <body id="top">
+<header class="site-header">
+  <div class="header-row">
+    <a class="wordmark" href="#top"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="#work" aria-current="location">Work</a>
+      <a href="build/" id="build-link">Build</a>
+      <a href="archive/" id="archive-link">Archive</a>
+      <a href="about/" id="about-link">About</a>
+    </nav>
+  </div>
+</header>
 <main>
 <section class="stage" aria-label="Introduction and interactive island map">
 <div class="cover">
-<header class="site-header">
-  <a class="wordmark" href="#top">Clara Jiao.</a>
-  <nav aria-label="Main">
-    <a href="#work">Work</a>
-    <a href="build/" id="build-link">Build</a>
-    <a href="archive/" id="archive-link">Archive</a>
-    <a href="about/" id="about-link">About</a>
-  </nav>
-</header>
 <div class="intro">
 <h1><strong>Clara Jiao</strong> is a product designer.</h1>
 <p>Currently <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">@Motorola Solutions</a> <span>making complex</span> workflows intuitive for <span>mission-critical</span> softwares.</p>

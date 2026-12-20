@@ -9,28 +9,13 @@
 <style>html,body{margin:0;background:#08090a}
 button{cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@font-face{font-family:CJGeist;src:url("../build/assets/geist-latin.woff2?v=1b5ebfb3a01a") format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:CJMono;src:url("../build/assets/geist-mono-latin.woff2?v=b7ac144b394c") format('woff2');font-weight:100 900;font-display:swap}
 #cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace;--book:url("../archive/assets/storyforge.webp?v=c4facca0a27a")}
 .cj-page{--paper:#08090a;--ink:#f6f6f4;--soft:#acafb3;--detail:#a3a6ac;--hair:#292a2c;--lime:#c1fc69;--r:9px;background:var(--paper);color:var(--ink);color-scheme:dark;container-type:inline-size}
 .cj-page *,.cj-page *::before,.cj-page *::after{box-sizing:border-box}
 .cj-page .cj-shell{font:400 16px/1.45 var(--ui);width:88%;max-width:1344px;margin:auto;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;text-align:left}
 .cj-shell a{color:inherit;text-decoration:none;transition:color .18s}
 .cj-shell a:hover{color:var(--lime);text-decoration:none}
-.site-header{display:flex;align-items:center;justify-content:space-between}
-.site-header{min-height:clamp(74px,7.7cqw,116px);border-bottom:1px solid var(--hair)}
-.site-header .wordmark{font:630 clamp(18px,1.65cqw,24px)/1 var(--ui);letter-spacing:-.055em;display:flex;align-items:center;white-space:nowrap}
-.site-header .wordmark{position:relative;padding-left:1.85em}
-.wordmark::before,.wordmark::after{content:"";position:absolute;left:0;top:50%;translate:0 -50%;width:1.3em;aspect-ratio:18/17;background:var(--lime);mask:center/contain no-repeat;transition:translate .2s}
-.wordmark::before{mask-image:url("../build/assets/face.svg?v=20e5259076a5")}
-.wordmark::after{mask-image:url("../build/assets/eyes.svg?v=90f22898939c");transform-origin:50% 65%;animation:cj-blink 6.2s infinite}
-.wordmark:hover::before,.wordmark:hover::after{translate:0 -61%}
-@keyframes cj-blink{0%,85%,90%,100%{transform:scaleY(1)}87%,88%{transform:scaleY(.05)}}
-.site-header nav,.site-footer{color:var(--soft);font:450 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
-.site-header nav{display:flex;align-items:center;gap:clamp(18px,3cqw,46px)}
-.site-header nav [aria-current]{color:var(--ink);font-weight:550}
-.site-header nav [aria-current]:before,.site-header nav [aria-current]:after{color:var(--lime);font-weight:400}
-.site-header nav [aria-current]:before{content:'[ '}.site-header nav [aria-current]:after{content:' ]'}
+.cj-page .site-footer{color:var(--soft);font:450 clamp(12px,1cqw,15px)/1.4 var(--code);letter-spacing:-.025em}
 .cj-page .site-footer{--footer-paper:var(--paper);--footer-line:var(--hair);--footer-ink:var(--ink);--footer-accent:var(--lime)}
 .cj-piece:last-child{border-bottom:0}
 .cj-projects{display:grid;grid-template-columns:1fr}
@@ -72,26 +57,18 @@ button{cursor:pointer}
   .cj-page .cj-copy{padding:0}
   .cj-copy p{max-width:52ch;font-size:15px}
   .cj-copy h2{font-size:32px;margin:.35em 0 .3em}
-  .cj-page .site-header nav{gap:15px}
 }
 @container (max-width:540px){
-  .cj-page .site-header{flex-wrap:wrap;min-height:69px;gap:8px}
-  .cj-page .site-header .wordmark{font-size:16px}
-  .cj-page .site-header nav{gap:clamp(9px,3cqw,16px)}
-  .cj-page .site-header nav,.cj-page .site-footer{font-size:clamp(11px,3cqw,14px)}
-  .site-header nav [aria-current]:before{content:'['}.site-header nav [aria-current]:after{content:']'}
+  .cj-page .site-footer{font-size:clamp(11px,3cqw,14px)}
   .cj-page .cj-shell .cj-piece .cj-index{font-size:11px}
 }
 @container (max-width:375px){
   .cj-page .footer-break{display:none}
-  .cj-page .site-header{padding:16px 0;row-gap:13px}
-  .cj-page .site-header nav{gap:8px}
 }
 @media (pointer:coarse){
   .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
-  .site-header a,.cj-copy .cj-visit{padding:12px 0}
+  .cj-copy .cj-visit{padding:12px 0}
 }
-@media (prefers-reduced-motion:reduce){.wordmark::after{animation:none}}
 .cj-doc{background:radial-gradient(ellipse at 47% 63%,#5753ae,#292a49 56%,#1d1c33)}
 .cj-doc .cj-still{background-image:linear-gradient(#cac5ff18 1px,transparent 1px),linear-gradient(90deg,#cac5ff18 1px,transparent 1px);background-size:6cqw 6cqw;background-position:center}
 .cj-doc .doc-art{position:absolute;width:82%;left:9%;top:50%;translate:0 -50%;font-family:var(--ui);filter:drop-shadow(1.5cqw 1.8cqw 2cqw #130e4d4f)}
@@ -135,18 +112,10 @@ button{cursor:pointer}
 .cj-click::after{content:"";position:absolute;left:8%;top:8%;width:115%;aspect-ratio:1;border:2px solid #fff;border-radius:100%;box-shadow:0 0 2px #121416;animation:tap .38s ease-out both}
 @keyframes tap{from{transform:translate(-50%,-50%) scale(.1);opacity:1}to{transform:translate(-50%,-50%) scale(1.15);opacity:0}}
 
-@container (max-width:720px){
- .cj-page .site-header{padding-block:14px;row-gap:5px}
-}
 @container (max-width:410px){
- .cj-page .site-header nav{width:100%;justify-content:space-between}
- .cj-page .site-header nav,.cj-page .site-footer{font-size:13px}
- .cj-page .site-header .wordmark{font-size:17px}
- .cj-page .site-header{padding-block:14px 7px}
- .site-header a{padding-block:6px}
+ .cj-page .site-footer{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- .wordmark::before,.wordmark::after{transition:none}
  .cj-frame:not(.is-playing) .cj-still *{animation-play-state:paused}
 }
 /* A 100 × 60 crop. Keep the player in place as Discover switches to Clara’s Picks. */
@@ -334,105 +303,24 @@ button{cursor:pointer}
   .at-notes p{font-size:2.35cqw;line-height:1.33;padding-block:.75cqw}
   .at-compose{margin-right:10cqw}
 }
-/* Font and tracking follow the navigation rules for the current page. */
-.site-footer {
-  --footer-paper:#fff;
-  --footer-ink:#252526;
-  --footer-accent:#41598a;
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  padding:37px 0 32px;
-  border-top:1px solid var(--footer-line,#e2e3e3);
-  text-align:center;
-  -webkit-font-smoothing:antialiased;
-}
-.site-footer p {
-  margin:0;
-  color:inherit;
-  font:inherit;
-  letter-spacing:inherit;
-  text-wrap:balance;
-}
-.site-footer .footer-thanks {
-  color:var(--footer-ink);
-  font-weight:500;
-}
-.site-footer a {
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:44px;
-  color:inherit;
-  font:inherit;
-  letter-spacing:inherit;
-  text-decoration:none;
-}
-.site-footer .social-links {
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:0 clamp(14px,3vw,30px);
-  color:var(--footer-ink);
-  font-weight:400;
-}
-.site-footer .social-links a {text-underline-offset:.27em}
-.site-footer .social-links a:is(:hover,:focus-visible) {
-  color:var(--footer-accent);
-  text-decoration:underline;
-}
-.site-footer a:focus-visible {outline:2px solid var(--footer-accent);outline-offset:2px}
-.site-footer .footer-flight, .site-footer .footer-top {
-  position:absolute;
-  background:var(--footer-paper);
-  top:-1px;
-}
-.site-footer .footer-flight {
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:125px;
-  height:47px;
-}
-.footer-flight svg {width:110px;height:44px;overflow:visible;stroke:none}
-.site-footer .footer-top {
-  right:0;
-  width:44px;
-  transform:translateY(-50%);
-}
-.footer-top svg {width:19px;height:19px}
-.site-footer .footer-top:is(:hover,:focus-visible) {color:var(--footer-accent)}
-.footer-break {display:none}
-.project-pager + .site-footer {width:min(86.8%,1180px);margin-inline:auto}
-@media(max-width:680px) {
-  .project-pager + .site-footer {width:90%}
-  .site-footer {padding:32px 0 22px}
-}
-@media(max-width:520px) {
-  .footer-break {display:block}
-}
-@media(prefers-reduced-motion:no-preference) {
-  .site-footer a {transition:color .2s}
-  .footer-flight g {transition:transform .35s cubic-bezier(.2,.7,.3,1)}
-  .footer-flight:is(:hover,:focus-visible) g {transform:translate(6px,-4px)}
-}
 </style>
+<link rel="stylesheet" href="../works/navigation.css?v=e097e6568a9a">
+<script defer src="../works/navigation.js?v=a5c4da757fab"></script>
 </head>
 <body id="top">
 <div class="cj-page" id="cj-build">
-<div class="cj-shell">
 <header class="site-header">
-  <a class="wordmark" href="../">Clara Jiao.</a>
-  <nav aria-label="Main">
-    <a href="../#work">Work</a>
-    <a href="./" aria-current="page">Build</a>
-    <a href="../archive/">Archive</a>
-    <a href="../about/">About</a>
-  </nav>
+  <div class="header-row">
+    <a class="wordmark" href="../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="./" aria-current="page">Build</a>
+      <a href="../archive/">Archive</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
 </header>
+<div class="cj-shell">
 <main class="cj-projects">
   <h1 class="sr-only">Build</h1>
   <article class="cj-piece" id="katch" data-name="Katch">

@@ -1,48 +1,132 @@
-.site-header,.site-header nav{display:flex;align-items:center}
+@font-face{font-family:CJGeist;src:url("../build/assets/geist-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:CJMono;src:url("../build/assets/geist-mono-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --bar-height:clamp(58px,4.6vw,68px);
+  --bar-motion:.24s ease;
+  scroll-padding-top:var(--bar-height);
+}
 .site-header{
-  justify-content:space-between;padding:clamp(14px,2.8svh,26px) clamp(28px,3vw,44px) 0;
-  color:#222;background:#fff;-webkit-font-smoothing:antialiased
+  --bar-ink:#191a1b;
+  --bar-line:#e4e5e5;
+  --bar-accent:#ee4e38;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  flex:none;
+  background:#fff;
+  color:var(--bar-ink);
+  color-scheme:light;
+  -webkit-font-smoothing:antialiased;
 }
-.site-header a{color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit}
-.site-header a:focus-visible{outline:2px solid #435a96;outline-offset:4px}
-.site-header .wordmark{font:500 24px/1.3 Vollkorn,Georgia,serif;letter-spacing:-.04em;white-space:nowrap}
-.site-header nav,.site-footer{
-  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  color:#505050;letter-spacing:.026em
+.site-header.is-away:not(:has(:focus-visible)){transform:translateY(-100%)}
+#cj-build .site-header{
+  --bar-ink:var(--ink);
+  --bar-line:var(--hair);
+  --bar-accent:var(--lime);
+  --bar-hover:var(--lime);
+  --bar-focus:var(--lime);
+  background:var(--paper);
+  color-scheme:dark;
 }
-.site-header nav{gap:clamp(28px,3vw,44px)}
-.site-header nav a{padding:5px 0;position:relative}
-.site-header nav a:after{content:"";height:1px;position:absolute;inset:auto 0 2px;background:currentColor;transform:scaleX(0);transform-origin:left}
-.site-header nav a[aria-current],.site-header nav a:hover{color:#111}
-.site-header nav a[aria-current]:after,.site-header nav a:hover:after{transform:scaleX(1)}
-@media(max-width:760px){
-  .site-header{padding:17px 5% 0}
-  .site-header nav{gap:16px}
-  .site-header nav,.site-footer{font-size:13px}
-  .site-header .wordmark{font-size:20px}
+.header-row,.site-header nav,.site-header a{display:flex;align-items:center;box-sizing:border-box}
+.header-row{
+  width:min(88%,1344px);
+  margin-inline:auto;
+  min-height:var(--bar-height);
+  justify-content:space-between;
+  border-bottom:1px solid var(--bar-line);
+  gap:0 12px;
+  flex-wrap:wrap;
 }
-@media(max-width:385px){
-  .site-header .wordmark{font-size:18px}
-  .site-header nav{gap:12px}
-  .site-header nav,.site-footer{font-size:12px}
+.site-header a{
+  font:inherit;
+  letter-spacing:inherit;
+  white-space:nowrap;
+  text-decoration:none;
+  color:inherit;
+  min-height:44px;
+  padding:0;
+  gap:0;
 }
-@media(max-width:319px){
-  .site-header{flex-wrap:wrap;justify-content:center;gap:5px 16px}
+.site-header a:focus-visible{outline:2px solid var(--bar-focus,#ac3826);outline-offset:2px;border-radius:2px}
+.site-header .wordmark{
+  font:630 clamp(18px,1.5vw,22px)/1 CJGeist,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:-.055em;
+  gap:.5em;
 }
-@media(prefers-reduced-motion:no-preference){
-  .site-header nav a:after{transition:transform .24s}
+.wordmark svg{
+  display:block;
+  width:1.25em;
+  height:auto;
+  aspect-ratio:18/17;
+  fill:var(--bar-accent);
+  stroke:none;
+}
+.site-header nav{
+  --bracket-space:.55em;
+  gap:clamp(8px,3vw - 1.5em,24px);
+  font:450 clamp(12px,1vw,15px)/1.4 CJMono,Menlo,monospace;
+  letter-spacing:-.025em;
+  color:#54565a;
+}
+#cj-build .site-header nav{color:var(--soft)}
+/* Reserve bracket space to keep links aligned between pages. */
+.site-header nav a[aria-current]{color:var(--bar-ink);font-weight:550}
+.site-header nav a::before,.site-header nav a::after{
+  color:var(--bar-accent);
+  font-weight:450;
+  visibility:hidden;
+}
+.site-header nav a::before{content:"[" / "";margin-right:var(--bracket-space)}
+.site-header nav a::after{content:"]" / "";margin-left:var(--bracket-space)}
+.site-header nav a[aria-current]::before,.site-header nav a[aria-current]::after{visibility:visible}
+@media (hover:hover){
+  .site-header a:hover{color:var(--bar-hover,#bc3926)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .site-header:not(:has(:focus-visible)){transition:transform var(--bar-motion)}
+  .site-header a{transition:color .18s}
+  .wordmark svg{transition:transform .2s}
+  .wordmark:is(:hover,:focus-visible) svg{transform:translateY(-11%)}
+  .wordmark .blink{transform-box:fill-box;transform-origin:center;animation:topbar-blink 6.2s infinite}
+}
+@keyframes topbar-blink{
+  0%,85%,90%,100%{transform:scaleY(1)}
+  87%,88%{transform:scaleY(.05)}
+}
+@media(max-width:920px){.header-row{width:92%}}
+@media(max-width:720px){
+  :root{--bar-height:54px}
+  .header-row{width:90%}
+  .site-header nav{gap:8px}
+}
+@media(max-width:540px){
+  .header-row{column-gap:6px}
+  .site-header .wordmark{font-size:16px}
+  .site-header nav{--bracket-space:.06em;gap:clamp(5px,1.5vw,8px);font-size:clamp(12px,3vw,14px)}
+}
+@media(max-width:380px){
+  .header-row{width:92%}
+  .site-header .wordmark{font-size:15px}
+  .site-header nav{gap:10px;font-size:11.5px}
+  .site-header nav a:not([aria-current])::before,.site-header nav a:not([aria-current])::after{display:none}
+}
+@media(max-width:340px){
+  .site-header nav{gap:7px;font-size:11px}
+  .site-header .wordmark{font-size:14px}
 }
 
-/* The project title and the centered password form already make room for the bar. */
-.work-header{position:fixed;inset:0 0 auto;z-index:1000;padding-bottom:13px}
-.work-header.is-away:not(:focus-within){transform:translateY(-100%)}
-@media(prefers-reduced-motion:no-preference){
-  .work-header{transition:transform .35s ease}
-  .work-header:focus-within{transition:none}
-}
+/* The sticky header reserves its own space above the original case studies. */
+.work-header+.projecttitlesection{padding-top:clamp(24px,3vw,36px)}
+.work-header+.bx-3bx-creator-platform-design-system-001-fidelity-3{padding-top:clamp(24px,5vw,76px)}
+.work-header+.password-page{padding-top:22px}
 
 /* Font and tracking follow the navigation rules for the current page. */
 .site-footer {
+  color:#505050;
+  font:300 clamp(14px,1.1vw,16px)/1.5 "Kohinoor Bangla","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.026em;
   --footer-paper:#fff;
   --footer-ink:#252526;
   --footer-accent:#41598a;
@@ -57,6 +141,8 @@
   text-align:center;
   -webkit-font-smoothing:antialiased;
 }
+@media(max-width:760px){.site-footer{font-size:13px}}
+@media(max-width:385px){.site-footer{font-size:12px}}
 .site-footer p {
   margin:0;
   color:inherit;
