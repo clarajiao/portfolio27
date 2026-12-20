@@ -86,13 +86,9 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .visual:not(.layered,.katch,.pixel,.cards,.hyacinths,.haxd,.nexusai,.docpilot){background:#fffcf5}
 .docpilot{background:#e4e1ff}
 .doc-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1;font-family:var(--type);filter:drop-shadow(0 5px 6px #25235120)}
-.nexusai{container-type:inline-size;background:#e5f3f0;color:#21554d}
-.poster-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:#262627}
-.paper{display:grid;justify-items:center;font:500 7.8cqi/1.2 var(--serif);letter-spacing:.015em}
-.paper svg{width:51cqi;height:auto;stroke-width:1.65}
-.nexusai ellipse{stroke:#31776c;fill:#69baa408}
-[data-view=index] .paper{font-size:13cqi}
-[data-view=index] .paper svg{width:56cqi;stroke-width:3}
+.poster-art,.lake-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:#262627}
+.lake-art .lake-shadow{filter:drop-shadow(0 3px 3px #23183a17) drop-shadow(0 10px 13px #23183a27)}
+.lake-art text{font:500 36px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.75px;fill:#28243e}
 .cover-cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--pastel);stroke:none}
 .cards{container-type:inline-size}
 .cards img{
@@ -142,7 +138,7 @@ dialog .byline{font-size:14px;margin-top:4px}
 dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){
   .cover-cloud{transition:fill .24s ease}
-  .project .visual :is(img,.doc-art,.poster-art),.format svg{transition:scale .3s,opacity .24s,transform .24s}
+  .project .visual :is(img,.doc-art,.poster-art,.lake-art),.format svg{transition:scale .3s,opacity .24s,transform .24s}
   .toolbar button{transition:background .2s,color .2s}
 }
 .project:focus-visible .layered img+img{opacity:1}
@@ -152,7 +148,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .filters button[aria-pressed=false]:hover,.switch button[aria-pressed=false]:hover,dialog button:hover{background:var(--wash);color:var(--ink)}
   .project:hover .layered img+img{opacity:1}
   .project:hover :is(.name,.format){color:var(--green)}
-  .project:hover .visual :is(img,.doc-art,.poster-art){scale:1.025}
+  .project:hover .visual :is(img,.doc-art,.poster-art,.lake-art){scale:1.025}
   .project:hover .format svg{transform:translate(2px,-2px)}
   [data-view=index] .project:hover{background:#fafbf9}
 }
@@ -417,7 +413,97 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </a>
 <a class="project" id="nexusai" href="https://dl.acm.org/doi/10.1145/3715070.3749234" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2025</span>
-      <span class="visual nexusai" aria-hidden="true"><span class="paper"><svg viewBox="-120 -92 240 184"><ellipse rx="87" ry="38" transform="rotate(0)"/><ellipse rx="87" ry="38" transform="rotate(11.25)"/><ellipse rx="87" ry="38" transform="rotate(22.5)"/><ellipse rx="87" ry="38" transform="rotate(33.75)"/><ellipse rx="87" ry="38" transform="rotate(45)"/><ellipse rx="87" ry="38" transform="rotate(56.25)"/><ellipse rx="87" ry="38" transform="rotate(67.5)"/><ellipse rx="87" ry="38" transform="rotate(78.75)"/><ellipse rx="87" ry="38" transform="rotate(90)"/><ellipse rx="87" ry="38" transform="rotate(101.25)"/><ellipse rx="87" ry="38" transform="rotate(112.5)"/><ellipse rx="87" ry="38" transform="rotate(123.75)"/><ellipse rx="87" ry="38" transform="rotate(135)"/><ellipse rx="87" ry="38" transform="rotate(146.25)"/><ellipse rx="87" ry="38" transform="rotate(157.5)"/><ellipse rx="87" ry="38" transform="rotate(168.75)"/></svg>CSCW</span></span>
+      <span class="visual nexusai" aria-hidden="true"><svg class="cover-cloud" viewBox="0 0 1000 685" preserveAspectRatio="none" style="--pastel:#cfeff3;--deep:#8cdbeb"><path d="M139 179C187 74 254 126 388 105S505 20 651 63C788 104 771 151 853 211C930 268 875 370 863 437C846 542 894 628 735 613C604 598 542 665 417 615C310 573 147 628 129 502C116 402 49 382 139 179Z"/></svg><svg class="lake-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 685">
+  <defs>
+    <linearGradient id="pin-sky" x1="0" x2="0" y2="1">
+      <stop stop-color="#26275b"/><stop offset=".26" stop-color="#7154b9"/>
+      <stop offset=".47" stop-color="#f295a9"/><stop offset=".61" stop-color="#ffcd89"/>
+      <stop offset=".62" stop-color="#ffad91"/><stop offset=".78" stop-color="#9460b2"/><stop offset="1" stop-color="#332974"/>
+    </linearGradient>
+    <clipPath id="pin-canvas"><rect x="362" y="118" width="455" height="455" rx="26"/></clipPath>
+  </defs>
+  <rect class="lake-shadow" x="362" y="118" width="455" height="455" rx="26" fill="url(#pin-sky)"/>
+  <g clip-path="url(#pin-canvas)">
+    <g transform="translate(362 118) scale(6.5)" shape-rendering="crispEdges">
+      <g>
+        <path fill="#b4ace0" d="M8 1H9v1H8ZM45 1H46v1H45ZM54 2H55v1H54ZM19 3H20v1H19ZM31 3H32v1H31ZM53 3H54v1H53ZM65 4H66v1H65ZM9 6H10v1H9ZM20 6H21v1H20ZM9 7H11v1H9ZM49 7H50v1H49ZM64 9H65v1H64ZM26 10H27v1H26ZM30 10H31v1H30ZM69 10H70v1H69ZM56 11H57v1H56ZM32 13H33v1H32ZM54 13H55v1H54ZM26 14H27v1H26ZM68 14H69v1H68ZM3 19H4v1H3ZM25 19H26v1H25ZM19 20H20v1H19ZM19 23H20v1H19ZM54 23H55v1H54Z"/>
+        <path fill="#ffdfb7" d="M35 1H36v1H35ZM2 3H3v1H2ZM34 3H35v1H34ZM62 3H63v1H62ZM46 6H47v1H46ZM61 6H62v1H61ZM33 8H34v1H33ZM13 10H14v1H13ZM28 10H29v1H28ZM60 11H61v1H60ZM25 16H26v1H25ZM32 17H33v1H32ZM4 18H5v1H4ZM8 19H9v1H8ZM26 19H27v1H26ZM1 22H2v1H1ZM10 22H11v1H10Z"/>
+        <path fill="#ffe8c9" d="M25 6H26v1H25ZM24 7H27v1H24ZM54 7H55v1H54ZM25 8H26v1H25ZM53 8H56v1H53ZM54 9H55v1H54ZM13 14H14v1H13ZM12 15H15v1H12ZM13 16H14v1H13ZM59 16H60v1H59ZM58 17H61v1H58ZM59 18H60v1H59ZM32 22H33v1H32ZM31 23H33v1H31Z"/>
+        <path fill="#ffedb4" d="M40 9H47v1H40ZM38 10H49v1H38ZM36 11H51v1H36ZM35 12H52v1H35ZM35 13H52v1H35ZM34 14H53v1H34ZM33 15H54v1H33ZM33 16H54v1H33ZM33 17H54v1H33ZM33 18H54v1H33ZM33 19H54v1H33ZM33 20H52v1H33ZM33 21H48v1H33ZM33 22H54v1H33ZM33 23H54v1H33Z"/>
+        <path fill="#ffb9b4" d="M27 17H30v1H27ZM17 18H31v1H17ZM52 20H57v1H52ZM48 21H60v1H48ZM28 24H39v1H28ZM33 26H45v1H33ZM51 26H59v1H51Z"/>
+        <path fill="#a762a1" d="M25 21H26v1H25ZM66 21H67v1H66ZM25 22H26v1H25ZM64 22H69v1H64ZM24 23H27v1H24ZM64 23H69v1H64ZM23 24H28v1H23ZM64 24H70v1H64ZM23 25H29v1H23ZM64 25H70v1H64ZM22 26H23v1H22ZM24 26H31v1H24ZM66 26H68v1H66ZM69 26H70v1H69ZM21 27H23v1H21ZM24 27H31v1H24ZM46 27H48v1H46ZM67 27H68v1H67ZM69 27H70v1H69ZM0 28H1v1H0ZM3 28H4v1H3ZM21 28H23v1H21ZM24 28H32v1H24ZM45 28H51v1H45ZM67 28H68v1H67ZM69 28H70v1H69ZM0 29H4v1H0ZM5 29H6v1H5ZM19 29H20v1H19ZM21 29H23v1H21ZM24 29H34v1H24ZM42 29H43v1H42ZM44 29H51v1H44ZM69 29H70v1H69ZM19 30H20v1H19ZM21 30H23v1H21ZM24 30H35v1H24ZM41 30H54v1H41ZM21 31H22v1H21ZM25 31H35v1H25ZM39 31H40v1H39ZM41 31H54v1H41ZM25 32H35v1H25ZM38 32H53v1H38ZM25 33H33v1H25ZM40 33H52v1H40ZM25 34H32v1H25ZM40 34H41v1H40ZM42 34H52v1H42ZM26 35H31v1H26ZM43 35H50v1H43ZM28 36H30v1H28ZM44 36H48v1H44ZM46 37H47v1H46Z"/>
+        <path fill="#ffdb94" d="M39 24H53v1H39ZM35 25H52v1H35ZM45 26H51v1H45ZM36 27H46v1H36ZM48 27H51v1H48ZM38 28H45v1H38ZM40 29H42v1H40ZM43 29H44v1H43Z"/>
+        <path fill="#654492" d="M62 24H63v1H62ZM12 25H13v1H12ZM61 25H64v1H61ZM12 26H14v1H12ZM60 26H66v1H60ZM10 27H15v1H10ZM58 27H59v1H58ZM60 27H67v1H60ZM9 28H15v1H9ZM57 28H59v1H57ZM60 28H67v1H60ZM6 29H14v1H6ZM15 29H17v1H15ZM58 29H59v1H58ZM60 29H63v1H60ZM64 29H68v1H64ZM8 30H9v1H8ZM10 30H12v1H10ZM13 30H14v1H13ZM15 30H19v1H15ZM55 30H56v1H55ZM61 30H63v1H61ZM64 30H68v1H64ZM69 30H70v1H69ZM11 31H12v1H11ZM13 31H14v1H13ZM15 31H20v1H15ZM35 31H38v1H35ZM54 31H56v1H54ZM61 31H63v1H61ZM64 31H66v1H64ZM17 32H19v1H17ZM35 32H38v1H35ZM53 32H56v1H53ZM62 32H63v1H62ZM64 32H66v1H64ZM33 33H40v1H33ZM52 33H56v1H52ZM62 33H63v1H62ZM64 33H65v1H64ZM32 34H40v1H32ZM41 34H42v1H41ZM52 34H55v1H52ZM31 35H43v1H31ZM50 35H55v1H50ZM26 36H28v1H26ZM30 36H44v1H30ZM48 36H54v1H48ZM29 37H46v1H29ZM47 37H52v1H47ZM53 37H54v1H53ZM30 38H52v1H30ZM31 39H32v1H31ZM33 39H34v1H33ZM35 39H50v1H35ZM35 40H36v1H35ZM38 40H39v1H38ZM40 40H47v1H40ZM42 41H46v1H42ZM44 42H45v1H44Z"/>
+        <path fill="#211f50" d="M59 25H60v1H59ZM23 26H24v1H23ZM59 26H60v1H59ZM68 26H69v1H68ZM20 27H21v1H20ZM23 27H24v1H23ZM59 27H60v1H59ZM68 27H69v1H68ZM20 28H21v1H20ZM23 28H24v1H23ZM59 28H60v1H59ZM68 28H69v1H68ZM14 29H15v1H14ZM20 29H21v1H20ZM23 29H24v1H23ZM56 29H58v1H56ZM59 29H60v1H59ZM63 29H64v1H63ZM68 29H69v1H68ZM6 30H7v1H6ZM12 30H13v1H12ZM14 30H15v1H14ZM20 30H21v1H20ZM23 30H24v1H23ZM56 30H61v1H56ZM63 30H64v1H63ZM68 30H69v1H68ZM2 31H3v1H2ZM6 31H7v1H6ZM12 31H13v1H12ZM14 31H15v1H14ZM20 31H21v1H20ZM22 31H25v1H22ZM56 31H61v1H56ZM63 31H64v1H63ZM66 31H70v1H66ZM2 32H3v1H2ZM6 32H7v1H6ZM12 32H13v1H12ZM14 32H15v1H14ZM16 32H17v1H16ZM19 32H25v1H19ZM56 32H62v1H56ZM63 32H64v1H63ZM66 32H70v1H66ZM2 33H3v1H2ZM6 33H7v1H6ZM12 33H13v1H12ZM14 33H15v1H14ZM16 33H17v1H16ZM19 33H25v1H19ZM56 33H62v1H56ZM63 33H64v1H63ZM65 33H70v1H65ZM2 34H3v1H2ZM6 34H7v1H6ZM12 34H17v1H12ZM19 34H25v1H19ZM55 34H70v1H55ZM2 35H3v1H2ZM5 35H8v1H5ZM11 35H17v1H11ZM19 35H25v1H19ZM55 35H70v1H55ZM1 36H4v1H1ZM5 36H8v1H5ZM11 36H17v1H11ZM19 36H26v1H19ZM55 36H70v1H55ZM0 37H4v1H0ZM5 37H8v1H5ZM11 37H26v1H11ZM55 37H70v1H55ZM0 38H4v1H0ZM5 38H8v1H5ZM11 38H26v1H11ZM55 38H70v1H55ZM0 39H4v1H0ZM5 39H8v1H5ZM11 39H26v1H11ZM54 39H70v1H54ZM0 40H9v1H0ZM10 40H26v1H10ZM54 40H70v1H54ZM0 41H9v1H0ZM10 41H27v1H10ZM54 41H70v1H54ZM0 42H9v1H0ZM10 42H27v1H10ZM54 42H70v1H54ZM0 43H9v1H0ZM10 43H27v1H10ZM54 43H70v1H54Z"/>
+        <path fill="#362d70" d="M0 30H6v1H0ZM7 30H8v1H7ZM9 30H10v1H9ZM0 31H2v1H0ZM3 31H6v1H3ZM7 31H11v1H7ZM0 32H2v1H0ZM3 32H6v1H3ZM7 32H12v1H7ZM13 32H14v1H13ZM15 32H16v1H15ZM0 33H2v1H0ZM3 33H6v1H3ZM7 33H12v1H7ZM13 33H14v1H13ZM15 33H16v1H15ZM17 33H19v1H17ZM0 34H2v1H0ZM3 34H6v1H3ZM7 34H12v1H7ZM17 34H19v1H17ZM0 35H2v1H0ZM3 35H5v1H3ZM8 35H11v1H8ZM17 35H19v1H17ZM25 35H26v1H25ZM0 36H1v1H0ZM4 36H5v1H4ZM8 36H11v1H8ZM17 36H19v1H17ZM54 36H55v1H54ZM4 37H5v1H4ZM8 37H11v1H8ZM26 37H29v1H26ZM52 37H53v1H52ZM54 37H55v1H54ZM4 38H5v1H4ZM8 38H11v1H8ZM26 38H30v1H26ZM52 38H55v1H52ZM4 39H5v1H4ZM8 39H11v1H8ZM26 39H31v1H26ZM32 39H33v1H32ZM34 39H35v1H34ZM50 39H54v1H50ZM9 40H10v1H9ZM26 40H35v1H26ZM36 40H38v1H36ZM39 40H40v1H39ZM47 40H54v1H47ZM9 41H10v1H9ZM27 41H42v1H27ZM46 41H54v1H46ZM9 42H10v1H9ZM27 42H44v1H27ZM45 42H54v1H45ZM9 43H10v1H9ZM27 43H54v1H27Z"/>
+        <path fill="#854789" d="M0 44H70v1H0ZM0 45H35v1H0ZM36 45H38v1H36ZM39 45H40v1H39ZM47 45H70v1H47ZM0 46H31v1H0ZM32 46H33v1H32ZM34 46H35v1H34ZM50 46H70v1H50ZM0 47H29v1H0ZM52 47H53v1H52ZM54 47H70v1H54ZM0 48H24v1H0ZM25 48H26v1H25ZM58 48H60v1H58ZM63 48H64v1H63ZM65 48H70v1H65ZM0 49H23v1H0ZM67 49H70v1H67ZM0 50H17v1H0ZM68 50H70v1H68ZM0 51H8v1H0ZM9 51H10v1H9Z"/>
+        <path fill="#ae6196" d="M35 45H36v1H35ZM38 45H39v1H38ZM40 45H47v1H40ZM31 46H32v1H31ZM33 46H34v1H33ZM35 46H50v1H35ZM29 47H46v1H29ZM47 47H52v1H47ZM53 47H54v1H53ZM24 48H25v1H24ZM31 48H43v1H31ZM50 48H58v1H50ZM60 48H63v1H60ZM64 48H65v1H64ZM23 49H25v1H23ZM32 49H40v1H32ZM41 49H42v1H41ZM52 49H67v1H52ZM17 50H22v1H17ZM35 50H38v1H35ZM53 50H68v1H53ZM8 51H9v1H8ZM10 51H19v1H10ZM55 51H70v1H55ZM6 52H17v1H6ZM57 52H69v1H57ZM10 53H15v1H10ZM58 53H67v1H58ZM12 54H13v1H12ZM61 54H64v1H61ZM62 55H63v1H62Z"/>
+      </g>
+      <g>
+        <g class="lake-ripple"><path fill="#8965b7" d="M21 44H24v1H21ZM64 44H67v1H64Z"/>
+        <path fill="#fff2a2" d="M30 44H52v1H30Z"/>
+        <path fill="#482d72" d="M9 45H13v1H9ZM48 45H59v1H48Z"/>
+        <path fill="#ffb990" d="M33 45H48v1H33Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M6 46H17v1H6ZM58 46H66v1H58ZM4 47H12v1H4Z"/>
+        <path fill="#ffb990" d="M35 46H52v1H35Z"/>
+        <path fill="#8965b7" d="M52 46H54v1H52ZM18 47H26v1H18ZM47 47H49v1H47ZM52 47H59v1H52Z"/>
+        <path fill="#fff2a2" d="M36 47H47v1H36Z"/></g>
+        <g class="lake-ripple"><path fill="#8965b7" d="M6 48H7v1H6ZM47 48H49v1H47ZM51 48H59v1H51Z"/>
+        <path fill="#ffb990" d="M40 48H47v1H40ZM35 49H54v1H35Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M29 50H32v1H29ZM9 51H13v1H9ZM40 51H42v1H40ZM50 51H56v1H50Z"/>
+        <path fill="#fff2a2" d="M42 50H51v1H42Z"/>
+        <path fill="#8965b7" d="M30 51H38v1H30ZM64 51H65v1H64Z"/>
+        <path fill="#ffb990" d="M42 51H49v1H42Z"/></g>
+        <g class="lake-ripple"><path fill="#8965b7" d="M24 52H29v1H24ZM39 52H41v1H39ZM14 53H21v1H14Z"/>
+        <path fill="#ffb990" d="M41 52H48v1H41Z"/>
+        <path fill="#fff2a2" d="M39 53H46v1H39Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M26 54H34v1H26ZM49 54H50v1H49ZM44 55H47v1H44Z"/>
+        <path fill="#ffb990" d="M38 54H49v1H38ZM35 55H44v1H35Z"/>
+        <path fill="#8965b7" d="M4 55H7v1H4ZM61 55H65v1H61Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M28 56H34v1H28ZM47 56H52v1H47ZM20 57H24v1H20ZM60 57H61v1H60Z"/>
+        <path fill="#fff2a2" d="M34 56H46v1H34Z"/>
+        <path fill="#8965b7" d="M52 56H58v1H52ZM34 57H41v1H34Z"/>
+        <path fill="#ffb990" d="M41 57H51v1H41Z"/></g>
+        <g class="lake-ripple"><path fill="#ffb990" d="M37 58H45v1H37Z"/>
+        <path fill="#fff2a2" d="M43 59H51v1H43Z"/>
+        <path fill="#8965b7" d="M60 59H65v1H60Z"/></g>
+        <g class="lake-ripple"><path fill="#8965b7" d="M12 60H16v1H12Z"/>
+        <path fill="#482d72" d="M21 60H25v1H21ZM5 61H10v1H5Z"/>
+        <path fill="#ffb990" d="M42 60H49v1H42ZM42 61H47v1H42Z"/></g>
+        <g class="lake-ripple"><path fill="#fff2a2" d="M38 62H45v1H38Z"/>
+        <path fill="#8965b7" d="M52 62H58v1H52ZM64 62H69v1H64ZM18 63H19v1H18Z"/>
+        <path fill="#ffb990" d="M41 63H46v1H41Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M17 64H22v1H17ZM42 65H44v1H42Z"/>
+        <path fill="#8965b7" d="M45 64H47v1H45ZM57 65H61v1H57Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M13 66H15v1H13ZM53 66H54v1H53Z"/>
+        <path fill="#8965b7" d="M40 66H42v1H40ZM67 66H70v1H67ZM20 67H25v1H20Z"/></g>
+        <g class="lake-ripple"><path fill="#482d72" d="M20 68H22v1H20ZM42 68H50v1H42Z"/></g>
+      </g>
+      <path fill="#171c47" d="M0 48H1v1H0ZM0 49H1v1H0ZM2 49H3v1H2ZM0 50H1v1H0ZM2 50H3v1H2ZM0 51H3v1H0ZM0 52H3v1H0ZM5 52H6v1H5ZM0 53H6v1H0ZM0 54H7v1H0ZM0 55H8v1H0ZM69 55H70v1H69ZM0 56H8v1H0ZM65 56H67v1H65ZM68 56H70v1H68ZM0 57H11v1H0ZM64 57H70v1H64ZM0 58H13v1H0ZM64 58H70v1H64ZM0 59H14v1H0ZM61 59H62v1H61ZM63 59H70v1H63ZM0 60H14v1H0ZM61 60H70v1H61ZM0 61H14v1H0ZM16 61H17v1H16ZM60 61H70v1H60ZM0 62H18v1H0ZM60 62H70v1H60ZM0 63H19v1H0ZM58 63H70v1H58ZM0 64H19v1H0ZM53 64H54v1H53ZM57 64H70v1H57ZM0 65H19v1H0ZM20 65H21v1H20ZM53 65H70v1H53ZM0 66H22v1H0ZM53 66H70v1H53ZM0 67H23v1H0ZM52 67H70v1H52ZM0 68H23v1H0ZM48 68H51v1H48ZM52 68H70v1H52ZM0 69H23v1H0ZM25 69H26v1H25ZM46 69H47v1H46ZM48 69H70v1H48Z"/>
+    </g>
+  </g>
+  <g class="lake-shadow">
+    <g transform="translate(119 186)">
+      <path fill="white" d="M28 0h250a28 28 0 0 1 28 28v42l13 21H28A28 28 0 0 1 0 63V28A28 28 0 0 1 28 0z"/>
+      <circle cx="49" cy="46" r="28" fill="#a8e8f4"/>
+      <path d="M31 42q5-6 12 0t12 0 12 0M31 52q5-6 12 0t12 0 12 0" stroke="#304471" fill="none" stroke-width="4.5"/>
+      <text x="95" y="58">Add ripples</text>
+    </g>
+    <g transform="translate(192 298)">
+      <rect width="296" height="91" rx="38" fill="white"/>
+      <circle cx="278" cy="88" r="10" fill="white"/><circle cx="301" cy="98" r="6" fill="white"/>
+      <circle cx="49" cy="46" r="28" fill="#ffb6ad"/>
+      <path d="M35 46h.1M49 46h.1M63 46h.1" stroke="#692f62" stroke-width="8"/>
+      <text x="95" y="58">Too slow…</text>
+    </g>
+    <g transform="translate(111 410)">
+      <path fill="white" d="M28 0h317a28 28 0 0 1 28 28v42l13 21H28A28 28 0 0 1 0 63V28A28 28 0 0 1 28 0z"/>
+      <circle cx="49" cy="46" r="28" fill="#cdbaff"/>
+      <path d="M39 38l-8 8 8 8m20-16 8 8-8 8M53 33l-8 26" fill="none" stroke="#493979" stroke-width="4.5"/>
+      <text x="95" y="58">speed = 0.5 → 1</text>
+    </g>
+  </g>
+</svg></span>
       <span class="copy"><span class="name">Pinning Reflection on the Agenda</span><span class="note">NexusAI · CSCW Companion 2025</span></span>
       <span class="tags"><span data-tag="UX">UX</span><span data-tag="Research">Research</span></span>
       <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
@@ -726,6 +812,44 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   })
   toolbar.hidden = false
   render()
+
+  // Move only the reflected light. Accumulate phase so changes of speed never jump.
+  const paper = document.getElementById('nexusai')
+  const lake = paper?.querySelector('.lake-art')
+  if (!lake || !window.IntersectionObserver) return
+  const ripples = [...lake.querySelectorAll('.lake-ripple')]
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const hover = matchMedia('(any-hover: hover)')
+  let inView = false, frame = 0, lastTime = 0, speed = .5, phase = 0
+
+  function drawLake(now) {
+    frame = requestAnimationFrame(drawLake)
+    if (now - lastTime < 1000 / 30) return
+    const dt = lastTime ? Math.min((now - lastTime) / 1000, .1) : 0
+    lastTime = now
+    const active = (hover.matches && paper.matches(':hover')) || paper.matches(':focus-visible')
+    speed += ((active ? 1 : .5) - speed) * (1 - Math.exp(-12 * dt))
+    phase += dt * speed * 2 * Math.PI / 1.6
+    ripples.forEach((band, i) => {
+      const wave = Math.sin(phase - i * 1.28) + .32 * Math.sin(2 * phase + i * 2.3)
+      const shift = (1.05 + i * .16) * wave
+      band.setAttribute('transform', 'translate(' + shift.toFixed(2) + ' 0)')
+    })
+  }
+  function syncLake() {
+    if (inView && !reduced.matches && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(drawLake)
+    } else {
+      cancelAnimationFrame(frame)
+      frame = lastTime = 0
+    }
+  }
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting
+    syncLake()
+  }).observe(lake)
+  reduced.addEventListener('change', syncLake)
+  document.addEventListener('visibilitychange', syncLake)
 })()
 </script>
 </body>
