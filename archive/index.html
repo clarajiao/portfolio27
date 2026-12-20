@@ -86,12 +86,11 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .visual:not(.layered,.katch,.pixel,.cards,.hyacinths,.haxd,.nexusai,.docpilot){background:#fffcf5}
 .docpilot{background:#e4e1ff}
 .doc-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1;font-family:var(--type);filter:drop-shadow(0 5px 6px #25235120)}
-.haxd{container-type:inline-size;background:#f1eefb;color:#453c6e}
+.nexusai{container-type:inline-size;background:#e5f3f0;color:#21554d}
 .poster-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;fill:#262627}
 .paper{display:grid;justify-items:center;font:500 7.8cqi/1.2 var(--serif);letter-spacing:.015em}
 .paper svg{width:51cqi;height:auto;stroke-width:1.65}
-.haxd circle{fill:#8074d426;stroke:#7365b6}
-.haxd circle:nth-child(5){fill:#f7a07bab;stroke:#ba6248}
+.nexusai ellipse{stroke:#31776c;fill:#69baa408}
 [data-view=index] .paper{font-size:13cqi}
 [data-view=index] .paper svg{width:56cqi;stroke-width:3}
 .cover-cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--pastel);stroke:none}
@@ -282,7 +281,71 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </a>
 <a class="project" id="haxd" href="https://arxiv.org/abs/2607.09018" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2026</span>
-      <span class="visual haxd" aria-hidden="true"><span class="paper"><svg viewBox="-120 -92 240 184"><circle cx="-64" cy="0" r="48"/><circle cx="-48" cy="0" r="48"/><circle cx="-32" cy="0" r="48"/><circle cx="-16" cy="0" r="48"/><circle cx="0" cy="0" r="48"/><circle cx="16" cy="0" r="48"/><circle cx="32" cy="0" r="48"/><circle cx="48" cy="0" r="48"/><circle cx="64" cy="0" r="48"/></svg>HAXD</span></span>
+      <span class="visual haxd" aria-hidden="true"><svg class="cover-cloud" viewBox="0 0 1000 685" preserveAspectRatio="none" style="--pastel:#d5f3e8;--deep:#83dabc"><path d="M139 231C190 139 173 71 298 52C414 35 495 120 609 92C776 51 822 89 858 190C884 261 961 342 905 442C855 534 709 498 619 588C528 678 446 628 335 592C228 557 110 622 86 495C63 379 85 328 139 231Z"/></svg><svg class="poster-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 685">
+  <defs>
+    <filter id="haxd-shadow" x="-24%" y="-18%" width="148%" height="148%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#193c39" flood-opacity=".21"/>
+    </filter>
+    <pattern id="haxd-stripes" width="10" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#20bad1" d="M0 0h10v8H0z"/>
+    </pattern>
+    <pattern id="haxd-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="4" fill="#232324"/>
+    </pattern>
+    <g id="haxd-sheet" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700">
+      <path fill="#fffdf6" d="M0 0h200v300H0z"/>
+      <path d="M0 0h92v38H0z"/>
+      <text x="46" y="28" fill="#fffdf6" text-anchor="middle" font-size="25">HAXD</text>
+      <path fill="#e93077" d="M92 0h108v84H92zM92 230h108v58H92z"/>
+      <path fill="#13a472" d="M0 84h92v65H0z"/>
+      <path fill="#1dbad3" d="M0 149h92v81H0z"/>
+      <path d="M0 288h92v12H0z"/>
+      <text x="6" y="70" font-size="28" letter-spacing="-1.6">Select</text>
+      <path d="M100 109h41m-12-12 12 12-12 12" fill="none" stroke="#262627" stroke-width="5" stroke-linecap="square"/>
+    </g>
+    <g id="haxd-detail">
+      <path fill="#fffdf6" d="M160 0h40v84h-40z"/>
+      <path fill="url(#haxd-stripes)" d="M160 0h40v84h-40z"/>
+      <path d="M92 84l68-84v84zM68 149h132v23H68zM34 207h34v23H34zM178 288h22v12h-22z"/>
+      <path fill="#e93077" d="M0 207h34v23H0zM68 172h24v35H68zM144 172h56l-28 58z"/>
+      <path fill="#13a472" d="M144 172l28 58h-28zm56 0v58h-28zM68 207h24v23H68z"/>
+      <path fill="#58cadb" d="M68 112h24v37H68z"/>
+      <path fill="#f7a0ba" d="M68 84h24v28H68z"/>
+      <path d="M7 245h68m-68 12h42m-42 12h58" fill="none" stroke="#262627" stroke-width="5" stroke-linecap="butt"/>
+    </g>
+    <rect id="haxd-handle" width="15" height="15" x="-7.5" y="-7.5" fill="white" stroke="#6246ab" stroke-width="4"/>
+  </defs>
+  <g filter="url(#haxd-shadow)">
+    <g transform="translate(164 201) scale(.94)">
+      <use href="#haxd-sheet"/>
+      <path d="M92 144h108v86H92z"/>
+      <path d="M8 248h65m-65 13h36" fill="none" stroke="#262627" stroke-width="6"/>
+    </g>
+    <g transform="translate(648 201) scale(.94)">
+      <use href="#haxd-sheet"/>
+      <use href="#haxd-detail"/>
+      <path fill="#13a472" d="M92 25L116 0l10 42zm34 17 34 13-24 29z"/>
+      <path fill="#e93077" d="M0 84h12v65H0zM46 84h22v65H46z"/>
+      <path fill="url(#haxd-dots)" d="M92 172h52v58H92zM24 168h44v39H24z"/>
+      <circle cx="157" cy="98" r="13"/><circle cx="185" cy="98" r="13"/><circle cx="13" cy="155" r="13"/>
+      <path d="M91 230h18v70H91zM147 288h11v12h-11z"/>
+      <g fill="#1dbad3">
+        <circle cx="123" cy="160" r="5"/><circle cx="146" cy="160" r="5"/><circle cx="169" cy="160" r="5"/>
+        <circle cx="80" cy="190" r="11"/>
+      </g>
+    </g>
+    <g transform="translate(382 165) scale(1.18)">
+      <use href="#haxd-sheet"/>
+      <use href="#haxd-detail"/>
+      <circle cx="175" cy="114" r="18"/>
+      <path d="M0 149h68a68 68 0 0 1-68 58z" fill="#13a472"/>
+    </g>
+  </g>
+  <path fill="none" stroke="#6246ab" stroke-width="5" d="M372 155h256v374H372z"/>
+  <use href="#haxd-handle" x="372" y="155"/><use href="#haxd-handle" x="628" y="155"/>
+  <use href="#haxd-handle" x="372" y="529"/><use href="#haxd-handle" x="628" y="529"/>
+  <path d="M581 449l84 51-38 6 21 39-20 11-21-40-26 28z" fill="#27232e" stroke="white" stroke-width="6" filter="url(#haxd-shadow)"/>
+</svg></span>
       <span class="copy"><span class="name">Central Tendency Bias in Human Selection of AI-Generated Design Variations</span><span class="note">HAXD 2026 · arXiv</span></span>
       <span class="tags"><span data-tag="Research">Research</span></span>
       <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
@@ -354,71 +417,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </a>
 <a class="project" id="nexusai" href="https://dl.acm.org/doi/10.1145/3715070.3749234" target="_blank" rel="noopener noreferrer">
       <span class="year index-only">2025</span>
-      <span class="visual nexusai" aria-hidden="true"><svg class="cover-cloud" viewBox="0 0 1000 685" preserveAspectRatio="none" style="--pastel:#d5f3e8;--deep:#83dabc"><path d="M139 231C190 139 173 71 298 52C414 35 495 120 609 92C776 51 822 89 858 190C884 261 961 342 905 442C855 534 709 498 619 588C528 678 446 628 335 592C228 557 110 622 86 495C63 379 85 328 139 231Z"/></svg><svg class="poster-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 685">
-  <defs>
-    <filter id="nx-shadow" x="-24%" y="-18%" width="148%" height="148%" color-interpolation-filters="sRGB">
-      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#193c39" flood-opacity=".21"/>
-    </filter>
-    <pattern id="nx-stripes" width="10" height="16" patternUnits="userSpaceOnUse">
-      <path fill="#20bad1" d="M0 0h10v8H0z"/>
-    </pattern>
-    <pattern id="nx-dots" width="12" height="12" patternUnits="userSpaceOnUse">
-      <circle cx="6" cy="6" r="4" fill="#232324"/>
-    </pattern>
-    <g id="nx-sheet">
-      <path fill="#fffdf6" d="M0 0h200v300H0z"/>
-      <path d="M0 0h92v38H0z"/>
-      <path d="m25 11-10 8 10 8m17-20-9 24m17-20 10 8-10 8" stroke="#fffdf6" stroke-width="4" fill="none"/>
-      <path fill="#e93077" d="M92 0h108v84H92zM92 230h108v58H92z"/>
-      <path fill="#13a472" d="M0 84h92v65H0z"/>
-      <path fill="#1dbad3" d="M0 149h92v81H0z"/>
-      <path d="M0 288h92v12H0z"/>
-      <text x="6" y="70" font-family="Helvetica Neue,Arial,sans-serif" font-weight="700" font-size="26" letter-spacing="-1.6">Reflect</text>
-      <path d="M100 109h41m-12-12 12 12-12 12" fill="none" stroke="#262627" stroke-width="5" stroke-linecap="square"/>
-    </g>
-    <g id="nx-detail">
-      <path fill="#fffdf6" d="M160 0h40v84h-40z"/>
-      <path fill="url(#nx-stripes)" d="M160 0h40v84h-40z"/>
-      <path d="M92 84l68-84v84zM68 149h132v23H68zM34 207h34v23H34zM178 288h22v12h-22z"/>
-      <path fill="#e93077" d="M0 207h34v23H0zM68 172h24v35H68zM144 172h56l-28 58z"/>
-      <path fill="#13a472" d="M144 172l28 58h-28zm56 0v58h-28zM68 207h24v23H68z"/>
-      <path fill="#58cadb" d="M68 112h24v37H68z"/>
-      <path fill="#f7a0ba" d="M68 84h24v28H68z"/>
-      <path d="M7 245h68m-68 12h42m-42 12h58" fill="none" stroke="#262627" stroke-width="5" stroke-linecap="butt"/>
-    </g>
-    <rect id="nx-handle" width="15" height="15" x="-7.5" y="-7.5" fill="white" stroke="#6246ab" stroke-width="4"/>
-  </defs>
-  <g filter="url(#nx-shadow)">
-    <g transform="translate(164 201) scale(.94)">
-      <use href="#nx-sheet"/>
-      <path d="M92 144h108v86H92z"/>
-      <path d="M8 248h65m-65 13h36" fill="none" stroke="#262627" stroke-width="6"/>
-    </g>
-    <g transform="translate(648 201) scale(.94)">
-      <use href="#nx-sheet"/>
-      <use href="#nx-detail"/>
-      <path fill="#13a472" d="M92 25L116 0l10 42zm34 17 34 13-24 29z"/>
-      <path fill="#e93077" d="M0 84h12v65H0zM46 84h22v65H46z"/>
-      <path fill="url(#nx-dots)" d="M92 172h52v58H92zM24 168h44v39H24z"/>
-      <circle cx="157" cy="98" r="13"/><circle cx="185" cy="98" r="13"/><circle cx="13" cy="155" r="13"/>
-      <path d="M91 230h18v70H91zM147 288h11v12h-11z"/>
-      <g fill="#1dbad3">
-        <circle cx="123" cy="160" r="5"/><circle cx="146" cy="160" r="5"/><circle cx="169" cy="160" r="5"/>
-        <circle cx="80" cy="190" r="11"/>
-      </g>
-    </g>
-    <g transform="translate(382 165) scale(1.18)">
-      <use href="#nx-sheet"/>
-      <use href="#nx-detail"/>
-      <circle cx="175" cy="114" r="18"/>
-      <path d="M0 149h68a68 68 0 0 1-68 58z" fill="#13a472"/>
-    </g>
-  </g>
-  <path fill="none" stroke="#6246ab" stroke-width="5" d="M372 155h256v374H372z"/>
-  <use href="#nx-handle" x="372" y="155"/><use href="#nx-handle" x="628" y="155"/>
-  <use href="#nx-handle" x="372" y="529"/><use href="#nx-handle" x="628" y="529"/>
-  <path d="M581 449l84 51-38 6 21 39-20 11-21-40-26 28z" fill="#27232e" stroke="white" stroke-width="6" filter="url(#nx-shadow)"/>
-</svg></span>
+      <span class="visual nexusai" aria-hidden="true"><span class="paper"><svg viewBox="-120 -92 240 184"><ellipse rx="87" ry="38" transform="rotate(0)"/><ellipse rx="87" ry="38" transform="rotate(11.25)"/><ellipse rx="87" ry="38" transform="rotate(22.5)"/><ellipse rx="87" ry="38" transform="rotate(33.75)"/><ellipse rx="87" ry="38" transform="rotate(45)"/><ellipse rx="87" ry="38" transform="rotate(56.25)"/><ellipse rx="87" ry="38" transform="rotate(67.5)"/><ellipse rx="87" ry="38" transform="rotate(78.75)"/><ellipse rx="87" ry="38" transform="rotate(90)"/><ellipse rx="87" ry="38" transform="rotate(101.25)"/><ellipse rx="87" ry="38" transform="rotate(112.5)"/><ellipse rx="87" ry="38" transform="rotate(123.75)"/><ellipse rx="87" ry="38" transform="rotate(135)"/><ellipse rx="87" ry="38" transform="rotate(146.25)"/><ellipse rx="87" ry="38" transform="rotate(157.5)"/><ellipse rx="87" ry="38" transform="rotate(168.75)"/></svg>CSCW</span></span>
       <span class="copy"><span class="name">Pinning Reflection on the Agenda</span><span class="note">NexusAI · CSCW Companion 2025</span></span>
       <span class="tags"><span data-tag="UX">UX</span><span data-tag="Research">Research</span></span>
       <span class="format">Paper <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
