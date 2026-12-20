@@ -175,9 +175,11 @@ dialog #close{z-index:2}
 @media(max-width:980px){.bottom{--side:4.5vw}.modes{gap:1em}dialog:has(figure:not([hidden]))[open]{grid-template-columns:1.22fr 1fr}}
 
 dialog h2{font-size:clamp(32px,3.1vw,40px);margin-bottom:18px}
-dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em}
+dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em;text-wrap:pretty}
 dialog #close{position:absolute;right:18px;top:15px;font-size:26px;line-height:1;width:30px;height:30px;justify-content:center}
 dialog .info>*:not(p){width:100%;display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line)}
+dialog .info [aria-disabled]{align-items:center;flex-wrap:wrap;gap:4px 10px;color:#585b61}
+dialog .info [aria-disabled] span{color:#666b70;font-size:13px}
 dialog .info :is(button,a):hover{text-decoration:underline;text-underline-offset:4px}
 body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -202,16 +204,9 @@ dialog.portable .detail-colors{display:flex;justify-content:center;align-items:c
 dialog.travel[open]{width:min(1190px,94vw);grid-template-columns:1.86fr 1fr}
 dialog.travel h2{font-size:clamp(28px,2.39vw,38px);line-height:1.08}
 dialog.travel article{padding-left:18px}
-dialog.travel .info>button{font-size:14px;padding:11px 0;letter-spacing:-.025em}
-dialog.travel .info>button span{color:#777;font-size:13px}
-dialog.travel .info>button[aria-pressed=true]{font-weight:550}
-dialog.travel .info>button[aria-pressed=true] span{color:inherit}
-dialog.travel .info>button:hover span{color:inherit}
 dialog.travel p{padding-bottom:16px}
-dialog.travel img,dialog.rails img{mask-image:none}
-dialog.rails img{aspect-ratio:2.08;object-fit:cover}
-dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibility:hidden}
-@media(max-height:740px){dialog.travel[open]{width:min(1060px,94vw)}dialog.travel article{padding-top:38px;padding-bottom:20px}dialog.travel .info>button{padding:8px 0}}
+dialog.travel img{mask-image:none}
+@media(max-height:740px){dialog.travel[open]{width:min(1060px,94vw)}dialog.travel article{padding-top:38px;padding-bottom:20px}}
 @media(max-width:850px){
  .bottom{font-size:13px;--side:3.5vw}
  .places{gap:.55em}
@@ -425,11 +420,10 @@ dialog.travel .sitter[aria-label="Change character"][hidden]{display:flex;visibi
 <button data-sample="-1">Base</button><button data-sample="2">Screen Print</button>
 <select class="other-styles" aria-label="Earlier styles"><option value="" disabled selected>More ↓</option></select></figcaption>
 <label class="detail-colors">Palette <select id="detail-palette" aria-label="Detail palette"></select></label>
-<div class="sitter" id="fence-views" role="group" aria-label="Fence angle" hidden><span>View</span><button data-view="front">Front</button><button data-view="oblique">Along the rails</button></div>
 <div class="sitter" role="group" aria-label="Change character"><span>Clara</span><button data-look="0">Studio</button><button data-look="1">Sunday</button><button data-look="2">Daisy</button></div></figure>
 <article>
 <h2 id="title"></h2><div class="info"></div></article></dialog>
-<script defer src="app.js?v=055122fed3db"></script><!--
+<script defer src="app.js?v=e880bf9724e2"></script><!--
 Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

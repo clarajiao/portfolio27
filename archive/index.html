@@ -68,6 +68,9 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .chapter:after{width:9px;height:9px;border:1px solid var(--green);background:white;border-radius:50%;transform:translate(-5px,-50%)}
 .chapter:not(.chapter:not([hidden]) ~ .chapter):after{background:var(--green)}
 .blank{padding-bottom:44px}
+.milestone{color:var(--muted);padding-top:6px;max-width:41em;text-wrap:pretty}
+.chapter:has(h2:target):after{background:var(--green)}
+.chapter h2:target{color:var(--green);font-weight:500}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px var(--gutter);align-items:start}
 @media(min-width:1000px){
   .wall{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -224,7 +227,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
 </header>
 <main>
   <div class="intro">
-    <p class="eyebrow">2017 — Still making</p>
+    <p class="eyebrow">2016 — Still making</p>
     <h1>A growing archive.</h1>
     <p>Projects, experiments, and the things I learned along the way.</p>
   </div>
@@ -539,7 +542,11 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </section>
 <section class="chapter blank" aria-labelledby="year-2017">
       <h2 id="year-2017">2017</h2>
-      <div class="wall"></div>
+      <p class="milestone">I joined CUHK’s School of Architecture and took my first studio course.</p>
+    </section>
+<section class="chapter blank" aria-labelledby="year-2016">
+      <h2 id="year-2016">2016</h2>
+      <p class="milestone">I began my undergraduate studies at The Chinese University of Hong Kong, where I discovered architecture and urban planning.</p>
     </section>
   </div>
 </main>

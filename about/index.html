@@ -82,7 +82,9 @@ summary::-webkit-details-marker{display:none}
 summary::after{content:"";width:12px;height:12px;flex-shrink:0;background:linear-gradient(currentColor,currentColor) center/100% 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 100% no-repeat}
 details[open] summary::after{background-size:100% 1px,0 0}
 .tools ul{display:flex;list-style:none;gap:8px 20px;flex-wrap:wrap;margin-top:10px;color:var(--copy)}
-.timeline + .site-footer{margin-top:72px}
+.photo-albums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:64px 0 72px}
+.photo-albums section{aspect-ratio:auto;min-height:172px;align-content:center;gap:6px;scroll-margin-top:calc(var(--bar-height) + 24px)}
+.photo-albums section:target{outline:1px solid var(--green);outline-offset:3px}
 @container (max-width:640px){
   .story:has(button[aria-expanded=false]:not([hidden])) .short{display:block}
   .story:has(button[aria-expanded=false]:not([hidden])) .full{display:none}
@@ -112,7 +114,7 @@ details[open] summary::after{background-size:100% 1px,0 0}
   .timeline>li::before{left:calc(-1 * var(--inset) - 1px);width:7px;height:7px}
   article{border-radius:10px}
   h3{margin-top:13px}
-  .timeline + .site-footer{margin-top:52px}
+  .photo-albums{grid-template-columns:1fr;gap:16px;margin:42px 0 52px}
 }
 </style>
 <link rel="stylesheet" href="../works/navigation.css?v=e097e6568a9a">
@@ -287,6 +289,16 @@ details[open] summary::after{background-size:100% 1px,0 0}
     </article>
   </li>
   </ol>
+  <div class="photo-albums">
+    <section id="travel" class="placeholder" aria-labelledby="travel-heading">
+      <h2 id="travel-heading">Travel</h2>
+      <p>Travel photography coming soon</p>
+    </section>
+    <section id="jewelry" class="placeholder" aria-labelledby="jewelry-heading">
+      <h2 id="jewelry-heading">Jewelry</h2>
+      <p>Clay jewelry photos coming soon</p>
+    </section>
+  </div>
   <footer class="site-footer">
   <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
     <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
