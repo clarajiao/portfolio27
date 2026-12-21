@@ -39,7 +39,12 @@ a:hover{color:var(--green);text-decoration-color:currentColor}
 main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center;margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
 .intro>div{grid-column:span 2}
-.intro p{max-width:32em;margin-top:12px}
+.intro p{max-width:42em;line-height:1.58;margin-top:13px}
+.intro strong{font-weight:500;color:var(--ink)}
+.intro p:first-of-type strong{font-weight:700}
+@font-face{font-family:ClaraName;src:local("Noto Sans SC Light"),local("NotoSansSC-Light"),local("PingFangSC-Light"),local("Microsoft YaHei Light");font-weight:300}
+.intro [lang="zh-Hans"]{font:300 .94em/1 ClaraName,"Noto Sans SC","PingFang SC","Noto Sans CJK SC",sans-serif;letter-spacing:-.025em;white-space:nowrap}
+.intro .sound{white-space:nowrap}
 .intro a{white-space:nowrap}
 .intro img{display:block;width:100%;max-width:280px;height:auto;border-radius:10px}
 h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.02em}
@@ -101,12 +106,13 @@ details[open] summary::after{background-size:100% 1px,0 0}
   .roles{gap:5px;letter-spacing:.01em}
   .roles li{padding-inline:6px}
 }
+@media(max-width:930px){.intro{align-items:start}}
 @media(max-width:650px){
   main{--inset:22px;--pad:15px;margin-top:36px}
-  .intro{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+  .intro{grid-template-columns:1fr;gap:22px;margin-bottom:40px}
   .intro>div{grid-column:auto}
   .intro p{max-width:none}
-  .intro img{max-width:min(50vw,200px)}
+  .intro img{max-width:min(42vw,185px)}
   .meta{font-size:12px}
   .timeline{margin-top:20px}
   .timeline::before{left:4px}
@@ -136,8 +142,11 @@ details[open] summary::after{background-size:100% 1px,0 0}
     <img src="../work-assets/clara-jiao.jpg?v=1d74e963507a" width="920" height="1380" alt="Clara Jiao wearing glasses and a black tie, resting her cheek on her hand.">
     <div>
       <h1 id="hello">Hi, I’m Clara Jiao.</h1>
-      <p>I’m a Senior Product Designer at <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">Motorola Solutions</a> in Toronto, working on mission-critical software.</p>
-      <p>I got my start in architecture. These days I draw more workflows than floor plans, but I’m still asking, “How will people know where to go next?”</p>
+      <p>My Chinese name is <span lang="zh-Hans">焦可晴</span> (<span class="sound">Jiāo Kěqíng</span>, roughly “jyow kuh-ching”). Fun fact — I borrowed my English name, <strong>Clara</strong>, from the heroine of the first novel I wrote when I was little.</p>
+      <p>I’m a <strong>full-stack product designer</strong> specializing in enterprise software. As a Senior Product Designer at <a href="https://www.motorolasolutions.com/" target="_blank" rel="noopener noreferrer">Motorola Solutions</a> in Toronto, I partner with product managers and engineers to <strong>simplify mission-critical workflows</strong> for public safety teams.</p>
+      <p>When speed and accuracy are equally critical, I draw on <strong>user research and prototyping</strong> to help teams decide which steps to eliminate, when people need more context, and where an extra check can prevent a costly mistake.</p>
+      <p>I learned to <strong>think in systems</strong> while studying architecture, earning my bachelor’s degree from The Chinese University of Hong Kong and my master’s from Carnegie Mellon University.</p>
+      <p>Outside work, I’m studying front-end development, system design, and applied AI while learning Japanese and Korean. As a builder and content creator, I share my design insights and vibe coding projects on <a href="https://www.xiaohongshu.com/user/profile/5b21a91be8ac2b3162729f41" target="_blank" rel="noopener noreferrer">Rednote</a>, <a href="https://x.com/Claraj23451054" target="_blank" rel="noopener noreferrer">X</a>, and <a href="https://www.instagram.com/clara.at.large/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
     </div>
   </section>
   <h2>My journey</h2>
