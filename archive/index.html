@@ -84,7 +84,7 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .visual:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #25292218;pointer-events:none}
 .visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .layered img+img{opacity:0}
-.visual:not(.storyforge,.edge-node,.vizzy,.heartie,.hiveai,.hyacinths,:has(.cover-cloud)){background:#fffcf5}
+.visual:not(.storyforge,.edge-node,.vizzy,.heartie,.hiveai,:has(.cover-cloud)){background:#fffcf5}
 .walle img+img{filter:url(#wall-cloud)}
 .doc-art{position:absolute;inset:0;width:100%;height:100%;stroke:none;stroke-width:1;font-family:"Helvetica Neue",Arial,sans-serif;letter-spacing:-.25px;filter:drop-shadow(0 5px 6px #25235122)}
 @media(prefers-reduced-motion:no-preference){
@@ -128,7 +128,7 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .lake-art text{font:500 36px "Helvetica Neue",Arial,sans-serif;letter-spacing:-.75px;fill:#28243e}
 .cover-cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--pastel);stroke:none}
 /* Cover 05. Keep the blue card in front as the sides fan out. */
-.cards{container-type:inline-size}
+.cards,.hyacinths{container-type:inline-size}
 .cards img{
   inset:auto;height:auto;aspect-ratio:390/651;translate:-50% -50%;border-radius:.68cqw;
   transform:translate(0,0) rotate(var(--tilt));
@@ -137,15 +137,27 @@ h1{font:400 clamp(44px,4.4vw,62px)/1.1 var(--serif);letter-spacing:-.04em;margin
 .cards img:nth-of-type(1){left:29.8%;top:41%;width:18.6%;--tilt:-12deg;--fan:translate(-6.3cqw,-1.5cqw) rotate(-19deg)}
 .cards img:nth-of-type(2){left:70.5%;top:58.5%;width:19%;--tilt:13deg;--fan:translate(6.3cqw,1cqw) rotate(20deg)}
 .cards img:nth-of-type(3){left:49.8%;top:50%;width:21.8%;--tilt:-2deg;--fan:translate(0,-2.7cqw) rotate(0deg)}
+/* Cover 01. The yellow card sits behind the red one, with the weaver on top. */
+.hyacinths img{
+  inset:auto;height:auto;translate:-50% -50%;transform:rotate(var(--tilt));
+  border-radius:1cqw;box-shadow:0 .35cqw .8cqw #2c25182e,0 1.7cqw 3.7cqw #32230f1f
+}
+.hyacinths img:nth-of-type(1){left:44%;top:48%;width:47%;border-radius:.4cqw;--tilt:-7deg;--fan:rotate(-3deg) translateY(-3%)}
+.hyacinths img:nth-of-type(2){left:74%;top:63%;width:18%;--tilt:13deg;--fan:translate(29%,-14%) rotate(19deg)}
+.hyacinths img:nth-of-type(3){left:61%;top:65%;width:18%;--tilt:3deg;--fan:translate(4%,-6%) rotate(-6deg)}
+.hyacinths img:nth-of-type(4){
+  left:24%;top:72%;width:14.8%;--tilt:-9deg;--fan:translate(-18%,-11%) rotate(-21deg);
+  border-radius:50%;border:.6cqw solid #fffbe8;box-shadow:0 .6cqw 0 #af986b,0 1.5cqw 2cqw #34231847
+}
 @media(prefers-reduced-motion:no-preference){
   .project .visual.cards img{transition:transform .36s cubic-bezier(.22,.8,.32,1.1)}
-  .project:focus-visible .cards img{transform:var(--fan)}
+  .project .visual.hyacinths img{transition:transform .48s cubic-bezier(.25,.87,.2,1.1)}
+  .hyacinths .cover-cloud{transition:fill .42s}
+  .project:focus-visible :is(.cards,.hyacinths) img{transform:var(--fan)}
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .project:hover .cards img{transform:var(--fan)}
+  .project:hover :is(.cards,.hyacinths) img{transform:var(--fan)}
 }
-.hyacinths{background:#eaf2ee;color:#37584e;text-align:center;container-type:inline-size}
-.title-plate{font:400 9cqi/1.1 var(--serif);letter-spacing:-.04em}
 .copy{grid-area:copy;min-width:0}
 .name{display:block;font:500 clamp(20px,1.7vw,24px)/1.18 var(--serif);letter-spacing:-.025em;text-wrap:pretty}
 #nexusai .name{text-wrap:balance}
@@ -197,7 +209,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
   .filters button[aria-pressed=false]:hover,.switch button[aria-pressed=false]:hover,dialog button:hover{background:var(--wash);color:var(--ink)}
   .project:hover .layered img+img{opacity:1}
   .project:hover :is(.name,.format){color:var(--project-accent)}
-  .project:hover .visual:not(.cards)>:is(img,.doc-art,.poster-art,.lake-art){scale:1.025}
+  .project:hover .visual:not(.cards,.hyacinths)>:is(img,.doc-art,.poster-art,.lake-art){scale:1.025}
   .project:hover .format svg{transform:translate(2px,-2px)}
   [data-view=index] .project:hover{background:#fafbf9}
 }
@@ -572,7 +584,7 @@ dialog .detail:not(:empty){margin-top:14px;color:var(--ink)}
     </a>
 <a class="project" id="hyacinths" href="../works/war-with-water-hyacinths/">
       <span class="year index-only">2024</span>
-      <span class="visual hyacinths" aria-hidden="true"><span class="title-plate">War with<br>Water Hyacinths</span></span>
+      <span class="visual hyacinths" aria-hidden="true"><svg class="cover-cloud" viewBox="0 0 1000 685" preserveAspectRatio="none" style="--pastel:#d4f4e6;--deep:#67ceab"><path d="M133 354 C204 268 172 130 336 82 C477 36 547 112 656 105 C859 92 835 239 874 337 C929 498 773 532 664 593 C539 665 453 590 336 586 C157 582 69 475 133 354Z"/></svg><img src="../archive/assets/hy-board.webp?v=e53ed2352293" alt="" loading="lazy" decoding="async"><img src="../archive/assets/hy-pressure.webp?v=75e6eeef13b3" alt="" loading="lazy" decoding="async"><img src="../archive/assets/hy-choice.webp?v=d5e95a54f7d6" alt="" loading="lazy" decoding="async"><img src="../archive/assets/hy-weaver.webp?v=b852bb44c2ae" alt="" loading="lazy" decoding="async"></span>
       <span class="copy"><span class="name">War with Water Hyacinths</span><span class="note">Participatory board game · CMU</span></span>
       <span class="tags"><span data-tag="Architecture">Architecture</span></span>
       <span class="format">Design story <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
