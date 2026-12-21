@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vizzy Labs — Clara Jiao</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clara Jiao">
+<meta property="og:url" content="https://clarajiao.github.io/portfolio27/works/vizzy-labs/">
+<meta property="og:title" content="Vizzy Labs — Clara Jiao">
+<meta property="og:description" content="How I designed Vizzy Labs’ first web product, helping creative teams go from a trend to a shot they could try in their next video.">
+<meta property="og:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vizzy Labs — Clara Jiao">
+<meta name="twitter:description" content="How I designed Vizzy Labs’ first web product, helping creative teams go from a trend to a shot they could try in their next video.">
+<meta name="twitter:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta name="twitter:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<link rel="icon" type="image/png" sizes="96x96" href="../../share/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
+<meta name="description" content="How I designed Vizzy Labs’ first web product, helping creative teams go from a trend to a shot they could try in their next video.">
+<link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
+<script defer src="../navigation.js?v=a5c4da757fab"></script>
+<style>@font-face{font-family:Vollkorn;src:url("../../work-assets/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("../assets/lato-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#22212d;--body:#4e4e5d;--hair:#dddfe8;--violet:#5048cc;--mist:#eff1ff;--gap:clamp(64px,7vw,106px);--serif:Vollkorn,Georgia,serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,figure,p,dl,dd{margin:0}
+body{background:white;color:var(--ink);font:400 clamp(17px,1.27vw,19px)/1.6 Lato,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}
+button{padding:0;background:none;border:0}
+button:disabled{cursor:default}
+a:focus-visible,button:focus-visible{outline:3px solid #584be0;outline-offset:4px}
+main a:hover{color:var(--violet)}
+main p{color:var(--body);text-wrap:pretty}
+main strong{color:var(--ink)}
+p+p{margin-top:1em}
+img{display:block;width:100%;height:auto}
+h1,h2,h3{font:500 1em/1.09 var(--serif);text-wrap:balance;letter-spacing:-.034em}
+h1{font-size:clamp(62px,6.45vw,96px);letter-spacing:-.055em;margin:20px 0 10px}
+h2{font-size:clamp(34px,3.35vw,49px);margin:16px 0 20px}
+h3{font-size:clamp(25px,2.05vw,30px);margin:30px 0 10px}
+.wrap,.site-footer{width:min(88%,1180px);margin-inline:auto}
+.label,.contents b,.film span{font:500 12px/1.4 CJMono,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--violet)}
+.intro,.side,.split,.inspection{display:grid;align-items:center;grid-template-columns:38fr 55fr;gap:7%}
+.intro{padding-block:clamp(44px,5.5vw,85px);grid-template-columns:36fr 58fr;gap:6%}
+.title p:first-of-type{font-size:clamp(21px,1.85vw,27px);line-height:1.3;color:var(--ink);letter-spacing:-.02em}
+.title p+p{max-width:37ch}
+.hero{position:relative;isolation:isolate;display:block;aspect-ratio:1.315;background:#e3e6ff;overflow:hidden;border-radius:16px}
+.hero:before{content:"";position:absolute;inset:15% -22% -55% 19%;background:#655ce3;border-radius:60% 38% 0 0;transform:rotate(-16deg)}
+.canvas,.hero figure{position:absolute;overflow:hidden;box-shadow:0 10px 34px #2d216b35;border-radius:2% / 2.6%}
+.canvas{top:11%;left:6%;width:88%;height:80%;background:white}
+.canvas img{width:117%;margin-left:-22%}
+.hero figure{width:29%;bottom:8%;right:6%;border:.32em solid white;transform:rotate(6deg);border-radius:7% / 4%;background:white;transition:transform .35s ease}
+.hero figure img{border-radius:5% / 3%}
+.hero:hover figure{transform:rotate(2deg) translateY(-3%)}
+.hero figcaption{position:absolute;bottom:4%;left:7%;color:white;text-shadow:0 1px 4px #111;font:500 clamp(10px,1vw,13px) CJMono,monospace}
+.facts{display:grid;grid-template-columns:1.2fr .9fr 1fr 1fr;border-block:1px solid var(--hair);gap:20px;padding:25px 0}
+dt{font:500 21px var(--serif)}
+dd{font-size:.9em;color:var(--body)}
+.split{align-items:start}
+.brief{padding:var(--gap) 0 44px}
+.contents{display:flex;gap:4%;border-block:1px solid var(--hair)}
+.contents a{display:flex;align-items:center;gap:14px;flex:1;padding:20px 0}
+.contents span{margin-left:auto;color:var(--violet)}
+.note,.chapter figcaption{color:#636377;font:400 13px/1.55 CJGeist,Arial,sans-serif;margin-top:14px}
+.chapter{padding-block:var(--gap);scroll-margin-top:5px}
+.chapter+.chapter{border-top:1px solid var(--hair)}
+.side{grid-template-columns:39fr 54fr}
+.side figure,.inspection figure,.side>div,.title{min-width:0}
+.tint{background:var(--mist);padding:7%;border-radius:14px}
+.ui{font:400 clamp(12px,1vw,14px)/1.5 CJGeist,Arial,sans-serif;background:#fff;border-radius:12px;box-shadow:0 10px 30px #31397912;padding:5%;color:#323346}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bar strong{font-size:1.21em;font-weight:600}
+.bar small{font-size:.92em;color:#626574}
+table{margin:12px 0 23px;border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:450;color:#606075;font-size:.93em;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th:nth-child(2),td:nth-child(2){text-align:center}
+th,td{border-bottom:1px solid #ececf3;padding:9px 0}
+th button{padding:5px;color:var(--violet);border:1px solid #e2e3f6;border-radius:5px}
+th button:hover,th[aria-sort] button{background:var(--mist);border-color:#b1aefb}
+th button:after{content:" ↕"}
+th[aria-sort] button:after{content:" ↓"}
+td b{font-weight:500;color:#76758a;margin-right:10px}
+td svg{width:clamp(55px,6vw,86px);display:block;margin:auto}
+.feed span{background:var(--mist);color:var(--violet);padding:3px 11px;border-radius:20px}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;margin-top:12px}
+.thumbs img{aspect-ratio: .68;object-fit:cover;object-position:50% 20%;border-radius:6px}
+.inspection{margin:50px 0;grid-template-columns:32fr 62fr;gap:6%}
+.steps button{display:block;width:100%;text-align:left;border-left:3px solid var(--hair);padding:17px 0 17px 22px;color:var(--body);font-size:.94em}
+.steps strong{display:block;font-size:1.12em;margin-bottom:4px}
+.steps button[aria-pressed=true]{border-color:var(--violet)}
+.steps button:is(:hover,[aria-pressed=true]) strong{color:var(--violet)}
+.inspect{display:block;position:relative;overflow:hidden;aspect-ratio:1.34;border:1px solid #e0e1f5;border-radius:12px;cursor:zoom-in;background:var(--mist)}
+.inspect img{position:absolute;top:0;left:0;width:100%;transform-origin:0 0;transition:transform .55s ease}
+.inspect[data-focus=points] img{transform:scale(1.235) translate(-19%,0)}
+.inspect[data-focus=matches] img{transform:scale(2.04) translate(-50%,-18.5%)}
+.inspect[data-focus=library] img{transform:scale(1.235) translate(-19%,-54.6%)}
+.inspection figcaption,.endlinks{display:flex;align-items:center;justify-content:space-between}
+.inspection figcaption a{color:var(--violet);border-bottom:1px solid}
+.iteration h3,.shots h2{margin:0}
+.shots{background:#212038;border-radius:16px;color:white;margin-top:60px;padding:5%}
+.shots p,.shots .note{color:#dcdcf1}
+.shots .label{color:#c1bdff}
+.film{display:grid;grid-template-columns:repeat(4,1fr);gap:2%;margin:36px 0 24px}
+.film button{font:500 clamp(14px,1.27vw,18px)/1.45 CJGeist,Arial,sans-serif;text-align:left;align-self:start}
+.film img{border-radius:9px;aspect-ratio:.70;object-fit:cover;object-position:50% 35%;opacity:.78;transition:opacity .2s}
+.film button:is([aria-pressed=true],:hover) img{opacity:1}
+.film [aria-pressed=true] img{outline:3px solid #b8b0ff;outline-offset:3px}
+.film span{display:block;margin:16px 0 4px;color:#c2c2d8;letter-spacing:0}
+.film [aria-pressed=true] span{color:white}
+.reading{display:grid;grid-template-columns:1fr 1fr;gap:5%;border-top:1px solid #ffffff40;padding-top:20px;min-height:124px}
+.reading p{color:white;margin-top:6px}
+.metrics,.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 22px}
+.metrics{min-height:11em}
+.metrics div{display:flex;align-items:center;gap:5px;justify-content:space-between;padding:10px 12px;background:#f6f7ff;border-radius:8px}
+.metrics b{display:block;font-size:1.34em;font-weight:600}
+.metrics svg{width:34%;max-width:85px}
+.options button{display:flex;align-items:center;gap:9px;text-align:left;padding:10px;border:1px solid var(--hair);border-radius:6px}
+.options button:before{content:"";width:15px;height:15px;flex:none;border:1px solid #aaabbb;border-radius:4px;line-height:15px;text-align:center}
+.options button[aria-pressed=true]:before{content:"✓";color:white;background:#6057d9;border-color:#6057d9}
+.options button:not(:disabled):hover{border-color:#7670da}
+.options button:disabled{color:#848498;background:#f9f9fb}
+#hint{font-size:.92em;color:#57576d}
+#update{background:var(--violet);color:white;padding:9px 18px;border-radius:6px}
+#update:disabled{background:#e6e6ef;color:#686878}
+.endlinks{margin-bottom:38px}
+@media(max-width:950px){
+  .side,.split,.inspection{grid-template-columns:1fr;gap:24px}
+  .side,.split,.inspection,.shots{max-width:710px;margin-inline:auto}
+  .split h2,.iteration h3{margin-bottom:0}
+  .steps{display:flex;align-items:start;gap:14px}
+  .steps button{border:0;border-top:3px solid var(--hair);padding:12px 0;font-size:15px}
+  .intro{grid-template-columns:40fr 56fr;gap:4%}
+  h1{font-size:clamp(48px,6.6vw,65px)}
+  .facts{grid-template-columns:1fr 1fr}
+  .ui{font-size:14px}
+}
+@media(max-width:740px){
+  .intro{grid-template-columns:1fr;gap:30px}
+  .hero{border-radius:10px}
+  h1{font-size:58px;margin:14px 0}
+  .title p+p{max-width:100%}
+  .hero figure{border-width:3px}
+  .facts{gap:20px 12px}
+  dt{font-size:19px}
+  dd{font-size:15px;line-height:1.4}
+  .contents{display:block}
+  .contents a{padding:12px 0}
+  .contents a+a{border-top:1px solid var(--hair)}
+  .tint{padding:4%}
+  .ui{font-size:clamp(11px,3.05vw,14px);padding:4%}
+  .inspect[data-focus=points] img{transform:scale(2.55) translate(-20%,-9.5%)}
+  .steps{display:block}
+  .steps button{border-top:0;border-left:3px solid var(--hair);padding:10px 0 10px 14px;font-size:16px}
+  .steps button[aria-pressed=false] span{display:none}
+  .steps strong{margin:0}
+  .inspection{margin:30px 0 44px}
+  .inspection figcaption{flex-wrap:wrap;gap:8px}
+  .shots{margin:46px -4vw 0;padding:32px 5vw}
+  .film{grid-template-columns:repeat(2,1fr);gap:18px 14px;margin-top:24px}
+  .film img{aspect-ratio:.73}
+  .film span{margin:10px 0 2px;font-size:11px}
+  .reading{grid-template-columns:1fr;gap:10px;min-height:210px}
+  .metrics,.options{gap:6px}
+  .metrics div,.options button{padding:9px 7px}
+  .options button{min-height:42px;gap:6px}
+  .metrics svg{width:29%}
+  .site-footer{width:92%}
+}
+@media(max-width:380px){
+  .tint{padding:3%}
+  .ui{font-size:10.5px;padding:3%}
+  .metrics svg{display:none}
+  td b{margin-right:4px}
+  td svg{width:42px}
+}
+@media(prefers-reduced-motion:reduce){.inspect img,.hero figure,.film img{transition:none}}
+</style>
+</head>
+<body id="top">
+<header class="site-header work-header">
+  <div class="header-row">
+    <a class="wordmark" href="../../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="../../#work" aria-current="location">Work</a>
+      <a href="../../build/">Build</a>
+      <a href="../../archive/">Archive</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="intro wrap">
+    <div class="title">
+      <span class="label">Product design &nbsp; / &nbsp; 2025</span>
+      <h1>Vizzy Labs</h1>
+      <p>What should we film next?</p>
+      <p>I designed a way for creative teams to spot patterns across thousands of video ads, then study the exact shot that made an idea worth trying.</p>
+    </div>
+    <a class="hero" href="#search" aria-label="Explore the Dog Food search example">
+      <div class="canvas"><img src="../assets/vizzy-search.webp" width="2304" height="3269" fetchpriority="high" alt="Vizzy Labs groups dog food ads by selling point and shows matching videos alongside the breakdown."></div>
+      <figure><img src="../assets/vizzy-clip-1.webp" alt="Maya and Milo with a bowl of freshly prepared dog food"><figcaption>00:00 &nbsp; / &nbsp; Hook</figcaption></figure>
+    </a>
+  </div>
+  <dl class="facts wrap">
+    <div><dt>My role</dt><dd>Founding product designer</dd></div>
+    <div><dt>Timeline</dt><dd>One year, part-time</dd></div>
+    <div><dt>Scope</dt><dd>0 → 1 web app, UX &amp; UI</dd></div>
+    <div><dt>Outcome</dt><dd>Web product launched</dd></div>
+  </dl>
+  <section class="brief wrap split">
+    <div><span class="label">The brief</span><h2>A demo for investors, a tool for creative teams</h2></div>
+    <div>
+      <p>The founders needed a working product to pitch while they were still finding their first customers. I joined the founding design team and independently designed the web interfaces shown here.</p>
+      <p>The founders brought feedback from customer and investor pitches to our design team. With each round, I compared those notes with the product brief and competing tools, then revised what people could see at a glance and what needed a closer look.</p>
+      <p>One creative lead described a gap. Even with the script and footage in hand, the team couldn’t tell which part of an ad drove its performance. I couldn’t prove causation from a video, but I could help them decide <strong>which moment to test next</strong>.</p>
+    </div>
+  </section>
+  <nav class="contents wrap" aria-label="Case study chapters">
+    <a href="#home"><b>01</b> For You <span>↓</span></a>
+    <a href="#search"><b>02</b> Search Videos <span>↓</span></a>
+    <a href="#meta"><b>03</b> Meta Reports <span>↓</span></a>
+  </nav>
+  <div class="wrap note">The search screen is my Figma design. The interactive examples recreate key interactions with illustrative data and AI-generated video stills.</div>
+
+  <section class="wrap chapter side" id="home">
+    <div>
+      <span class="label">01 &nbsp; / &nbsp; For You</span>
+      <h2>Give people a place to start</h2>
+      <p>A search box assumes you know what to type. For someone looking for ideas, I put a short list of trending brands and video formats on the homepage, with examples close by. I kept the longer comparisons in a separate leaderboard.</p>
+      <h3>What does “top” mean?</h3>
+      <p>A brand can lead in views with relatively few videos. I gave rank, volume and the seven-day trend separate columns. Changing the sort order keeps the trend visible, so it’s still possible to see a recent dip at the top of the list.</p>
+    </div>
+    <figure>
+      <div class="tint">
+        <div class="ui home-demo">
+          <div class="bar"><strong>Trending brands</strong><small>Last 7 days</small></div>
+          <table aria-label="Trending brands by views or video count">
+            <thead><tr><th>Brand</th><th>7-day trend</th><th aria-sort="descending"><button data-sort="views">Views</button></th><th><button data-sort="videos">Videos</button></th></tr></thead>
+            <tbody id="ranking"></tbody>
+          </table>
+          <div class="bar feed"><strong>Video Feed</strong><span>Temu</span></div>
+          <div class="thumbs">
+            <img src="../assets/vizzy-feed-1.webp" alt="Cardigan try-on" loading="lazy">
+            <img src="../assets/vizzy-feed-2.webp" alt="Crossbody bag demonstration" loading="lazy">
+            <img src="../assets/vizzy-feed-3.webp" alt="Close-up of a sneaker" loading="lazy">
+            <img src="../assets/vizzy-feed-4.webp" alt="Styling a claw clip" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <figcaption aria-live="polite" id="order">Sort by Videos to see how the ranking changes.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap chapter" id="search">
+    <div class="split">
+      <div><span class="label">02 &nbsp; / &nbsp; Search Videos</span><h2>From 1,229 ads to one idea for a shoot</h2></div>
+      <div><p>Our early Deep Dive focused on the analysis. The next brief asked for a browsable library of the videos behind it. A wall of thumbnails made the footage easy to scan, but left creators to find the patterns themselves.</p>
+      <p>I put the breakdown beside the matching videos. A creator researching dog food could pick a selling point, see how common it was, and compare how different people filmed it.</p></div>
+    </div>
+    <div class="inspection">
+      <div class="steps" role="group" aria-label="Explore the original search screen">
+        <button data-view="points" aria-pressed="true"><strong>Read the pattern</strong><span>“Fresh, Real Ingredients” appears in 302 of 1,229 videos. Showing both the count and the share tells creators how much material sits behind that 24.6%.</span></button>
+        <button data-view="matches" aria-pressed="false"><strong>Compare two treatments</strong><span>Bowl &amp; Root leads with the product. Maya brings her dog into the frame. Both make the same promise.</span></button>
+        <button data-view="library" aria-pressed="false"><strong>Browse beyond the theme</strong><span>I kept all relevant ads below the analysis. The source, preview and short caption help a creator decide which video to open.</span></button>
+      </div>
+      <figure>
+        <a class="inspect" data-focus="points" href="../assets/vizzy-search.webp" target="_blank" rel="noopener" aria-label="Open the full Figma screen in a new tab">
+          <img src="../assets/vizzy-search.webp" alt="Dog Food search results with the Fresh, Real Ingredients segment selected, two featured videos, and a full library below">
+        </a>
+        <figcaption><span>Search results · Figma</span><a href="../assets/vizzy-search.webp" target="_blank" rel="noopener">View full screen ↗</a></figcaption>
+      </figure>
+    </div>
+    <div class="split iteration">
+      <h3>How much belongs on a video card?</h3>
+      <p>I compared dense ad libraries like Pipiads with the adjustable grid in Foreplay. Larger previews could push part of a vertical video below the fold on a laptop. In the cross-platform card design, I kept the preview prominent and revealed save and source actions on hover. That freed up space, at the cost of making those actions less obvious.</p>
+    </div>
+    <div class="shots">
+      <div class="split">
+        <h2>Make the analysis easy to check</h2>
+        <p>In the clip view, I paired each timestamp with a frame, voiceover and shot description. Take “fresh ingredients.” At two seconds, the camera cuts to the bowl just as Maya names the ingredients. That’s a shot a creator can put in a brief.</p>
+      </div>
+      <div class="film" role="group" aria-label="Explore four clips from Maya and Milo">
+        <button aria-pressed="true"><img loading="lazy" src="../assets/vizzy-clip-1.webp" alt="Maya holds a bowl next to Milo"><span>00:00 – 00:02</span>Hook</button>
+        <button aria-pressed="false"><img loading="lazy" src="../assets/vizzy-clip-2.webp" alt="Close-up of chicken, rice and vegetables"><span>00:02 – 00:05</span>Ingredients</button>
+        <button aria-pressed="false"><img loading="lazy" src="../assets/vizzy-clip-3.webp" alt="Milo eats from the bowl on the floor"><span>00:05 – 00:08</span>Taste test</button>
+        <button aria-pressed="false"><img loading="lazy" src="../assets/vizzy-clip-4.webp" alt="Maya points down with Milo beside her"><span>00:08 – 00:10</span>Call to action</button>
+      </div>
+      <div class="reading" aria-live="polite"><div><span class="label">Voiceover</span><p id="voice"></p></div><div><span class="label">Shot direction</span><p id="shot"></p></div></div>
+      <div class="note">Select a frame to read the matching line and camera direction. Adapted from Video Analysis by Clips.</div>
+    </div>
+  </section>
+
+  <section class="wrap chapter side" id="meta">
+    <div><span class="label">03 &nbsp; / &nbsp; Meta Reports</span>
+      <h2>Let the team define a good ad</h2>
+      <p>For teams reviewing their own Meta campaigns, “best” depended on the question. A high click-through rate might catch a creative lead’s eye. A buyer also needed to see what the campaign returned for the money spent.</p>
+      <h3>Four metrics, one clear limit</h3>
+      <p>I kept the selected metrics visible while people edited the report. At four, the remaining options became disabled. Removing one immediately made the others available again. The Update button let people review the change before applying it.</p>
+      <p>In the detailed report, I made grouping by ad name and comparing by creative tags mutually exclusive, so each row had one clear meaning.</p>
+    </div>
+    <figure>
+      <div class="tint">
+        <div class="ui report">
+          <div class="bar"><strong>Performance</strong><small>Last 14 days</small></div>
+          <div class="metrics" aria-live="polite"></div>
+          <div class="bar"><strong>Select key metrics</strong><small id="count"></small></div>
+          <div class="options" role="group" aria-label="Select up to four metrics"></div>
+          <div class="bar"><span id="hint" role="status"></span><button id="update" disabled>Update</button></div>
+        </div>
+      </div>
+      <figcaption>Try replacing a metric, then select Update to refresh the report.</figcaption>
+    </figure>
+  </section>
+  <section class="wrap chapter split ending">
+    <div><span class="label">Outcome &amp; reflection</span><h2>What shipped, and what I’d measure next</h2></div>
+    <div>
+      <p>The web product launched. The founders used it in pitches, and Vizzy Labs went on to win several customer orders and secure a round of funding.</p>
+      <p>My contribution was designing the steps between spotting a trend and choosing a shot. The most useful design question turned out to be <strong>“What would you put in the brief?”</strong></p>
+      <p>I’d test that next by asking creators to build a shot list from a search and watching where they switch back to the original video. That would tell me which parts of the analysis they trust enough to use.</p>
+    </div>
+  </section>
+  <nav class="wrap endlinks" aria-label="Project navigation"><a href="../../#work">← Selected Work</a><a href="#top">Back to top ↑</a></nav>
+</main>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+</footer>
+<script>(() => {
+  const get = selector => document.querySelector(selector)
+  const all = selector => [...document.querySelectorAll(selector)]
+  const trend = (points, color) => {
+    const line = points.map((y,i) => (i*96/(points.length-1)) + ',' + (30-y)).join(' ')
+    return '<svg viewBox="-2 -2 100 34" aria-hidden="true"><polyline points="'+line+'" stroke="'+color+'" fill="none" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>'
+  }
+
+  const brands = [
+    {name:'Temu', views:8.2, videos:186, days:[6,9,5,17,14,21,28]},
+    {name:'Shein', views:6.9, videos:243, days:[20,15,24,16,17,13,15]},
+    {name:'Nike', views:5.4, videos:98, days:[3,12,10,16,26,20,22]},
+    {name:'Zara', views:3.7, videos:120, days:[9,17,11,10,6,8,4]}
+  ]
+  function rank(key) {
+    all('[data-sort]').forEach(button => {
+      if (button.dataset.sort===key) button.parentElement.setAttribute('aria-sort','descending')
+      else button.parentElement.removeAttribute('aria-sort')
+    })
+    get('#ranking').innerHTML = [...brands].sort((a,b)=> b[key]-a[key]).map((brand,i) =>
+      '<tr><td><b>'+(i+1)+'</b>'+brand.name+'</td><td>'+trend(brand.days,brand.days[6]>brand.days[0]?'#27a286':'#e16a6a')+'</td><td>'+brand.views+'M</td><td>'+brand.videos+'</td></tr>'
+    ).join('')
+    get('#order').textContent = key==='views'
+      ? 'Temu leads in views. Select Videos to sort by posting volume.'
+      : 'Shein posted the most videos. Select Views to compare view counts again.'
+  }
+  all('[data-sort]').forEach(button => button.onclick = () => rank(button.dataset.sort))
+  rank('views')
+
+  function select(buttons, onSelect) {
+    buttons.forEach((button,index) => {
+      button.onclick = () => {
+        buttons.forEach(other => other.setAttribute('aria-pressed',String(other===button)))
+        onSelect(button,index)
+      }
+    })
+  }
+  select(all('[data-view]'), button => get('.inspect').dataset.focus=button.dataset.view)
+
+  const script = [
+    ['Milo, want to see what’s for dinner?','Open at eye level with Milo beside the bowl. Let his gaze lead into the next shot.'],
+    ['Chicken, rice, carrots and a few greens.','Cut in close as each ingredient is named. Keep Milo’s nose just inside the frame.'],
+    ['I think that’s a yes.','Drop the camera to floor level. Hold on Milo’s first bite before cutting away.'],
+    ['You can find the recipe below.','Return to the opening angle. Point down as the empty bowl comes back into view.']
+  ]
+  function readClip(index) {
+    get('#voice').textContent='“'+script[index][0]+'”'
+    get('#shot').textContent=script[index][1]
+  }
+  select(all('.film button'),(_,i)=>readClip(i))
+  readClip(0)
+
+  const measures = [
+    ['Spend','$8,400',[8,9,10,12,7,9,13,15,8,16,10,15,21,26]],
+    ['CTR','1.30%',[15,6,13,8,11,12,8,19,21,16,22,24,17,21]],
+    ['ROAS','3.40×',[17,10,16,11,8,14,10,18,7,12,10,19,12,17]],
+    ['Creatives launched','41',[3,6,9,16,10,6,16,10,6,18,12,20,25,21]],
+    ['Conversions','340',[5,6,13,8,11,19,14,19,25,16,19,25,17,23]],
+    ['Cost per acquisition','$24.71',[26,17,20,16,18,13,9,15,14,20,11,14,10,7]]
+  ]
+  let active = [0,1,2,3]
+  const choices = measures.map(([name],i) => {
+    const button = document.createElement('button')
+    button.textContent=name
+    button.setAttribute('aria-pressed',String(active.includes(i)))
+    button.onclick = () => {
+      button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'))
+      refresh()
+    }
+    get('.options').append(button)
+    return button
+  })
+  const selected = () => choices.flatMap((button,i)=>button.getAttribute('aria-pressed')==='true'?[i]:[])
+  function refresh() {
+    const pending=selected()
+    choices.forEach((button,i)=>button.disabled=pending.length===4 && !pending.includes(i))
+    get('#count').textContent=pending.length+' / 4 selected'
+    get('#update').disabled=!pending.length || pending.join()===active.join()
+    get('#hint').textContent=pending.length===4 ? 'Remove a metric to choose another.' :
+      pending.length ? 'Choose up to four metrics.' : 'Select a metric to update the report.'
+  }
+  function report() {
+    active=selected()
+    get('.metrics').innerHTML=active.map(i => {
+      const [name,value,points]=measures[i]
+      return '<div><span>'+name+'<b>'+value+'</b></span>'+trend(points,'#635aea')+'</div>'
+    }).join('')
+    refresh()
+  }
+  get('#update').onclick=report
+  report()
+})()
+</script>
+</body>
+</html>
