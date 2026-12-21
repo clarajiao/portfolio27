@@ -24,10 +24,14 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
 <meta name="description" content="A board game about fishing, weaving and who gets to shape the future of Koshi Tappu, Nepal. A design story by Clara Jiao and Ruoying Xie at Carnegie Mellon.">
+<link rel="stylesheet" href="../hero.css?v=e9b3b5a708a6">
 <link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
 <script defer src="../navigation.js?v=a5c4da757fab"></script>
 <style>@font-face{font-family:Vollkorn;src:url("../../work-assets/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Lato;src:url("../../work-assets/lato-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url("../assets/lato-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Lato;src:url("../assets/lato-900.woff2") format("woff2");font-weight:900;font-display:swap}
 :root{--ink:#262923;--copy:#51544e;--hair:#e1e3dd;--rust:#a43e26;--moss:#345f51;--serif:Vollkorn,Georgia,serif;--space:clamp(64px,7.7vw,112px)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -39,24 +43,29 @@ button{background:none;border:none;padding:0}
 img{display:block;width:100%;height:auto}
 main p{color:var(--copy);text-wrap:pretty}
 h1,h2,h3{font:500 1em/1.08 var(--serif);letter-spacing:-.035em;text-wrap:balance}
-h1{font-size:clamp(42px,4.9vw,68px);margin:22px 0 18px;line-height:1.02;letter-spacing:-.045em}
 h2{font-size:clamp(33px,3.2vw,46px);margin:16px 0 20px}
 h3{font-size:clamp(24px,2.2vw,31px);margin:12px 0 14px;line-height:1.18;letter-spacing:-.02em;text-wrap:pretty}
 a:is(:hover,:focus-visible){color:var(--rust)}
 .spread,.site-footer{width:min(86%,1100px);margin-inline:auto}
 .kicker,figcaption,small,.cards span{font:450 12px/1.5 CJMono,monospace;letter-spacing:-.01em;color:#626760}
 .kicker{display:flex;align-items:center;gap:12px;color:var(--moss);font-size:12px}
-.swatches{display:flex;transform:rotate(-8deg)}
-.swatches i{display:block;width:11px;height:11px;border-radius:50%;background:#60c7c3;margin-left:-1px}
-.swatches i:nth-child(2){background:#a8df57}
-.swatches i:nth-child(3){background:#f8dc49}
-.swatches i:nth-child(4){background:#e96446}
-.hero,.river,.workshop,.end{display:grid;grid-template-columns:45fr 49fr;gap:6%;align-items:center;padding-block:var(--space)}
-.hero{padding-top:clamp(48px,5.6vw,86px);padding-bottom:clamp(66px,7vw,104px)}
-.lead{font-size:clamp(17px,1.33vw,20px);max-width:27em;line-height:1.57}
-.credit{margin:26px 0 20px;font-size:.9em;line-height:1.6}
-.credit p:first-child{color:var(--ink);font-weight:bold;margin-bottom:3px}
-.credit p+p{color:#676b65}
+.measure{width:min(1200px,100% - 120px);margin:auto}
+.opening{color:#333}
+.opening>.measure{padding:clamp(76px,8.6vw,130px) 0 60px}
+.opening h1{font:700 36px/1.5 var(--serif);letter-spacing:normal;text-wrap:balance}
+.opening p{font-weight:300;color:#333;text-wrap:pretty}
+.lead{font-size:24px;line-height:1.25;margin-top:18px}
+.lead strong{font-weight:900}
+.band{background:#f1f9f6}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;padding-block:40px}
+.facts h2{font:500 20px/1.5 var(--serif);letter-spacing:normal;margin:0 0 4px}
+.facts p{font-size:16px;line-height:1.5}
+.facts a,.copy p a,.preface p a,.end p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;text-decoration-color:#6c8a7c}
+.index{display:flex;gap:30px;align-items:center;padding-block:20px;color:var(--moss);font-size:.93em}
+.index a:last-child{margin-left:auto}
+main [id]{scroll-margin-top:90px}
+.river,.workshop,.end,.turn{display:grid;grid-template-columns:45fr 49fr;gap:6%;align-items:center;padding-block:var(--space)}
+.copy strong,.legend strong{color:var(--ink)}
 .pdf,.quiet{display:inline-flex;gap:10px;align-items:center;border-bottom:1px solid currentColor;line-height:1.65}
 .pdf{font-size:1.02em;color:var(--ink)}
 small{display:inline-block;margin-left:12px}
@@ -64,18 +73,20 @@ small{display:inline-block;margin-left:12px}
 .enlarge{position:relative;display:block;cursor:zoom-in}
 .loupe{position:absolute;right:0;bottom:0;background:white;border:1px solid #deded6;box-shadow:0 1px 5px #2629230c;display:grid;place-items:center;border-radius:50%;color:var(--ink);width:36px;height:36px;font:300 25px/1 CJGeist,Arial,sans-serif}
 .enlarge:is(:hover,:focus-visible) .loupe{background:var(--ink);color:white}
-.kit{aspect-ratio:1.05;margin:0 1% 0 0}
-.kit img{position:absolute}
-.board{width:83%;left:11%;top:3%;transform:rotate(5deg);box-shadow:0 1px 0 #ede2bf,0 3px 0 #cabf9e,0 7px 14px #53300919,0 18px 32px #45391f12}
-.slip,.piece{box-shadow:0 2px 1px #55413429,0 4px 10px #54311230}
-.slip{border-radius:6.5% / 4.5%;width:23%}
-.first{left:0;bottom:4%;transform:rotate(-14deg)}
-.second{left:16%;bottom:0;transform:rotate(-1deg)}
-.piece{width:15%;border-radius:50%;right:14%;bottom:4%;transform:rotate(10deg);border:3px solid #fffdf8}
-.kit .loupe{bottom:-5%;right:0}
 .copy p+p{margin-top:1em}
 .river,.workshop,.end{border-top:1px solid var(--hair)}
-.river{grid-template-columns:37fr 57fr}
+.river{grid-template-columns:44fr 50fr}
+.reverse{grid-template-columns:53fr 41fr}
+.reverse figure{grid-area:1/1}
+.process,.art,.play{border-top:1px solid var(--hair);padding-block:var(--space)}
+.drafts,.pair{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.drafts img{aspect-ratio:16/9;object-fit:contain;background:#fbf9f4}
+.drafts figcaption{font-size:.92em;color:var(--copy);line-height:1.55}
+.drafts strong{display:block;font:500 21px/1.35 var(--serif);color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
+.turn{grid-template-columns:32fr 52fr;padding:0;margin:64px auto 0;max-width:940px}
+.pair{grid-template-columns:1fr 1fr}
+.after{margin:36px auto 0;max-width:680px;text-align:center;text-wrap:balance}
+
 .river figure .loupe{bottom:-12px;right:-6px}
 figcaption{font:400 14px/1.48 Lato,sans-serif;margin-top:18px;text-wrap:pretty}
 .workshop{grid-template-columns:47fr 45fr;gap:8%}
@@ -131,7 +142,7 @@ figcaption{font:400 14px/1.48 Lato,sans-serif;margin-top:18px;text-wrap:pretty}
 .letters p{text-wrap:balance}
 .letters strong{color:var(--ink)}
 .end{align-items:start;padding-bottom:clamp(40px,4vw,70px)}
-.end h2{margin:0;max-width:13em;text-wrap:balance}
+.end h2{margin:16px 0 0;max-width:13em;text-wrap:balance}
 .end p{margin-bottom:22px}
 .return{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--hair);padding:15px 0 52px}
 .return a{display:flex;align-items:center;min-height:44px;font-size:.95em}
@@ -143,10 +154,59 @@ dialog button{width:44px;height:44px;border-radius:50%;font-size:26px;line-heigh
 .viewer img{width:auto;max-width:94vw;max-height:92dvh;cursor:zoom-in}
 .viewer.zoom img{max-width:none;max-height:none;cursor:zoom-out}
 body:has(dialog[open]){overflow:hidden}
+.legend,.table{display:grid;grid-template-columns:1fr 1fr;gap:7%;max-width:950px;margin:26px auto 0}
+.legend{font-size:.94em}
+.legend h3{font-size:23px;display:flex;align-items:center}
+.legend i{border-radius:50%;width:14px;height:14px;display:block;border:1px solid #2221}
+.legend i+i{margin:0 9px 0 2px}
+.red{--tint:#e96b51}
+.green{--tint:#a8e859}
+.blue{--tint:#50d4d5}
+.yellow{--tint:#ffe763}
+.legend i{background:var(--tint)}
+.table{margin-top:38px;grid-template-columns:36fr 56fr;align-items:center;background:#eff7f2;padding:38px 6%;min-height:540px}
+.pile{position:relative;width:min(90%,245px);aspect-ratio:331/475;margin:auto;isolation:isolate}
+.pile:before,.pile:after,.pack,.face{position:absolute;inset:0;width:100%;height:100%;border-radius:6.5% / 4.5%;box-shadow:0 2px 3px #28211621,0 10px 22px #28211617}
+.pile:before,.pile:after{content:"";background:#47cecb;transform:rotate(-9deg);z-index:-2}
+.pile:after{background:#f9de48;transform:rotate(-4deg);z-index:-1}
+.pile img{height:100%;object-fit:cover;border-radius:inherit}
+.pack{background:#fff8e0;padding:6px}
+.pack img{border-radius:5% / 3.6%}
+.pack:hover{transform:translateY(-5px) rotate(3deg)}
+.face{cursor:zoom-in}
+.face .loupe{bottom:-6px;right:-8px}
+.hand{min-width:0}
+.inventory{display:flex;align-items:center;justify-content:space-between}
+.inventory button{font-size:14px;color:var(--moss);min-height:44px}
+.score,.limits{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;color:var(--moss);font-size:14px;line-height:1.4}
+.score{border-block:1px solid #ceded4;padding:14px 0;margin-bottom:20px}
+.score output,.limits b{display:flex;gap:6px;align-items:center;font:500 28px/1.2 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;margin-top:4px}
+.score output span{font:600 15px/1.2 Lato,sans-serif}
+.score output.settled{flex-wrap:wrap;gap:4px}
+.score output.settled span{font:400 14px/1.3 Lato,sans-serif;white-space:nowrap}
+.turn.mapping{grid-template-columns:28fr 55fr;margin-top:32px}
+.mapping .enlarge{max-width:320px;margin:auto}
+.mapping img{border:1px solid #eee}
+@media(max-width:890px){
+  .score output.settled{flex-direction:column;gap:1px;align-items:start}
+  .score output.settled span{font-size:13px;min-height:17px}
+}
+.score output.empty,.loss{color:#a43e26}
+.gain{color:#207249}
+#round{line-height:1.48;font-size:.95em}
+#round:focus{outline:none}
+#round h3{font-size:clamp(23px,2vw,28px)}
+#round .consequence,#round .outcome{margin-top:10px;color:var(--moss)}
+#round .outcome{font-weight:700;color:var(--rust)}
+#moves{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;scroll-margin-bottom:20px}
+#moves button{border-radius:30px;min-height:44px;padding:7px 20px;line-height:1.2;border:1px solid var(--moss);color:var(--moss)}
+#moves button:only-child,#moves button:first-child:nth-last-child(2){background:var(--moss);color:white}
+#moves button:is(:hover,:focus-visible){background:var(--ink);border-color:var(--ink);color:white}
+.limits{border-top:1px solid var(--hair);padding-top:15px;margin:24px auto 0;max-width:500px}
+.limits b{justify-content:center;font-size:23px}
 @media(prefers-reduced-motion:no-preference){
-  .cards img,.kit .slip,.draw img{transition:transform .28s ease,box-shadow .28s ease}
-  .kit:is(:hover,:focus-visible) .first{transform:translateX(-9%) rotate(-19deg)}
-  .kit:is(:hover,:focus-visible) .second{transform:rotate(3deg)}
+  .pack{transition:transform .22s ease-out}
+  .cards img,.draw img{transition:transform .28s ease,box-shadow .28s ease}
   .decision article:not([hidden]),.letters p:not([hidden]){animation:reveal .22s ease-out}
   @keyframes reveal{from{opacity:.45;transform:translateY(3px)}}
 }
@@ -155,15 +215,29 @@ body:has(dialog[open]){overflow:hidden}
   .river{grid-template-columns:44fr 50fr}
   .workshop{gap:6%}
   .choices{gap:5%}
-  h1{font-size:4.95vw}
+  .measure{width:90%}
+  .facts{grid-template-columns:1fr 1fr;gap:24px 36px}
+  .drafts{gap:16px}
+  .opening h1{font-size:32px;line-height:1.35}
+  .lead{font-size:21px;line-height:1.4}
 }
 @media(max-width:760px){
   .spread,.site-footer{width:88%}
-  .hero,.river,.workshop,.end,.choices{grid-template-columns:minmax(0,1fr);gap:30px}
-  .hero{padding:40px 0 60px}
-  .kit{width:min(96%,440px);margin:7px auto}
-  h1{font-size:clamp(33px,10.65vw,56px);margin:16px 0}
-  .credit{margin:18px 0 12px}
+  .measure{width:88%}
+  .opening>.measure{padding:58px 0 40px}
+  .opening h1{font-size:clamp(27px,5vw,32px);line-height:1.25}
+  .lead{font-size:19px}
+  .facts{gap:22px 16px;padding-block:30px}
+  .opening h1 span{display:block;font-size:0;margin-top:.1rem}
+  .facts>div:nth-child(3){grid-column:2;grid-row:1}
+  .facts h2{font-size:18px}
+  .facts p{font-size:15px;font-weight:400}
+  .index{font-size:14px;gap:14px;flex-wrap:wrap}
+  .river,.workshop,.end,.choices,.turn,.turn.mapping,.pair,.drafts{grid-template-columns:minmax(0,1fr);gap:30px}
+  .turn,.drafts,.pair{margin-top:30px}
+  .turn figure,.reverse figure{grid-area:auto}
+  .after{text-align:left;text-wrap:pretty;margin-top:24px}
+  .drafts figcaption,.pair figcaption{margin-top:10px}
   .workshop figure{grid-area:auto;max-width:480px;margin:auto}
   .draw{width:min(78%,300px);margin:auto}
   .preface,.note,.letters{text-align:left}
@@ -185,6 +259,28 @@ body:has(dialog[open]){overflow:hidden}
   .cards span{word-spacing:-2px}
   small{margin-left:7px;font-size:11px}
 }
+@media(max-width:760px){
+  .legend,.table{grid-template-columns:minmax(0,1fr);gap:18px}
+  .legend h3{margin:6px 0}
+  .table{padding:28px 6% 26px;min-height:0;margin:30px -3% 0}
+  .pile{width:min(42%,160px)}
+  .score,.limits{font-size:clamp(11.5px,3.25vw,14px);gap:2px}
+  .limits b{justify-content:start}
+  .score{padding:10px 0;margin-bottom:15px}
+  .score output{font-size:24px;gap:4px}
+  .score output span{font-size:14px}
+  .mapping figure{max-width:280px;margin:auto}
+  #round h3{margin:8px 0 10px}
+  #moves{margin-top:16px}
+  #moves button{padding:6px 15px}
+}
+@media(max-width:380px){
+  .facts{grid-template-columns:1fr}
+  .facts>div:nth-child(3){grid-area:auto}
+  .index{gap:8px;font-size:13px}
+  .score,.limits{font-size:11px}
+  .table{margin-inline:-4%;padding-inline:4%}
+}
 </style>
 </head>
 <body id="top">
@@ -200,69 +296,159 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </header>
 <main>
-  <section class="spread hero" aria-labelledby="title">
-    <div class="intro">
-      <p class="kicker"><span class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Design story &nbsp; / &nbsp; Spring 2024</p>
-      <h1 id="title">War with<br>Water Hyacinths</h1>
-      <p class="lead">The same plant that clogs a fishing net can be woven into a handbag. We turned that tension into a board game about who gets to shape the future of Nepal’s Koshi River.</p>
-      <div class="credit">
-        <p>Clara Jiao &amp; Ruoying Xie</p>
-        <p>Carnegie Mellon School of Architecture<br>Studio instructor &nbsp;·&nbsp; Priyanka Bista</p>
-      </div>
-      <a class="pdf" href="war-with-water-hyacinths.pdf" target="_blank" rel="noopener">View full PDF <span aria-hidden="true">↗</span></a>
-      <small>70 pages &nbsp;·&nbsp; 26 MB</small>
+  <section class="opening" aria-labelledby="title">
+    <div class="measure">
+      <h1 id="title">War with Water Hyacinths <span>–</span> Playing for the future of the Koshi River</h1>
+      <p class="lead">A plant that tangles a fishing net can also become a handbag. Our <strong>board game and workshop proposal</strong> ask how much say fishers and weavers in eastern Nepal have when <strong>buyers set the terms</strong> from thousands of miles away.</p>
     </div>
-    <a href="../assets/hy-board.webp" class="kit enlarge" aria-label="Enlarge the illustrated game board">
-      <img class="board" src="../assets/hy-board.webp" alt="A spiral of four colored paths winds among water hyacinths, with scenes of fishing, weaving and village life around the edges." width="1820" height="1820" fetchpriority="high">
-      <img class="slip first" src="../assets/hy-choice.webp" alt="">
-      <img class="slip second" src="../assets/hy-pressure.webp" alt="">
-      <img class="piece" src="../assets/hy-weaver.webp" alt="">
-      <span class="loupe" aria-hidden="true">+</span>
-    </a>
+    <div class="band">
+      <div class="measure facts">
+        <div><h2>Timeline</h2><p>Spring 2024 semester</p></div>
+        <div><h2>Project Type</h2><p>CMU School of Architecture<br>Final-year M.Arch studio<br><a href="https://cmu-soa-archive.squarespace.com/courses">48-510</a> · Advanced Synthesis Option Studio</p></div>
+        <div><h2>Our Team</h2><p>Clara Jiao &amp; Ruoying Xie</p></div>
+        <div><h2>Instructor</h2><p><a href="https://www.architecture.cmu.edu/school/people/visiting-faculty/joseph-f-thomas-visiting-professorship">Priyanka Bista</a><br>Nepali-Canadian architect and designer, co-founder of KTK‑BELT and the Vertical University in eastern Nepal.</p></div>
+      </div>
+    </div>
   </section>
+  <div class="project-hero">
+    <div class="hero-track">
+      <img class="hero-art" src="../assets/hy-board.webp" width="1820" height="1820" fetchpriority="high" alt="Scenes of life along the Koshi surround the spiral paths of our illustrated game board.">
+    </div>
+  </div>
+  <nav class="spread index" aria-label="Explore the design story">
+    <a href="#rules">How to play ↓</a>
+    <a href="#play">Draw a card ↓</a>
+    <a href="war-with-water-hyacinths.pdf" target="_blank" rel="noopener">View full PDF <span aria-hidden="true">↗</span></a>
+  </nav>
 
-  <section class="spread river" aria-labelledby="river-title">
+  <section class="spread river" aria-labelledby="origin-title">
     <div class="copy">
-      <p class="kicker">01 &nbsp; / &nbsp; Koshi Tappu, Nepal</p>
-      <h2 id="river-title">Following a handbag upstream</h2>
-      <p>Our research began with two communities near the Koshi Tappu Wildlife Reserve. For Malaha fishers, dense mats of water hyacinth make it harder to catch fish. For Sardar weavers, the plant offers a new fiber alongside the cattails they’ve traditionally used.</p>
-      <p>We traced a bag from the riverbank through a middleman in Kathmandu to a shop abroad. The people who harvest, dry, dye and weave the stems take on much of the risk. How much say do they have in the price, or even the color, of the finished bag?</p>
+      <p class="kicker">01 &nbsp; / &nbsp; The studio brief</p>
+      <h2 id="origin-title">We drew a plant at random</h2>
+      <p>I remember Priyanka telling us that she’d moved away from Nepal with her family as a teenager. Studying architecture brought her back to details of her own culture that she was still getting to know.</p>
+      <p>In her studio, <a href="https://cmu-soa-archive.squarespace.com/s/ASOS-S24-Bista.pdf">Entangled Stories of the Anthropocene</a>, we studied the land around the Koshi Tappu Wildlife Reserve in eastern Nepal. Ruoying and I drew water hyacinth. Our first question was simply how one floating plant could cover a pond.</p>
+      <p>We followed a single stem. It sends out a horizontal runner. A daughter plant grows at the end, breaks free and drifts away. As the plants knit into mats, they <a href="https://ask.ifas.ufl.edu/publication/ag385">block sunlight and deplete oxygen</a> in the water beneath them.</p>
     </div>
     <figure>
-      <a class="enlarge" href="../assets/hy-chain.webp" aria-label="Enlarge the supply chain drawing">
-        <img src="../assets/hy-chain.webp" width="1850" height="1266" loading="lazy" alt="Our drawing traces the work of local producers in Koshi Tappu and follows a handbag through Kathmandu to a New York designer.">
+      <a class="enlarge" href="../assets/hy-growth.webp" aria-label="Enlarge image. A sequence of botanical drawings spirals outward into a mat of hyacinths and a person harvesting the stems.">
+        <img src="../assets/hy-growth.webp" width="1600" height="1765" loading="lazy" alt="A sequence of botanical drawings spirals outward into a mat of hyacinths and a person harvesting the stems.">
         <span class="loupe" aria-hidden="true">+</span>
       </a>
-      <figcaption>From Koshi Tappu to New York, a scenario from our supply chain study.</figcaption>
+      <figcaption>From a single shoot to a floating mat. Our study of how water hyacinth spreads.</figcaption>
     </figure>
   </section>
 
-  <section class="spread workshop" aria-labelledby="board-title">
+  <section class="spread river reverse" aria-labelledby="river-title">
     <div class="copy">
-      <p class="kicker">02 &nbsp; / &nbsp; Participatory design</p>
-      <h2 id="board-title">A board left unfinished</h2>
-      <p>We drew on the storytelling traditions of Mithila painting to bring the wetland into the game. A fisher casts a net between the spaces. A deer watches from the bank. Players can take the role of either one.</p>
-      <p>Our three-day workshop proposal starts with a coloring sheet. We imagined young adults from fishing and weaving families filling it in together, swapping stories about the river as they drew.</p>
-      <p>On day two, they would write the questions, draw new characters and imagine possible futures. On day three, they would play each other’s games and revise the rules.</p>
-      <a class="quiet" href="war-with-water-hyacinths.pdf#page=66" target="_blank" rel="noopener">Workshop guide <span aria-hidden="true">↗</span></a>
+      <p class="kicker">02 &nbsp; / &nbsp; Livelihoods and trade</p>
+      <h2 id="river-title">Who wants the plant gone?</h2>
+      <p>For Malaha fishers, a dense mat means more work to get a net into the water. Gulabi Ji’s description of that struggle as a “war” gave us our title. Sardar weavers traditionally work with cattail. In our research we came across accounts of outside organizations pressing them to switch to hyacinth. What looked like a ready supply of free fiber meant dangerous work in deep water.</p>
+      <p>We imagined a New York designer ordering a pink handbag through a trader in Kathmandu. A weaver has to harvest the stems, carry them home, dry them, dye them and weave the bag. The designer chooses the shade. The dye washes into the weaver’s river.</p>
+      <p>In our scenario the designer earns the most and the weaver keeps the least. If a buyer calls this bag sustainable, who can afford to disagree?</p>
     </div>
     <figure>
-      <div class="compare">
-        <img src="../assets/hy-outline.webp" alt="The printable coloring sheet for workshop participants." width="1150" height="1150" loading="lazy">
-        <img class="finished" src="../assets/hy-board.webp" alt="Our illustrated example of the same board." width="1820" height="1820" loading="lazy">
-        <input hidden type="range" min="0" max="100" value="50" aria-label="Reveal the illustrated board" aria-describedby="compare-label">
-        <span hidden class="handle" aria-hidden="true"><span>‹ ›</span></span>
-      </div>
-      <figcaption id="compare-label">Workshop template and illustrated board</figcaption>
+      <a class="enlarge" href="../assets/hy-chain.webp" aria-label="Enlarge image. A hypothetical supply chain from Koshi Tappu through Kathmandu to New York.">
+        <img src="../assets/hy-chain.webp" width="1850" height="1266" loading="lazy" alt="A hypothetical supply chain from Koshi Tappu through Kathmandu to New York.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>Our pink handbag scenario. The red line follows who profits as the bag changes hands.</figcaption>
     </figure>
   </section>
 
+  <section class="spread process" aria-labelledby="process-title">
+    <div class="preface">
+      <p class="kicker">03 &nbsp; / &nbsp; From drawing to game</p>
+      <h2 id="process-title">Why we made a game</h2>
+      <p>Should a family take a factory job for a steadier income? What would happen to the skills they’d pass on at home? Whichever answer we drew into a plan, we’d be deciding for someone else. A game could let people try a decision, live with the consequences and play again.</p>
+    </div>
+    <div class="drafts">
+      <figure>
+      <a class="enlarge" href="../assets/hy-pond.webp" aria-label="Enlarge image. An early plan with a ring of spaces around a pond.">
+        <img src="../assets/hy-pond.webp" width="1152" height="648" loading="lazy" alt="An early plan with a ring of spaces around a pond.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption><strong>February · A pond fills up</strong>In our first prototype, hyacinths spread across the pond each round. On a wave space a fisher might have to clear plants to cast a net. A weaver might have to buy stems.</figcaption>
+    </figure>
+      <figure>
+      <a class="enlarge" href="../assets/hy-loop.webp" aria-label="Enlarge image. The first circuit with wave, market and opportunity spaces.">
+        <img src="../assets/hy-loop.webp" width="1152" height="648" loading="lazy" alt="The first circuit with wave, market and opportunity spaces.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption><strong>Trading a catch or a basket</strong>At the market, players sold fish or woven goods for money. Ecology, industry, commerce and culture cards pushed the village toward one of two endings, a tourism resort or an industrial town.</figcaption>
+    </figure>
+      <figure>
+      <a class="enlarge" href="../assets/hy-routes.webp" aria-label="Enlarge image. Three hand-drawn paths with a common starting point and multiple exits.">
+        <img src="../assets/hy-routes.webp" width="1400" height="434" loading="lazy" alt="Three hand-drawn paths with a common starting point and multiple exits.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption><strong>Testing more endings</strong>We sketched branching paths and moved the finish line. A bigger question emerged. If a buyer sets the price, how much of a player’s fate should depend on their own choices?</figcaption>
+    </figure>
+    </div>
+    <div class="turn">
+      <figure>
+      <a class="enlarge" href="../assets/hy-spiral.webp" aria-label="Enlarge image. A pencil sketch of a spiral with four entrances and an early central finish.">
+        <img src="../assets/hy-spiral.webp" width="1152" height="1062" loading="lazy" alt="A pencil sketch of a spiral with four entrances and an early central finish.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>An intermediate sketch. The finish was still in the middle.</figcaption>
+    </figure>
+      <div class="copy">
+        <h3>Rewriting the rules</h3>
+        <p>We studied how <a href="https://climaniathegame.com/"><em>Climania</em></a> builds learning into a circular route and how <em>Participology</em> lets people make their own games. Our pond became a spiral. We turned the four forces into separate token balances and drew five possible futures.</p>
+        <p>We also split the deck by who holds power. Some cards let you weigh an offer. Others tell you what a buyer or a government has already decided. Even the most careful player can lose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="spread art" aria-labelledby="art-title">
+    <div class="preface">
+      <p class="kicker">04 &nbsp; / &nbsp; Visual language</p>
+      <h2 id="art-title">Telling stories around the water</h2>
+      <p>In the Mithila region of southern Nepal and northern India, women have long painted the walls and floors of homes for occasions such as weddings. In <a href="https://ntb.gov.np/en/mithila-art">Mithila painting</a>, patterned trees, animals and people can share a single field of action.</p>
+    </div>
+    <div class="pair">
+      <figure>
+      <a class="enlarge" href="../assets/hy-mithila.webp" aria-label="Enlarge image. People and birds gather under patterned branches in a Mithila painting.">
+        <img src="../assets/hy-mithila.webp" width="1200" height="675" loading="lazy" alt="People and birds gather under patterned branches in a Mithila painting.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>Mithila painting from our studio presentation. Artist unidentified.</figcaption>
+    </figure>
+      <figure>
+      <a class="enlarge" href="../assets/hy-bank.webp" aria-label="Enlarge image. On our board a fisher casts a net beneath a patterned tree, a bird and a circle of people.">
+        <img src="../assets/hy-bank.webp" width="1200" height="675" loading="lazy" alt="On our board a fisher casts a net beneath a patterned tree, a bird and a circle of people.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>Detail of our board. We borrowed the dense patterns and repeated borders, turning the riverbank into a sequence of scenes.</figcaption>
+    </figure>
+    </div>
+    <p class="after">We drew the figures facing different edges so each person at the table has a scene facing them. A deer, an elephant and a squirrel appear among people at work. Making them playable characters gave us a way to ask what a factory or a flood would mean to the animals sharing that bank.</p>
+  </section>
+
+  <section id="rules" class="spread workshop" aria-labelledby="rules-title">
+    <div class="copy">
+      <p class="kicker">05 &nbsp; / &nbsp; The final game</p>
+      <h2 id="rules-title">How to play</h2>
+      <p><strong>Choose a character.</strong> You can play a fisher, a weaver, children, a cook, a business owner, an elephant, a deer or a squirrel. Pick a starting corner. Your goal is to reach the <strong>diagonally opposite exit</strong>.</p>
+      <p><strong>Take six tokens of each kind.</strong> Keep four separate piles for ecology, culture, industry and commerce. If any pile runs out before you reach the exit, you’re out of the game.</p>
+      <p><strong>Roll the dice and move.</strong> Draw the color you land on. A card can change several piles at once. Add or remove the tokens shown on the card, then pass the dice.</p>
+      <p><strong>Leave with a postcard.</strong> The balance across all four piles shapes the future you take home. You can’t pay for a lost wetland with spare commerce tokens.</p>
+      <a class="quiet" href="game-manual.pdf" target="_blank" rel="noopener">Game manual <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <a class="enlarge" href="../assets/hy-board.webp" aria-label="Enlarge image. The full game board with four winding routes surrounding a wetland.">
+        <img src="../assets/hy-board.webp" width="1820" height="1820" loading="lazy" alt="The full game board with four winding routes surrounding a wetland.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>Open the board to follow a path between opposite corners.</figcaption>
+    </figure>
+  </section>
   <section class="dilemma" aria-labelledby="dye-title">
     <div class="spread">
       <div class="preface">
-        <p class="kicker">03 &nbsp; / &nbsp; One turn in the game</p>
+        <p class="kicker">06 &nbsp; / &nbsp; Reading the cards</p>
         <h2 id="dye-title">Who chooses the dye?</h2>
-        <p>You start with six tokens in each of four categories. Roll the dice, move along the spiral and draw a card that matches the color you land on. Two of our cards ask you to switch to chemical dyes. Only one lets you say no.</p>
+        <p>A space’s color tells you who gets a say. Compare two orders for the same dyed bag. Both earn two commerce tokens. Only one lets the weaver say no.</p>
       </div>
       <div class="choices" data-choice="weaver">
         <div class="draw" aria-hidden="true">
@@ -278,7 +464,7 @@ body:has(dialog[open]){overflow:hidden}
             <article data-scenario="weaver">
               <p class="kicker">Red 03 &nbsp; / &nbsp; Chemical dyes</p>
               <h3>Would you switch dyes if it meant earning more but polluting the river?</h3>
-              <p>You can keep using traditional brick dyes. If you decide to switch, here’s what changes.</p>
+              <p>Answer the question on the back correctly and you can choose. Keep using brick dyes and nothing changes. Switch to chemical dyes and adjust your piles below.</p>
               <dl class="tokens" aria-label="Token changes if you switch">
                 <div><dt>Ecology</dt><dd>−1</dd></div>
                 <div><dt>Culture</dt><dd>−2</dd></div>
@@ -300,16 +486,68 @@ body:has(dialog[open]){overflow:hidden}
           </div>
         </div>
       </div>
-      <p class="note">Both cards award two commerce tokens. What does that score leave out about the weaver’s freedom to choose?</p>
+      <p class="note">Imagine drawing Yellow 02 with only two ecology tokens left. The order earns you two in commerce, but 2 − 2 leaves you with zero in ecology. Your game ends here.</p>
+    </div>
+  </section>
+
+  <section id="play" class="spread play" aria-labelledby="play-title">
+    <div class="preface">
+      <p class="kicker">Practice round &nbsp; / &nbsp; 24 cards</p>
+      <h2 id="play-title">Take a turn</h2>
+      <p>Try the 24 cards from our printed game. Here we shuffle all four decks together in place of rolling the dice. We adapted the questions for the screen and added a prompt after each turn. Each draw carries your tokens forward.</p>
+    </div>
+    <div class="legend">
+      <div>
+        <h3><i class="red"></i><i class="green"></i>You decide</h3>
+        <p><strong>Red</strong> asks about industry and commerce. <strong>Green</strong> asks about culture and ecology. Answer correctly to unlock a strategy. You can take it or pass.</p>
+      </div>
+      <div>
+        <h3><i class="blue"></i><i class="yellow"></i>Others decide</h3>
+        <p><strong>Blue</strong> brings support from a government or nonprofit. <strong>Yellow</strong> brings pressure from buyers and investors. Both take effect immediately.</p>
+      </div>
+    </div>
+    <noscript><p>Open the <a class="pdf" href="war-with-water-hyacinths.pdf#page=68">printed deck</a> to try the cards on paper.</p></noscript>
+    <div class="table" hidden>
+      <div class="pile">
+        <button type="button" class="pack" aria-label="Draw from the deck">
+          <img src="../assets/hy-harvest.webp" width="502" height="720" loading="lazy" alt="">
+        </button>
+        <button type="button" class="face" aria-label="Enlarge drawn card" aria-haspopup="dialog" hidden><img alt="" width="331" height="475"><span class="loupe" aria-hidden="true">+</span></button>
+      </div>
+      <div class="hand">
+        <div class="inventory">
+          <span class="kicker" id="remaining">24 cards left</span>
+          <button type="button" id="restart">Restart ↺</button>
+        </div>
+        <div class="score" aria-label="Token balances">
+          <div>Ecology<output>6</output></div><div>Culture<output>6</output></div><div>Industry<output>6</output></div><div>Commerce<output>6</output></div>
+        </div>
+        <div id="round" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+        <div id="moves"></div>
+      </div>
     </div>
   </section>
 
   <section class="spread futures" aria-labelledby="future-title">
     <div class="preface">
-      <p class="kicker">04 &nbsp; / &nbsp; Future postcards</p>
+      <p class="kicker">07 &nbsp; / &nbsp; Future postcards</p>
       <h2 id="future-title">What do you take home?</h2>
-      <p>When you make it off the board, the tokens you’ve collected over the whole game determine which postcard you take home. Each pictures a different future for the same village.</p>
     </div>
+    <div class="turn mapping">
+      <figure>
+      <a class="enlarge" href="../assets/hy-branches.webp" aria-label="Enlarge image. A hand-drawn network connecting daily decisions to seven possible futures.">
+        <img src="../assets/hy-branches.webp" width="1300" height="2080" loading="lazy" alt="A hand-drawn network connecting daily decisions to seven possible futures.">
+        <span class="loupe" aria-hidden="true">+</span>
+      </a>
+      <figcaption>A planning exercise set in an imagined 2025 meeting. We traced seven possible futures before illustrating five postcards.</figcaption>
+    </figure>
+      <div class="copy">
+        <h3>Following a decision past the next turn</h3>
+        <p>We tried drawing what happens after a sale. One path led from selling woven goods to machinery, a factory and pollution. Another followed a harvest into compost for a farmer. We drew the paths together to see where one decision might lead to several different endings.</p>
+        <p>That’s why we kept four piles. Imagine reaching the exit with 8 ecology, 12 culture, 8 industry and 12 commerce tokens. That earns Future C. Add the same tokens into a single score of 40 and you lose the story of how the village got there.</p>
+      </div>
+    </div>
+    <p class="after">Select a postcard to see its four token ranges. We left other combinations open for players to illustrate.</p>
     <div class="cards" role="group" aria-label="Explore five futures">
       <button type="button" aria-pressed="false" data-future="a"><img src="../assets/hy-a.webp" loading="lazy" alt="A village disappearing into swirling floodwater."><span>Future A</span></button>
       <button type="button" aria-pressed="false" data-future="b"><img src="../assets/hy-b.webp" loading="lazy" alt="A deep blue landscape around a tree teeming with life."><span>Future B</span></button>
@@ -318,17 +556,44 @@ body:has(dialog[open]){overflow:hidden}
       <button type="button" aria-pressed="false" data-future="e"><img src="../assets/hy-e.webp" loading="lazy" alt="A tree filled with birds in intricate black linework."><span>Future E</span></button>
     </div>
     <div class="letters" aria-live="polite" aria-atomic="true">
-      <p data-letter="a"><strong>A village underwater.</strong> Weaving factories have multiplied along the river. As pollution worsens and floods intensify, families lose their homes.</p>
-      <p data-letter="b"><strong>A destination for visitors.</strong> The wetland and local art traditions thrive. Visitors arrive to experience them, bringing a new source of income.</p>
-      <p data-letter="c"><strong>A growing village.</strong> Local businesses expand while residents protect the wetland and pass on their craft. More families share in the income.</p>
-      <p data-letter="d"><strong>A factory town.</strong> Industrial production takes priority. The village gains manufacturing capacity at a cost to the river and to traditional ways of making things.</p>
-      <p data-letter="e"><strong>A quieter economy.</strong> The village keeps industry small and invests in its cultural heritage. Trade still grows, with less pressure on the river.</p>
+      <p data-letter="a"><strong>A village underwater.</strong> Weaving factories have multiplied along the river. As pollution worsens and floods intensify, families lose their homes.<span class="limits"><span>Ecology <b>&lt;2</b></span><span>Culture <b>&lt;2</b></span><span>Industry <b>&gt;14</b></span><span>Commerce <b>&gt;14</b></span></span></p>
+      <p data-letter="b"><strong>A destination for visitors.</strong> The wetland and local art traditions thrive. Visitors arrive to experience them, bringing a new source of income.<span class="limits"><span>Ecology <b>&gt;14</b></span><span>Culture <b>6–8</b></span><span>Industry <b>&lt;2</b></span><span>Commerce <b>&lt;2</b></span></span></p>
+      <p data-letter="c"><strong>A growing village.</strong> Local businesses expand while residents protect the wetland and pass on their craft. More families share in the income.<span class="limits"><span>Ecology <b>6–8</b></span><span>Culture <b>10–14</b></span><span>Industry <b>6–8</b></span><span>Commerce <b>10–14</b></span></span></p>
+      <p data-letter="d"><strong>A factory town.</strong> Industrial production takes priority. The village gains manufacturing capacity at a cost to the river and to traditional ways of making things.<span class="limits"><span>Ecology <b>2–5</b></span><span>Culture <b>2–5</b></span><span>Industry <b>10–14</b></span><span>Commerce <b>2–5</b></span></span></p>
+      <p data-letter="e"><strong>A quieter economy.</strong> The village keeps industry small and invests in its cultural heritage. Trade still grows, with less pressure on the river.<span class="limits"><span>Ecology <b>10–14</b></span><span>Culture <b>&gt;14</b></span><span>Industry <b>2–5</b></span><span>Commerce <b>6–8</b></span></span></p>
     </div>
   </section>
+  <section class="spread workshop" aria-labelledby="board-title">
+    <div class="copy">
+      <p class="kicker">08 &nbsp; / &nbsp; Workshop proposal</p>
+      <h2 id="board-title">A board left unfinished</h2>
+      <p>We proposed a three-day workshop for young adults from fishing and weaving families at the Koshi Tappu learning center. We’d bring the outlines, blank cards and our version of the game as a starting point.</p>
+      <p><strong>Day one.</strong> Go on a scavenger hunt, then color the board together. What used to grow here? Where did your family fish?</p>
+      <p><strong>Day two.</strong> Draw a character we missed, write a question and make a card. Decide whose actions earn or cost tokens and illustrate a future worth playing for.</p>
+      <p><strong>Day three.</strong> Play another group’s game. Compare the futures you reached, question the scores and revise the rules together.</p>
+      <a class="quiet" href="workshop-guide.pdf" target="_blank" rel="noopener">Workshop guide <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure>
+      <div class="compare">
+        <img src="../assets/hy-outline.webp" alt="The printable coloring sheet for workshop participants." width="1150" height="1150" loading="lazy">
+        <img class="finished" src="../assets/hy-board.webp" alt="Our illustrated example of the same board." width="1820" height="1820" loading="lazy">
+        <input hidden type="range" min="0" max="100" value="50" aria-label="Reveal the illustrated board" aria-describedby="compare-label">
+        <span hidden class="handle" aria-hidden="true"><span>‹ ›</span></span>
+      </div>
+      <figcaption id="compare-label">Workshop template and illustrated board</figcaption>
+    </figure>
+  </section>
+
   <section class="spread end" aria-labelledby="end-title">
-    <h2 id="end-title">Who writes the next postcard?</h2>
     <div>
-      <p>We started by asking what to do with an invasive plant. By the end, we wanted to leave room for the people who live along the river to question the rules we’d written. If none of our five futures felt right, what would they draw instead?</p>
+      <p class="kicker">09 &nbsp; / &nbsp; Reflection</p>
+      <h2 id="end-title">How far can you follow a single stem?</h2>
+    </div>
+    <div>
+      <p>This is what I loved most about architecture school. I could start with a plant small enough to hold in one hand and end up questioning the boundary of a wildlife reserve.</p>
+      <p>Our <a href="https://cmu-soa-archive.squarespace.com/s/ASOS-S24-Bista.pdf">studio brief</a> traced that boundary to a colonial model of conservation that displaced Indigenous residents to protect wildlife. The handbag showed me another way people lose control of a place. Under global capitalism, a designer thousands of miles away can decide what color ends up in a river.</p>
+      <p>I’d love to see weavers and buyers sit at the same table and trade places. I want a buyer to feel what it means to lose a livelihood on a card they can’t refuse, and a weaver to have the last word on whether that card rings true.</p>
+      <p>Then there’s our own power as designers. Who gave the two of us the authority to say a dye costs exactly two ecology tokens? That’s the first rule I’d ask the people who live along the Koshi to rewrite.</p>
       <a class="pdf" href="war-with-water-hyacinths.pdf" target="_blank" rel="noopener">View full PDF <span aria-hidden="true">↗</span></a>
       <small>70 pages &nbsp;·&nbsp; 26 MB</small>
     </div>
@@ -357,7 +622,52 @@ body:has(dialog[open]){overflow:hidden}
   <form method="dialog"><button type="submit" aria-label="Close" autofocus>×</button></form>
   <div class="viewer"><img alt=""></div>
 </dialog>
-<script>// All five letters and both card explanations are readable without JavaScript.
+<script>const deck = [{"color":"Red","number":1,"title":"Factory","delta":[-2,-1,2,1],"story":"Build the first hyacinth weaving factory here, knowing its waste will pollute the water?","quiz":{"question":"Can a factory bring new jobs to the area?","answer":true},"reflection":"Who gets those jobs, and who lives downstream?","image":"../assets/hy-red1.webp"},{"color":"Red","number":2,"title":"Weaving Techniques","delta":[-1,-2,1,1],"story":"Use machines to finish orders faster at the risk of losing handweaving skills?","quiz":{"question":"Can factory production affect the skills passed on at home?","answer":true},"reflection":"What might an apprentice learn at a loom that the machine never teaches?","image":"../assets/hy-red2.webp"},{"color":"Red","number":3,"title":"Chemical Dyes","delta":[-1,-2,0,2],"story":"Replace traditional brick dyes with cheaper chemicals that pollute the Koshi?","quiz":{"question":"Can runoff from chemical dyes harm aquatic life?","answer":true},"reflection":"How much of a cheaper bag is paid for by the river?","image":"../assets/hy-choice.webp"},{"color":"Red","number":4,"title":"Middleman","delta":[-1,-1,0,2],"story":"Work with a trader in Kathmandu to sell a large batch of woven goods across Nepal?","quiz":{"question":"Does selling through an intermediary guarantee the producer a better price?","answer":false},"reflection":"A trader can open a market and still keep most of the margin.","image":"../assets/hy-red4.webp"},{"color":"Red","number":5,"title":"Fashion Designer","delta":[-1,-2,1,2],"story":"Mass-produce a New York design using industrial dyes despite the pollution?","quiz":{"question":"Does a famous designer’s involvement always benefit local weavers?","answer":false},"reflection":"Who gets credit when a bag sells on the strength of a designer’s name?","image":"../assets/hy-red5.webp"},{"color":"Red","number":6,"title":"TikTok Shop","delta":[0,1,0,2],"story":"Partner with a creator who wants to sell your woven goods through her TikTok shop?","quiz":{"question":"Can social media help weavers reach buyers outside their local market?","answer":true},"reflection":"Would you still reach those customers if the creator left the platform?","image":"../assets/hy-red6.webp"},{"color":"Green","number":1,"title":"Farming Community","delta":[2,0,-1,-2],"story":"Give harvested plants to farmers for compost instead of selling them to weavers?","quiz":{"question":"Can families pass traditional fishing techniques down through generations?","answer":true},"reflection":"The same harvest can feed a field or provide a weaver with fiber.","image":"../assets/hy-green1.webp"},{"color":"Green","number":2,"title":"Foreign Experts","delta":[2,1,-1,-2],"story":"Invest in the measures a visiting team recommends to control the spread of hyacinths?","quiz":{"question":"Can river currents carry water hyacinths to a new location?","answer":true},"reflection":"Who decides how many plants to remove when families still use them?","image":"../assets/hy-green2.webp"},{"color":"Green","number":3,"title":"Fish Diversity","delta":[2,1,-2,-1],"story":"Try raising fish in cages alongside traditional fishing?","quiz":{"question":"Can flooding along the Koshi affect both local traditions and livelihoods?","answer":true},"reflection":"Would a fish cage work equally well for people with different access to the river?","image":"../assets/hy-green3.webp"},{"color":"Green","number":4,"title":"Cultural Exhibition","delta":[0,2,-1,-2],"story":"Help artists and researchers put on an exhibition of local traditions?","quiz":{"question":"Did Mithila painting first appear in the 20th century?","answer":false},"reflection":"Who writes the labels for the objects on display?","image":"../assets/hy-green4.webp"},{"color":"Green","number":5,"title":"Influencer","delta":[0,2,-1,-1],"story":"Work with an Instagram creator to introduce your craft to a larger audience?","quiz":{"question":"Is increasing tourist numbers the only aim of local conservation?","answer":false},"reflection":"Which stories would you want a visitor to tell about your home?","image":"../assets/hy-green5.webp"},{"color":"Green","number":6,"title":"Social Media Exposure","delta":[-1,1,-2,2],"story":"Promote village traditions online to attract visitors and sell more goods?","quiz":{"question":"Have Mithila painters used natural dyes and pigments?","answer":true},"reflection":"More visitors bring sales. How many can the wetland support?","image":"../assets/hy-green6.webp"},{"color":"Yellow","number":1,"title":"Exploitative Margins","delta":[-1,-1,1,-2],"story":"A trader pays very little for your woven goods, then sells them elsewhere for much more.","quiz":null,"reflection":"How much bargaining power does a weaver have with only one buyer?","image":"../assets/hy-yellow1.webp"},{"color":"Yellow","number":2,"title":"Chemical Dyes","delta":[-2,-1,0,2],"story":"Customers will only buy the shade made popular by a designer. Filling the order means switching to chemical dyes.","quiz":null,"reflection":"The buyer chose a color. Who has to live with the wastewater?","image":"../assets/hy-pressure.webp"},{"color":"Yellow","number":3,"title":"Forced Industrialization","delta":[-3,-2,3,2],"story":"Demand from wealthy customers pushes handweaving into large factories.","quiz":null,"reflection":"Could a household still make a living weaving at its own pace?","image":"../assets/hy-yellow3.webp"},{"color":"Yellow","number":4,"title":"Displace Tradition","delta":[-2,-2,3,1],"story":"Industry buys land for factories and highways. Families lose their homes and their traditional livelihoods.","quiz":null,"reflection":"Who gets to stay and benefit from the new road?","image":"../assets/hy-yellow4.webp"},{"color":"Yellow","number":5,"title":"Green Conflict","delta":[-3,0,2,2],"story":"A retailer places an enormous order for goods labeled sustainable. Meeting the order strains the wetland.","quiz":null,"reflection":"At what volume does a sustainable product stop being sustainable?","image":"../assets/hy-yellow5.webp"},{"color":"Yellow","number":6,"title":"Toxic Persuasion","delta":[-2,-1,1,1],"story":"Chemical suppliers press weavers to use dyes that can harm both workers and the river.","quiz":null,"reflection":"Who has access to information about what is in the dye?","image":"../assets/hy-yellow6.webp"},{"color":"Blue","number":1,"title":"Cultural Education","delta":[0,1,0,0],"story":"A new government policy brings Indigenous languages and cultural practices into schools.","quiz":null,"reflection":"Whose knowledge can now travel from home to the classroom?","image":"../assets/hy-blue1.webp"},{"color":"Blue","number":2,"title":"Heritage Preservation","delta":[1,2,0,0],"story":"A nonprofit funds activities to keep Indigenous traditions alive.","quiz":null,"reflection":"Who should decide which traditions receive the funding?","image":"../assets/hy-blue2.webp"},{"color":"Blue","number":3,"title":"Ecological Guardianship","delta":[2,1,0,-1],"story":"The government includes Indigenous communities in managing protected areas and recognizes their conservation knowledge.","quiz":null,"reflection":"Who can now make decisions about access to the river?","image":"../assets/hy-blue3.webp"},{"color":"Blue","number":4,"title":"Inclusive Governance","delta":[1,2,1,1],"story":"Indigenous residents gain seats in public decision-making bodies.","quiz":null,"reflection":"What would make a seat at the table translate into real power?","image":"../assets/hy-blue4.webp"},{"color":"Blue","number":5,"title":"Supported Trade","delta":[-1,0,1,2],"story":"Public funding helps Indigenous producers reach markets on fairer terms.","quiz":null,"reflection":"Can the river keep up as more buyers place orders?","image":"../assets/hy-blue5.webp"},{"color":"Blue","number":6,"title":"Fair Compliance","delta":[0,0,1,2],"story":"New rules require transparent supply chains and fair compensation for Indigenous producers.","quiz":null,"reflection":"If you could trace the price of one bag, which transaction would you check first?","image":"../assets/hy-blue6.webp"}]
+// The practice round replaces board movement with draws without replacement.
+function practiceRound(cards, random = Math.random) {
+  const remaining = cards.slice()
+  const state = {
+    phase: 'ready', totals: [6,6,6,6], card: null, remaining: remaining.length
+  }
+
+  function settle(apply) {
+    state.applied = apply
+    state.before = state.totals
+    if (apply) {
+      state.totals = state.before.map((value, i) => Math.max(0, value + state.card.delta[i]))
+    }
+    state.phase = state.totals.includes(0) ? 'out' : remaining.length ? 'result' : 'complete'
+  }
+
+  function move(action) {
+    switch (state.phase) {
+      case 'ready':
+      case 'result':
+        if (action !== 'draw') return
+        state.card = remaining.splice(Math.floor(random() * remaining.length), 1)[0]
+        state.remaining = remaining.length
+        if (state.card.quiz) state.phase = 'quiz'
+        else settle(true)
+        break
+      case 'quiz':
+        if (action === 'pass') settle(false)
+        else if (action === 'yes' || action === 'no') {
+          state.phase = (action === 'yes') === state.card.quiz.answer ? 'choice' : 'retry'
+        }
+        break
+      case 'retry':
+        if (action === 'retry') state.phase = 'quiz'
+        if (action === 'pass') settle(false)
+        break
+      case 'choice':
+        if (action === 'take' || action === 'pass') settle(action === 'take')
+        break
+    }
+  }
+  return {state, move}
+}
+
+// All five letters and both card explanations are readable without JavaScript.
 const compare = document.querySelector('.compare')
 const slider = compare.querySelector('input')
 function drawBoard() {
@@ -399,14 +709,16 @@ const detail = document.querySelector('dialog')
 const viewer = detail.querySelector('.viewer')
 const artwork = viewer.querySelector('img')
 if (detail.showModal) {
-  for (const link of document.querySelectorAll('.enlarge')) {
+  for (const link of document.querySelectorAll('.enlarge, .face')) {
     link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      if (link.href && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
       event.preventDefault()
-      artwork.src = link.href
-      artwork.alt = link.querySelector('img').alt
+      const image = link.querySelector('img')
+      artwork.src = link.href || image.src
+      artwork.alt = image.alt
       viewer.classList.remove('zoom')
       detail.showModal()
+      viewer.scrollTo(0, 0)
     })
   }
   detail.addEventListener('click', event => { if (event.target === detail) detail.close() })
@@ -423,6 +735,123 @@ if (detail.showModal) {
     if (event.key === '-') viewer.classList.remove('zoom')
   })
 }
+
+const table = document.querySelector('.table')
+const pack = table.querySelector('.pack')
+const face = table.querySelector('.face')
+const front = face.querySelector('img')
+const round = table.querySelector('#round')
+const moves = table.querySelector('#moves')
+const outputs = table.querySelectorAll('output')
+const names = ['ecology','culture','industry','commerce']
+let session = practiceRound(deck)
+
+function control(label, action) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = label
+  button.addEventListener('click', () => act(action))
+  moves.append(button)
+}
+function act(action) {
+  if (action === 'restart') session = practiceRound(deck)
+  else session.move(action)
+  renderRound()
+  round.focus({preventScroll:true})
+  const box = moves.getBoundingClientRect()
+  if (box.bottom > window.innerHeight || box.top < 0) moves.scrollIntoView({block:'nearest'})
+}
+function line(tag, text, style) {
+  const element = document.createElement(tag)
+  if (style) element.className = style
+  element.textContent = text
+  round.append(element)
+}
+function renderRound() {
+  const {phase, card, totals, before, remaining, applied} = session.state
+  const choosing = phase === 'choice'
+  const resolved = ['result', 'out', 'complete'].includes(phase)
+  moves.replaceChildren()
+  round.replaceChildren()
+  table.querySelector('#remaining').textContent = remaining + (remaining === 1 ? ' card left' : ' cards left')
+  outputs.forEach((out, i) => {
+    const n = totals[i]
+    out.textContent = n
+    const change = choosing || (resolved && applied) ? card.delta[i] : 0
+    out.setAttribute('aria-label', names[i] + ' ' + n)
+    out.classList.toggle('empty', n === 0)
+    out.classList.toggle('settled', resolved && applied)
+    if (change || (resolved && applied)) {
+      const diff = document.createElement('span')
+      const sign = change < 0 ? '−' : '+'
+      if (change) diff.className = change > 0 ? 'gain' : 'loss'
+      if (choosing) {
+        diff.textContent = sign + Math.abs(change)
+        out.setAttribute('aria-label', names[i] + ' ' + n + ', possible change ' + diff.textContent)
+        out.append(diff)
+      } else {
+        const equation = before[i] + ' ' + sign + ' ' + Math.abs(change)
+        diff.textContent = equation + (before[i] + change < 0 ? ' →' : ' =')
+        out.setAttribute('aria-label', names[i] + ' ' + diff.textContent + ' ' + n)
+        out.prepend(diff)
+      }
+    }
+  })
+  pack.hidden = !!card
+  face.hidden = !card
+  if (!card) {
+    line('h3', 'Six of each. What will you draw?')
+    line('p', 'Try to keep all four piles above zero. You can restart at any time.')
+    control('Draw a card', 'draw')
+    return
+  }
+  if (front.getAttribute('src') !== card.image) {
+    front.src = card.image
+    front.alt = card.color + ' ' + card.number + ' · ' + card.title
+    if (face.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      face.animate([{transform:'translate(-12%, 4%) rotate(-9deg) scale(.92)',opacity:.25},
+        {transform:'none',opacity:1}], {duration:320,easing:'ease-out'})
+    }
+  }
+  const kind = {Red:'Industry & commerce', Green:'Culture & ecology', Yellow:'Capitalist compulsion', Blue:'Third-party support'}
+  line('p', card.color + ' 0' + card.number + '  /  ' + kind[card.color], 'kicker')
+  if (phase === 'quiz' || phase === 'retry') {
+    line('h3', card.quiz.question)
+    if (phase === 'quiz') {
+      line('p', 'Answer to unlock the strategy, or pass to keep your tokens.')
+      control('Yes', 'yes')
+      control('No', 'no')
+    } else {
+      line('p', 'That answer didn’t unlock the strategy. Your tokens are unchanged.')
+      control('Try again', 'retry')
+    }
+    control('Pass', 'pass')
+    return
+  }
+  line('h3', card.title)
+  line('p', card.story)
+  if (choosing) {
+    line('p', 'Correct. The changes above apply only if you take this offer.', 'consequence')
+    control('Take the offer', 'take')
+    control('Pass', 'pass')
+    return
+  }
+  const status = !card.quiz ? 'Automatic change.' : applied ? 'Offer accepted.' : 'You passed. No tokens changed.'
+  line('p', status + ' ' + card.reflection, 'consequence')
+  if (phase === 'out') {
+    const empty = names.filter((_, i) => totals[i] === 0).join(' and ')
+    line('p', 'Out of ' + empty + '. An empty pile ends your run.', 'outcome')
+  } else if (phase === 'complete') {
+    line('p', 'All 24 cards drawn. Which future would you illustrate with these totals?', 'outcome')
+  }
+  if (phase === 'result') control('Draw another', 'draw')
+  else control('Play again', 'restart')
+}
+pack.addEventListener('click', () => act('draw'))
+table.querySelector('#restart').addEventListener('click', () => act('restart'))
+if (!detail.showModal) face.addEventListener('click', () => window.open(front.src, '_blank', 'noopener'))
+renderRound()
+table.hidden = false
 </script>
 </body>
 </html>
