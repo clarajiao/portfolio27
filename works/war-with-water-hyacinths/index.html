@@ -151,6 +151,7 @@ dialog::backdrop{background:#171918b8}
 dialog form{position:fixed;right:calc(3vw + 8px);top:calc(4dvh + 8px);z-index:1}
 dialog button{width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;background:#fff;box-shadow:0 2px 8px #0002}
 .viewer{overflow:auto;max-height:92dvh}
+.viewer .sheet{display:block;position:relative;width:max-content}
 .viewer img{width:auto;max-width:94vw;max-height:92dvh;cursor:zoom-in}
 .viewer.zoom img{max-width:none;max-height:none;cursor:zoom-out}
 body:has(dialog[open]){overflow:hidden}
@@ -165,16 +166,23 @@ body:has(dialog[open]){overflow:hidden}
 .yellow{--tint:#ffe763}
 .legend i{background:var(--tint)}
 .table{margin-top:38px;grid-template-columns:36fr 56fr;align-items:center;background:#eff7f2;padding:38px 6%;min-height:540px}
-.pile{position:relative;width:min(90%,245px);aspect-ratio:331/475;margin:auto;isolation:isolate}
-.pile:before,.pile:after,.pack,.face{position:absolute;inset:0;width:100%;height:100%;border-radius:6.5% / 4.5%;box-shadow:0 2px 3px #28211621,0 10px 22px #28211617}
-.pile:before,.pile:after{content:"";background:#47cecb;transform:rotate(-9deg);z-index:-2}
-.pile:after{background:#f9de48;transform:rotate(-4deg);z-index:-1}
-.pile img{height:100%;object-fit:cover;border-radius:inherit}
-.pack{background:#fff8e0;padding:6px}
-.pack img{border-radius:5% / 3.6%}
-.pack:hover{transform:translateY(-5px) rotate(3deg)}
+.pile{position:relative;width:min(100%,306px);aspect-ratio:640/916;margin:auto;isolation:isolate}
+.pack,.face,.pile .sheet,.pack>img{position:absolute;inset:0;width:100%;height:100%;border-radius:5% / 3.5%}
+.pile .sheet,.pack>img{box-shadow:0 2px 3px #28211621,0 10px 22px #28211617}
+.pile img{height:100%;border-radius:inherit}
+.pack{width:72%;height:72%;margin:auto}
+.pack>*{transform-origin:50% 80%}
+.pack>:first-child{transform:rotate(-19deg) translateX(-5%)}
+.pack>:nth-child(2){transform:rotate(19deg) translateX(5%)}
+.pack>:nth-child(3){transform:rotate(8deg) translateY(-3%)}
+.pack>:last-child{transform:rotate(-5deg)}
+.pack:hover{transform:translateY(-5px) rotate(2deg)}
+.question-side::after{content:"";position:absolute;inset:81% 10% 7.5%;pointer-events:none;background:#e3684c}
+.question-side.green::after{background:#a2ee52}
 .face{cursor:zoom-in}
-.face .loupe{bottom:-6px;right:-8px}
+.face .outgoing{pointer-events:none}
+.face .loupe{bottom:0;right:-39px}
+.face:is(:hover,:focus-visible) .loupe{color:white;background:var(--ink)}
 .hand{min-width:0}
 .inventory{display:flex;align-items:center;justify-content:space-between}
 .inventory button{font-size:14px;color:var(--moss);min-height:44px}
@@ -202,6 +210,13 @@ body:has(dialog[open]){overflow:hidden}
 #moves button{border-radius:30px;min-height:44px;padding:7px 20px;line-height:1.2;border:1px solid var(--moss);color:var(--moss)}
 #moves button:only-child,#moves button:first-child:nth-last-child(2){background:var(--moss);color:white}
 #moves button:is(:hover,:focus-visible){background:var(--ink);border-color:var(--ink);color:white}
+.table[data-phase=quiz] #round h3{font:700 clamp(17px,1.25vw,20px)/1.35 Lato,sans-serif;letter-spacing:0}
+#round .mistake{color:var(--rust);font-size:15px}
+.table[data-phase=quiz] #moves{display:grid;gap:8px;margin-top:16px}
+.table[data-phase=quiz] #moves button{display:flex;align-items:center;gap:10px;text-align:left;border-radius:9px;font:400 16px/1.32 Lato,sans-serif;padding:9px 12px;background:white;color:var(--ink);border-color:#c3d4cb}
+.table[data-phase=quiz] #moves span{font:600 14px/1 CJMono,monospace;color:var(--moss)}
+.table[data-phase=quiz] #moves button:enabled:is(:hover,:focus-visible){border-color:var(--moss);background:#e3f0e7}
+.table[data-phase=quiz] #moves button:disabled{background:transparent;color:#69776e;cursor:default;text-decoration:line-through}
 .limits{border-top:1px solid var(--hair);padding-top:15px;margin:24px auto 0;max-width:500px}
 .limits b{justify-content:center;font-size:23px}
 @media(prefers-reduced-motion:no-preference){
@@ -263,7 +278,11 @@ body:has(dialog[open]){overflow:hidden}
   .legend,.table{grid-template-columns:minmax(0,1fr);gap:18px}
   .legend h3{margin:6px 0}
   .table{padding:28px 6% 26px;min-height:0;margin:30px -3% 0}
-  .pile{width:min(42%,160px)}
+  .pile{width:min(56%,180px);width:min(56%,clamp(140px,21svh,190px))}
+  .table[data-phase=ready] .pile{width:min(70%,214px)}
+  .face .loupe{right:-44px}
+  .table[data-phase=quiz] #round h3{font-size:17px}
+  .table[data-phase=quiz] #moves button{font-size:15px}
   .score,.limits{font-size:clamp(11.5px,3.25vw,14px);gap:2px}
   .limits b{justify-content:start}
   .score{padding:10px 0;margin-bottom:15px}
@@ -495,25 +514,31 @@ body:has(dialog[open]){overflow:hidden}
     <div class="preface">
       <p class="kicker">Practice round &nbsp; / &nbsp; 24 cards</p>
       <h2 id="play-title">Take a turn</h2>
-      <p>How much of your next turn will be up to you? In this practice round, we’ve shuffled all 24 cards together and adapted the questions for the screen. Draw a card instead of rolling the dice. Your tokens carry over from turn to turn.</p>
+      <p>How much of your next turn will be up to you? On the board, the space you land on determines the color of your card. Here, we’ve shuffled all 24 cards into one deck. Draw a card to play. Your tokens carry over from turn to turn.</p>
     </div>
     <div class="legend">
       <div>
         <h3><i class="red"></i><i class="green"></i>You decide</h3>
-        <p><strong>Red</strong> asks about industry and commerce. <strong>Green</strong> asks about culture and ecology. Answer correctly and you can try the strategy on the card or pass.</p>
+        <p><strong>Red</strong> asks about industry and commerce. <strong>Green</strong> asks about culture and ecology. Answer the question on the back correctly to flip the card. Then choose whether to use the strategy or pass.</p>
       </div>
       <div>
         <h3><i class="blue"></i><i class="yellow"></i>Others decide</h3>
-        <p><strong>Blue</strong> brings support from a government or nonprofit. <strong>Yellow</strong> brings pressure from buyers and investors. Both take effect immediately.</p>
+        <p><strong>Blue</strong> brings support from a government or nonprofit. <strong>Yellow</strong> brings pressure from buyers and investors. Both take effect as soon as you draw them. You can’t turn them down.</p>
       </div>
     </div>
     <noscript><p>Open the <a class="pdf" href="war-with-water-hyacinths.pdf#page=68">printed deck</a> to try the cards on paper.</p></noscript>
     <div class="table" hidden>
       <div class="pile">
         <button type="button" class="pack" aria-label="Draw from the deck">
-          <img src="../assets/hy-harvest.webp" width="502" height="720" loading="lazy" alt="">
+          <img src="../assets/hy-blue1.webp" loading="lazy" alt="">
+          <img src="../assets/hy-yellow1.webp" loading="lazy" alt="">
+          <span class="sheet question-side green"><img src="../assets/hy-green1-q.webp" loading="lazy" alt=""></span>
+          <span class="sheet question-side red"><img src="../assets/hy-red1-q.webp" loading="lazy" alt=""></span>
         </button>
-        <button type="button" class="face" aria-label="Enlarge drawn card" aria-haspopup="dialog" hidden><img alt="" width="331" height="475"><span class="loupe" aria-hidden="true">+</span></button>
+        <button type="button" class="face" aria-label="Enlarge drawn card" aria-haspopup="dialog" hidden>
+          <span class="sheet"></span>
+          <span class="loupe" aria-hidden="true">+</span>
+        </button>
       </div>
       <div class="hand">
         <div class="inventory">
@@ -524,7 +549,7 @@ body:has(dialog[open]){overflow:hidden}
           <div>Ecology<output>6</output></div><div>Culture<output>6</output></div><div>Industry<output>6</output></div><div>Commerce<output>6</output></div>
         </div>
         <div id="round" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
-        <div id="moves"></div>
+        <div id="moves" role="group" aria-labelledby="round"></div>
       </div>
     </div>
   </section>
@@ -623,9 +648,9 @@ body:has(dialog[open]){overflow:hidden}
 </footer>
 <dialog aria-label="Artwork detail">
   <form method="dialog"><button type="submit" aria-label="Close" autofocus>×</button></form>
-  <div class="viewer"><img alt=""></div>
+  <div class="viewer"><span class="sheet"><img alt=""></span></div>
 </dialog>
-<script>const deck = [{"color":"Red","number":1,"title":"Factory","delta":[-2,-1,2,1],"story":"Build the first hyacinth weaving factory here, knowing its waste will pollute the water?","quiz":{"question":"Can a factory bring new jobs to the area?","answer":true},"reflection":"Who gets those jobs, and who lives downstream?","image":"../assets/hy-red1.webp"},{"color":"Red","number":2,"title":"Weaving Techniques","delta":[-1,-2,1,1],"story":"Use machines to finish orders faster at the risk of losing handweaving skills?","quiz":{"question":"Can factory production affect the skills passed on at home?","answer":true},"reflection":"What might an apprentice learn at a loom that the machine never teaches?","image":"../assets/hy-red2.webp"},{"color":"Red","number":3,"title":"Chemical Dyes","delta":[-1,-2,0,2],"story":"Replace traditional brick dyes with cheaper chemicals that pollute the Koshi?","quiz":{"question":"Can runoff from chemical dyes harm aquatic life?","answer":true},"reflection":"How much of a cheaper bag is paid for by the river?","image":"../assets/hy-choice.webp"},{"color":"Red","number":4,"title":"Middleman","delta":[-1,-1,0,2],"story":"Work with a trader in Kathmandu to sell a large batch of woven goods across Nepal?","quiz":{"question":"Does selling through an intermediary guarantee the producer a better price?","answer":false},"reflection":"A trader can open a market and still keep most of the margin.","image":"../assets/hy-red4.webp"},{"color":"Red","number":5,"title":"Fashion Designer","delta":[-1,-2,1,2],"story":"Mass-produce a New York design using industrial dyes despite the pollution?","quiz":{"question":"Does a famous designer’s involvement always benefit local weavers?","answer":false},"reflection":"Who gets credit when a bag sells on the strength of a designer’s name?","image":"../assets/hy-red5.webp"},{"color":"Red","number":6,"title":"TikTok Shop","delta":[0,1,0,2],"story":"Partner with a creator who wants to sell your woven goods through her TikTok shop?","quiz":{"question":"Can social media help weavers reach buyers outside their local market?","answer":true},"reflection":"Would you still reach those customers if the creator left the platform?","image":"../assets/hy-red6.webp"},{"color":"Green","number":1,"title":"Farming Community","delta":[2,0,-1,-2],"story":"Give harvested plants to farmers for compost instead of selling them to weavers?","quiz":{"question":"Can families pass traditional fishing techniques down through generations?","answer":true},"reflection":"The same harvest can feed a field or provide a weaver with fiber.","image":"../assets/hy-green1.webp"},{"color":"Green","number":2,"title":"Foreign Experts","delta":[2,1,-1,-2],"story":"Invest in the measures a visiting team recommends to control the spread of hyacinths?","quiz":{"question":"Can river currents carry water hyacinths to a new location?","answer":true},"reflection":"Who decides how many plants to remove when families still use them?","image":"../assets/hy-green2.webp"},{"color":"Green","number":3,"title":"Fish Diversity","delta":[2,1,-2,-1],"story":"Try raising fish in cages alongside traditional fishing?","quiz":{"question":"Can flooding along the Koshi affect both local traditions and livelihoods?","answer":true},"reflection":"Would a fish cage work equally well for people with different access to the river?","image":"../assets/hy-green3.webp"},{"color":"Green","number":4,"title":"Cultural Exhibition","delta":[0,2,-1,-2],"story":"Help artists and researchers put on an exhibition of local traditions?","quiz":{"question":"Did Mithila painting first appear in the 20th century?","answer":false},"reflection":"Who writes the labels for the objects on display?","image":"../assets/hy-green4.webp"},{"color":"Green","number":5,"title":"Influencer","delta":[0,2,-1,-1],"story":"Work with an Instagram creator to introduce your craft to a larger audience?","quiz":{"question":"Is increasing tourist numbers the only aim of local conservation?","answer":false},"reflection":"Which stories would you want a visitor to tell about your home?","image":"../assets/hy-green5.webp"},{"color":"Green","number":6,"title":"Social Media Exposure","delta":[-1,1,-2,2],"story":"Promote village traditions online to attract visitors and sell more goods?","quiz":{"question":"Have Mithila painters used natural dyes and pigments?","answer":true},"reflection":"More visitors bring sales. How many can the wetland support?","image":"../assets/hy-green6.webp"},{"color":"Yellow","number":1,"title":"Exploitative Margins","delta":[-1,-1,1,-2],"story":"A trader pays very little for your woven goods, then sells them elsewhere for much more.","quiz":null,"reflection":"How much bargaining power does a weaver have with only one buyer?","image":"../assets/hy-yellow1.webp"},{"color":"Yellow","number":2,"title":"Chemical Dyes","delta":[-2,-1,0,2],"story":"Customers will only buy the shade made popular by a designer. Filling the order means switching to chemical dyes.","quiz":null,"reflection":"The buyer chose a color. Who has to live with the wastewater?","image":"../assets/hy-pressure.webp"},{"color":"Yellow","number":3,"title":"Forced Industrialization","delta":[-3,-2,3,2],"story":"Demand from wealthy customers pushes handweaving into large factories.","quiz":null,"reflection":"Could a household still make a living weaving at its own pace?","image":"../assets/hy-yellow3.webp"},{"color":"Yellow","number":4,"title":"Displace Tradition","delta":[-2,-2,3,1],"story":"Industry buys land for factories and highways. Families lose their homes and their traditional livelihoods.","quiz":null,"reflection":"Who gets to stay and benefit from the new road?","image":"../assets/hy-yellow4.webp"},{"color":"Yellow","number":5,"title":"Green Conflict","delta":[-3,0,2,2],"story":"A retailer places an enormous order for goods labeled sustainable. Meeting the order strains the wetland.","quiz":null,"reflection":"At what volume does a sustainable product stop being sustainable?","image":"../assets/hy-yellow5.webp"},{"color":"Yellow","number":6,"title":"Toxic Persuasion","delta":[-2,-1,1,1],"story":"Chemical suppliers press weavers to use dyes that can harm both workers and the river.","quiz":null,"reflection":"Who has access to information about what is in the dye?","image":"../assets/hy-yellow6.webp"},{"color":"Blue","number":1,"title":"Cultural Education","delta":[0,1,0,0],"story":"A new government policy brings Indigenous languages and cultural practices into schools.","quiz":null,"reflection":"Whose knowledge can now travel from home to the classroom?","image":"../assets/hy-blue1.webp"},{"color":"Blue","number":2,"title":"Heritage Preservation","delta":[1,2,0,0],"story":"A nonprofit funds activities to keep Indigenous traditions alive.","quiz":null,"reflection":"Who should decide which traditions receive the funding?","image":"../assets/hy-blue2.webp"},{"color":"Blue","number":3,"title":"Ecological Guardianship","delta":[2,1,0,-1],"story":"The government includes Indigenous communities in managing protected areas and recognizes their conservation knowledge.","quiz":null,"reflection":"Who can now make decisions about access to the river?","image":"../assets/hy-blue3.webp"},{"color":"Blue","number":4,"title":"Inclusive Governance","delta":[1,2,1,1],"story":"Indigenous residents gain seats in public decision-making bodies.","quiz":null,"reflection":"What would make a seat at the table translate into real power?","image":"../assets/hy-blue4.webp"},{"color":"Blue","number":5,"title":"Supported Trade","delta":[-1,0,1,2],"story":"Public funding helps Indigenous producers reach markets on fairer terms.","quiz":null,"reflection":"Can the river keep up as more buyers place orders?","image":"../assets/hy-blue5.webp"},{"color":"Blue","number":6,"title":"Fair Compliance","delta":[0,0,1,2],"story":"New rules require transparent supply chains and fair compensation for Indigenous producers.","quiz":null,"reflection":"If you could trace the price of one bag, which transaction would you check first?","image":"../assets/hy-blue6.webp"}]
+<script>const deck = [{"color":"Red","number":1,"title":"Factory","delta":[-2,-1,2,1],"story":"Build the first hyacinth weaving factory here, knowing its waste will pollute the water?","reflection":"Who gets those jobs, and who lives downstream?","quiz":{"question":"Which of the following is a potential benefit of industrialization in indigenous areas?","options":["Preservation of traditional crafts","Economic development and job creation","Reduced cultural diversity","Increased reliance on imports"],"answer":"B","image":"../assets/hy-red1-q.webp"},"image":"../assets/hy-red1.webp"},{"color":"Red","number":2,"title":"Weaving Techniques","delta":[-1,-2,1,1],"story":"Use machines to finish orders faster at the risk of losing handweaving skills?","reflection":"What might an apprentice learn at a loom that the machine never teaches?","quiz":{"question":"What is a common effect of building factories in indigenous areas?","options":["Increased employment opportunities","Decrease in traditional practices","Environmental degradation","All of the above"],"answer":"D","image":"../assets/hy-red2-q.webp"},"image":"../assets/hy-red2.webp"},{"color":"Red","number":3,"title":"Chemical Dyes","delta":[-1,-2,0,2],"story":"Replace traditional brick dyes with cheaper chemicals that pollute the Koshi?","reflection":"How much of a cheaper bag is paid for by the river?","quiz":{"question":"How do chemical dyes introduced in indigenous textile industries affect the environment?","options":["By improving water quality","By promoting the growth of aquatic life","By causing water pollution and harming aquatic ecosystems","By reducing greenhouse gas emissions"],"answer":"C","image":"../assets/hy-red3-q.webp"},"image":"../assets/hy-choice.webp"},{"color":"Red","number":4,"title":"Middleman","delta":[-1,-1,0,2],"story":"Work with a trader in Kathmandu to sell a large batch of woven goods across Nepal?","reflection":"A trader can open a market and still keep most of the margin.","quiz":{"question":"Which of the following is a negative effect of commercializing indigenous fishing practices through middlemen?","options":["Improved fishing techniques","Increased income for fishers","Exploitation by middlemen leading to lower profits for fishers","Enhanced conservation of marine resources"],"answer":"C","image":"../assets/hy-red4-q.webp"},"image":"../assets/hy-red4.webp"},{"color":"Red","number":5,"title":"Fashion Designer","delta":[-1,-2,1,2],"story":"Mass-produce a New York design using industrial dyes despite the pollution?","reflection":"Who gets credit when a bag sells on the strength of a designer’s name?","quiz":{"question":"Collaborating with famous fashion designers always results in positive economic outcomes for indigenous weaving communities.","options":["True","False"],"answer":"B","image":"../assets/hy-red5-q.webp"},"image":"../assets/hy-red5.webp"},{"color":"Red","number":6,"title":"TikTok Shop","delta":[0,1,0,2],"story":"Partner with a creator who wants to sell your woven goods through her TikTok shop?","reflection":"Would you still reach those customers if the creator left the platform?","quiz":{"question":"How can utilizing social media like TikTok to sell indigenous weaving products positively impact the community?","options":["By decreasing market reach","By limiting customer interaction","By increasing brand visibility","By reducing product authenticity"],"answer":"C","image":"../assets/hy-red6-q.webp"},"image":"../assets/hy-red6.webp"},{"color":"Green","number":1,"title":"Farming Community","delta":[2,0,-1,-2],"story":"Give harvested plants to farmers for compost instead of selling them to weavers?","reflection":"The same harvest can feed a field or provide a weaver with fiber.","quiz":{"question":"Traditional fishing techniques in the Koshi Tappu region are often passed down through generations within families.","options":["True","False"],"answer":"A","image":"../assets/hy-green1-q.webp"},"image":"../assets/hy-green1.webp"},{"color":"Green","number":2,"title":"Foreign Experts","delta":[2,1,-1,-2],"story":"Invest in the measures a visiting team recommends to control the spread of hyacinths?","reflection":"Who decides how many plants to remove when families still use them?","quiz":{"question":"How does water hyacinth primarily spread in water bodies?","options":["Through water currents","By attaching to animals","Through wind dispersal","All of the above"],"answer":"D","image":"../assets/hy-green2-q.webp"},"image":"../assets/hy-green2.webp"},{"color":"Green","number":3,"title":"Fish Diversity","delta":[2,1,-2,-1],"story":"Try raising fish in cages alongside traditional fishing?","reflection":"Would a fish cage work equally well for people with different access to the river?","quiz":{"question":"The Koshi River is known as the \"Sorrow of Bihar\" due to its unpredictable and often destructive flooding, which has a significant impact on the culture and livelihoods of the local communities.","options":["True","False"],"answer":"A","image":"../assets/hy-green3-q.webp"},"image":"../assets/hy-green3.webp"},{"color":"Green","number":4,"title":"Cultural Exhibition","delta":[0,2,-1,-2],"story":"Help artists and researchers put on an exhibition of local traditions?","reflection":"Who writes the labels for the objects on display?","quiz":{"question":"Mithila Art originated in the 20th century as a form of wall art in the Mithila region of Nepal.","options":["True","False"],"answer":"B","image":"../assets/hy-green4-q.webp"},"image":"../assets/hy-green4.webp"},{"color":"Green","number":5,"title":"Influencer","delta":[0,2,-1,-1],"story":"Work with an Instagram creator to introduce your craft to a larger audience?","reflection":"Which stories would you want a visitor to tell about your home?","quiz":{"question":"What is the primary goal of ecological preservation in indigenous areas?","options":["To promote tourism","To maintain biodiversity and cultural heritage","To encourage industrial development","To increase agricultural land"],"answer":"B","image":"../assets/hy-green5-q.webp"},"image":"../assets/hy-green5.webp"},{"color":"Green","number":6,"title":"Social Media Exposure","delta":[-1,1,-2,2],"story":"Promote village traditions online to attract visitors and sell more goods?","reflection":"More visitors bring sales. How many can the wetland support?","quiz":{"question":"Mithila Art uses natural dyes and pigments, including indigo, myrobalan, and cow dung.","options":["True","False"],"answer":"A","image":"../assets/hy-green6-q.webp"},"image":"../assets/hy-green6.webp"},{"color":"Yellow","number":1,"title":"Exploitative Margins","delta":[-1,-1,1,-2],"story":"A trader pays very little for your woven goods, then sells them elsewhere for much more.","reflection":"How much bargaining power does a weaver have with only one buyer?","image":"../assets/hy-yellow1.webp","quiz":null},{"color":"Yellow","number":2,"title":"Chemical Dyes","delta":[-2,-1,0,2],"story":"Customers will only buy the shade made popular by a designer. Filling the order means switching to chemical dyes.","reflection":"The buyer chose a color. Who has to live with the wastewater?","image":"../assets/hy-pressure.webp","quiz":null},{"color":"Yellow","number":3,"title":"Forced Industrialization","delta":[-3,-2,3,2],"story":"Demand from wealthy customers pushes handweaving into large factories.","reflection":"Could a household still make a living weaving at its own pace?","image":"../assets/hy-yellow3.webp","quiz":null},{"color":"Yellow","number":4,"title":"Displace Tradition","delta":[-2,-2,3,1],"story":"Industry buys land for factories and highways. Families lose their homes and their traditional livelihoods.","reflection":"Who gets to stay and benefit from the new road?","image":"../assets/hy-yellow4.webp","quiz":null},{"color":"Yellow","number":5,"title":"Green Conflict","delta":[-3,0,2,2],"story":"A retailer places an enormous order for goods labeled sustainable. Meeting the order strains the wetland.","reflection":"At what volume does a sustainable product stop being sustainable?","image":"../assets/hy-yellow5.webp","quiz":null},{"color":"Yellow","number":6,"title":"Toxic Persuasion","delta":[-2,-1,1,1],"story":"Chemical suppliers press weavers to use dyes that can harm both workers and the river.","reflection":"Who has access to information about what is in the dye?","image":"../assets/hy-yellow6.webp","quiz":null},{"color":"Blue","number":1,"title":"Cultural Education","delta":[0,1,0,0],"story":"A new government policy brings Indigenous languages and cultural practices into schools.","reflection":"Whose knowledge can now travel from home to the classroom?","image":"../assets/hy-blue1.webp","quiz":null},{"color":"Blue","number":2,"title":"Heritage Preservation","delta":[1,2,0,0],"story":"A nonprofit funds activities to keep Indigenous traditions alive.","reflection":"Who should decide which traditions receive the funding?","image":"../assets/hy-blue2.webp","quiz":null},{"color":"Blue","number":3,"title":"Ecological Guardianship","delta":[2,1,0,-1],"story":"The government includes Indigenous communities in managing protected areas and recognizes their conservation knowledge.","reflection":"Who can now make decisions about access to the river?","image":"../assets/hy-blue3.webp","quiz":null},{"color":"Blue","number":4,"title":"Inclusive Governance","delta":[1,2,1,1],"story":"Indigenous residents gain seats in public decision-making bodies.","reflection":"What would make a seat at the table translate into real power?","image":"../assets/hy-blue4.webp","quiz":null},{"color":"Blue","number":5,"title":"Supported Trade","delta":[-1,0,1,2],"story":"Public funding helps Indigenous producers reach markets on fairer terms.","reflection":"Can the river keep up as more buyers place orders?","image":"../assets/hy-blue5.webp","quiz":null},{"color":"Blue","number":6,"title":"Fair Compliance","delta":[0,0,1,2],"story":"New rules require transparent supply chains and fair compensation for Indigenous producers.","reflection":"If you could trace the price of one bag, which transaction would you check first?","image":"../assets/hy-blue6.webp","quiz":null}]
 // The practice round replaces board movement with draws without replacement.
 function practiceRound(cards, random = Math.random) {
   const remaining = cards.slice()
@@ -649,19 +674,19 @@ function practiceRound(cards, random = Math.random) {
         if (action !== 'draw') return
         state.card = remaining.splice(Math.floor(random() * remaining.length), 1)[0]
         state.remaining = remaining.length
-        if (state.card.quiz) state.phase = 'quiz'
+        if (state.card.quiz) {
+          state.phase = 'quiz'
+          state.misses = []
+        }
         else settle(true)
         break
-      case 'quiz':
-        if (action === 'pass') settle(false)
-        else if (action === 'yes' || action === 'no') {
-          state.phase = (action === 'yes') === state.card.quiz.answer ? 'choice' : 'retry'
-        }
+      case 'quiz': {
+        const {options, answer} = state.card.quiz
+        if (!options.some((_, i) => 'ABCD'[i] === action) || state.misses.includes(action)) return
+        if (action === answer) state.phase = 'choice'
+        else state.misses.push(action)
         break
-      case 'retry':
-        if (action === 'retry') state.phase = 'quiz'
-        if (action === 'pass') settle(false)
-        break
+      }
       case 'choice':
         if (action === 'take' || action === 'pass') settle(action === 'take')
         break
@@ -717,6 +742,7 @@ if (detail.showModal) {
       if (link.href && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return
       event.preventDefault()
       const image = link.querySelector('img')
+      artwork.parentElement.className = link.querySelector('.sheet')?.className || 'sheet'
       artwork.src = link.href || image.src
       artwork.alt = image.alt
       viewer.classList.remove('zoom')
@@ -742,7 +768,58 @@ if (detail.showModal) {
 const table = document.querySelector('.table')
 const pack = table.querySelector('.pack')
 const face = table.querySelector('.face')
-const front = face.querySelector('img')
+const sheet = face.querySelector('.sheet')
+let drawn, front
+function showCard(card, question) {
+  // Replace the whole image on a draw so the previous card never flashes.
+  const fresh = drawn !== card
+  drawn = card
+  const turning = !fresh && !question && sheet.classList.contains('question-side')
+  if (!fresh && !turning) return
+  sheet.getAnimations?.().forEach(a => a.cancel())
+  face.querySelector('.outgoing')?.remove()
+  if (fresh) {
+    front = new Image()
+    front.alt = card.color + ' ' + card.number + ' · ' + card.title
+    if (question) front.fetchPriority = 'low'
+    front.src = card.image
+  }
+
+  // Keep the question visible until the matching front is available on a slow connection.
+  if (turning && !front.complete) {
+    const pending = front
+    pending.fetchPriority = 'high'
+    pending.onload = pending.onerror = () => {
+      if (front === pending && drawn === card) showCard(card, false)
+    }
+    return
+  }
+  const motion = sheet.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches
+  if (turning && motion && front.naturalWidth) {
+    const back = sheet.cloneNode(true)
+    back.classList.add('outgoing')
+    back.setAttribute('aria-hidden', 'true')
+    face.append(back)
+    const flip = back.animate([{transform:'perspective(900px) rotateY(0)'},
+      {transform:'perspective(900px) rotateY(90deg)'}], {duration:200,easing:'ease-in',fill:'forwards'})
+    flip.onfinish = () => back.remove()
+    sheet.animate([{transform:'perspective(900px) rotateY(-90deg)'},
+      {transform:'perspective(900px) rotateY(0)'}], {delay:200,duration:260,easing:'ease-out',fill:'backwards'})
+  } else if (motion) {
+    sheet.animate([{transform:'translate(-9%, 3%) rotate(-7deg) scale(.94)',opacity:.25},
+      {transform:'none',opacity:1}], {duration:300,easing:'ease-out'})
+  }
+
+  const image = question ? new Image() : front
+  if (question) {
+    image.src = card.quiz.image
+    image.alt = card.color + ' ' + card.number + ' · ' + card.quiz.question
+  }
+  // Cover the upside-down answer key on the back, including in the enlarged view.
+  sheet.className = question ? 'sheet question-side ' + card.color.toLowerCase() : 'sheet'
+  sheet.replaceChildren(image)
+  face.setAttribute('aria-label', question ? 'Enlarge question card' : 'Enlarge drawn card')
+}
 const round = table.querySelector('#round')
 const moves = table.querySelector('#moves')
 const outputs = table.querySelectorAll('output')
@@ -755,14 +832,19 @@ function control(label, action) {
   button.textContent = label
   button.addEventListener('click', () => act(action))
   moves.append(button)
+  return button
 }
 function act(action) {
   if (action === 'restart') session = practiceRound(deck)
   else session.move(action)
   renderRound()
   round.focus({preventScroll:true})
-  const box = moves.getBoundingClientRect()
-  if (box.bottom > window.innerHeight || box.top < 0) moves.scrollIntoView({block:'nearest'})
+  const box = table.getBoundingClientRect()
+  if (box.height <= innerHeight - 24) {
+    if (box.top < 0 || box.bottom > innerHeight) table.scrollIntoView({block:'center'})
+  } else if (round.getBoundingClientRect().top < 0 || moves.getBoundingClientRect().bottom > innerHeight) {
+    moves.scrollIntoView({block:'nearest'})
+  }
 }
 function line(tag, text, style) {
   const element = document.createElement(tag)
@@ -772,6 +854,7 @@ function line(tag, text, style) {
 }
 function renderRound() {
   const {phase, card, totals, before, remaining, applied} = session.state
+  table.dataset.phase = phase
   const choosing = phase === 'choice'
   const resolved = ['result', 'out', 'complete'].includes(phase)
   moves.replaceChildren()
@@ -803,43 +886,38 @@ function renderRound() {
   pack.hidden = !!card
   face.hidden = !card
   if (!card) {
+    drawn = null
     line('h3', 'Six tokens in each pile')
     line('p', 'Draw your first card. Can you keep all four piles above zero?')
     control('Draw a card', 'draw')
     return
   }
-  if (front.getAttribute('src') !== card.image) {
-    front.src = card.image
-    front.alt = card.color + ' ' + card.number + ' · ' + card.title
-    if (face.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-      face.animate([{transform:'translate(-12%, 4%) rotate(-9deg) scale(.92)',opacity:.25},
-        {transform:'none',opacity:1}], {duration:320,easing:'ease-out'})
-    }
-  }
+  showCard(card, phase === 'quiz')
   const kind = {Red:'Industry & commerce', Green:'Culture & ecology', Yellow:'Capitalist compulsion', Blue:'Third-party support'}
   line('p', card.color + ' 0' + card.number + '  /  ' + kind[card.color], 'kicker')
-  if (phase === 'quiz' || phase === 'retry') {
+  if (phase === 'quiz') {
     line('h3', card.quiz.question)
-    if (phase === 'quiz') {
-      line('p', 'Answer correctly to see your options, or pass and keep your tokens.')
-      control('Yes', 'yes')
-      control('No', 'no')
-    } else {
-      line('p', 'Not quite. Try again or pass. Your tokens haven’t changed.')
-      control('Try again', 'retry')
-    }
-    control('Pass', 'pass')
+    const {misses} = session.state
+    if (misses.length) line('p', 'Not quite. Try another answer. Your tokens haven’t changed.', 'mistake')
+    card.quiz.options.forEach((option, i) => {
+      const letter = 'ABCD'[i]
+      const button = control(option, letter)
+      const badge = document.createElement('span')
+      badge.textContent = letter
+      button.prepend(badge)
+      button.disabled = misses.includes(letter)
+    })
     return
   }
   line('h3', card.title)
   line('p', card.story)
   if (choosing) {
-    line('p', 'You answered correctly. Go ahead to apply the changes above, or pass to keep your tokens.', 'consequence')
-    control('Go ahead', 'take')
+    line('p', 'Correct! You chose ' + card.quiz.answer + '. Use this strategy to apply the changes above, or pass to keep your tokens.', 'consequence')
+    control('Use strategy', 'take')
     control('Pass', 'pass')
     return
   }
-  const status = !card.quiz ? 'This time the decision was made for you.' : applied ? 'You went ahead.' : 'You passed and kept your tokens.'
+  const status = !card.quiz ? 'Your tokens changed automatically.' : applied ? 'You used the strategy.' : 'You passed and kept your tokens.'
   line('p', status + ' ' + card.reflection, 'consequence')
   if (phase === 'out') {
     const empty = names.filter((_, i) => totals[i] === 0).join(' and ')
@@ -852,7 +930,9 @@ function renderRound() {
 }
 pack.addEventListener('click', () => act('draw'))
 table.querySelector('#restart').addEventListener('click', () => act('restart'))
-if (!detail.showModal) face.addEventListener('click', () => window.open(front.src, '_blank', 'noopener'))
+if (!detail.showModal) face.addEventListener('click', () => {
+  if (session.state.phase !== 'quiz') window.open(front.src, '_blank', 'noopener')
+})
 renderRound()
 table.hidden = false
 </script>
