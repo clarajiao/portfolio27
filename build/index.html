@@ -45,8 +45,8 @@ button{cursor:pointer}
 .cj-projects{display:grid;grid-template-columns:1fr}
 .cj-intro{padding:clamp(27px,3.1vw,46px) 0;border-bottom:1px solid var(--hair)}
 .cj-intro p{font:400 clamp(16px,1.5vw,22px)/1.52 var(--ui);letter-spacing:-.022em;color:var(--soft);margin:0;max-width:68ch;text-wrap:pretty}
-.cj-intro strong{font-weight:540;color:var(--ink)}
-.cj-intro strong::before{content:'> ';color:var(--lime);font-family:var(--code)}
+.cj-intro strong{font-weight:700;color:#fff}
+.cj-intro strong::before{content:'> ';color:var(--lime);font-family:var(--code);font-weight:540}
 .cj-piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:center;border-bottom:1px solid var(--hair);padding:clamp(40px,4.35cqw,70px) 0;min-width:0}
 .cj-copy{padding-right:12%}
 .cj-copy .cj-index{display:flex;align-items:center;gap:12px;font:450 clamp(10px,.89cqw,13px)/1.4 var(--code);letter-spacing:.08em;text-transform:uppercase;color:var(--detail)}
@@ -460,7 +460,7 @@ button{cursor:pointer}
 <main class="cj-projects">
   <h1 class="sr-only">Build</h1>
   <div class="cj-intro">
-    <p><strong>Welcome to my vibe coding playground.</strong> I design and build each project from the first sketch to working code with Claude and Codex.</p>
+    <p><strong>I explore design through code.</strong> With Claude and Codex, I turn ideas into working products, experiment with new interactions, and build tools that solve problems I encounter in work and life.</p>
   </div>
   <article class="cj-piece" id="katch" data-name="Katch">
     <div class="cj-copy">
