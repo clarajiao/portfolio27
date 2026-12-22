@@ -30,6 +30,32 @@
   <link rel="stylesheet" href="../project-pager.css?v=12187ab91b22">
   <script defer src="../navigation.js?v=a5c4da757fab"></script>
   <link rel="stylesheet" href="../detail.css?v=1aa24a703918">
+  <style>
+    #final-screens { scroll-margin-top: 88px }
+    .bx-film { position: relative }
+    #final-screens video { display: block; width: 100%; height: auto; border-radius: 13px }
+    .bx-film video:not([controls]) { cursor: pointer }
+    #final-screens video:fullscreen { height: 100%; object-fit: contain; border-radius: 0 }
+    .bx-control {
+      position: absolute; bottom: 0; left: 0; display: grid; place-items: center;
+      width: 44px; height: 44px; color: white; background: none; padding: 0;
+      border: 0; border-radius: 12px; cursor: pointer;
+    }
+    .bx-control::before {
+      content: ""; position: absolute; width: 28px; height: 28px;
+      border-radius: 50%; background: rgb(4 5 51 / 80%); box-shadow: 0 0 0 1px #fff6;
+    }
+    .bx-control:hover::before { background: #03043e }
+    .bx-control:focus-visible { outline: 3px solid #0077df; outline-offset: -3px }
+    .bx-toggle::after { content: ""; position: relative; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: white; margin-left: 2px }
+    .bx-playing .bx-toggle::after { border: solid white; border-width: 0 3px; width: 9px; height: 10px; box-sizing: border-box; margin-left: 0 }
+    .bx-expand { left: auto; right: 0 }
+    .bx-expand svg { position: relative }
+    @media (hover: hover) and (pointer: fine) {
+      .bx-film:not(:hover,:focus-within) .bx-control { opacity: 0 }
+      .bx-film:not(.bx-playing) .bx-toggle { opacity: 1 }
+    }
+  </style>
 </head>
 <body data-case="bx">
 <header class="site-header work-header">
@@ -362,7 +388,7 @@
         </div>
       </div>
     </div>
-    <div class="bx-02-design-system-025-fidelity-2">
+    <div class="bx-02-design-system-025-fidelity-2" id="final-screens">
       <h2 class="bx-h2-018-fidelity-2">Final Screens</h2>
       <div class="bx-section-divider-019-fidelity-2">
       </div>
@@ -373,18 +399,16 @@
           <p class="bx-p-080-fidelity">The homepage introduces creative work and the people behind it, giving visitors a starting point to explore the marketplace and community.</p>
         </div>
         <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <div class="bx-replace-with-home-recording-082-fidelity">
-            <p class="bx-p-083-fidelity">Home walkthrough</p>
-            <p class="bx-p-084-fidelity">Homepage overview</p>
-          </div>
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="Home — discover a track and play a preview"
+            poster="../assets/3bx-final-home.jpg" src="../assets/3bx-final-home.mp4"></video>
         </div>
       </div>
       <div class="bx-01-home-walkthrough-076-fidelity-2">
         <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <div class="bx-replace-with-home-recording-082-fidelity">
-            <p class="bx-p-083-fidelity">DIM walkthrough</p>
-            <p class="bx-p-084-fidelity">Browse inventory → add a new Beat → view details</p>
-          </div>
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="DIM — browse the inventory, publish a Beat and review its details"
+            poster="../assets/3bx-final-dim.jpg" src="../assets/3bx-final-dim.mp4"></video>
         </div>
         <div class="bx-home-description-077-fidelity">
           <p class="bx-p-078-fidelity">Feature 02 · DIM</p>
@@ -399,18 +423,16 @@
           <p class="bx-p-080-fidelity">Profiles connect a creator’s introduction with their work and posts. Featured selections highlight chosen assets, while tabs keep Created, Purchased, and Saved content organized.</p>
         </div>
         <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <div class="bx-replace-with-home-recording-082-fidelity">
-            <p class="bx-p-083-fidelity">Profile walkthrough</p>
-            <p class="bx-p-084-fidelity">Open Created → select featured work → return to profile</p>
-          </div>
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="Profile — choose a work from Created to feature on the profile"
+            poster="../assets/3bx-final-profile.jpg" src="../assets/3bx-final-profile.mp4"></video>
         </div>
       </div>
       <div class="bx-01-home-walkthrough-076-fidelity-2">
         <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <div class="bx-replace-with-home-recording-082-fidelity">
-            <p class="bx-p-083-fidelity">Collaboration walkthrough</p>
-            <p class="bx-p-084-fidelity">Open project → review checklist → view messages</p>
-          </div>
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="Collaboration — invite a teammate, check a project milestone and open a chat"
+            poster="../assets/3bx-final-collaboration.jpg" src="../assets/3bx-final-collaboration.mp4"></video>
         </div>
         <div class="bx-home-description-077-fidelity">
           <p class="bx-p-078-fidelity">Feature 04 · Collaboration</p>
@@ -459,5 +481,84 @@
   <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
   <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </footer>
+<script>
+  // Use compact inline controls and leave seeking to the native full-screen player.
+  const clips = [...document.querySelectorAll('#final-screens video')]
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  const pausedByUser = new Set()
+  let active = null
+  function selectClip(next) {
+    if (active === next) return
+    const previous = active
+    active = next
+    previous?.pause()
+    if (next?.paused && !reducedMotion.matches && !pausedByUser.has(next)) {
+      next.play().catch(() => {}) // The play button also works when autoplay is blocked.
+    }
+  }
+  for (const clip of clips) {
+    const frame = clip.parentElement
+    const name = clip.getAttribute('aria-label').split(' — ')[0]
+    const toggle = document.createElement('button')
+    frame.classList.add('bx-film')
+    toggle.className = 'bx-control bx-toggle'
+    function updateControl() {
+      frame.classList.toggle('bx-playing', !clip.paused)
+      toggle.setAttribute('aria-label', (clip.paused ? 'Play ' : 'Pause ') + name + ' walkthrough')
+    }
+    function togglePlayback() {
+      if (clip.paused) clip.play().catch(updateControl)
+      else clip.pause()
+    }
+    toggle.addEventListener('click', togglePlayback)
+    clip.addEventListener('click', () => { if (!clip.controls) togglePlayback() })
+    frame.append(toggle)
+    clip.controls = false
+    updateControl()
+    if (document.fullscreenEnabled || clip.webkitEnterFullscreen) {
+      const expand = document.createElement('button')
+      expand.className = 'bx-control bx-expand'
+      expand.setAttribute('aria-label', 'View ' + name + ' in full screen')
+      expand.innerHTML = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+      expand.addEventListener('click', () => {
+        if (document.fullscreenEnabled) clip.requestFullscreen().catch(() => { clip.controls = true })
+        else clip.webkitEnterFullscreen()
+      })
+      frame.append(expand)
+      clip.addEventListener('fullscreenchange', () => { clip.controls = document.fullscreenElement === clip })
+    }
+    clip.addEventListener('play', () => {
+      updateControl()
+      if (clip.paused) return
+      pausedByUser.delete(clip)
+      selectClip(clip)
+    })
+    clip.addEventListener('pause', () => {
+      updateControl()
+      if (clip === active && !document.hidden && clip.paused) pausedByUser.add(clip)
+    })
+  }
+  // Only animate the walkthrough closest to the center of the viewport.
+  function followScroll() {
+    if (document.hidden) return selectClip(null)
+    if (document.fullscreenElement || active?.webkitDisplayingFullscreen) return
+    let best = null, score = 0
+    for (const clip of clips) {
+      const {top,bottom,height} = clip.getBoundingClientRect()
+      const visible = Math.min(innerHeight,bottom) - Math.max(0,top)
+      if (visible < Math.min(innerHeight,height) * .4) continue
+      const weight = visible / height - Math.abs((top + bottom) / 2 - innerHeight / 2) / innerHeight
+      if (weight > score) { best = clip; score = weight }
+    }
+    selectClip(best)
+  }
+  reducedMotion.addEventListener('change', () => { selectClip(null); followScroll() })
+  document.addEventListener('visibilitychange', followScroll)
+  document.addEventListener('fullscreenchange', followScroll)
+  window.addEventListener('scroll', followScroll, {passive:true})
+  window.addEventListener('resize', followScroll)
+  window.addEventListener('pageshow', followScroll)
+  followScroll()
+</script>
 </body>
 </html>
