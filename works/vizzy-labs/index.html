@@ -121,7 +121,7 @@ main figcaption{margin-top:16px;text-wrap:pretty}
 .typing:after,.typed:after{content:'';border-left:1px solid #5856d6;margin-left:2px}
 .pinned{width:100%;height:100%;pointer-events:none}
 .film-frame{border-radius:6px}
-.board .pinned .film-frame img{width:100%;height:100%;object-fit:cover}
+.board .pinned .film-frame img[width="580"]{width:100%;height:100%;object-fit:cover}
 .outline{border:2px solid #635ae6;box-shadow:0 0 0 1px #fff9,0 0 0 4px #7668ef22;border-radius:6px;pointer-events:none;transition:opacity .18s}
 .outline:before{content:attr(data-number);position:absolute;background:#5856d6;color:#fff;font:600 clamp(9px,1.3cqw,13px)/1 CJMono,monospace;padding:.42em .56em;border-radius:5px;top:-14px;left:-11px;box-shadow:0 2px 5px #2a246639}
 .pointer{width:clamp(17px,3.2cqw,32px);pointer-events:none;transform-origin:0 0;will-change:transform}
@@ -615,7 +615,14 @@ dialog[open]{display:flex;flex-direction:column}
   function initFilm(root){
     const key=root.dataset.film
     const steps=films[key]
-    const frames=key==='clips' ? all(document.querySelector('#video-frames').content,'img').map(img=>img.cloneNode()) : []
+    // Images cloned inside a template are inert until imported into this document.
+    const frames=[]
+    function loadFrames(){
+      if(key!=='clips'||frames.length)return
+      for(const img of all(document.querySelector('#video-frames').content,'img')){
+        frames.push(document.importNode(img,true))
+      }
+    }
     const height=key==='metrics'||key==='tags'?866:810
     const qs=selector=>root.querySelector(selector)
     root.innerHTML=`
@@ -725,7 +732,18 @@ dialog[open]{display:flex;flex-direction:column}
         if(shot!==current){
           shot=current
           setBox([740+168*shot,1078,140,248])
-          board.querySelector('.film-frame').replaceChildren(frames[shot])
+          const player=board.querySelector('.film-frame')
+          // Mirror the table cell immediately, even when a reader skips ahead on a slow connection.
+          loadFrames()
+          const photo=frames[shot]
+          const target=shot
+          if(photo.complete&&photo.naturalWidth)player.replaceChildren(photo)
+          else{
+            crop(player,'analysis',[740+168*shot,1078,140,248])
+            photo.decode().then(()=>{
+              if(target===shot&&player.isConnected)player.replaceChildren(photo)
+            }).catch(()=>{})
+          }
           const [time,camera,words]=clips[shot]
           lines.innerHTML='<b>'+time+'</b><span>'+camera+'</span>“'+words+'”'
         }
@@ -789,6 +807,7 @@ dialog[open]{display:flex;flex-direction:column}
     const preload=new IntersectionObserver(entries=>{
       if(!entries.some(e=>e.isIntersecting))return
       preload.disconnect()
+      loadFrames()
       const images=[...new Set(steps.map(s=>art.get(s.art).img))]
       Promise.allSettled(images.concat(frames).map(img=>{img.loading='eager';return img.decode()})).then(()=>{ready=true;update()})
     },{rootMargin:'700px'})
