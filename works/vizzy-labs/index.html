@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
 <link rel="stylesheet" href="../project-pager.css?v=12187ab91b22">
 <link rel="stylesheet" href="../detail.css?v=1aa24a703918">
+<link rel="stylesheet" href="../hero.css?v=e9b3b5a708a6">
 <script defer src="../navigation.js?v=a5c4da757fab"></script>
 <style>@font-face{font-family:Vollkorn;src:url("../../work-assets/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Lato;src:url("../../work-assets/lato-300.woff2") format("woff2");font-weight:300;font-display:swap}
@@ -54,14 +55,12 @@ main figcaption{margin-top:16px;text-wrap:pretty}
 .shot:after{content:'+';font:400 23px/32px Arial;color:var(--accent);position:absolute;right:12px;top:12px;background:#fffffff5;border:1px solid var(--line);border-radius:50%;width:32px;height:32px;opacity:0;transition:opacity .2s}
 .shot:hover:after,.shot:focus-visible:after{opacity:1}
 .shot[hidden]{display:none}
-.hero{background:linear-gradient(131deg,#f2f4ff,#d8ddff 58%,#acaff7);padding-block:clamp(24px,4.7vw,80px)}
-.hero .shot{width:min(80%,1136px);margin:auto;box-shadow:0 28px 60px -19px #3c3a9845,0 5px 15px #565cad0d; border-radius:clamp(6px,1vw,16px)}
 .timeline dl{padding-bottom:clamp(26px,3vw,48px);border-bottom:1px solid var(--line)}
 .context{padding-block:clamp(20px,3vw,44px) var(--block)}
 .prose{display:grid;grid-template-columns:1fr 1.8fr;gap:var(--gap)}
 .contents{margin-top:clamp(28px,4vw,64px);border-bottom:1px solid var(--line)}
 .contents a{display:grid;grid-template-columns:5% 26% 1fr auto;align-items:center;gap:8px;padding:18px 0;border-top:1px solid var(--line);font:var(--meta)}
-.contents span,.kicker,.steps button:before{font:500 12px/18px CJMono,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
+.contents span,.kicker{font:500 12px/18px CJMono,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--accent)}
 .contents b{font:var(--label);color:var(--ink)}
 .contents em{font-style:normal}
 .contents strong{color:var(--accent)}
@@ -70,40 +69,100 @@ main figcaption{margin-top:16px;text-wrap:pretty}
 .opener{padding-bottom:clamp(24px,3.5vw,52px)}
 .kicker{display:block;margin-bottom:14px}
 .opener h2{margin-bottom:12px}
-.balance{display:grid;grid-template-columns:32fr 64fr;gap:var(--gap);align-items:center;padding-block:var(--gap)}
-.balance .aside{display:grid;gap:var(--gap);align-content:center}
-.aside h3{margin-bottom:16px}
-.topic{margin-block:var(--gap) clamp(22px,2.8vw,42px);display:grid;grid-template-columns:1fr 1.8fr;gap:var(--gap)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px)}
 #search,#meta{padding-top:var(--block);scroll-margin-top:calc(30px - var(--block))}
-.results{grid-template-columns:36fr 60fr}
-.cardstudy{display:grid;grid-template-columns:40fr 56fr;align-items:center;gap:var(--gap);padding-block:var(--block)}
-.cards{display:grid;grid-template-columns:1fr 1fr;gap:5%;text-align:center}
-.cards .shot{border-radius:4% / 2%}
-.violet{--secondary-type:#fff;background:#4443b5;color:#fff;padding-block:var(--gap)}
-.violet :is(.kicker,h2,h3),body[data-case] main .violet figcaption{color:white}
+
+/* Moving cover, sharing the clipped sticky track used by the other cases. */
+.vizzy-cover{height:clamp(610px,81vw,1280px);--depth:0;background:#d8dcff}
+.vizzy-cover .hero-art{display:grid;place-items:center;background:radial-gradient(ellipse at 20% 8%,#f8f8ff,transparent 61%),linear-gradient(137deg,#ecedff,#b3b9ff 70%,#8f91ea)}
+.cover-stack{position:relative;width:min(81vw,1270px,139lvh);will-change:transform}
+.cover-dashboard{box-shadow:0 36px 72px -20px #29257350,0 3px 8px #49437c18;border-radius:1.3% / 2.1%}
+.cover-video,.cover-ad{position:absolute;pointer-events:none;width:18%;box-shadow:0 20px 44px -6px #23206548;overflow:hidden;border-radius:6% / 3%}
+.cover-video{left:-12%;top:27%;aspect-ratio:260/462;transform:translate(calc(-88% * var(--depth)),calc(52% * var(--depth))) rotate(-7deg)}
+.cover-video img{position:absolute;width:553.846%;max-width:none;left:-116.923%;top:-19.913%}
+.cover-ad{right:-12%;top:14%;transform:translate(calc(88% * var(--depth)),calc(-56% * var(--depth))) rotate(7deg)}
+.study,.library{padding-top:var(--gap)}
+.study h3,.library h3{margin-bottom:24px}
+.fold{aspect-ratio:1440/608}
+.fold img,.print img{position:absolute;top:0;left:0}
+.cardstudy{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--gap);padding-bottom:var(--block)}
+.card-sample{display:grid;justify-items:center;text-align:center;padding:32px 16px;background:var(--mist);border-radius:12px}
+.hover-card{width:min(64%,224px);display:grid;align-items:start;text-align:left}
+.hover-card img{grid-area:1/1;box-shadow:var(--shadow);border-radius:4% / 2%;transition:opacity .22s,transform .25s,clip-path .28s}
+.hover-card img:last-child{opacity:0;clip-path:inset(0 0 10% 0);transform:translateY(7px)}
+.hover-card[aria-pressed=true] img:first-child{opacity:0}
+.hover-card[aria-pressed=true] img:last-child{opacity:1;clip-path:inset(0);transform:none}
+@media(hover:hover){
+ .hover-card:hover img:first-child{opacity:0}
+ .hover-card:hover img:last-child{opacity:1;clip-path:inset(0);transform:none}
+}
+.violet{--secondary-type:#f5f5ff;--accent:#e6e6ff;--ink:#fff;background:#4544b6;color:#fff;padding-top:var(--gap)}
+.violet :is(.kicker,h2,h3){color:white}
 .violet p{color:#f4f5ff}
 .violet .opener{padding-bottom:0}
-.detail{grid-template-columns:56fr 40fr;padding-bottom:0}
-.detail .aside{gap:clamp(25px,3.5vw,48px)}
-.tabs{display:flex;margin:22px 0 18px;border-bottom:1px solid #ffffff50;gap:24px}
-.tabs button{font:var(--meta);padding:5px 1px 9px;color:#e2e4ff;border-bottom:2px solid transparent}
-.tabs button[aria-pressed=true]{border-color:white;color:white;font-weight:500}
-.clipcrop{aspect-ratio:821/465}
-.clipcrop img{position:absolute;top:0;left:0;width:175.4%;max-width:none;transform:translate(-41.24%,-61%)}
-.clipcrop:last-child img{transform:translate(-41.24%,-47%)}
-.film{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
-.film img{border-radius:6px}
-.film figcaption{margin-top:7px}
-.picker{display:grid;grid-template-columns:28fr 68fr;align-items:center;gap:clamp(26px,4vw,58px);background:var(--mist);padding:clamp(26px,3.45vw,52px)}
-.picker-text p,.sequence p{font:var(--meta)}
-.steps{margin-top:24px;counter-reset:step}
-.steps button{display:block;width:100%;font:var(--meta);text-align:left;padding:13px 0;border-top:1px solid #d4d8ed;counter-increment:step}
-.steps button:before{content:'0' counter(step);padding-right:12px}
-.steps button[aria-pressed=true],.steps button:hover{font-weight:500;color:var(--accent)}
-.steps button[aria-pressed=true]:after{content:' →';float:right}
-.report{margin-block:var(--gap) var(--block)}
+.tagging{padding-top:var(--gap)}
+.tag-bg{background:linear-gradient(120deg,#f2f4ff,#e9ebff)}
+.library{padding-bottom:var(--gap)}
+.prints{display:grid;grid-template-columns:repeat(7,1fr);gap:16px}
+.print{aspect-ratio:1.6;border-radius:4px}
+.print:hover{outline:2px solid var(--violet)}
+.print img[width="574"]{height:100%;width:auto;left:50%;transform:translateX(-50%)}
 .ending{padding-block:var(--gap)}
+.walk{display:grid;grid-template-columns:minmax(0,2.46fr) minmax(285px,1fr);align-items:center;gap:clamp(32px,4vw,68px);padding-block:clamp(40px,5vw,80px)}
+.player{min-width:0}
+.stage{width:100%;display:block;position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;border-radius:clamp(5px,.8vw,12px);box-shadow:0 20px 40px -20px #28286745,0 0 0 1px #45458416;background:white;cursor:zoom-in}
+.scene,.board,.board>img,.board span,.pointer,.outline,.lens img,.lens .typed{position:absolute;top:0;left:0}
+.scene,.board{width:100%;height:100%}
+.board{will-change:transform}
+.board span,.lens{overflow:hidden}
+.board span img{position:absolute;max-width:none}
+.stage .typing,.lens .typed{background:white;color:#171831;font:400 1.22cqw/1.5 Arial,sans-serif;text-align:left;top:48.8%;left:34.8%;width:45%;padding:.17em .2em .6em}
+.lens .typed{left:2.4%;top:8%;font-size:4cqw;width:97%}
+.typing:after,.typed:after{content:'';border-left:1px solid #5856d6;margin-left:2px}
+.pinned{width:100%;height:100%;pointer-events:none}
+.film-frame{border-radius:6px}
+.board .pinned .film-frame img{width:100%;height:100%;object-fit:cover}
+.outline{border:2px solid #635ae6;box-shadow:0 0 0 1px #fff9,0 0 0 4px #7668ef22;border-radius:6px;pointer-events:none;transition:opacity .18s}
+.outline:before{content:attr(data-number);position:absolute;background:#5856d6;color:#fff;font:600 clamp(9px,1.3cqw,13px)/1 CJMono,monospace;padding:.42em .56em;border-radius:5px;top:-14px;left:-11px;box-shadow:0 2px 5px #2a246639}
+.pointer{width:clamp(17px,3.2cqw,32px);pointer-events:none;transform-origin:0 0;will-change:transform}
+.pointer svg{display:block;filter:drop-shadow(0 2px 2px #16163155)}
+.pointer:before{content:'';position:absolute;width:280%;aspect-ratio:1;border-radius:50%;background:#7973fc4d;border:2px solid #504ec6;top:0;left:0;transform:translate(-50%,-50%) scale(var(--ring));opacity:calc(1 - var(--ring))}
+.transport,.chapters{display:flex;align-items:center;gap:clamp(10px,1.1vw,19px)}
+.transport{margin-top:20px;min-height:48px}
+.transport button{display:grid;place-items:center;min-height:44px;color:var(--ink);font:400 14px/1.35 var(--detail-font)}
+.transport .run{min-height:38px;width:38px;border-radius:50%;background:#5856d6;color:white;flex:none}
+.violet .run{background:white;color:#4241ae}
+.chapters{flex:auto}
+.chapters button{flex:1;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:10px;min-width:0}
+.chapters button[aria-pressed=true]{font-weight:600;color:var(--accent)}
+.chapters i{height:3px;background:#d4d7ec;border-radius:4px;overflow:hidden;width:100%;margin-top:5px}
+.chapters i:before{content:'';display:block;height:100%;background:var(--violet);transform-origin:left;transform:scaleX(var(--progress))}
+.violet .chapters i{background:#7878cf}
+.violet .chapters i:before{background:white}
+.transport button:hover{opacity:.72}
+.transport button svg{display:block}
+.annotation{min-width:0;padding-bottom:32px}
+.detail-index{font:500 13px/20px CJMono,monospace;letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
+.magnifier{height:clamp(166px,16vw,246px);container-type:size;display:flex;align-items:center;gap:18px;margin-block:14px 24px}
+.lens{position:relative;container-type:inline-size;flex:none;width:100%;border-radius:8px;box-shadow:0 8px 26px -6px #27247325,0 0 0 1px #5856d626;background:white}
+.lens img{max-width:none}
+.walk:not(.story) .lens{width:min(100%,calc(100cqh * var(--ratio)))}
+.waiting .lens:after{content:'';position:absolute;left:49.9%;top:34%;width:6%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#f5f6fa;border:2px solid #5856d6;border-right-color:#d6d9fa;animation:vizzy-spin 1s linear infinite paused}
+.waiting.animating .lens:after{animation-play-state:running}
+@keyframes vizzy-spin{to{transform:rotate(1turn)}}
+
+
+.walk.story .lens{width:auto;height:100%}
+.walk[data-film=metrics] .magnifier{height:clamp(152px,13vw,196px)}
+@media(max-width:767px){.walk[data-film=metrics] .magnifier{height:160px}}
+.lines{display:none}
+.story .lines{display:flex;flex-direction:column;gap:9px;font:var(--meta)}
+.lines b{font:500 13px CJMono,monospace}
+.lines span{font-weight:600}
+.reason{min-height:208px}
+.reason p{font:var(--paragraph)}
+.reason h3{margin-bottom:8px}
+#clips,#tags{scroll-margin-top:20px}
 html:has(dialog[open]){overflow:hidden}
 dialog{border:0;background:#ecedfa;color:var(--ink);width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0}
 dialog[open]{display:flex;flex-direction:column}
@@ -115,45 +174,75 @@ dialog[open]{display:flex;flex-direction:column}
 .canvas{overflow:auto;flex:1;overscroll-behavior:contain;display:flex;padding:2.4vw}
 .canvas img{align-self:flex-start;cursor:zoom-in;margin:auto;flex:none;width:min(100%,var(--screen,1440px));box-shadow:var(--shadow);border-radius:6px}
 .canvas.zoom img{cursor:zoom-out;width:max(min(155%,2304px),min(1300px,var(--screen)))}
-@media(max-width:1000px){
- .picker{grid-template-columns:1fr}
- .steps{display:flex;gap:16px;justify-content:space-between}
- .steps button{width:auto}
- .steps button[aria-pressed=true]:after{content:none}
- .balance{gap:28px;grid-template-columns:37fr 60fr}
- .detail{grid-template-columns:52fr 45fr}
- .aside p,.cardstudy p{font:var(--meta)}
- .tabs{gap:14px}
+
+@media(min-width:768px) and (max-width:1090px){
+ .walk{grid-template-columns:minmax(0,2fr) minmax(236px,1fr);gap:26px}
+ .annotation{padding-bottom:0}
+ .reason p,.study p{font:var(--meta)}
+ .magnifier{height:152px}
+ .reason{min-height:223px}
+ .chapters button{font-size:12px}
+ .transport{align-items:flex-start}
+ .transport .run{min-height:32px;width:32px}
+ .transport .restart{display:grid}
 }
 @media(max-width:767px){
  body[data-case=vizzy] main .timeline dl.wrap{grid-template-columns:1fr 1fr;gap:22px 18px}
  .wide{width:calc(100% - 2 * var(--gutter))}
- .hero .shot{width:91%}
- .prose,.topic,.balance,.cardstudy,.pair{grid-template-columns:1fr}
- .prose,.topic{gap:12px}
- .topic h3{margin-bottom:0}
+ .vizzy-cover{height:clamp(315px,79vw,540px)}
+ .cover-stack{width:91vw}
+ .cover-video{left:-8%}
+ .cover-ad{right:-8%}
+ .prose,.cardstudy,.pair,.walk{grid-template-columns:1fr}
+ .prose{gap:12px}
  .contents a{grid-template-columns:24px 1fr auto;gap:4px 8px}
  .contents em{grid-column:2/-1}
  .contents strong{grid-area:1/3;font-size:14px}
  .contents b{font-size:17px}
- .aside p,.cardstudy p{font:var(--paragraph)}
- .balance .aside{gap:28px}
- .balance{gap:16px}
- .pair,.detail{gap:32px}
+ .pair{gap:27px}
  main figcaption{margin-top:10px}
- .cardstudy,.violet,.ending{padding-block:50px}
- .tabs button{flex:1}
- .picker{padding:22px var(--gutter) 28px;width:100%}
- .steps{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:18px}
- .steps button{font-size:14px;line-height:1.4;padding-block:10px}
- .steps button:before{display:none}
+ .cardstudy,.ending{padding-block:40px}
+ .cardstudy{padding-bottom:64px}
+ .violet{padding-top:42px}
+ .walk{gap:18px;padding-block:26px}
+ .annotation{padding:0;display:grid;grid-template-columns:42% 1fr;gap:14px 20px;align-items:center}
+ .detail-index{grid-column:1/-1;font-size:11px}
+ .magnifier{margin:0;height:112px}
+ .reason{min-height:150px}
+ .reason p{font:400 15px/1.55 var(--detail-font)}
+ .reason h3{font-size:20px;line-height:1.22}
+
+ .transport{margin-top:12px;gap:10px;align-items:flex-start}
+ .chapters{gap:7px}
+ .chapters button{font-size:12px;gap:7px;overflow-wrap:anywhere;line-height:1.3;letter-spacing:0}
+ .transport .run{width:30px;min-height:30px}
+ .run svg{width:16px}
+ .transport :is(.restart,.expand){min-height:32px}
+ .transport .restart{display:grid}
+ .prints{grid-template-columns:repeat(5,1fr);gap:9px}
+ .story .lines{font-size:13px;gap:4px;line-height:1.34}
  .toolbar{gap:6px;flex-wrap:wrap;justify-content:center;padding:6px}
  .toolbar strong{order:5;flex:0 0 100%;padding:0 0 4px;font-size:14px}
  .toolbar button[data-zoom]{margin-left:auto}
  .canvas{padding:8px}
 }
-@media(max-width:354px){body[data-case=vizzy] main .timeline dl.wrap{grid-template-columns:1fr}}
+@media(max-width:560px){
+ .annotation{display:block}
+ .magnifier{height:clamp(144px,42vw,182px);margin:6px 0 14px}
+ .walk:not(.story) .lens{max-width:310px}
+
+ .reason{min-height:148px}
+ .story .lines{font-size:15px}
+ .prints{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:354px){body[data-case=vizzy] main .timeline dl.wrap{grid-template-columns:1fr}.chapters button{font-size:11px}}
 @media(max-width:430px){.contents a{grid-template-columns:1fr auto}.contents span{display:none}.contents em{grid-column:1/-1}.contents strong{grid-area:1/2}}
+@media(prefers-reduced-motion:reduce){
+ .vizzy-cover{height:auto;padding-block:5vw}
+ .cover-stack{transform:none!important}
+ .cover-ad,.cover-video{display:none}
+ .outline,.hover-card img{transition:none}
+}
 </style>
 </head>
 <body id="top" data-case="vizzy">
@@ -173,8 +262,16 @@ dialog[open]{display:flex;flex-direction:column}
     <h1>Vizzy Labs</h1>
     <p>I designed the first web app for a startup helping creative teams decide what to film next.</p>
   </div>
-  <figure class="hero">
-    <button class="shot " data-name="Meta overview" aria-label="Enlarge Meta overview"><img width="2880" height="1732" fetchpriority="high" src="../assets/vizzy-overview.webp" alt="Four performance metrics and the top creatives for a pet food account"></button>
+  <figure class="project-hero vizzy-cover">
+    <div class="hero-track">
+      <div class="hero-art">
+        <div class="cover-stack">
+          <button class="shot cover-dashboard" data-name="Meta overview" aria-label="Enlarge Meta overview"><img width="2880" height="1732" fetchpriority="high" src="../assets/vizzy-overview.webp" alt="Four performance metrics and the top creatives for a pet food account"></button>
+          <div class="cover-video" aria-hidden="true"><img alt="" src="../assets/vizzy-analysis.webp" width="2880" height="3822"></div>
+          <img class="cover-ad" src="../assets/vizzy-hover.webp" alt="" width="574" height="1096">
+        </div>
+      </div>
+    </div>
   </figure>
   <div class="timeline">
     <dl class="wrap">
@@ -197,38 +294,22 @@ dialog[open]{display:flex;flex-direction:column}
       <a href="#search"><span>02</span><b>Creative strategist</b><em>What can I borrow for my brief?</em><strong>Video search ↓</strong></a>
       <a href="#meta"><span>03</span><b>Performance marketer</b><em>How do our own ads compare?</em><strong>Meta reports ↓</strong></a>
     </nav>
-    <small>Open any screen to explore the full design. The ads and metrics are illustrative.</small>
+    <small>Follow the animated walkthroughs or select a step to pause. Walkthroughs simulate the product with sample ads and metrics.</small>
   </section>
 
   <section id="home">
     <div class="wrap opener">
       <span class="kicker">01 &nbsp; / &nbsp; For You</span>
       <h2>What belongs at the top of the homepage?</h2>
-      <p>A brand ranking helps if you already know who to follow. A creator planning a clothing video needs a format to try. I explored both starting points.</p>
+      <p>A creator planning a clothing video might start with a problem like poor fit, a brand like Temu, or a format like a try-on haul. I designed three ways into the same library.</p>
     </div>
-    <div class="wash">
-      <div class="wide balance">
-        <div class="aside">
-          <figure>
-            <h3>Leading with competitors</h3>
-            <button class="shot " data-name="For You · Brands first" aria-label="Enlarge For You · Brands first"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-brands.webp" alt="Account and brand tables above video formats and customer pain points"></button>
-            <figcaption>Brands and accounts come first. Finding an idea means reading past two tables.</figcaption>
-          </figure>
-          <div class="note">
-            <h3>Leading with ideas</h3>
-            <p>I moved formats and customer pain points up. Now a creator can pair a format like <strong>one cardigan, three ways</strong> with a problem like <strong>poor fit</strong>, then scroll to examples from a brand.</p>
-          </div>
-        </div>
-        <figure><button class="shot " data-name="For You · Formats first" aria-label="Enlarge For You · Formats first"><img width="2880" height="2866" loading="lazy" src="../assets/vizzy-home.webp" alt="Clothing trends above brand rankings and the full Temu video feed"></button><figcaption>For You &nbsp;·&nbsp; Clothing trends and the Temu feed</figcaption></figure>
+    <div class="wash"><div class="walk wide" data-film="home" role="group" aria-label="Discover a format and explore its videos"></div></div>
+    <div class="wrap study">
+      <h3>Two ways to arrange the same data</h3>
+      <div class="pair">
+        <figure><button class="shot fold" data-name="For You · Brands first" aria-label="Enlarge For You · Brands first"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-brands.webp" alt="Account and brand tables above video formats and customer pain points"></button><figcaption><strong>Brands first.</strong> Useful for tracking competitors, but creators have to read past two tables to get to an idea.</figcaption></figure>
+        <figure><button class="shot fold" data-name="For You · Formats first" aria-label="Enlarge For You · Formats first"><img width="2880" height="2866" loading="lazy" src="../assets/vizzy-home.webp" alt="Clothing trends above brand rankings and the full Temu video feed"></button><figcaption><strong>Formats first.</strong> I moved formats and customer pain points up so creators can pair a filming idea with a shopper’s concern.</figcaption></figure>
       </div>
-    </div>
-    <div class="wrap topic">
-      <h3>Giving each chart one job</h3>
-      <p>I used rank to show position, a seven-day sparkline to show direction, and video count to show how many examples sit behind an average. Expanding a row keeps the numbers in sight while the creator checks the footage.</p>
-    </div>
-    <div class="wide pair">
-      <figure><button class="shot " data-name="Leaderboard · Selling points" aria-label="Enlarge Leaderboard · Selling points"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-ranking.webp" alt="Selling points ranked by average views with seven-day trend lines"></button><figcaption>Compare selling points across the selected period.</figcaption></figure>
-      <figure><button class="shot " data-name="Leaderboard · Expanded format" aria-label="Enlarge Leaderboard · Expanded format"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-formats.webp" alt="The try-on haul row expands to show example videos underneath its metrics"></button><figcaption>Open a format to see the videos behind its rank.</figcaption></figure>
     </div>
   </section>
 
@@ -236,62 +317,31 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="wrap opener">
       <span class="kicker">02 &nbsp; / &nbsp; Search Videos</span>
       <h2>What can a strategist take into a brief?</h2>
-      <p>Imagine you’re working on a dog food campaign. Searching “dog food” gives you hundreds of ads. To plan a shoot, you need to see how different creators make the same product claim.</p>
+      <p>“Dog food” returns hundreds of ads. I reworked the deep dive so strategists could compare how different creators make the same claim, right beside the analysis.</p>
     </div>
-    <div class="wash">
-      <div class="wide balance results">
-        <div class="aside">
-          <figure>
-            <h3>Start with a product</h3>
-            <button class="shot " data-name="Search · Enter a query" aria-label="Enlarge Search · Enter a query"><img width="2880" height="2540" loading="lazy" src="../assets/vizzy-query.webp" alt="Search history and suggestions grouped by industry, product and brand"></button>
-            <figcaption>I grouped suggestions by industry, product and brand so the same keyword can lead to different searches.</figcaption>
-          </figure>
-          <div class="note">
-            <h3>Follow one selling point</h3>
-            <p>Our original deep dive put the analysis first. I brought the source videos into the results. Select <strong>Fresh, Real Ingredients</strong> to compare examples alongside its rank, or browse all ads below.</p>
-          </div>
-        </div>
-        <figure><button class="shot " data-name="Search · Dog food results" aria-label="Enlarge Search · Dog food results"><img width="2304" height="3269" loading="lazy" src="../assets/vizzy-search.webp" alt="Ranked selling points, video examples and the full grid of relevant ads"></button><figcaption>Dog food &nbsp;·&nbsp; Full results, from the ranked themes to the ad library</figcaption></figure>
-      </div>
-    </div>
-    <div class="wrap cardstudy">
+    <div class="wash"><div class="walk wide" data-film="search" role="group" aria-label="Search for dog food and inspect a relevant ad"></div></div>
+    <div class="wrap study cardstudy">
       <div>
         <span class="kicker">Design exploration</span>
         <h3>How much fits on a video card?</h3>
-        <p>I compared Pipiads’ dense cards with Foreplay’s adjustable grid. On a laptop, every extra row of controls pushed more of the video below the fold.</p>
-        <p>I kept the creator, caption and preview visible. Hover reveals actions such as Save and Copy link. The trade-off is that new users have to discover them.</p>
+        <p>I compared Pipiads’ dense cards with Foreplay’s adjustable grid. On a laptop, every row of controls pushed more of the video below the fold.</p>
+        <p>I kept the creator, caption and preview visible. Hovering reveals actions for saving and sharing. The trade-off is that new users have to discover them.</p>
       </div>
-      <div class="cards">
-        <figure><button class="shot " data-name="Video card · Default" aria-label="Enlarge Video card · Default"><img width="574" height="992" loading="lazy" src="../assets/vizzy-rest.webp" alt="Bowl and Root ad with its source, caption, creative and destination"></button><figcaption>Default</figcaption></figure>
-        <figure><button class="shot " data-name="Video card · Hover" aria-label="Enlarge Video card · Hover"><img width="574" height="1096" loading="lazy" src="../assets/vizzy-hover.webp" alt="The ad card reveals shopping, saving, download and link actions"></button><figcaption>On hover</figcaption></figure>
-      </div>
+      <figure class="card-sample">
+        <button class="hover-card" aria-label="Reveal video card actions" aria-pressed="false">
+          <img loading="lazy" src="../assets/vizzy-rest.webp" alt="Bowl and Root ad" width="574" height="992">
+          <img loading="lazy" src="../assets/vizzy-hover.webp" alt="Save, download and link controls" width="574" height="1096">
+        </button>
+        <figcaption>Hover or tap the ad to reveal its actions.</figcaption>
+      </figure>
     </div>
-    <div class="violet">
+    <div class="violet" id="clips">
       <div class="wrap opener">
         <span class="kicker">Video analysis by clips</span>
         <h2>From “fresh ingredients” to a shot list</h2>
-        <p>In Maya’s video, the close-up makes the claim visible. Milo’s first bite follows it. I lined up each shot with its timing, camera angle, voiceover and on-screen text so a strategist can pull that sequence into a brief.</p>
+        <p>A close-up of the bowl makes Maya’s claim visible. Milo’s first bite follows it. How could I help a strategist find that sequence without scrubbing through the video over and over?</p>
       </div>
-      <div class="wide balance detail">
-        <figure><button class="shot " data-name="Video details · Clip breakdown" aria-label="Enlarge Video details · Clip breakdown"><img width="2880" height="3822" loading="lazy" src="../assets/vizzy-analysis.webp" alt="Maya and Milo’s video, performance, script and four-column shot analysis"></button><figcaption>Video details &nbsp;·&nbsp; Performance, transcript and synchronized shots</figcaption></figure>
-        <div class="aside">
-          <div class="sequence" data-sequence>
-            <h3>What happens after unlocking?</h3>
-            <p>The script stays available while the clip breakdown loads. I showed the wait time inside the breakdown so people could keep reading.</p>
-            <div class="tabs" role="group" aria-label="Analysis states">
-              <button>Locked</button><button>Analyzing</button><button>Ready</button>
-            </div>
-            <div class="windows">
-              <button class="shot clipcrop" data-name="Clip analysis · Locked" aria-label="Enlarge Clip analysis · Locked"><img width="2880" height="2946" loading="lazy" src="../assets/vizzy-unlock.webp" alt="The script is available while the breakdown requires a token"></button>
-              <button class="shot clipcrop" data-name="Clip analysis · Processing" aria-label="Enlarge Clip analysis · Processing"><img width="2880" height="2946" loading="lazy" src="../assets/vizzy-progress.webp" alt="The analysis panel sets an expectation of up to 30 seconds"></button>
-              <button class="shot clipcrop" data-name="Video details · Clip breakdown" aria-label="Enlarge Video details · Clip breakdown"><img width="2880" height="3822" loading="lazy" src="../assets/vizzy-analysis.webp" alt="Maya and Milo’s video, performance, script and four-column shot analysis"></button>
-            </div>
-          </div>
-          <div class="film">
-            <figure><img loading="lazy" src="../assets/vizzy-clip-1.webp" width="580" height="1031" alt="The hook"><figcaption>0–2s</figcaption></figure><figure><img loading="lazy" src="../assets/vizzy-clip-2.webp" width="580" height="1031" alt="Show ingredients"><figcaption>2–5s</figcaption></figure><figure><img loading="lazy" src="../assets/vizzy-clip-3.webp" width="580" height="1031" alt="First bite"><figcaption>5–8s</figcaption></figure><figure><img loading="lazy" src="../assets/vizzy-clip-4.webp" width="580" height="1031" alt="Call to action"><figcaption>8–10s</figcaption></figure>
-          </div>
-        </div>
-      </div>
+      <div class="walk wide" data-film="clips" role="group" aria-label="Unlock a video breakdown and follow the shots"></div>
     </div>
   </section>
 
@@ -299,37 +349,46 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="wrap opener">
       <span class="kicker">03 &nbsp; / &nbsp; Meta reports</span>
       <h2>How do our own ads compare?</h2>
-      <p>A marketer might care about spend today and return on ad spend tomorrow. I designed the overview around four headline metrics, with the actual ads right below them.</p>
+      <p>A marketer might care about spend today and return on ad spend tomorrow. I gave them four slots for headline metrics, with the ads right below.</p>
     </div>
-    <div class="wide picker" data-sequence>
-      <div class="picker-text">
-        <h3>Setting the limit where it matters</h3>
-        <p>I pinned the selected metrics above the list. At four, other options become unavailable. Removing one frees a slot and enables Update.</p>
-        <div class="steps" role="group" aria-label="Metric picker states">
-          <button>Account overview</button>
-          <button>Four metrics selected</button>
-          <button>One metric removed</button>
-          <button>Selection cleared</button>
-        </div>
-      </div>
-      <div class="windows">
-        <button class="shot " data-name="Meta overview" aria-label="Enlarge Meta overview"><img width="2880" height="1732" fetchpriority="high" src="../assets/vizzy-overview.webp" alt="Four performance metrics and the top creatives for a pet food account"></button><button class="shot " data-name="Metrics · Four selected" aria-label="Enlarge Metrics · Four selected"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-limit.webp" alt="Four selected metrics with the remaining options and Update disabled"></button><button class="shot " data-name="Metrics · Selection changed" aria-label="Enlarge Metrics · Selection changed"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-change.webp" alt="Three metrics remain and Update is now active"></button><button class="shot " data-name="Metrics · Empty selection" aria-label="Enlarge Metrics · Empty selection"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-empty.webp" alt="The metric picker without the selected row and with Update disabled"></button>
-      </div>
-    </div>
-
-    <div class="wrap topic">
+    <div class="wash"><div class="walk wide" data-film="metrics" role="group" aria-label="Customize the headline metrics"></div></div>
+    <div class="wrap opener tagging" id="tags">
       <h3>Comparing creative choices across ads</h3>
-      <p>Ad names don’t tell you which videos show a taste test. I designed a shared tag editor so a marketer could label several ads together, then compare groups in a report.</p>
+      <p>Campaign names rarely tell you what’s in the footage. I designed a shared tag editor so marketers could label several ads together and compare groups in a report.</p>
     </div>
-    <div class="wide pair">
-      <figure><button class="shot " data-name="Creative Tags · Browse" aria-label="Enlarge Creative Tags · Browse"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-tags.webp" alt="The creative library with color-coded tags on individual ads and groups"></button><figcaption>Browse tags across ads and ad groups.</figcaption></figure>
-      <figure><button class="shot " data-name="Creative Tags · Edit together" aria-label="Enlarge Creative Tags · Edit together"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-group.webp" alt="Four checked rows and the tag details panel with add and create options"></button><figcaption>Select several ads to add a shared tag without opening each one.</figcaption></figure>
-    </div>
-    <figure class="report wrap">
-      <button class="shot " data-name="Custom report · Compare" aria-label="Enlarge Custom report · Compare"><img width="2880" height="2100" loading="lazy" src="../assets/vizzy-compare.webp" alt="Fresh meals and kibble ad groups compared in a chart and a detailed table"></button>
-      <figcaption>The same thumbnail appears in the chart and the table, linking the performance of each group to a recognizable ad.</figcaption>
-    </figure>
+    <div class="tag-bg"><div class="walk wide" data-film="tags" role="group" aria-label="Tag several creatives and compare groups"></div></div>
   </section>
+  <template id="video-frames">
+    <img src="../assets/vizzy-clip-1.webp" alt="" width="580" height="1031">
+    <img src="../assets/vizzy-clip-2.webp" alt="" width="580" height="1031">
+    <img src="../assets/vizzy-clip-3.webp" alt="" width="580" height="1031">
+    <img src="../assets/vizzy-clip-4.webp" alt="" width="580" height="1031">
+  </template>
+  <div class="wrap library">
+    <h3>Explore the full designs</h3>
+    <div class="prints">
+      <button class="shot print" data-name="For You · Formats first" aria-label="Enlarge For You · Formats first"><img width="2880" height="2866" loading="lazy" src="../assets/vizzy-home.webp" alt="Clothing trends above brand rankings and the full Temu video feed"></button>
+      <button class="shot print" data-name="For You · Brands first" aria-label="Enlarge For You · Brands first"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-brands.webp" alt="Account and brand tables above video formats and customer pain points"></button>
+      <button class="shot print" data-name="Leaderboard · Selling points" aria-label="Enlarge Leaderboard · Selling points"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-ranking.webp" alt="Selling points ranked by average views with seven-day trend lines"></button>
+      <button class="shot print" data-name="Leaderboard · Expanded format" aria-label="Enlarge Leaderboard · Expanded format"><img width="2880" height="1620" loading="lazy" src="../assets/vizzy-formats.webp" alt="The try-on haul row expands to show example videos underneath its metrics"></button>
+      <button class="shot print" data-name="Search · Enter a query" aria-label="Enlarge Search · Enter a query"><img width="2880" height="2540" loading="lazy" src="../assets/vizzy-query.webp" alt="Search history and suggestions grouped by industry, product and brand"></button>
+      <button class="shot print" data-name="Search · Dog food results" aria-label="Enlarge Search · Dog food results"><img width="2304" height="3269" loading="lazy" src="../assets/vizzy-search.webp" alt="Ranked selling points, video examples and the full grid of relevant ads"></button>
+      <button class="shot print" data-name="Video card · Default" aria-label="Enlarge Video card · Default"><img width="574" height="992" loading="lazy" src="../assets/vizzy-rest.webp" alt="Bowl and Root ad with its source, caption, creative and destination"></button>
+      <button class="shot print" data-name="Video card · Hover" aria-label="Enlarge Video card · Hover"><img width="574" height="1096" loading="lazy" src="../assets/vizzy-hover.webp" alt="The ad card reveals shopping, saving, download and link actions"></button>
+      <button class="shot print" data-name="Clip analysis · Locked" aria-label="Enlarge Clip analysis · Locked"><img width="2880" height="2946" loading="lazy" src="../assets/vizzy-unlock.webp" alt="The script is available while the breakdown requires a token"></button>
+      <button class="shot print" data-name="Clip analysis · Processing" aria-label="Enlarge Clip analysis · Processing"><img width="2880" height="2946" loading="lazy" src="../assets/vizzy-progress.webp" alt="The analysis panel sets an expectation of up to 30 seconds"></button>
+      <button class="shot print" data-name="Video details · Clip breakdown" aria-label="Enlarge Video details · Clip breakdown"><img width="2880" height="3822" loading="lazy" src="../assets/vizzy-analysis.webp" alt="Maya and Milo’s video, performance, script and four-column shot analysis"></button>
+      <button class="shot print" data-name="Meta overview" aria-label="Enlarge Meta overview"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-overview.webp" alt="Four performance metrics and the top creatives for a pet food account"></button>
+      <button class="shot print" data-name="Metrics · Four selected" aria-label="Enlarge Metrics · Four selected"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-limit.webp" alt="Four selected metrics with the remaining options and Update disabled"></button>
+      <button class="shot print" data-name="Metrics · Selection changed" aria-label="Enlarge Metrics · Selection changed"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-change.webp" alt="Three metrics remain and Update is now active"></button>
+      <button class="shot print" data-name="Meta overview · Three metrics" aria-label="Enlarge Meta overview · Three metrics"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-applied.webp" alt="Illustrative report after updating the overview to spend, ROAS and CTR"></button>
+      <button class="shot print" data-name="Metrics · Empty selection" aria-label="Enlarge Metrics · Empty selection"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-empty.webp" alt="The metric picker without the selected row and with Update disabled"></button>
+      <button class="shot print" data-name="Creative Tags · Browse" aria-label="Enlarge Creative Tags · Browse"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-tags.webp" alt="The creative library with color-coded tags on individual ads and groups"></button>
+      <button class="shot print" data-name="Creative Tags · Edit together" aria-label="Enlarge Creative Tags · Edit together"><img width="2880" height="1732" loading="lazy" src="../assets/vizzy-group.webp" alt="Four checked rows and the tag details panel with add and create options"></button>
+      <button class="shot print" data-name="Custom report · Compare by tags" aria-label="Enlarge Custom report · Compare by tags"><img width="2880" height="2100" loading="lazy" src="../assets/vizzy-category.webp" alt="Category controls to build ad groups using product tags"></button>
+      <button class="shot print" data-name="Custom report · Compare" aria-label="Enlarge Custom report · Compare"><img width="2880" height="2100" loading="lazy" src="../assets/vizzy-compare.webp" alt="Fresh meals and kibble ad groups compared in a chart and a detailed table"></button>
+    </div>
+  </div>
   <section class="wash">
     <div class="wrap ending prose">
       <h2>What shipped &amp; what I learned</h2>
@@ -382,29 +441,13 @@ dialog[open]{display:flex;flex-direction:column}
 </footer>
 <script>(()=>{
   const all=(parent,selector)=>Array.from(parent.querySelectorAll(selector))
-  for(const section of all(document,'[data-sequence]')){
-    const controls=all(section,'[role=group] button')
-    const screens=all(section,'.windows .shot')
-    // Prepare adjacent states as this part of the case comes into view.
-    const warm=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting))return
-      warm.disconnect()
-      screens.forEach(screen=>screen.querySelector('img').loading='eager')
-    },{rootMargin:'800px'})
-    warm.observe(section)
-    function show(i){
-      controls.forEach((control,j)=>control.setAttribute('aria-pressed',i===j))
-      screens.forEach((screen,j)=>screen.hidden=i!==j)
-    }
-    controls.forEach((control,i)=>control.addEventListener('click',()=>show(i)))
-    show(section.classList.contains('picker')?1:0)
-  }
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+  const clamp=t=>Math.max(0,Math.min(1,t))
+  const ease=t=>clamp(t)**2*(3-2*clamp(t))
+  const mix=(a,b,p)=>a+(b-a)*p
   const shots=all(document,'.shot')
-  const album=[...new Map(shots.map(shot=>[shot.dataset.name,shot.querySelector('img')])).entries()]
-  // Follow the unlock flow even though the case shows its result first.
-  const ready=album.findIndex(([name])=>name.startsWith('Video details'))
-  const result=album.splice(ready,1)[0]
-  album.splice(ready+2,0,result)
+  const album=all(document,'.print').map(b=>[b.dataset.name,b.querySelector('img')])
+  const art=new Map(album.map(([,img],i)=>[img.src.split('vizzy-').pop().split('.')[0],{img,i}]))
   const dialog=document.querySelector('dialog')
   const find=selector=>dialog.querySelector(selector)
   const panel=find('.canvas')
@@ -415,7 +458,7 @@ dialog[open]{display:flex;flex-direction:column}
     find('[data-zoom]').textContent=on?'−':'+'
     find('[data-zoom]').setAttribute('aria-label',on?'Zoom out':'Zoom in')
   }
-  function open(i,focusClips=false){
+  function open(i,position=0){
     index=(i+album.length)%album.length
     const [title,source]=album[index]
     zoom(false)
@@ -430,13 +473,9 @@ dialog[open]{display:flex;flex-direction:column}
     find('#viewer-title').textContent=title
     find('.count').textContent=(index+1)+' / '+album.length
     if(!dialog.open)dialog.showModal()
-    if(focusClips&&panel.clientWidth<820) zoom(true)
-    if(focusClips){
-      const row=title.startsWith('Video details') ? .60 : .79
-      panel.scrollTo(image.offsetWidth*.699-panel.clientWidth/2,image.offsetHeight*row-panel.clientHeight/2)
-    }else panel.scrollTo(0,0)
+    panel.scrollTo(0,position*image.clientWidth/1440)
   }
-  shots.forEach(shot=>shot.addEventListener('click',()=>open(album.findIndex(([name])=>name===shot.dataset.name),shot.classList.contains('clipcrop'))))
+  shots.forEach(shot=>shot.addEventListener('click',()=>open(album.findIndex(([name])=>name===shot.dataset.name),0)))
   find('[data-back]').onclick=()=>open(index-1)
   find('[data-next]').onclick=()=>open(index+1)
   find('[data-close]').onclick=()=>dialog.close()
@@ -456,6 +495,315 @@ dialog[open]{display:flex;flex-direction:column}
     panel.scrollBy(after.x-x+(x-r.x)*after.width/r.width,after.y-y+(y-r.y)*after.height/r.height)
   }
   find('[data-zoom]').onclick=toggle
+
+  // The shared hero clips a sticky viewport. Depth follows scroll in either direction.
+  const cover=document.querySelector('.vizzy-cover')
+  const stack=cover.querySelector('.cover-stack')
+  let scheduled=false
+  function updateCover(){
+    scheduled=false
+    const r=cover.getBoundingClientRect()
+    if(r.bottom<0||r.top>innerHeight)return
+    const start=scrollY+r.top
+    const p=reduce.matches ? 1 : ease((start-r.top)/(start+r.height*.54))
+    // A short cover (portrait phone or tablet) can otherwise pass the
+    // centered viewport before the dashboard enters its clipping window.
+    const viewport=stack.parentElement.clientHeight
+    const inset=(viewport-stack.offsetHeight)/2
+    const space=r.height-stack.offsetHeight
+    const shift=reduce.matches ? 0 : r.height<viewport
+      ? r.top-inset+space*(.24+.52*p)
+      : Math.max(0,r.top)*.76
+    stack.style.transform='translateY('+shift+'px) perspective(1600px) rotateX('+(1-p)*8+'deg) scale('+(.85+.15*p)+')'
+    cover.style.setProperty('--depth',p)
+  }
+  function schedule(){
+    if(!scheduled){scheduled=true;requestAnimationFrame(updateCover)}
+  }
+  addEventListener('scroll',schedule,{passive:true})
+  addEventListener('resize',schedule)
+  document.fonts.ready.then(schedule)
+  updateCover()
+  // Coordinates stay in the original 1440px-wide artboards. Each detail is
+  // both the focus outline on the screen and the source for its magnifier.
+  const films={
+    home:[
+      {art:'home',label:'Spot a pattern',box:[318,209,336,231],path:[[772,622],[546,362],[410,292],[396,409]],
+       title:'Show what a format looks like',why:'I put an example next to average views and sales. A creator can picture “one cardigan, three ways” before opening the 46 videos behind it.'},
+      {art:'home',label:'Browse examples',scroll:623,box:[303,798,298,163],path:[[397,1035],[344,829],[479,946],[110,906]],click:true,
+       title:'Keep the brand in reach',why:'I placed brand filters directly above the feed. With Temu selected, creators can scan four examples without losing the context of their search.'},
+      {art:'ranking',label:'Check the trend',box:[1136,363,134,174],path:[[110,283],[934,448],[1193,450],[581,228]],click:true,
+       title:'Separate volume from growth',why:'I paired the number of videos with a seven-day trend line. A large sample and a rising trend answer different questions, even when two rows rank close together.'},
+      {art:'formats',label:'Open a format',box:[310,478,293,224],path:[[581,228],[328,509],[435,625],[642,650]],expand:true,
+       title:'Keep the ranking in view',why:'I expanded the try-on row in place. The footage appears directly below its metrics, so the creator can check what the format looks like without leaving the table.'}
+    ],
+    search:[
+      {art:'query',label:'Search',scroll:174,box:[490,384,427,153],path:[[776,520],[555,417],[704,423],[1144,501]],type:true,click:true,
+       title:'Begin with an everyday term',why:'I let a strategist start with “dog food.” Grouping suggestions by industry, product and brand helps narrow the search even if they don’t know a competitor’s name.'},
+      {art:'search',label:'Read the signal',box:[322,350,375,178],path:[[1144,327],[521,389],[478,473],[593,483]],
+       title:'Make the denominator visible',why:'302 videos mention fresh ingredients. I showed the full sample of 1,229 alongside that count so the strategist could see how common this pitch was.'},
+      {art:'search',label:'Pick an ad',scroll:219,box:[1068,311,327,151],path:[[598,709],[984,512],[1223,652],[1220,438]],click:true,
+       title:'Show the source behind the claim',why:'I kept the matching ads beside the ranked list. A strategist can compare a brand’s product shot with Maya’s home video before opening the details.'},
+      {art:'unlock',label:'Inspect the video',box:[812,151,397,153],path:[[1220,219],[1080,204],[840,205],[672,473]],
+       title:'Connect performance to the script',why:'I put the video, engagement figures and transcript together. The strategist can check what Maya said at the moment she showed the bowl.'}
+    ],
+    clips:[
+      {art:'unlock',label:'Read the script',box:[603,418,378,147],path:[[519,397],[725,468],[765,653],[778,778]],
+       title:'Give the script its own place',why:'I kept the timestamped transcript available before the paid breakdown. Someone looking for an opening line can stop here.'},
+      {art:'unlock',scroll:663,label:'Unlock',box:[825,1117,364,160],path:[[778,1441],[838,1106],[1011,1224]],click:true,
+       title:'Explain the cost before the click',why:'I placed the token prompt over the preview so people can see what they’re unlocking while keeping the rest of the page available.'},
+      {art:'progress',scroll:663,label:'Analyze',box:[819,1107,380,156],path:[[1011,1224],[1104,1211],[1197,1288]],duration:3900,
+       title:'Keep the wait local',why:'Clip analysis can take up to 30 seconds. I showed the estimate inside the breakdown so the strategist could still read or copy the script.'},
+      {art:'analysis',scroll:979,label:'Follow the shots',box:[740,1078,140,248],path:[[1188,1315],[801,1343],[1323,1343]],story:true,duration:10000,
+       title:'Read a shot from top to bottom',why:'Each column pairs a frame with its timing, camera angle and voiceover. A strategist can borrow the sequence and write a new script.'}
+    ],
+    metrics:[
+      {art:'overview',label:'Overview',box:[1102,76,323,171],path:[[600,346],[903,203],[1265,213],[1360,116]],click:true,
+       title:'Put the controls beside the data',why:'I placed the time range and metric picker above the charts. A marketer can check the reporting period before changing what the team sees.'},
+      {art:'limit',label:'Four selected',box:[686,143,315,65],path:[[1361,116],[833,164],[624,172],[975,172]],click:true,
+       title:'Show all four slots',why:'I pinned the selection above the list. With all four slots filled, the other checkboxes are disabled. The × on each chip shows how to make room.'},
+      {art:'change',label:'Remove one',box:[549,736,345,71],path:[[975,172],[722,172],[489,391],[710,767]],click:true,
+       title:'Make a pending edit visible',why:'Removing one metric makes Update active. I used an explicit action so the report stays stable while the marketer considers a different mix.'},
+      {art:'applied',label:'Apply',box:[680,157,360,160],path:[[710,767],[711,364],[527,234],[390,214]],
+       title:'Keep the ads in place',why:'After the update, spend, return on ad spend and click-through rate remain. The ads stay in the same order so the comparison is easy to resume.'}
+    ],
+    tags:[
+      {art:'tags',label:'Select ads',box:[299,152,354,166],path:[[787,397],[519,289],[341,251],[340,187]],click:true,
+       title:'Make selection work at two levels',why:'A row can represent an ad or a group. I used the same checkbox for both so a marketer can tag a mixed selection in one pass.'},
+      {art:'group',label:'Review tags',box:[1161,411,254,108],path:[[341,188],[1258,159],[1298,432],[1326,482]],
+       title:'Keep the selection visible',why:'The sidebar holds the selected ads and tag actions. I collapsed the main navigation to make room while keeping the table in sight.'},
+      {art:'category',label:'Group by tag',box:[528,217,355,104],path:[[1320,489],[897,180],[538,298],[733,301]],click:true,
+       title:'Turn a label into a comparison',why:'In a new report, I made categories selectable. Choosing Product builds comparison groups from its tags, saving a marketer from picking ads one by one.'},
+      {art:'compare',label:'Compare',scroll:184,box:[371,774,259,158],path:[[731,399],[703,563],[1045,560],[454,823]],
+       title:'Carry the creative into the table',why:'I repeated each thumbnail next to its numbers. A marketer can trace fresh meals and kibble from the chart to the exact spend and return below.'}
+    ]
+  }
+
+  const clips=[
+    ['0–2s','Medium shot','Guess what’s for dinner?'],
+    ['2–5s','Close-up','Chicken, carrots and greens.'],
+    ['5–8s','Low angle','Let’s see what he thinks.'],
+    ['8–10s','Direct address','Try a bowl with your pup.']
+  ]
+  function copyOf(name){
+    const node=art.get(name).img.cloneNode()
+    node.loading='eager'
+    node.alt=''
+    return node
+  }
+  function place(el,[x,y,w,h],height){
+    el.style.left=x/14.4+'%'
+    el.style.top=y*100/height+'%'
+    el.style.width=w/14.4+'%'
+    el.style.height=h*100/height+'%'
+  }
+  function crop(el,name,box){
+    const [x,y,w,h]=box
+    const cropImage=copyOf(name)
+    cropImage.style.width=144000/w+'%'
+    cropImage.style.left=-100*x/w+'%'
+    cropImage.style.top=-100*y/h+'%'
+    el.style.aspectRatio=w+'/'+h
+    el.style.setProperty('--ratio',w/h)
+    el.replaceChildren(cropImage)
+  }
+  const icon=paths=>'<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>'
+  const pause=icon('<path d="M9 5v14M15 5v14" stroke-width="3"/>')
+  const play=icon('<path d="M7 4l12 8-12 8z" fill="currentColor"/>')
+  const replay=icon('<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>')
+  const enlarge=icon('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>')
+  function initFilm(root){
+    const key=root.dataset.film
+    const steps=films[key]
+    const frames=key==='clips' ? all(document.querySelector('#video-frames').content,'img').map(img=>img.cloneNode()) : []
+    const height=key==='metrics'||key==='tags'?866:810
+    const qs=selector=>root.querySelector(selector)
+    root.innerHTML=`
+      <div class="player">
+        <button class="stage" aria-label="Open current design at full size">
+          <span class="scene"></span>
+          <span class="outline"></span>
+          <span class="pointer" aria-hidden="true">
+            <svg viewBox="0 0 30 34" fill="#191934" stroke="white" stroke-width="2" stroke-linejoin="round"><path d="M3 2 26 19 16 20 22 30 16 33 10 22 3 29Z"/></svg>
+          </span>
+        </button>
+        <div class="transport">
+          <button class="run"></button>
+          <div class="chapters">${steps.map((s,i)=>'<button aria-label="Step '+(i+1)+', '+s.label+'"><i></i>'+s.label+'</button>').join('')}</div>
+          <button class="restart" aria-label="Replay walkthrough">${replay}</button>
+          <button class="expand" aria-label="View full screen design">${enlarge}</button>
+        </div>
+      </div>
+      <div class="annotation">
+        <div class="detail-index"></div>
+        <div class="magnifier"><div class="lens"></div><div class="lines"></div></div>
+        <div class="reason"><h3></h3><p></p></div>
+      </div>`
+    const stage=qs('.stage'),scene=qs('.scene'),outline=qs('.outline'),pointer=qs('.pointer')
+    const lens=qs('.lens'),lines=qs('.lines'),run=qs('.run')
+    const buttons=all(root,'.chapters button')
+    stage.style.aspectRatio='1440/'+height
+    let playing=!reduce.matches,visible=false,ready=false,frame=0,last=0
+    let idx=0,elapsed=0,origin=0,scroll=0,board=null,shot=-1
+    const speed=()=>steps[idx].duration||6300
+    function syncPlay(){
+      run.innerHTML=playing?pause:play
+      run.setAttribute('aria-label',playing?'Pause walkthrough':'Play walkthrough')
+    }
+    function setBox(box){
+      place(outline,box,height)
+      outline.dataset.number='0'+(idx+1)
+      crop(lens,steps[idx].art,box)
+    }
+    function setScene(i,manual=false){
+      const prev=steps[idx],s=steps[i]
+      origin=(!manual&&board&&prev.art===s.art)?scroll:s.scroll||0
+      idx=i
+      elapsed=manual?speed()*(s.type||s.expand ? .74 : .48):0
+      shot=-1
+      const same=board&&board.dataset.art===s.art
+      if(!same){
+        const old=board
+        board=document.createElement('span')
+        board.dataset.art=s.art
+        board.className='board'
+        board.append(copyOf(s.art))
+        if(s.type)board.insertAdjacentHTML('beforeend','<span class="typing"></span>')
+        if(s.expand){
+          const fold=document.createElement('span')
+          fold.className='unfold'
+          place(fold,[305,538,1110,272],height)
+          crop(fold,'ranking',[305,538,1110,272])
+          board.append(fold)
+        }
+        if(s.art==='home'||s.art==='query'||s.art==='search'||key==='clips'||s.art==='compare'){
+          const pinned=board.appendChild(document.createElement('span'))
+          pinned.className='pinned'
+          const rail=pinned.appendChild(document.createElement('span'))
+          place(rail,[0,0,280,height],height)
+          crop(rail,s.art,[0,0,280,height])
+          if(key==='clips'){
+            const video=pinned.appendChild(document.createElement('span'))
+            place(video,[281,68,301,666],height)
+            crop(video,s.art,[281,68,301,666])
+            if(s.story){
+              const current=pinned.appendChild(document.createElement('span'))
+              current.className='film-frame'
+              place(current,[304,92,260,462],height)
+            }
+          }
+        }
+        scene.append(board)
+        if(old){
+          if(!manual&&!reduce.matches){
+            const transition=board.animate([{opacity:0},{opacity:1}],{duration:220})
+            transition.onfinish=()=>old.remove()
+          }else old.remove()
+        }
+      }
+      root.classList.toggle('story',!!s.story)
+      qs('.detail-index').textContent='0'+(idx+1)+'  /  '+s.label
+      qs('h3').textContent=s.title
+      qs('.reason p').textContent=s.why
+      if(!s.story)setBox(s.box)
+      root.classList.toggle('waiting',s.art==='progress')
+      lines.textContent=''
+      buttons.forEach((b,k)=>{
+        b.setAttribute('aria-pressed',k===idx)
+        b.style.setProperty('--progress',k<idx?1:0)
+      })
+      if(!manual&&!reduce.matches)qs('.annotation').animate([{opacity:.2,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:320})
+      draw()
+    }
+    function draw(){
+      const s=steps[idx],p=elapsed/speed()
+      scroll=mix(origin,s.scroll||0,ease(p/.23))
+      board.style.transform='translateY('+(-scroll/height*100)+'%)'
+      if(board.lastElementChild.classList.contains('pinned'))board.lastElementChild.style.transform='translateY('+scroll/height*100+'%)'
+      if(s.story){
+        const current=p<.2?0:p<.5?1:p<.8?2:3
+        if(shot!==current){
+          shot=current
+          setBox([740+168*shot,1078,140,248])
+          board.querySelector('.film-frame').replaceChildren(frames[shot])
+          const [time,camera,words]=clips[shot]
+          lines.innerHTML='<b>'+time+'</b><span>'+camera+'</span>“'+words+'”'
+        }
+      }
+      if(s.type){
+        const n=Math.floor(8*clamp((p-.24)/.38))
+        const typed=qs('.typing')
+        typed.textContent='Dog food'.slice(0,n)
+        typed.style.visibility=p>.215?'visible':'hidden'
+        if(String(n)!==lens.dataset.n||!lens.querySelector('.typed')||lens.querySelector('.typed').style.visibility!==typed.style.visibility){
+          lens.dataset.n=n
+          let echo=lens.querySelector('.typed')
+          if(!echo){echo=document.createElement('span');echo.className='typed';lens.append(echo)}
+          echo.style.visibility=typed.style.visibility
+          echo.textContent=typed.textContent
+        }
+      }
+      if(s.expand)qs('.unfold').style.clipPath='inset('+100*ease((p-.37)/.16)+'% 0 0)'
+      const travel=clamp(p/.9)*(s.path.length-1)
+      const segment=Math.min(s.path.length-2,Math.floor(travel))
+      const pos=s.path[segment].map((n,i)=>mix(n,s.path[segment+1][i],ease(travel-segment)))
+      const press=s.expand ? .34 : s.click ? .90 : 2
+      const click=clamp((p-press)*10)
+      const y=pos[1]-(s.scroll||0)
+      pointer.style.transform='translate3d('+pos[0]/14.4+'cqw,'+y/14.4+'cqw,0) scale('+(1-.22*Math.sin(Math.PI*click))+')'
+      pointer.style.setProperty('--ring',click)
+      pointer.style.opacity=s.story?0:1
+      outline.style.top=((s.box[1]-scroll)*100/height)+'%'
+      outline.style.opacity=s.expand&&p<.38?0:1
+      buttons[idx].style.setProperty('--progress',p)
+    }
+    function tick(now){
+      elapsed+=last?Math.min(100,now-last):0
+      last=now
+      if(elapsed>=speed())setScene((idx+1)%steps.length)
+      else draw()
+      frame=requestAnimationFrame(tick)
+    }
+    function update(){
+      cancelAnimationFrame(frame)
+      root.classList.toggle('animating',visible&&ready&&playing&&!document.hidden&&!dialog.open)
+      last=0
+      if(visible&&ready&&playing&&!document.hidden&&!dialog.open)frame=requestAnimationFrame(tick)
+    }
+    function setPlaying(value){playing=value;syncPlay();update()}
+    buttons.forEach((button,i)=>button.onclick=()=>{
+      setPlaying(false)
+      setScene(i,true)
+    })
+    run.onclick=()=>setPlaying(!playing)
+    qs('.restart').onclick=()=>{setScene(0);setPlaying(true)}
+    stage.onclick=qs('.expand').onclick=()=>{
+      open(art.get(steps[idx].art).i,scroll)
+      update()
+    }
+    document.addEventListener('visibilitychange',update)
+    new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']})
+    reduce.addEventListener('change',()=>{schedule();setPlaying(!reduce.matches)})
+    setScene(0,reduce.matches)
+    syncPlay()
+    const preload=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.isIntersecting))return
+      preload.disconnect()
+      const images=[...new Set(steps.map(s=>art.get(s.art).img))]
+      Promise.allSettled(images.concat(frames).map(img=>{img.loading='eager';return img.decode()})).then(()=>{ready=true;update()})
+    },{rootMargin:'700px'})
+    preload.observe(stage)
+    new IntersectionObserver(entries=>{
+      visible=entries[0].intersectionRatio>=.35
+      update()
+    },{rootMargin:'-10% 0px -12% 0px',threshold:[0,.35]}).observe(stage)
+  }
+  all(document,'.walk').forEach(initFilm)
+  const hoverCard=document.querySelector('.hover-card')
+  hoverCard.onclick=()=>hoverCard.setAttribute('aria-pressed',hoverCard.getAttribute('aria-pressed')!=='true')
+  hoverCard.onpointerleave=e=>{
+    if(e.pointerType==='mouse')hoverCard.setAttribute('aria-pressed',false)
+  }
 })()
 </script>
 </body>
