@@ -3,27 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vizzy Labs | Clara Jiao</title>
+<title>Vizzy Labs — AI Creative Research for Video Ads | Clara Jiao</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clara Jiao">
 <meta property="og:url" content="https://clarajiao.github.io/portfolio27/works/vizzy-labs/">
-<meta property="og:title" content="Vizzy Labs | Clara Jiao">
-<meta property="og:description" content="Designing Vizzy Labs’ first web app, from customer feedback to video discovery, shot-by-shot analysis and Meta ad reports.">
+<meta property="og:title" content="Vizzy Labs — AI Creative Research for Video Ads | Clara Jiao">
+<meta property="og:description" content="As a founding designer at Vizzy Labs, Clara Jiao designed video discovery, shot analysis and Meta reporting for the company’s first web platform.">
 <meta property="og:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vizzy Labs | Clara Jiao">
-<meta name="twitter:description" content="Designing Vizzy Labs’ first web app, from customer feedback to video discovery, shot-by-shot analysis and Meta ad reports.">
+<meta name="twitter:title" content="Vizzy Labs — AI Creative Research for Video Ads | Clara Jiao">
+<meta name="twitter:description" content="As a founding designer at Vizzy Labs, Clara Jiao designed video discovery, shot analysis and Meta reporting for the company’s first web platform.">
 <meta name="twitter:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
 <meta name="twitter:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
 <link rel="icon" type="image/png" sizes="96x96" href="../../share/favicon-96.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../share/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
-<meta name="description" content="Designing Vizzy Labs’ first web app, from customer feedback to video discovery, shot-by-shot analysis and Meta ad reports.">
+<meta name="description" content="As a founding designer at Vizzy Labs, Clara Jiao designed video discovery, shot analysis and Meta reporting for the company’s first web platform.">
 <link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
 <link rel="stylesheet" href="../project-pager.css?v=12187ab91b22">
 <link rel="stylesheet" href="../detail.css?v=1aa24a703918">
@@ -113,19 +113,21 @@ main figcaption{margin-top:16px;text-wrap:pretty}
 .scene,.board,.board>img,.board span,.pointer,.outline,.lens img,.lens .typed{position:absolute;top:0;left:0}
 .scene,.board{width:100%;height:100%}
 .board{will-change:transform}
+.unfold{background:#f3f5fc}
+.share-count{display:flex;align-items:center;background:#f1f3fa;color:#333438;font:500 .97cqw/1 Arial,sans-serif}
+
 .board span,.lens{overflow:hidden}
 .board span img{position:absolute;max-width:none}
 .stage .typing,.lens .typed{background:white;color:#171831;font:400 1.22cqw/1.5 Arial,sans-serif;text-align:left;top:48.8%;left:34.8%;width:45%;padding:.17em .2em .6em}
-.lens .typed{left:2.4%;top:8%;font-size:4cqw;width:97%}
+.lens .typed{left:2.45%;top:8%;font-size:2.52cqw;width:93%}
 .typing:after,.typed:after{content:'';border-left:1px solid #5856d6;margin-left:2px}
 .pinned{width:100%;height:100%;pointer-events:none}
 .film-frame{border-radius:6px}
 .board .pinned .film-frame img[width="580"]{width:100%;height:100%;object-fit:cover}
-.outline{border:2px solid #635ae6;box-shadow:0 0 0 1px #fff9,0 0 0 4px #7668ef22;border-radius:6px;pointer-events:none;transition:opacity .18s}
-.outline:before{content:attr(data-number);position:absolute;background:#5856d6;color:#fff;font:600 clamp(9px,1.3cqw,13px)/1 CJMono,monospace;padding:.42em .56em;border-radius:5px;top:-14px;left:-11px;box-shadow:0 2px 5px #2a246639}
-.pointer{width:clamp(17px,3.2cqw,32px);pointer-events:none;transform-origin:0 0;will-change:transform}
+.outline{border:clamp(1.25px,.23cqw,2.25px) solid #635ae6;box-shadow:0 0 0 1px #fff9,0 0 0 .38cqw #7668ef22;border-radius:clamp(3px,.65cqw,8px);pointer-events:none;transition:opacity .18s}
+.pointer{width:clamp(11px,2.45cqw,26px);pointer-events:none;translate:-10% -6%;transform-origin:10% 6%;will-change:transform}
 .pointer svg{display:block;filter:drop-shadow(0 2px 2px #16163155)}
-.pointer:before{content:'';position:absolute;width:280%;aspect-ratio:1;border-radius:50%;background:#7973fc4d;border:2px solid #504ec6;top:0;left:0;transform:translate(-50%,-50%) scale(var(--ring));opacity:calc(1 - var(--ring))}
+.pointer:before{content:'';position:absolute;width:200%;aspect-ratio:1;border-radius:50%;background:#7973fc4d;border:2px solid #504ec6;top:6%;left:10%;transform:translate(-50%,-50%) scale(var(--ring));opacity:calc(1 - var(--ring))}
 .transport,.chapters{display:flex;align-items:center;gap:clamp(10px,1.1vw,19px)}
 .transport{margin-top:20px;min-height:48px}
 .transport button{display:grid;place-items:center;min-height:44px;color:var(--ink);font:400 14px/1.35 var(--detail-font)}
@@ -347,6 +349,44 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
  .spec span{position:absolute;right:0;top:17px}
  .spec :is(b,i){width:21px;height:12px}
 }
+
+/* Case introduction */
+.case-type{font:500 12px/1.7 CJMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5250b7;display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.case-type i{height:4px;width:4px;border-radius:50%;background:#9f9edb}
+body[data-case=vizzy] main .intro.wrap h1{font-size:clamp(38px,3.7vw,54px);line-height:1.14;max-width:40ch;margin-bottom:19px}
+body[data-case=vizzy] main .intro.wrap p{max-width:85ch;letter-spacing:.005em}
+body[data-case=vizzy] main a.evidence{color:#4846b3;font-weight:400;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#b9b9ea;text-decoration-thickness:1px}
+body[data-case=vizzy] main a.evidence:hover{text-decoration-color:currentColor}
+@media(min-width:768px){body[data-case=vizzy] main .timeline dl.wrap{grid-template-columns:1fr 1.15fr .9fr 1.5fr}}
+@media(max-width:767px){
+ .case-type{font-size:10px;letter-spacing:.02em;gap:7px;margin-bottom:13px}
+ body[data-case=vizzy] main .intro.wrap h1{font-size:clamp(29px,6vw,36px);line-height:1.17;margin-bottom:14px}
+}
+@media(max-width:375px){.case-type{font-size:9px;gap:5px}}
+
+/* Keep a paused detail clear for inspection. */
+.walk:not(.animating) .pointer{visibility:hidden}
+.walk[data-film=home] .lens{margin-inline:auto}
+.board .row-toggle,.lens .row-toggle{position:absolute;background:#e9eafd;display:grid;place-items:center}
+.row-toggle:before{content:'';display:block;width:32%;aspect-ratio:1;border:solid #202333;border-width:0 .12em .12em 0;transform:translateY(-18%) rotate(45deg)}
+.board .row-toggle{font-size:1cqw}
+.lens .row-toggle{font-size:4.74cqw}
+
+.brand-mark{position:absolute;display:grid;place-items:center;color:white;font:bold 1em/1 Arial,sans-serif;letter-spacing:0}
+.annotation{container-type:inline-size}
+@media(min-width:768px){
+ .walk:not(.story) .magnifier{height:clamp(72px,calc(100cqw / var(--detail-ratio)),min(16vw,246px))}
+}
+@media(max-width:530px){
+ .walk:not(.story) .magnifier{height:clamp(66px,calc(100cqw / var(--detail-ratio)),min(42vw,175px))}
+ .walk:not(.story) .lens{margin-inline:0}
+}
+
+/* Reserve vertical space for changing crops as the walkthrough plays. */
+@media(max-width:1070px) and (min-width:768px){
+ .annotation{min-height:438px;display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-width:530px){.annotation{min-height:clamp(345px,92vw,380px)}}
 </style>
 </head>
 <body id="top" data-case="vizzy">
@@ -363,8 +403,9 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
 </header>
 <main>
   <div class="intro wrap">
-    <h1>Vizzy Labs</h1>
-    <p>I designed Vizzy’s first web app to help creative teams decide what to film next.</p>
+    <div class="case-type">B2B SaaS <i></i> AI &amp; analytics <i></i> 0 → 1 product design</div>
+    <h1>Vizzy Labs — AI‑Powered Creative Research for Video Advertising</h1>
+    <p>As a founding designer, I led the design of video discovery, shot analysis and Meta reporting from concept to launch. The founders used the platform to pitch investors and win early customers. Vizzy now reports analyzing <a class="evidence" href="https://www.vizzylabs.ai/">5M+ new videos daily</a>.</p>
   </div>
   <figure class="project-hero vizzy-cover">
     <div class="hero-track">
@@ -379,42 +420,42 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   </figure>
   <div class="timeline">
     <dl class="wrap">
-      <div><dt>Timeline</dt><dd>2025<br>One year, part-time</dd></div>
-      <div><dt>Product</dt><dd>0 → 1 web app<br>Video research &amp; analytics</dd></div>
-      <div><dt>Team</dt><dd>Founders, designers<br>and engineers</dd></div>
-      <div><dt>My role</dt><dd>Founding design team<br>I designed every flow and screen shown here.</dd></div>
+      <div><dt>Role</dt><dd>Founding Designer</dd></div>
+      <div><dt>Timeline</dt><dd>2025 · One year, part-time</dd></div>
+      <div><dt>Team</dt><dd>2 UX Designers</dd></div>
+      <div><dt>Scope</dt><dd>UX design, data visualization and engineering handoff</dd></div>
     </dl>
   </div>
   <section class="wrap context">
     <div class="prose">
-      <h2>From a pitch to a working product</h2>
+      <h2>Defining the first release</h2>
       <div>
-        <p>Our founders were pitching investors and looking for our first customers. They needed a working demo. I designed the first web flows, then revised them as the founders brought questions back from pitches.</p>
-        <p>Early feedback gave us a dilemma. Teams liked seeing an ad broken down into parts, but we still had little evidence that the analysis helped them plan their own work. I used one question to review my designs. <strong>Could someone take a finding from Vizzy into their next creative brief?</strong></p>
+        <p>Vizzy’s founders needed a working product to demonstrate the value of AI video analysis to prospective customers and investors. After each pitch, I translated the questions they brought back into revisions to the product’s navigation, layouts and interactions.</p>
+        <p>Early customers valued the ability to break an ad into individual elements. The harder task was deciding which elements to carry into the next campaign. <strong>My design goal was to connect each performance signal to a specific creative choice.</strong></p>
       </div>
     </div>
     <nav class="contents" aria-label="Design stories">
-      <a href="#home"><span>01</span><b>Creator</b><em>Which idea is worth filming?</em><strong>For You ↓</strong></a>
-      <a href="#search"><span>02</span><b>Creative strategist</b><em>What should go into the brief?</em><strong>Video search ↓</strong></a>
-      <a href="#meta"><span>03</span><b>Performance marketer</b><em>Which ads can I compare fairly?</em><strong>Meta reports ↓</strong></a>
+      <a href="#home"><span>01</span><b>Creator</b><em>Identify a format worth filming</em><strong>For You ↓</strong></a>
+      <a href="#search"><span>02</span><b>Creative strategist</b><em>Translate a reference video into a brief</em><strong>Video search ↓</strong></a>
+      <a href="#meta"><span>03</span><b>Performance marketer</b><em>Compare creative approaches across campaigns</em><strong>Meta reports ↓</strong></a>
     </nav>
-    <small>I’ve paired early explorations and related design alternatives with notes from our customer conversations and product briefs. The demos use sample ads and metrics.</small>
+    <small>I designed all five workflows and the screens shown below. The walkthroughs use illustrative ads and performance data.</small>
   </section>
 
   <section id="home">
     <div class="wrap opener">
       <span class="kicker">01 &nbsp; / &nbsp; Homepage hierarchy</span>
-      <h2>What should a creator see before they search?</h2>
+      <h2>Prioritizing creative formats on the homepage</h2>
       <div class="rationale">
         <aside><span>Customer feedback</span><p>One brand wanted help adapting a trending script to its own product. Finding a popular video was only half the job.</p></aside>
-        <div><h3>I tried two ways into the same data</h3><p>We knew a new creator’s industry from sign-up, but had little else to personalize the feed. I designed two starting points for a clothing creator with no search term in mind.</p></div>
+        <div><h3>Designing for a first visit</h3><p>At sign-up, industry was our strongest signal for personalization. I explored two ways to organize the same clothing data for a creator starting with an open brief.</p></div>
       </div>
     </div>
-    <div class="wrap pair comparison home-options"><figure><div class="option"><span>Exploration</span><h3>Lead with competitors</h3></div><button class="shot crop" data-name="For You · Brands first" data-start="5" aria-label="Enlarge For You · Brands first"><span style="aspect-ratio:1140/640"><img style="width:126.3157894736842%;left:-25%;top:-11.71875%" width="2880" height="1620" loading="lazy" src="../assets/vizzy-brands.webp" alt="Account and brand tables above video formats and customer pain points"><span aria-hidden="true" class="mark" style="left:1.3157894736842106%;top:10.78125%;width:98.0701754385965%;height:39.21875%"></span></span></button><figcaption>Brand and account tables made sense for tracking competitors. In a new brief, though, even the top brand’s view count gave me little to put on a shot list.</figcaption></figure>
-      <figure><div class="option"><span>My choice</span><h3>Lead with a filming idea</h3></div><button class="shot crop" data-name="For You · Formats first" data-start="5" aria-label="Enlarge For You · Formats first"><span style="aspect-ratio:1140/640"><img style="width:126.3157894736842%;left:-25%;top:-11.71875%" width="2880" height="2866" loading="lazy" src="../assets/vizzy-home.webp" alt="Clothing trends above brand rankings and the full Temu video feed"><span aria-hidden="true" class="mark" style="left:1.3157894736842106%;top:10.78125%;width:98.0701754385965%;height:49.84375%"></span></span></button><figcaption>I paired formats with shopper concerns. A creator could pick “one cardigan, three ways” and use the try-on to address poor fit. I kept the rankings one row down.</figcaption></figure></div>
+    <div class="wrap pair comparison home-options"><figure><div class="option"><span>Exploration</span><h3>Competitor rankings first</h3></div><button class="shot crop" data-name="For You · Brands first" data-start="5" aria-label="Enlarge For You · Brands first"><span style="aspect-ratio:1140/640"><img style="width:126.3157894736842%;left:-25%;top:-11.71875%" width="2880" height="1620" loading="lazy" src="../assets/vizzy-brands.webp" alt="Account and brand tables above video formats and customer pain points"><span aria-hidden="true" class="mark" style="left:1.3157894736842106%;top:10.78125%;width:98.0701754385965%;height:39.21875%"></span></span></button><figcaption>Leading with brands and accounts favored competitor monitoring. Creators had to scan two tables before seeing an example they could adapt.</figcaption></figure>
+      <figure><div class="option"><span>My choice</span><h3>Video formats first</h3></div><button class="shot crop" data-name="For You · Formats first" data-start="5" aria-label="Enlarge For You · Formats first"><span style="aspect-ratio:1140/640"><img style="width:126.3157894736842%;left:-25%;top:-11.71875%" width="2880" height="2866" loading="lazy" src="../assets/vizzy-home.webp" alt="Clothing trends above brand rankings and the full Temu video feed"><span aria-hidden="true" class="mark" style="left:1.3157894736842106%;top:10.78125%;width:98.0701754385965%;height:49.84375%"></span></span></button><figcaption>I moved formats and shopper concerns above the rankings. A creator could pair a three-look cardigan video with a specific concern, such as fit.</figcaption></figure></div>
     <div class="wrap footnote">
-      <h3>What I left for the leaderboard</h3>
-      <p>The leaderboard brief called for detailed comparisons. I tried an expandable row behind <strong>View More</strong>. It kept the rank and video count in sight while a creator checked the examples behind an average. That left room for more ideas on the homepage.</p>
+      <h3>Keeping the homepage scannable</h3>
+      <p>I reserved detailed comparisons for the leaderboard. Expanding a row lets creators inspect the videos behind an average while keeping the rank, sample size and trend visible.</p>
     </div>
     <div class="wash"><div class="walk wide" data-film="home" role="group" aria-label="Discover a format and explore its videos"></div></div>
   </section>
@@ -422,27 +463,27 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   <section id="search">
     <div class="wrap opener">
       <span class="kicker">02 &nbsp; / &nbsp; Search results</span>
-      <h2>Why I gave up a column of video results</h2>
-      <p>A creative lead wanted a ranking of selling points to decide which one to mention first in a script. I looked at what happened next. After choosing “fresh ingredients,” how would a strategist see the different ways brands made that claim?</p>
+      <h2>Balancing search result density with creative context</h2>
+      <p>A creative lead wanted to rank selling points to decide how to sequence a script. I explored how a strategist could move from a claim like “fresh ingredients” to examples of how different brands communicated it.</p>
       <ol class="layouts" aria-label="Search layout sketches reconstructed from the product brief and my designs">
         <li><span>Original product</span><div class="wire tabs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <h3>Separate tabs</h3><p>Switching to the library hid the ranking I wanted to check.</p></li>
+          <h3>Separate tabs</h3><p>Opening the video library removed the selling-point ranking from view.</p></li>
         <li><span>Video Library brief</span><div class="wire detail" aria-hidden="true"><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><em></em></div>
-          <h3>Grid beside details</h3><p>The brief suggested 3–4 cards per row beside one video’s analysis. That gave one video half the screen.</p></li>
+          <h3>Grid beside details</h3><p>The proposed grid fit 3–4 cards per row, reserving half the screen for a single video’s analysis.</p></li>
         <li><span>My search layout</span><div class="wire ranked" aria-hidden="true"><em></em><i></i><i></i></div>
-          <h3>Claim and clips</h3><p>I used that half for the ranking. Selecting a claim updates its examples. A click opens the full analysis.</p></li>
+          <h3>Claim and clips</h3><p>I kept the ranking beside the relevant clips and moved individual analysis to a dedicated view.</p></li>
       </ol>
-      <p>That left half the screen for video cards. I tried three across. Could I tell who posted each video and what they said before pressing play?</p>
+      <p>With half the screen available for previews, I compared two layouts against the same task — identifying the source and message of each ad before playback.</p>
     </div>
-    <div class="wrap pair comparison result-options"><figure><div class="option"><span>Earlier layout</span><h3>Three previews per row</h3></div><button class="shot crop" data-name="Search · Three-column exploration" data-start="229" aria-label="Enlarge Search · Three-column exploration"><span style="aspect-ratio:666/425"><img style="width:216.21621621621622%;left:-108.55855855855856%;top:-70.3529411764706%" width="2880" height="2480" loading="lazy" src="../assets/vizzy-grid.webp" alt="Three portrait previews with captions, numbers and actions over or below each video"></span></button><figcaption>On the middle card, Maya’s name and caption compete with the bowl in her hands. Two buttons below every preview take up space even while I’m scanning.</figcaption></figure>
-      <figure><div class="option"><span>July card design</span><h3>Two previews with a source</h3></div><button class="shot crop" data-name="Search · Dog food results" data-start="229" aria-label="Enlarge Search · Dog food results"><span style="aspect-ratio:666/425"><img style="width:216.21621621621622%;left:-108.55855855855856%;top:-70.3529411764706%" width="2304" height="3269" loading="lazy" src="../assets/vizzy-search.webp" alt="Ranked selling points, video examples and the full grid of relevant ads"></span></button><figcaption>I traded a preview for a consistent header. With the platform, name and caption aligned, I can compare the brand’s pitch with Maya’s take before watching either.</figcaption></figure></div>
+    <div class="wrap pair comparison result-options"><figure><div class="option"><span>Earlier layout</span><h3>Three previews per row</h3></div><button class="shot crop" data-name="Search · Three-column exploration" data-start="229" aria-label="Enlarge Search · Three-column exploration"><span style="aspect-ratio:666/425"><img style="width:216.21621621621622%;left:-108.55855855855856%;top:-70.3529411764706%" width="2880" height="2480" loading="lazy" src="../assets/vizzy-grid.webp" alt="Three portrait previews with captions, numbers and actions over or below each video"></span></button><figcaption>Overlaying the creator’s name and caption obscured the product in Maya’s video. Two persistent actions also reduced space for the preview.</figcaption></figure>
+      <figure><div class="option"><span>July card design</span><h3>Two previews with source details</h3></div><button class="shot crop" data-name="Search · Dog food results" data-start="229" aria-label="Enlarge Search · Dog food results"><span style="aspect-ratio:666/425"><img style="width:216.21621621621622%;left:-108.55855855855856%;top:-70.3529411764706%" width="2304" height="3269" loading="lazy" src="../assets/vizzy-search.webp" alt="Ranked selling points, video examples and the full grid of relevant ads"></span></button><figcaption>I removed one column and aligned the platform, creator and caption above each video. This made a brand demonstration easier to distinguish from a creator review.</figcaption></figure></div>
     <div class="wash"><div class="walk wide" data-film="search" role="group" aria-label="Search for dog food and inspect a relevant ad"></div></div>
     <div class="wrap study cardstudy">
       <div>
         <span class="kicker">Card interaction</span>
-        <h3>Which actions could wait?</h3>
-        <p>Our review of Foreplay showed that people could choose which card details to display. Pipiads put more data on the card. I wanted a consistent place to look across TikTok, Facebook and Instagram.</p>
-        <p>In my July explorations I drew separate hover states for the card and platform icon. I kept View Details visible and revealed Save, Download and Copy Link on hover. That gave the footage more room, but made those actions less obvious.</p>
+        <h3>Prioritizing actions on each card</h3>
+        <p>Our competitive review surfaced two approaches. Foreplay let users configure card details. Pipiads displayed more performance data by default. I prioritized a consistent layout across TikTok, Facebook and Instagram.</p>
+        <p>I designed separate hover states for the card and platform icon. Keeping View Details visible while revealing secondary actions on hover preserved space for the video at the cost of discoverability.</p>
       </div>
       <figure class="card-sample">
         <button class="hover-card" aria-label="Reveal video card actions" aria-pressed="false">
@@ -455,14 +496,14 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
     <div class="violet" id="clips">
       <div class="wrap opener">
         <span class="kicker">Video analysis by clips</span>
-        <h2>Was it the line or the way they showed the product?</h2>
+        <h2>Connecting script analysis to the timing of each shot</h2>
         <div class="rationale">
-        <aside><span>Creative lead feedback</span><p>The team already marked up scripts by topic and noted details like lighting and who was on camera. They still struggled to tell which part of a video mattered.</p></aside>
-        <div><h3>I anchored the analysis to playback</h3><p>In a script, a sentence can run across two shots. I used the camera cut as the boundary instead. Each column pairs a frame with the words spoken over it. I specified that selecting a column should seek to that shot and playback should highlight the current column.</p></div>
+        <aside><span>Creative lead feedback</span><p>The team annotated scripts by topic and logged visual details separately. It was difficult to isolate the contribution of a line of dialogue from the way the product appeared on screen.</p></aside>
+        <div><h3>Synchronizing playback and analysis</h3><p>A sentence can span multiple shots. I organized the analysis around camera cuts, pairing each frame with its voiceover. Selecting a column jumps to the corresponding shot, and playback highlights the active column.</p></div>
       </div>
       </div>
-      <div class="wrap pair comparison clip-options"><figure><div class="option"><span>Transcript</span><h3>What did Maya say?</h3></div><button class="shot crop" data-name="Video details · Clip breakdown" data-start="489" aria-label="Enlarge Video details · Clip breakdown"><span style="aspect-ratio:566/120"><img style="width:254.41696113074204%;left:-106.71378091872792%;top:-465.8333333333333%" width="2880" height="3822" loading="lazy" src="../assets/vizzy-analysis.webp" alt="Maya and Milo’s video, performance, script and four-column shot analysis"><span aria-hidden="true" class="mark" style="left:1.0600706713780919%;top:16.666666666666668%;width:95.93639575971731%;height:65.83333333333333%"></span></span></button><figcaption>At two seconds, the words tell me which ingredients to mention. I could read the same line straight to camera.</figcaption></figure>
-      <figure><div class="option"><span>Shot breakdown</span><h3>How did she show it?</h3></div><div class="story-detail"><img loading="lazy" src="../assets/vizzy-clip-2.webp" alt="Maya holds a bowl of chicken and carrots up to the camera" width="580" height="1031"><div><span>00:02–00:05</span><b>Close-up</b><p>Cut to the bowl as Maya lists the ingredients.</p></div></div><figcaption>Now the brief can say “Cut to the bowl on the word chicken.” The team can try that shot and test whether it makes a difference.</figcaption></figure></div>
+      <div class="wrap pair comparison clip-options"><figure><div class="option"><span>Transcript</span><h3>Spoken message</h3></div><button class="shot crop" data-name="Video details · Clip breakdown" data-start="489" aria-label="Enlarge Video details · Clip breakdown"><span style="aspect-ratio:566/120"><img style="width:254.41696113074204%;left:-106.71378091872792%;top:-465.8333333333333%" width="2880" height="3822" loading="lazy" src="../assets/vizzy-analysis.webp" alt="Maya and Milo’s video, performance, script and four-column shot analysis"><span aria-hidden="true" class="mark" style="left:1.0600706713780919%;top:16.666666666666668%;width:95.93639575971731%;height:65.83333333333333%"></span></span></button><figcaption>The transcript identifies the ingredients Maya names. It leaves the timing of the product reveal open to interpretation.</figcaption></figure>
+      <figure><div class="option"><span>Shot breakdown</span><h3>Visual direction</h3></div><div class="story-detail"><img loading="lazy" src="../assets/vizzy-clip-2.webp" alt="Maya holds a bowl of chicken and carrots up to the camera" width="580" height="1031"><div><span>00:02–00:05</span><b>Close-up</b><p>Cut to the bowl as Maya lists the ingredients.</p></div></div><figcaption>The brief can now specify when to cut to the bowl. The team has a concrete variation to test in the next shoot.</figcaption></figure></div>
       <div class="walk wide" data-film="clips" role="group" aria-label="Unlock a video breakdown and follow the shots"></div>
     </div>
   </section>
@@ -470,16 +511,16 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   <section id="meta">
     <div class="wrap opener">
       <span class="kicker">03 &nbsp; / &nbsp; Meta reporting</span>
-      <h2>What happens when a marketer wants a fifth metric?</h2>
+      <h2>Making metric selection visible across reports</h2>
       <div class="rationale">
         <aside><span>Meta reporting brief</span><p>The Motion example in our brief paired spend with return on ad spend above each ad. The brief also called for a table where marketers could inspect more numbers.</p></aside>
-        <div><h3>I kept the full table and limited the chart</h3><p>The table could scroll sideways. The chart had to keep each ad beside its numbers. I specified a four-metric limit for the chart and explored two ways to see which metrics were taking up those slots.</p></div>
+        <div><h3>Separating overview metrics from detailed analysis</h3><p>I retained horizontal scrolling for the detailed table and limited the chart to four metrics. With that constraint, marketers needed to see the full selection before deciding which metric to replace.</p></div>
       </div>
     </div>
-    <div class="wrap pair comparison metric-options"><figure><div class="option"><span>Report control</span><h3>A compact checklist</h3></div><button class="shot crop" data-name="Reports · Checklist exploration" data-start="75" aria-label="Enlarge Reports · Checklist exploration"><span style="aspect-ratio:672/490"><img style="width:214.28571428571428%;left:-44.345238095238095%;top:-29.591836734693878%" width="2880" height="2100" loading="lazy" src="../assets/vizzy-dropdown.webp" alt="Report metrics menu with selected checkboxes distributed through the list"><span aria-hidden="true" class="mark" style="left:18.154761904761905%;top:10.816326530612244%;width:39.285714285714285%;height:79.59183673469387%"></span></span></button><figcaption>The report menu kept the chart visible. But to check my selection, I had to scan past unchecked rows from Spend down to AOV.</figcaption></figure>
-      <figure><div class="option"><span>Overview control</span><h3>Four visible slots</h3></div><button class="shot crop" data-name="Metrics · Four selected" data-start="0" aria-label="Enlarge Metrics · Four selected"><span style="aspect-ratio:672/490"><img style="width:214.28571428571428%;left:-57.142857142857146%;top:-5.1020408163265305%" width="2880" height="1732" loading="lazy" src="../assets/vizzy-limit.webp" alt="Four selected metrics with the remaining options and Update disabled"><span aria-hidden="true" class="mark" style="left:8.333333333333334%;top:18.775510204081634%;width:83.63095238095238%;height:18.163265306122447%"></span></span></button><figcaption>For the overview I gave up some chart visibility. Pinning the four choices above search meant I could see and remove any one of them, even with a new search active.</figcaption></figure></div>
+    <div class="wrap pair comparison metric-options"><figure><div class="option"><span>Report control</span><h3>A compact checklist</h3></div><button class="shot crop" data-name="Reports · Checklist exploration" data-start="75" aria-label="Enlarge Reports · Checklist exploration"><span style="aspect-ratio:672/490"><img style="width:214.28571428571428%;left:-44.345238095238095%;top:-29.591836734693878%" width="2880" height="2100" loading="lazy" src="../assets/vizzy-dropdown.webp" alt="Report metrics menu with selected checkboxes distributed through the list"><span aria-hidden="true" class="mark" style="left:18.154761904761905%;top:10.816326530612244%;width:39.285714285714285%;height:79.59183673469387%"></span></span></button><figcaption>The dropdown preserves chart visibility during quick edits. Reviewing the full selection requires scanning past unchecked options.</figcaption></figure>
+      <figure><div class="option"><span>Overview control</span><h3>Four visible slots</h3></div><button class="shot crop" data-name="Metrics · Four selected" data-start="0" aria-label="Enlarge Metrics · Four selected"><span style="aspect-ratio:672/490"><img style="width:214.28571428571428%;left:-57.142857142857146%;top:-5.1020408163265305%" width="2880" height="1732" loading="lazy" src="../assets/vizzy-limit.webp" alt="Four selected metrics with the remaining options and Update disabled"><span aria-hidden="true" class="mark" style="left:8.333333333333334%;top:18.775510204081634%;width:83.63095238095238%;height:18.163265306122447%"></span></span></button><figcaption>In the overview, I pinned selected metrics above search. Every selection remains visible and removable, even when a new query filters the list.</figcaption></figure></div>
     <div class="wrap boundaries">
-      <h3>Three states I designed for handoff</h3>
+      <h3>Selection rules for engineering handoff</h3>
       <div><button class="shot spec" data-name="Metrics · Empty selection" aria-label="Open design, none selected"><span aria-hidden="true"><b></b><b></b><b></b><b></b></span><strong>None selected ↗</strong>Keep Update disabled so a blank overview can’t be saved.</button>
       <button class="shot spec" data-name="Metrics · Four selected" aria-label="Open design, all four selected"><span aria-hidden="true"><i></i><i></i><i></i><i></i></span><strong>All four selected ↗</strong>Disable the remaining choices. Keep every remove button active.</button>
       <button class="shot spec" data-name="Metrics · Selection changed" aria-label="Open design, one removed"><span aria-hidden="true"><i></i><i></i><i></i><b></b></span><strong>One removed ↗</strong>Enable the other choices again and allow an update with three.</button></div>
@@ -487,17 +528,17 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
     <div class="wash"><div class="walk wide" data-film="metrics" role="group" aria-label="Customize the headline metrics"></div></div>
     <div class="wrap opener tagging" id="tags">
       <span class="kicker">Grouping ads</span>
-      <h2>Four ads, one tag, four trips to the menu</h2>
+      <h2>Scaling creative tagging across campaigns</h2>
       <div class="rationale">
-        <aside><span>Customer feedback</span><p>One team singled out tagging as the part that best captured what was in a video. They wanted finer distinctions between creatives.</p></aside>
-        <div><h3>I designed for edits across campaigns</h3><p>Say four ads in different campaigns all show a taste test. My inline picker meant tagging them one at a time. How could a marketer edit the set and still check each thumbnail?</p></div>
+        <aside><span>Customer feedback</span><p>A customer valued how accurately tags described a video and wanted more granular distinctions between creative treatments.</p></aside>
+        <div><h3>Extending single edits to batch selection</h3><p>Tagging four taste-test ads across campaigns required four separate edits in my initial layout. I explored how marketers could apply one tag to the entire selection while verifying each thumbnail.</p></div>
       </div>
     </div>
-    <div class="wrap pair comparison tag-options"><figure><div class="option"><span>Single edit</span><h3>Work inside one row</h3></div><button class="shot crop" data-name="Reports · Inline tag editing" data-start="534" aria-label="Enlarge Reports · Inline tag editing"><span style="aspect-ratio:740/399"><img style="width:194.59459459459458%;left:-40.54054054054054%;top:-151.37844611528823%" width="2880" height="2390" loading="lazy" src="../assets/vizzy-inline.webp" alt="An editor attached to one ad in the reporting table"><span aria-hidden="true" class="mark" style="left:42.567567567567565%;top:33.83458646616541%;width:34.45945945945946%;height:65.41353383458646%"></span></span></button><figcaption>I kept the cell menu for correcting one ad. To keep longer tag lists from stretching the rows, I specified two or three visible tags and a count for the rest.</figcaption></figure>
-      <figure><div class="option"><span>Batch edit</span><h3>Work across the selection</h3></div><button class="shot crop" data-name="Creative Tags · Edit together" data-start="0" aria-label="Enlarge Creative Tags · Edit together"><span style="aspect-ratio:1385/746"><img style="width:103.971119133574%;left:-3.898916967509025%;top:-8.04289544235925%" width="2880" height="1732" loading="lazy" src="../assets/vizzy-group.webp" alt="Four checked rows and the tag details panel with add and create options"><span aria-hidden="true" class="mark" style="left:79.42238267148015%;top:1.3404825737265416%;width:19.783393501805055%;height:61.52815013404826%"></span></span></button><figcaption>For a batch I collapsed the navigation and narrowed the table. That gave the editor room for tag search and creation while keeping the selected ads in sight.</figcaption></figure></div>
+    <div class="wrap pair comparison tag-options"><figure><div class="option"><span>Single edit</span><h3>Inline correction</h3></div><button class="shot crop" data-name="Reports · Inline tag editing" data-start="534" aria-label="Enlarge Reports · Inline tag editing"><span style="aspect-ratio:740/399"><img style="width:194.59459459459458%;left:-40.54054054054054%;top:-151.37844611528823%" width="2880" height="2390" loading="lazy" src="../assets/vizzy-inline.webp" alt="An editor attached to one ad in the reporting table"><span aria-hidden="true" class="mark" style="left:42.567567567567565%;top:33.83458646616541%;width:34.45945945945946%;height:65.41353383458646%"></span></span></button><figcaption>I kept the cell menu for correcting one ad. To keep longer tag lists from stretching the rows, I specified two or three visible tags and a count for the rest.</figcaption></figure>
+      <figure><div class="option"><span>Batch edit</span><h3>Shared editing panel</h3></div><button class="shot crop" data-name="Creative Tags · Edit together" data-start="0" aria-label="Enlarge Creative Tags · Edit together"><span style="aspect-ratio:1385/746"><img style="width:103.971119133574%;left:-3.898916967509025%;top:-8.04289544235925%" width="2880" height="1732" loading="lazy" src="../assets/vizzy-group.webp" alt="Four checked rows and the tag details panel with add and create options"><span aria-hidden="true" class="mark" style="left:79.42238267148015%;top:1.3404825737265416%;width:19.783393501805055%;height:61.52815013404826%"></span></span></button><figcaption>For a batch I collapsed the navigation and narrowed the table. That gave the editor room for tag search and creation while keeping the selected ads in sight.</figcaption></figure></div>
     <div class="wrap grouping">
-      <h3>What does one bar represent?</h3>
-      <p>The team wanted tag comparison to stand out, so I gave it a separate button. That created a conflict with Group by. I specified that choosing a tag category clears the previous grouping. Switch from Ad Name to Product and each bar now represents a product group.</p>
+      <h3>One grouping rule per chart</h3>
+      <p>I gave Compare by Tags a dedicated entry point and made it mutually exclusive with Group By. Switching from Ad Name to Product clears the previous grouping so every bar represents the same unit of comparison.</p>
     </div>
     <div class="tag-bg"><div class="walk wide" data-film="tags" role="group" aria-label="Tag several creatives and compare groups"></div></div>
   </section>
@@ -537,11 +578,11 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   </div>
   <section class="wash">
     <div class="wrap ending prose">
-      <h2>What shipped &amp; what I learned</h2>
+      <h2>Launch and business impact</h2>
       <div>
-        <p><strong>We launched Vizzy’s first web app.</strong> The founders used it in pitches, and the company went on to secure orders from several customers and a round of funding.</p>
-        <p>The biggest change in my process was how I reviewed a screen. I started by asking how many results would fit. By the end, I was checking whether a strategist could point to one shot and explain why it belonged in a brief.</p>
-        <small>Pitch feedback helped shape the designs. To evaluate them in practice, I’d watch strategists build a real shot list and see where they still need to leave Vizzy.</small>
+        <p><strong>We launched Vizzy’s first web platform.</strong> The founders used the working product in customer and investor demonstrations. Vizzy secured its first customer orders and raised a round of funding.</p>
+        <p>The design question that stayed with me was how much evidence a strategist needs to act. In search, that meant giving up a column of results. In the shot breakdown, it meant preserving the exact moment a product appeared.</p>
+        <small>In a later <a class="evidence" href="https://www.vizzylabs.ai/results/manus.html">campaign for Manus</a>, Vizzy reports that its team analyzed 305 videos and over 150 comments to develop five creative briefs in March 2026.</small>
       </div>
     </div>
   </section>
@@ -670,58 +711,59 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   addEventListener('resize',schedule)
   document.fonts.ready.then(schedule)
   updateCover()
-  // Coordinates stay in the original 1440px-wide artboards. Each detail is
-  // both the focus outline on the screen and the source for its magnifier.
+  // Artboard coordinates, in design pixels. A target is the complete control
+  // or chart. The optional detail defines a separate crop for the reading pane.
+  // Pointer destinations use this same coordinate space, including during scroll.
   const films={
     home:[
-      {art:'home',label:'Spot a pattern',box:[318,209,336,231],path:[[772,622],[546,362],[410,292],[396,409]],
-       title:'Pair the idea with a sample',why:'I put the example beside its average views and sales. “One cardigan, three ways” is easier to picture than a format name alone.'},
-      {art:'home',label:'Browse examples',scroll:623,box:[303,798,298,163],path:[[397,1035],[344,829],[479,946],[110,906]],click:true,
-       title:'Keep brand research close',why:'For a creator with a brand in mind, I kept the feed filter on the homepage. Choosing Temu narrows the examples without a new search.'},
-      {art:'ranking',label:'Check the trend',box:[1136,363,134,174],path:[[110,283],[934,448],[1193,450],[581,228]],click:true,
-       title:'Separate volume from growth',why:'A high average can come from a handful of videos. I kept the count beside the seven-day trend so creators can check both.'},
-      {art:'formats',label:'Open a format',box:[310,478,293,224],path:[[581,228],[328,509],[435,625],[642,650]],expand:true,
-       title:'Keep the comparison in place',why:'Expanding a row costs vertical space. It also keeps the rank visible while the creator checks the footage.'}
+      {art:'home',label:'Find a format',box:[315,206,338,238],to:[402,411],
+       title:'A format creators can evaluate',why:'I paired a sample video with average views, sales volume and the number of examples behind each format.'},
+      {art:'home',label:'Filter by brand',scroll:623,box:[298,800,101,54],detail:[280,791,221,72],to:[375,832],
+       title:'Brand filters within the feed',why:'I placed brand filters directly above the videos. Selecting Temu narrows the feed while preserving the creator’s industry context.'},
+      {art:'ranking',label:'Read trends',box:[1138,360,126,243],detail:[1134,359,134,242],to:[1245,565],
+       title:'Momentum alongside rank',why:'Seven-day trend lines distinguish rising interest from a decline, even when both selling points rank highly by average views.'},
+      {art:'formats',label:'Expand a row',box:[304,480,1112,60],detail:[304,480,304,60],to:[324,510],expand:true,
+       title:'Examples in context',why:'Expanding Try-on haul reveals the underlying videos while preserving the row’s rank, view count and trend.'}
     ],
     search:[
-      {art:'query',label:'Search',scroll:174,box:[490,384,427,153],path:[[776,520],[555,417],[704,423],[1144,501]],type:true,click:true,
-       title:'Start with a familiar term',why:'I grouped suggestions by industry, product and brand so a strategist can start with “dog food” without naming a competitor.'},
-      {art:'search',label:'Read the signal',box:[322,350,375,178],path:[[1144,327],[521,389],[478,473],[593,483]],
-       title:'Give the count context',why:'302 ads sounds like a lot. Showing the full sample of 1,229 makes it clear that about one in four mention fresh ingredients.'},
-      {art:'search',label:'Pick an ad',scroll:219,box:[1068,311,327,151],path:[[598,709],[984,512],[1223,652],[1220,438]],click:true,
-       title:'Let sources tell the story',why:'I kept the selected claim in view as the strategist moves from a brand’s product shot to Maya’s home video.'},
-      {art:'unlock',label:'Inspect the video',box:[812,151,397,153],path:[[1220,219],[1080,204],[840,205],[672,473]],
-       title:'Save the transcript for later',why:'I put the script on the detail page. It becomes useful once someone has picked a video to study.'}
+      {art:'query',label:'Search',scroll:174,box:[483,381,699,157],detail:[484,383,697,152],to:[1144,498],type:true,click:true,
+       title:'A product as the starting point',why:'A strategist can start with “dog food” and use the grouped suggestions to refine the search by product, industry or brand.'},
+      {art:'search',label:'Check share',box:[349,258,321,177],detail:[339,249,341,195],to:[585,408],
+       title:'The denominator matters',why:'I showed the sample size alongside the percentage. Fresh ingredients appear in 302 of 1,229 videos, about one in four.'},
+      {art:'search',label:'Select an ad',scroll:219,box:[1162,420,110,37],detail:[1070,313,299,146],to:[1220,441],click:true,
+       title:'Source before selection',why:'I kept the creator, platform and caption above View Details so a strategist could distinguish a creator review from a brand demonstration.'},
+      {art:'unlock',label:'Review results',box:[797,152,607,157],detail:[790,146,620,170],to:[1105,208],
+       title:'Performance beside the creative',why:'I grouped views, likes and shares beside the original video so a strategist could assess reach and engagement before studying the script.'}
     ],
     clips:[
-      {art:'unlock',label:'Read the script',box:[603,418,378,147],path:[[519,397],[725,468],[765,653],[778,778]],
-       title:'Keep the transcript accessible',why:'I kept the script outside the token gate. Someone who only needs the opening line can copy it and move on.'},
-      {art:'unlock',scroll:663,label:'Unlock',box:[825,1117,364,160],path:[[778,1441],[838,1106],[1011,1224]],click:true,
-       title:'Preview the exchange',why:'I showed the token prompt over the frames so people know what the extra analysis will cover.'},
-      {art:'progress',scroll:663,label:'Analyze',box:[819,1107,380,156],path:[[1011,1224],[1104,1211],[1197,1288]],duration:3900,
-       title:'Keep the wait local',why:'The breakdown can take up to 30 seconds. I put the estimate in that section and left the script available.'},
-      {art:'analysis',scroll:979,label:'Follow the shots',box:[740,1078,140,248],path:[[1188,1315],[801,1343],[1323,1343]],story:true,duration:10000,
-       title:'Use the frame as a reference',why:'The highlight follows the current shot. Each column keeps the timing, camera angle and voiceover together.'}
+      {art:'unlock',label:'Read script',box:[602,414,798,151],detail:[604,421,370,101],to:[799,447],
+       title:'Access to the original script',why:'I kept the timestamped transcript available before analysis. A strategist can copy the opening line without spending a token.'},
+      {art:'unlock',scroll:663,label:'Unlock',box:[906,1197,205,54],detail:[829,1130,359,136],to:[1020,1227],click:true,
+       title:'An explicit token cost',why:'I placed the unlock action over the shot previews, showing exactly which part of the analysis requires a token.'},
+      {art:'progress',scroll:663,label:'Analyze',box:[833,1131,351,112],detail:[819,1111,380,153],duration:3900,
+       title:'A visible processing time',why:'Analysis can take up to 30 seconds. I kept the progress message inside the breakdown so the script remains available.'},
+      {art:'analysis',scroll:979,label:'Follow shots',box:[740,1078,140,248],story:true,duration:10000,
+       title:'Playback tied to the shot list',why:'The active frame advances with playback. Each column connects timing, camera direction and voiceover to one shot.'}
     ],
     metrics:[
-      {art:'overview',label:'Overview',box:[1102,76,323,171],path:[[600,346],[903,203],[1265,213],[1360,116]],click:true,
-       title:'Separate scope from selection',why:'I placed the date range beside Metrics. A marketer can confirm the time period before changing what to measure.'},
-      {art:'limit',label:'Four selected',box:[686,143,315,65],path:[[1361,116],[833,164],[624,172],[975,172]],click:true,
-       title:'Show how to make room',why:'The close icon on each selected metric is still active at the limit. A marketer can remove one without finding it in the list.'},
-      {art:'change',label:'Remove one',box:[549,736,345,71],path:[[975,172],[722,172],[489,391],[710,767]],click:true,
-       title:'Avoid a refresh on every click',why:'I enabled Update only after an edit. This lets a marketer reconsider several choices before the charts change.'},
-      {art:'applied',label:'Apply',box:[680,157,360,160],path:[[710,767],[711,364],[527,234],[390,214]],
-       title:'Keep the visual reference stable',why:'I kept the ads in place as the charts changed. A marketer can resume the comparison without searching for the same creative.'}
+      {art:'overview',label:'Edit metrics',box:[1315,89,109,54],detail:[1173,78,264,77],to:[1360,116],click:true,
+       title:'Separate time and measurement',why:'I placed Metrics beside the date range so marketers can change the measures while keeping the reporting period in view.'},
+      {art:'limit',label:'Remove one',box:[781,149,217,48],detail:[785,141,218,63],to:[974,174],click:true,
+       title:'A way out at the limit',why:'Each selected metric retains its remove control. Removing the fourth frees a slot without requiring a search through the full list.'},
+      {art:'change',label:'Update',box:[445,739,550,62],detail:[433,728,574,86],to:[720,770],click:true,
+       title:'One update for multiple edits',why:'I enabled Update after the selection changed, giving marketers a chance to revise the set before refreshing the overview.'},
+      {art:'applied',label:'Review KPIs',box:[302,154,1116,165],detail:[671,150,378,176],to:[829,236],
+       title:'A stable comparison',why:'The remaining three metrics expand to fill the row. The ads below stay in place, preserving the marketer’s point of reference.'}
     ],
     tags:[
-      {art:'tags',label:'Select ads',box:[299,152,354,166],path:[[787,397],[519,289],[341,251],[340,187]],click:true,
-       title:'Support mixed selections',why:'An ad and a group share a checkbox pattern, so both can be tagged together.'},
-      {art:'group',label:'Review tags',box:[1161,411,254,108],path:[[341,188],[1258,159],[1298,432],[1326,482]],
-       title:'Protect work in progress',why:'I kept quick edits in the panel and specified a separate browser tab for the full tag library. The unfinished report stays open.'},
-      {art:'category',label:'Group by tag',box:[528,217,355,104],path:[[1320,489],[897,180],[538,298],[733,301]],click:true,
-       title:'Give tags their own entry',why:'I placed Compare by tags beside Group by. Choosing a category replaces the previous grouping.'},
-      {art:'compare',label:'Compare',scroll:184,box:[371,774,259,158],path:[[731,399],[703,563],[1045,560],[454,823]],
-       title:'Keep the ad identifiable',why:'I repeated the thumbnails in the chart and table so a marketer can trace each pattern to the numbers behind it.'}
+      {art:'tags',label:'Select ads',box:[323,165,36,352],detail:[308,155,322,222],to:[340,186],click:true,
+       title:'Selection across rows',why:'I aligned the checkboxes for individual ads and ad groups so marketers could select both in one batch.'},
+      {art:'group',label:'Edit tags',box:[1168,417,261,107],detail:[1160,409,278,124],to:[1302,445],
+       title:'Tag creation within the report',why:'I paired Add Existing Tags with Create New Tags in the side panel. Marketers can fill a gap in the taxonomy without losing their selection.'},
+      {art:'category',label:'Group by tag',box:[672,281,136,42],detail:[533,278,389,47],to:[724,302],click:true,
+       title:'One grouping at a time',why:'Selecting Product replaces the previous grouping. Each bar now represents a product category across campaigns.'},
+      {art:'compare',label:'Compare',scroll:184,box:[366,778,291,155],detail:[360,772,318,163],to:[439,887],
+       title:'An identifiable comparison set',why:'I repeated the thumbnails beside each group name and ad count so the chart can be traced back to the underlying creatives.'}
     ]
   }
 
@@ -758,6 +800,27 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
   const play=icon('<path d="M7 4l12 8-12 8z" fill="currentColor"/>')
   const replay=icon('<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>')
   const enlarge=icon('<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>')
+  // The exported placeholder portraits repeat across brands. Use matching
+  // initials in the ranking, feed and zoomed filter.
+  function brandMarks(container,[left,top,width,height]){
+    const marks=['T','S','D','L','B','U','G','M','S','L','J']
+    const colors=['#ee6716','#19191d','#554639','#877660','#31313c','#186e41','#585142','#4278ae','#703746','#564779','#607c96']
+    function mark(i,x,y,size,round){
+      if(x<left||x+size>left+width||y<top||y+size>top+height&&container.classList.contains('lens'))return
+      const el=container.appendChild(document.createElement('span'))
+      el.className='brand-mark'
+      el.style.background=colors[i]
+      el.style.borderRadius=round?'50%':'21%'
+      el.style.fontSize=(size*52/width)+'cqw'
+      el.textContent=marks[i]
+      place(el,[(x-left)*1440/width,y-top,size*1440/width,size],height)
+    }
+    ;[313,414,513,601,690,831,958].forEach((x,i)=>mark(i,x-1,814,26,true))
+    for(let i=0;i<4;i++){
+      mark(i,319,564+i*37,22,false)
+      mark(i+7,1055,565+i*37,22,false)
+    }
+  }
   function initFilm(root){
     const key=root.dataset.film
     const steps=films[key]
@@ -805,14 +868,16 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
     }
     function setBox(box){
       place(outline,box,height)
-      outline.dataset.number='0'+(idx+1)
-      crop(lens,steps[idx].art,box)
+      const detail=steps[idx].detail||box
+      crop(lens,steps[idx].art,detail)
+      root.style.setProperty('--detail-ratio',detail[2]/detail[3])
+      if(steps[idx].art==='home')brandMarks(lens,detail)
     }
     function setScene(i,manual=false){
       const prev=steps[idx],s=steps[i]
       origin=(!manual&&board&&prev.art===s.art)?scroll:s.scroll||0
       idx=i
-      elapsed=manual?speed()*(s.type||s.expand ? .74 : .48):0
+      elapsed=manual?speed()*(s.story ? .35 : .79):0
       shot=-1
       const same=board&&board.dataset.art===s.art
       if(!same){
@@ -821,13 +886,18 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
         board.dataset.art=s.art
         board.className='board'
         board.append(copyOf(s.art))
+        if(s.art==='home')brandMarks(board,[0,0,1440,height])
         if(s.type)board.insertAdjacentHTML('beforeend','<span class="typing"></span>')
         if(s.expand){
-          const fold=document.createElement('span')
+          const fold=board.appendChild(document.createElement('span'))
           fold.className='unfold'
-          place(fold,[305,538,1110,272],height)
-          crop(fold,'ranking',[305,538,1110,272])
-          board.append(fold)
+          place(fold,[305,541,1110,269],height)
+        }
+        if(s.art==='search'){
+          const shares=board.appendChild(document.createElement('span'))
+          shares.className='share-count'
+          shares.textContent='63.6K'
+          place(shares,[1328,222,57,38],height)
         }
         if(s.art==='home'||s.art==='query'||s.art==='search'||key==='clips'||s.art==='compare'){
           const pinned=board.appendChild(document.createElement('span'))
@@ -859,6 +929,14 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
       qs('h3').textContent=s.title
       qs('.reason p').textContent=s.why
       if(!s.story)setBox(s.box)
+      if(s.expand){
+        for(const [container,rect,total] of [[board,[314,500,20,20],height],[lens,[10,20,20,20],60]]){
+          const arrow=container.querySelector('.row-toggle')||container.appendChild(document.createElement('span'))
+          arrow.className='row-toggle'
+          const factor=container===lens?1440/304:1
+          place(arrow,[rect[0]*factor,rect[1],rect[2]*factor,rect[3]],total)
+        }
+      }
       root.classList.toggle('waiting',s.art==='progress')
       lines.textContent=''
       buttons.forEach((b,k)=>{
@@ -896,7 +974,7 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
       }
       if(s.type){
         const n=Math.floor(8*clamp((p-.24)/.38))
-        const typed=qs('.typing')
+        const typed=board.querySelector('.typing')
         typed.textContent='Dog food'.slice(0,n)
         typed.style.visibility=p>.215?'visible':'hidden'
         if(String(n)!==lens.dataset.n||!lens.querySelector('.typed')||lens.querySelector('.typed').style.visibility!==typed.style.visibility){
@@ -907,18 +985,30 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
           echo.textContent=typed.textContent
         }
       }
-      if(s.expand)qs('.unfold').style.clipPath='inset('+100*ease((p-.37)/.16)+'% 0 0)'
-      const travel=clamp(p/.9)*(s.path.length-1)
-      const segment=Math.min(s.path.length-2,Math.floor(travel))
-      const pos=s.path[segment].map((n,i)=>mix(n,s.path[segment+1][i],ease(travel-segment)))
-      const press=s.expand ? .34 : s.click ? .90 : 2
-      const click=clamp((p-press)*10)
-      const y=pos[1]-(s.scroll||0)
-      pointer.style.transform='translate3d('+pos[0]/14.4+'cqw,'+y/14.4+'cqw,0) scale('+(1-.22*Math.sin(Math.PI*click))+')'
-      pointer.style.setProperty('--ring',click)
-      pointer.style.opacity=s.story?0:1
+      // Animate the actual format examples, without borrowing rows from a different ranking.
+      if(s.expand){
+        board.querySelector('.unfold').style.clipPath='inset('+100*ease((p-.4)/.15)+'% 0 0)'
+        const state=p<.4?'hidden':'visible'
+        board.querySelector('.row-toggle').style.visibility=state
+        lens.querySelector('.row-toggle').style.visibility=state
+      }
+      const moving=Math.abs(scroll-(s.scroll||0))>1
+      const press=s.expand ? .37:s.click ? .88:null
+      if(s.to){
+        const [tx,ty]=s.to
+        const start=origin!==(s.scroll||0) ? .24:.04
+        const arrive=s.type ? .82:s.expand ? .31:start+.23
+        const travel=ease((p-start)/(arrive-start))
+        const x=mix(tx+(tx>900?-130:130),tx,travel)
+        const y=mix(ty+(ty-scroll>height*.66?-88:88),ty,travel)-scroll
+        const click=press===null?0:clamp((p-press)/.095)
+        pointer.style.transform='translate3d('+x/14.4+'cqw,'+y/14.4+'cqw,0) scale('+(1-.2*Math.sin(Math.PI*click))+')'
+        pointer.style.setProperty('--ring',click)
+        const fade=s.expand ? .45:s.click ? .95:.56
+        pointer.style.opacity=moving?0:clamp((p-start)/.07)*clamp((fade+.07-p)/.07)
+      }else pointer.style.opacity=0
       outline.style.top=((s.box[1]-scroll)*100/height)+'%'
-      outline.style.opacity=s.expand&&p<.38?0:1
+      outline.style.opacity=moving?0:1
       buttons[idx].style.setProperty('--progress',p)
     }
     function tick(now){
@@ -935,12 +1025,22 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
       if(visible&&ready&&playing&&!document.hidden&&!dialog.open)frame=requestAnimationFrame(tick)
     }
     function setPlaying(value){playing=value;syncPlay();update()}
+    // Only reposition after a reader action, never while a walkthrough loops.
+    function revealPlayer(){
+      const bounds=qs('.player').getBoundingClientRect()
+      const top=Math.max(0,document.querySelector('.site-header')?.offsetHeight||0)+12
+      const spare=innerHeight-top-bounds.height
+      if(spare>=0&&(bounds.top<top||bounds.bottom>innerHeight)){
+        window.scrollBy({top:bounds.top-top-Math.min(46,spare/2),behavior:reduce.matches?'instant':'smooth'})
+      }
+    }
     buttons.forEach((button,i)=>button.onclick=()=>{
+      revealPlayer()
       setPlaying(false)
       setScene(i,true)
     })
-    run.onclick=()=>setPlaying(!playing)
-    qs('.restart').onclick=()=>{setScene(0);setPlaying(true)}
+    run.onclick=()=>{if(!playing)revealPlayer();setPlaying(!playing)}
+    qs('.restart').onclick=()=>{revealPlayer();setScene(0);setPlaying(true)}
     stage.onclick=qs('.expand').onclick=()=>{
       open(art.get(steps[idx].art).i,scroll)
       update()
