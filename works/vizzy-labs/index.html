@@ -424,6 +424,8 @@ body[data-case=vizzy] main .audience .kicker{font:500 12px/1.5 CJMono,monospace;
 .numbers dt{font:400 clamp(14px,1.1vw,16px)/1.4 var(--detail-font);color:var(--ink);text-wrap:balance;letter-spacing:.005em}
 .audience small{margin-top:16px;font-size:13px;line-height:1.4;letter-spacing:.01em}
 @media(max-width:1000px){
+ .timeline .tenure span:first-child{display:block;white-space:nowrap}
+ .timeline .tenure span+span{display:none}
  body[data-case=vizzy] main .intro.wrap{grid-template-columns:1fr;gap:22px}
  body[data-case=vizzy] main .intro.wrap h1{max-width:none}
  .audience{padding:18px 0 0;border-left:none;border-top:1px solid var(--line)}
@@ -489,7 +491,7 @@ body[data-case=vizzy] main .audience .kicker{font:500 12px/1.5 CJMono,monospace;
     <dl class="wrap">
       <div><dt>Role</dt><dd>Founding Designer</dd></div>
       <div><dt>Team</dt><dd>2 UX Designers</dd></div>
-      <div><dt>Timeline</dt><dd>2025 · One year, part-time</dd></div>
+      <div><dt>Timeline</dt><dd class="tenure"><span>Oct 2024 – Nov 2025</span><span> · </span>Part-time</dd></div>
       <div><dt>Case study</dt><dd class="case-links"><a class="jump" href="#decisions">Decisions ↓</a><a class="jump" href="#impact">Results ↓</a></dd></div>
     </dl>
   </div>
