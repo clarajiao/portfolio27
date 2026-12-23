@@ -346,8 +346,9 @@ main .spec strong{display:block;margin:12px 0 4px;font:var(--label);color:var(--
 /* Case introduction */
 .case-type{font:500 12px/1.7 CJMono,monospace;letter-spacing:.06em;text-transform:uppercase;color:#5250b7;display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
 .case-type i{height:4px;width:4px;border-radius:50%;background:#9f9edb}
-body[data-case=vizzy] main .intro.wrap h1{font-size:clamp(38px,3.7vw,54px);line-height:1.14;max-width:40ch;margin-bottom:19px}
+body[data-case=vizzy] main .intro.wrap h1{font-size:clamp(38px,3.74vw,53px);line-height:1.12;max-width:26ch;margin-bottom:19px}
 body[data-case=vizzy] main .intro.wrap p{max-width:85ch;letter-spacing:.005em}
+body[data-case=vizzy] main .lead p strong{font:inherit;font-weight:400;color:var(--ink)}
 body[data-case=vizzy] main a.evidence{color:#4846b3;font-weight:400;text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#b9b9ea;text-decoration-thickness:1px}
 body[data-case=vizzy] main a.evidence:hover{text-decoration-color:currentColor}
 @media(min-width:768px){body[data-case=vizzy] main .timeline dl.wrap{grid-template-columns:1fr 1fr 1.25fr 1fr}}
@@ -381,7 +382,7 @@ body[data-case=vizzy] main a.evidence:hover{text-decoration-color:currentColor}
 }
 @media(max-width:530px){.annotation{min-height:clamp(345px,92vw,380px)}}
 
-body[data-case=vizzy] main .intro.wrap{padding-bottom:26px}
+body[data-case=vizzy] main .intro.wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4.5%;align-items:center;padding-block:clamp(34px,3.4vw,52px)}
 body[data-case=vizzy] main .timeline{padding-top:0}
 body[data-case=vizzy] main .timeline dt{font:500 11px/1.4 CJMono,monospace;letter-spacing:.065em;text-transform:uppercase;color:#656579}
 body[data-case=vizzy] main .timeline dd{font-weight:400;color:var(--ink)}
@@ -410,30 +411,39 @@ body[data-case=vizzy] main .timeline dd.case-links{display:flex;gap:.85em;flex-w
 .violet .voice p{font:var(--subhead);letter-spacing:-.015em}
 #impact{scroll-margin-top:64px}
 .outcome{grid-template-columns:1fr 1.28fr}
-.audience{padding:clamp(26px,3.8vw,56px) 0 clamp(24px,3vw,42px);margin:clamp(26px,3.8vw,56px) auto 0;border-block:1px solid var(--line);text-align:center}
-.audience .kicker{margin:0 0 clamp(24px,2.8vw,40px);color:var(--secondary-type)}
-.numbers{display:grid;grid-template-columns:repeat(3,1fr)}
-.numbers div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding-inline:8px}
-.numbers div+div{border-left:1px solid var(--line)}
-.numbers dd{color:var(--accent);font:500 clamp(46px,5.8vw,90px)/1 Vollkorn,serif;font-variant-numeric:lining-nums;letter-spacing:-.045em}
-.numbers dt{font:var(--meta);color:var(--ink);text-wrap:balance}
-.audience small{margin-top:clamp(22px,2.4vw,36px)}
-.ending .field-example{margin:clamp(22px,2.5vw,40px) auto 0;text-align:center;max-width:66ch;text-wrap:balance}
+body[data-case=vizzy] main .outcome a.evidence{display:inline-block;margin-top:12px;font:var(--meta)}
+.audience{padding-left:clamp(28px,3.5vw,56px);border-left:1px solid var(--line)}
+body[data-case=vizzy] main .audience .kicker{font:500 12px/1.5 CJMono,monospace;letter-spacing:.065em;color:var(--accent);margin:0 0 16px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.numbers div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+.numbers div:first-child{grid-column:1/-1}
+.numbers dd{color:var(--accent);font:500 clamp(34px,3.25vw,48px)/1 Vollkorn,serif;font-variant-numeric:lining-nums;letter-spacing:-.045em}
+.numbers div:first-child dd{font-size:clamp(56px,5.2vw,76px)}
+.numbers dt{font:400 clamp(14px,1.1vw,16px)/1.4 var(--detail-font);color:var(--ink);text-wrap:balance;letter-spacing:.005em}
+.audience small{margin-top:16px;font-size:13px;line-height:1.4;letter-spacing:.01em}
+@media(max-width:1000px){
+ body[data-case=vizzy] main .intro.wrap{grid-template-columns:1fr;gap:22px}
+ body[data-case=vizzy] main .intro.wrap h1{max-width:none}
+ .audience{padding:18px 0 0;border-left:none;border-top:1px solid var(--line)}
+ .numbers{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .numbers div:first-child{grid-column:auto}
+ .numbers dd,.numbers div:first-child dd{font-size:clamp(26px,7.5vw,48px)}
+ .audience small{margin-top:10px}
+ body[data-case=vizzy] main .audience .kicker{margin-bottom:12px}
+}
+@media(max-width:600px){
+ body[data-case=vizzy] main .intro.wrap{padding-block:26px 18px;gap:18px}
+ body[data-case=vizzy] main .audience .kicker{font-size:10px}
+ .numbers dt{font-size:13px}
+ .numbers dt span{display:block}
+ .audience small{font-size:12px}
+}
 @media(max-width:920px){
  .decision,.outcome{grid-template-columns:1fr;gap:20px}
  .outcome{gap:10px}
  .voice{max-width:62ch}
  .voice .kicker{margin-bottom:4px;font-size:11px}
  .violet .voice p{font-size:21px;line-height:1.3}
-}
-@media(max-width:640px){
- .audience{text-align:left}
- .numbers{grid-template-columns:1fr;gap:16px}
- .numbers div{padding:0;display:grid;grid-template-columns:42% 1fr;align-items:center;gap:12px}
- .numbers dd{grid-area:1/1;font-size:clamp(36px,11.5vw,56px)}
- .numbers dt{font-size:15px;line-height:1.35;text-wrap:pretty}
- .numbers div+div{border-left:0}
- .ending .field-example{text-align:left;text-wrap:pretty}
 }
 @media(max-width:420px){
  body[data-case=vizzy] main .timeline dd.case-links{gap:0 .55em}
@@ -454,16 +464,27 @@ body[data-case=vizzy] main .timeline dd.case-links{display:flex;gap:.85em;flex-w
 </header>
 <main>
   <div class="intro wrap">
-    <div class="case-type">B2B SaaS <i></i> AI &amp; analytics <i></i> 0 → 1 product design</div>
-    <h1>Vizzy Labs — AI‑Powered Creative Research for Video Advertising</h1>
-    <p>I led the UX design of five workflows for Vizzy’s first web release, from video discovery to Meta ad reporting. The founders used the platform to win early customers and pitch investors.</p>
+    <div class="lead">
+      <div class="case-type">B2B SaaS <i></i> AI &amp; analytics <i></i> 0 → 1 product design</div>
+      <h1>Vizzy Labs — AI Creative Research for Video Ads</h1>
+      <p>I designed five workflows for Vizzy’s first web app, from video discovery to Meta reporting. The founders pitched the product, <strong>won the first customers and raised funding.</strong></p>
+    </div>
+    <section class="audience" aria-labelledby="reach-title">
+      <h2 class="kicker" id="reach-title">Website activity · July 2026</h2>
+      <dl class="numbers">
+        <div><dt><span>All-time</span> tracked users</dt><dd>36,000+</dd></div>
+        <div><dt><span>30-day</span> active users</dt><dd aria-label="About 2,000">≈2,000</dd></div>
+        <div><dt><span>7-day</span> active users</dt><dd>1,000+</dd></div>
+      </dl>
+      <small>Counts may include anonymous visitors.</small>
+    </section>
   </div>
   <div class="timeline">
     <dl class="wrap">
       <div><dt>Role</dt><dd>Founding Designer</dd></div>
       <div><dt>Team</dt><dd>2 UX Designers</dd></div>
       <div><dt>Timeline</dt><dd>2025 · One year, part-time</dd></div>
-      <div><dt>Case study</dt><dd class="case-links"><a class="jump" href="#decisions">Decisions ↓</a><a class="jump" href="#impact">Impact ↓</a></dd></div>
+      <div><dt>Case study</dt><dd class="case-links"><a class="jump" href="#decisions">Decisions ↓</a><a class="jump" href="#impact">Results ↓</a></dd></div>
     </dl>
   </div>
   <figure class="project-hero vizzy-cover">
@@ -608,21 +629,14 @@ body[data-case=vizzy] main .timeline dd.case-links{display:flex;gap:.85em;flex-w
   <section class="wrap ending" id="impact" aria-labelledby="impact-title">
     <div class="outcome">
       <div>
-        <span class="kicker">Impact &nbsp; / &nbsp; 2025 launch</span>
-        <h2 id="impact-title">First customers and funding</h2>
+        <span class="kicker">In practice &nbsp; / &nbsp; March 2026</span>
+        <h2 id="impact-title">From ad research to a creative brief</h2>
       </div>
-      <p>We shipped Vizzy’s first web platform in 2025. Vizzy secured orders from several customers and raised a round of funding.</p>
+      <div>
+        <p>For Manus, Vizzy’s team analyzed 305 videos and over 150 comments to write five briefs for creators.</p>
+        <a class="evidence" href="https://www.vizzylabs.ai/results/manus.html">Read the Manus case study ↗</a>
+      </div>
     </div>
-    <div class="audience">
-      <h3 class="kicker">Website analytics &nbsp; / &nbsp; July 2026</h3>
-      <dl class="numbers">
-        <div><dt>All-time tracked users</dt><dd>36,883</dd></div>
-        <div><dt>30-day active users</dt><dd>1,944</dd></div>
-        <div><dt>7-day active users</dt><dd>1,152</dd></div>
-      </dl>
-      <small>Website counts may include anonymous visitors.</small>
-    </div>
-    <p class="field-example">In March 2026, Vizzy turned 305 videos and over 150 comments into <a class="evidence" href="https://www.vizzylabs.ai/results/manus.html">five creative briefs for Manus ↗</a>.</p>
   </section>
   <details class="wrap library deeper">
     <summary>View all 23 design screens</summary>
