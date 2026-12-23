@@ -80,23 +80,33 @@ main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88
 .screen:is(:hover,:focus-visible):after{opacity:1}
 .reading{background:var(--sheet);padding-block:var(--space)}
 .reader-intro{max-width:78ch}
-.reader{display:grid;align-items:center;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(28px,5vw,74px);margin-top:clamp(30px,3.4vw,56px)}
+.reader-track{margin-top:clamp(30px,3.4vw,56px)}
+.reader-track:after{content:"";display:block;height:calc(var(--turns,0) * clamp(300px,52vh,540px));height:calc(var(--turns,0) * clamp(300px,52svh,540px))}
+.reader{display:grid;align-items:center;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(28px,5vw,74px)}
+.reader.interactive{
+ position:sticky;min-height:460px;
+ top:max(var(--bar-height) + 12px,(100vh - var(--reader-height)) / 2);
+ top:max(var(--bar-height) + 12px,(100svh - var(--reader-height)) / 2)
+}
 .frames,.commentary{min-width:0}
 .frames{position:relative;display:grid;gap:18px;touch-action:pan-y pinch-zoom}
+.interactive .frames .screen{grid-area:1/1}
+.interactive .frames .screen[inert]{opacity:0;visibility:hidden;pointer-events:none}
+.commentary{align-self:start}
 .announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .reveal{position:absolute;left:32%;top:29%;width:36%;height:27%;border-radius:12px}
 .reveal:after{content:"";position:absolute;top:43%;left:8%;width:27%;aspect-ratio:1;box-shadow:0 0 0 2px #fff;opacity:.85;border-radius:50%}
 .reveal:hover:after{box-shadow:0 0 0 3px #ffdf70}
-.commentary{align-self:start}
 .beats{padding:0;list-style:none;counter-reset:beat}
 .beats li{counter-increment:beat}
 .beats h3{font:var(--label);letter-spacing:-.012em}
 .beats p{font:var(--meta);margin:5px 0 14px;text-wrap:pretty}
-.reader-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px}
+.reader-bar{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:4px 14px}
+.reader-bar:after{content:"";position:absolute;inset:auto 0 -1px;height:2px;background:#eaba37;transform-origin:left;transform:scaleX(var(--fraction,0))}
+.scroll-hint{font:400 13px/1.4 CJGeist,sans-serif;letter-spacing:0;color:var(--leaf)}
 .progress{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.turn{display:flex;gap:7px}
-.turn button,dialog button{border-radius:50%;width:40px;height:40px;background:#fffdf7;color:var(--forest);border:1px solid #4c654569;font:400 22px/1 Arial,sans-serif}
-.turn button:hover,dialog button:hover{background:var(--forest);color:white}
+dialog button{border-radius:50%;width:40px;height:40px;background:#fffdf7;color:var(--forest);border:1px solid #4c654569;font:400 24px/1 Arial,sans-serif}
+dialog button:hover{background:var(--forest);color:white}
 .interactive li{border-top:1px solid #584e3330}
 .beats button{display:flex;align-items:center;width:100%;text-align:left;line-height:1.15;gap:18px;padding-block:13px;color:#695f4e}
 .beats button:before{content:counter(beat,decimal-leading-zero);font:400 12px/1 CJMono,monospace;color:var(--leaf)}
@@ -121,7 +131,6 @@ html:has(dialog[open]){overflow:hidden}
 dialog{border:none;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:white}
 dialog::backdrop{background:rgba(9,17,11,.93)}
 dialog form{position:absolute;top:10px;right:14px;z-index:1}
-dialog button{font-size:24px}
 .canvas{position:absolute;inset:60px 3vw 20px;overflow:auto;overscroll-behavior:contain;display:flex;cursor:zoom-in}
 .canvas img{width:min(100%,(100dvh - 80px) * 1.43165);margin:auto;flex:none}
 .canvas.large{cursor:zoom-out}
@@ -146,13 +155,12 @@ dialog button{font-size:24px}
  .direction{display:block;padding-top:28px}
  .spread,.spread.after,.reader{grid-template-columns:1fr;gap:26px}
  .before figure{order:1}
- .reader-bar{padding-bottom:10px}
- .turn button{width:44px;height:44px}
  .screen:after{opacity:1;bottom:auto;top:8px;right:auto;left:8px;line-height:26px;width:26px;font-size:18px}
- .beats button{min-height:44px}
- .frames{align-self:start}
  .reader.interactive{gap:15px}
- .reader.interactive .commentary{display:flex;flex-direction:column}
+}
+@media(max-width:840px),(max-height:560px){
+ .reader.interactive{min-height:0}
+ .reader-bar{padding-block:0 10px}
  .interactive .beats{display:grid}
  .interactive .beats li{grid-area:1/1;visibility:hidden;pointer-events:none}
  .interactive .beats li.current{visibility:visible;pointer-events:auto}
@@ -161,6 +169,21 @@ dialog button{font-size:24px}
  .interactive li h3{padding-top:10px}
  .interactive .beats button{padding-block:0;min-height:32px;pointer-events:none}
  .interactive .beats button:before{display:none}
+}
+@media(min-width:560px) and (max-width:840px) and (orientation:landscape),(min-width:460px) and (max-height:560px){
+ .reader.interactive{grid-template-columns:minmax(0,1.45fr) minmax(min(45vw,230px),1fr);gap:4vw}
+ .interactive .frames{width:min(100%,(100svh - var(--bar-height) - 32px) * 1.43);justify-self:center}
+ .interactive .commentary{align-self:center}
+ .reader-bar{flex-wrap:wrap;gap:4px 10px}
+}
+@media(min-width:460px) and (max-width:720px) and (max-height:560px){
+ .scroll-hint{display:none}
+}
+@media(max-width:459px) and (max-height:540px){
+ .reader.interactive{gap:10px}
+ .interactive .frames{width:min(100%,max(130px,(100svh - 240px) * 1.43));justify-self:center}
+ .interactive li h3{padding-top:5px}
+ .interactive li p{line-height:1.4;margin-top:2px}
 }
 @media(max-width:720px){
  .cover-copy{min-height:0;max-width:none;padding-block:36px 0}
@@ -174,7 +197,7 @@ dialog button{font-size:24px}
  .credits{padding-block:24px;gap:16px 12px}
  .credits dd{margin-top:2px;letter-spacing:.005em}
  .goals div{grid-template-columns:83px 1fr}
- .reader{margin-top:24px}
+ .reader-track{margin-top:24px}
  .progress{font-size:11px;gap:6px}
  .next{display:grid;position:relative;padding:28px 24px}
  .next img{position:absolute;right:12px;bottom:14px;width:min(24%,96px)}
@@ -182,13 +205,12 @@ dialog button{font-size:24px}
 }
 @media(max-width:380px){
  .progress{letter-spacing:0;font-size:10px;gap:4px}
- .turn{gap:4px}
+ .scroll-hint{font-size:12px}
  .credits dd{font-size:14px;line-height:1.5}
  .next{padding:24px 18px}
 }
 @media(prefers-reduced-motion:no-preference){
- .interactive .screen:not([hidden]) img{animation:fade .32s ease-out}
- @keyframes fade{from{opacity:.45}to{opacity:1}}
+ .interactive .frames .screen{transition:opacity .26s ease,visibility .26s}
 }
 </style>
 </head>
@@ -262,6 +284,8 @@ dialog button{font-size:24px}
       <div class="eyebrow">02 &nbsp; Reading together</div>
       <h2 id="reader-title">Let the scene unfold before asking a question</h2>
       <p class="reader-intro">We designed two ways to read. A choice-based story lets a child try different endings. For this story, I used a shift in perspective to let Mia discover why Robert reached for the block.</p>
+    </div>
+    <div class="wrap reader-track">
       <div class="reader" role="group" aria-label="A Tower for Two, six illustrated moments">
         <div class="frames">
           <a class="screen" href="../assets/sf-build.webp" aria-label="Enlarge the opening scene"><img src="../assets/sf-build.webp" width="1194" height="834" loading="lazy" alt="Mia stacks her blocks. Her castle will have a door only she knows how to open."></a>
@@ -275,10 +299,7 @@ dialog button{font-size:24px}
         <div class="commentary">
           <div class="reader-bar" hidden>
             <div class="progress" aria-hidden="true">A Tower for Two <span aria-hidden="true">·</span> <output>1 / 6</output></div>
-            <div class="turn">
-              <button type="button" data-step="-1" aria-label="Previous scene">←</button>
-              <button type="button" data-step="1" aria-label="Next scene">→</button>
-            </div>
+            <span class="scroll-hint" aria-hidden="true">Scroll to read</span>
           </div>
           <span class="announcement" role="status"></span>
           <ol class="beats">
@@ -378,7 +399,8 @@ dialog button{font-size:24px}
     frame.focus({preventScroll:true})
   })
 
-  const reader = document.querySelector('.reader')
+  const track = document.querySelector('.reader-track')
+  const reader = track.querySelector('.reader')
   const frames = reader.querySelector('.frames')
   const screens = [...frames.querySelectorAll('.screen')]
   const beats = [...reader.querySelectorAll('.beats li')]
@@ -386,8 +408,8 @@ dialog button{font-size:24px}
   const progress = bar.querySelector('output')
   const reveal = frames.querySelector('.reveal')
   const announce = reader.querySelector('.announcement')
-  const narrow = matchMedia('(max-width:840px)')
-  let current = 0
+  const compact = matchMedia('(max-width:840px), (max-height:560px)')
+  let current = -1
   // Without JavaScript all six screens and notes remain in the document.
   const steps = beats.map((item, index) => {
     const heading = item.querySelector('h3')
@@ -397,36 +419,65 @@ dialog button{font-size:24px}
     screens[index].id = 'scene-' + index
     button.textContent = heading.textContent
     button.setAttribute('aria-controls', screens[index].id + ' ' + note.id)
-    button.addEventListener('click', () => select(index))
+    button.addEventListener('click', () => goTo(index))
     heading.replaceChildren(button)
     return {button,note}
   })
   function select(index) {
-    current = (index + screens.length) % screens.length
+    current = index
     steps.forEach(({button,note},i) => {
       const active = current === i
       button.setAttribute('aria-expanded', String(active))
-      beats[i].classList.toggle("current",active)
-      button.tabIndex = narrow.matches ? -1 : 0
-      note.hidden = screens[i].hidden = !active
+      beats[i].classList.toggle('current',active)
+      button.tabIndex = compact.matches ? -1 : 0
+      note.hidden = !active
+      screens[i].toggleAttribute('inert', !active)
     })
     reveal.hidden = current !== 3
     progress.textContent = (current + 1) + ' / ' + steps.length
     announce.textContent = 'Scene ' + (current + 1) + ' of ' + steps.length + '. ' + steps[current].button.textContent + '. ' + steps[current].note.textContent
   }
+  // Only the space under the sticky reader advances the story. Native page
+  // scrolling handles momentum, reverse scrolling and leaving either end.
+  const last = steps.length - 1
+  let pinTop, stride, viewportWidth, pinnedPosition
+  function syncScene() {
+    if (viewportWidth !== window.innerWidth) return
+    const distance = pinTop - track.getBoundingClientRect().top
+    const position = Math.max(0, Math.min(last, distance / stride))
+    pinnedPosition = distance >= -1 && distance <= last * stride + 1 ? position : null
+    const index = Math.round(position)
+    if (index !== current) select(index)
+    bar.style.setProperty('--fraction', (position + 1) / steps.length)
+  }
+  function measure() {
+    // Preserve the reader's place on rotation without moving the page outside the story.
+    const restore = viewportWidth !== window.innerWidth && pinnedPosition != null
+    viewportWidth = window.innerWidth
+    reader.style.setProperty('--reader-height', reader.offsetHeight + 'px')
+    pinTop = parseFloat(getComputedStyle(reader).top)
+    stride = (track.offsetHeight - reader.offsetHeight) / last
+    if (restore) return goTo(pinnedPosition)
+    syncScene()
+  }
+  function goTo(position) {
+    if (position < 0 || position > last) return
+    const start = window.scrollY + track.getBoundingClientRect().top - pinTop
+    window.scrollTo({top:start + stride * position, behavior:'instant'})
+    syncScene()
+  }
+
   reveal.addEventListener('click', () => {
-    select(4)
+    goTo(4)
     screens[4].focus({preventScroll:true})
   })
-  bar.querySelectorAll('[data-step]').forEach(button =>
-    button.addEventListener('click', () => select(current + Number(button.dataset.step))))
   reader.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     if (!['ArrowRight','ArrowLeft'].includes(event.key)) return
     event.preventDefault()
     const inList = event.target.closest('.beats')
     const inFrame = event.target.closest('.frames')
-    select(current + (event.key === 'ArrowRight' ? 1 : -1))
+    goTo(current + (event.key === 'ArrowRight' ? 1 : -1))
     if (inList) steps[current].button.focus({preventScroll:true})
     if (inFrame) screens[current].focus({preventScroll:true})
   })
@@ -436,13 +487,19 @@ dialog button{font-size:24px}
     if(!start) return
     const x = start.clientX - e.changedTouches[0].clientX
     const y = start.clientY - e.changedTouches[0].clientY
-    if(Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.4) select(current + Math.sign(x))
+    if(Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.4) goTo(current + Math.sign(x))
     start = null
   },{passive:true})
   select(0)
-  narrow.addEventListener('change', () => select(current))
+  compact.addEventListener('change', () => select(current))
   bar.hidden = false
+  track.style.setProperty('--turns', last)
   reader.classList.add('interactive')
+  measure()
+  new ResizeObserver(measure).observe(track)
+  window.addEventListener('resize', measure)
+  window.addEventListener('pageshow', measure)
+  window.addEventListener('scroll', syncScene, {passive:true})
 
   const viewer = document.querySelector('dialog')
   const canvas = viewer.querySelector('.canvas')
