@@ -48,7 +48,11 @@ main p{text-wrap:pretty}
 .eyebrow{margin-bottom:14px}
 .eyebrow span{margin-inline:.3em}
 .cover{position:relative;isolation:isolate;background:var(--sheet);overflow:hidden}
-.cover-art{position:absolute;z-index:-1;right:0;top:0;width:57%;height:100%;object-fit:cover;object-position:50% 48%;mask-image:linear-gradient(to right,transparent,#000 19%)}
+.cover-art{
+ position:absolute;z-index:-1;right:0;top:0;width:min(59%,50% + 144px);height:100%;object-fit:cover;object-position:50% 48%;
+ mask-image:linear-gradient(to right,transparent,rgb(0 0 0 / 4%) 4%,rgb(0 0 0 / 16%) 8%,
+  rgb(0 0 0 / 44%) 14%,rgb(0 0 0 / 72%) 20%,rgb(0 0 0 / 92%) 26%,rgb(0 0 0 / 98%) 30%,#000 34%)
+}
 .cover-copy{max-width:43%;min-height:clamp(440px,36vw,605px);display:flex;flex-direction:column;justify-content:center;padding-block:54px 48px}
 main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88px)/1.08 var(--heading);letter-spacing:-.055em;color:var(--forest)}
 .cover h1 img{width:.85em;height:auto;transform:translateY(-.11em) rotate(5deg)}
@@ -242,7 +246,7 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
 .canvas.phone img{width:min(100%,(100dvh - 80px) * .45995)}
 .canvas.large.phone img{width:max(680px,(100dvh - 80px) * .92)}
 @media(max-width:1060px){
- .cover-art{width:54%}
+ .cover-art{width:56%}
  .cover-copy{max-width:47%;min-height:390px}
  .cover p{font-size:19px;line-height:1.5}
  .cover h1{max-width:100%}
@@ -253,10 +257,11 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
 }
 @media(max-width:840px){
  .credits{grid-template-columns:1fr 1fr}
- .cover-art{width:54%;object-position:52% 50%}
+ .cover-art{width:55%;object-position:48% 50%}
  .cover-copy{max-width:47%;min-height:355px;padding-block:36px}
  .cover h1 img{width:.68em}
- .links{gap:4px 20px}
+ .links{gap:4px 16px}
+ .links a{font-size:14px}
  .origin{grid-template-columns:1fr;gap:28px}
  .quote{padding:0 0 0 24px}
  .direction{display:block;padding-top:28px}
@@ -340,13 +345,17 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
  .story-modes h3{font:500 20px/1.2 var(--heading)}
  .story-modes p{margin-top:6px}
  .cover-copy{min-height:0;max-width:none;padding-block:36px 0}
- .cover-art{position:relative;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 18%);margin-top:2px}
+ .cover-art{
+  position:relative;width:100%;height:auto;margin-top:2px;
+  mask-image:linear-gradient(transparent,rgb(0 0 0 / 4%) 4%,rgb(0 0 0 / 13%) 8%,
+   rgb(0 0 0 / 38%) 13%,rgb(0 0 0 / 65%) 18%,rgb(0 0 0 / 88%) 24%,rgb(0 0 0 / 97%) 28%,#000 32%)
+ }
  main #title{font-size:clamp(50px,13.4vw,72px)}
  .cover h1 img{width:.82em}
  .cover p{margin-top:8px;font:var(--deck);max-width:40ch}
  .eyebrow{font-size:11px;margin-bottom:10px}
  .links{margin-top:14px;gap:4px 24px}
- .links a,.outward{font-size:14px}
+ .outward{font-size:14px}
  .credits{padding-block:24px;gap:16px 12px}
  .credits dd{margin-top:2px;letter-spacing:.005em}
  .goals div{grid-template-columns:83px 1fr}

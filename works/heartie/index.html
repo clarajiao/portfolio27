@@ -48,7 +48,11 @@ main p{text-wrap:pretty}
 .eyebrow{margin-bottom:14px}
 .status .count{white-space:nowrap}
 .cover{position:relative;isolation:isolate;background:var(--sheet);overflow:hidden}
-.cover-art{position:absolute;z-index:-1;right:0;top:0;width:55%;height:100%;object-fit:cover;object-position:50% 42%;mask-image:linear-gradient(to right,transparent,#000 22%)}
+.cover-art{
+ position:absolute;z-index:-1;right:0;top:0;width:min(59%,50% + 144px);height:100%;object-fit:cover;object-position:50% 26%;
+ mask-image:linear-gradient(to right,transparent,rgb(0 0 0 / 4%) 4%,rgb(0 0 0 / 16%) 9%,
+  rgb(0 0 0 / 44%) 15%,rgb(0 0 0 / 72%) 21%,rgb(0 0 0 / 92%) 27%,rgb(0 0 0 / 98%) 32%,#000 36%)
+}
 .cover-copy{max-width:44%;min-height:clamp(440px,36vw,605px);display:flex;flex-direction:column;justify-content:center;padding-block:54px 48px}
 body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88px)/1.08 var(--heading);letter-spacing:-.055em;color:var(--ink)}
 .astronaut{display:block;width:.92em;aspect-ratio:.85;overflow:hidden;position:relative;transform:translateY(-.1em) rotate(10deg)}
@@ -179,7 +183,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
 .canvas.large img{width:max(1200px,150vw);height:auto;max-height:none;cursor:zoom-out}
 @media(max-width:1050px){
  .cover-copy{max-width:49%}
- .cover-art{width:51%;object-position:48% 45%}
+ .cover-art{width:54%;object-position:40% 45%}
  .credits{gap:22px}
  .awards{grid-template-columns:1fr 1.9fr;gap:36px}
  .records a{grid-template-columns:4ch 1fr 18px;gap:2px 14px}
@@ -188,13 +192,17 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .arrow{grid-column:3}
 }
 @media(min-width:1700px){
- .cover-art{object-position:50% 18%}
+ .cover-art{object-position:50% 16%}
 }
 @media(max-width:840px){
  .cover-copy{max-width:none;min-height:0;padding-block:38px 28px}
  .cover p{max-width:50ch}
  .links{margin-top:14px}
- .cover-art{position:static;width:100%;height:auto;max-height:68vw;object-position:50% 24%;mask-image:linear-gradient(transparent,#000 12%)}
+ .cover-art{
+  position:static;width:100%;height:auto;max-height:68vw;object-position:50% 0%;
+  mask-image:linear-gradient(transparent,rgb(0 0 0 / 5%) 3%,rgb(0 0 0 / 21%) 6%,
+   rgb(0 0 0 / 56%) 11%,rgb(0 0 0 / 85%) 16%,rgb(0 0 0 / 96%) 20%,#000 24%)
+ }
  .credits{grid-template-columns:1fr 1fr}
  .origin,.stage:not(.stage-parent),#parent,.awards{grid-template-columns:1fr;gap:25px}
  .origin aside{padding-left:22px}
