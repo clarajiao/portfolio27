@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryForge — Interactive stories for families | Clara Jiao</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clara Jiao">
+<meta property="og:url" content="https://clarajiao.github.io/portfolio27/works/storyforge/">
+<meta property="og:title" content="StoryForge — Interactive stories for families | Clara Jiao">
+<meta property="og:description" content="I conceived StoryForge and led a six-person UX mentorship project exploring how families can revisit a disagreement through each child’s eyes.">
+<meta property="og:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="StoryForge — Interactive stories for families | Clara Jiao">
+<meta name="twitter:description" content="I conceived StoryForge and led a six-person UX mentorship project exploring how families can revisit a disagreement through each child’s eyes.">
+<meta name="twitter:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta name="twitter:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<link rel="icon" type="image/png" sizes="96x96" href="../../share/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
+<meta name="description" content="I conceived StoryForge and led a six-person UX mentorship project exploring how families can revisit a disagreement through each child’s eyes.">
+<link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
+<link rel="stylesheet" href="../project-pager.css?v=12187ab91b22">
+<link rel="stylesheet" href="../detail.css?v=1aa24a703918">
+<script defer src="../navigation.js?v=a5c4da757fab"></script>
+<style>@font-face{font-family:Vollkorn;src:url("../../work-assets/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-400.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--forest:#203829;--leaf:#46633c;--hair:#dce1d7;--sheet:#fff8e7;--text-type:#4b514b;--space:clamp(56px,6.4vw,96px);--col:clamp(36px,6.4vw,96px)}
+*{box-sizing:border-box}
+body,p,figure,h1,h2,h3,dl,dd,blockquote,ol{margin:0}
+body{font:var(--paragraph);letter-spacing:var(--tracking);color:var(--text-type);background:#fff;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{cursor:pointer;padding:0;border:0;background:none}
+a:focus-visible,button:focus-visible,.canvas:focus-visible{outline:3px solid #986217;outline-offset:4px}
+main img,dialog img{width:100%;height:auto;display:block}
+main .wrap{margin-inline:auto}
+main :is(h2,h3){font:var(--chapter);color:var(--forest);letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
+main h3{font:var(--subhead)}
+main h2+p,main p+p{margin-top:16px}
+main p{text-wrap:pretty}
+.eyebrow,.progress{font:500 12px/1.55 CJMono,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--leaf)}
+.eyebrow{margin-bottom:14px}
+.eyebrow span{margin-inline:.3em}
+.cover{position:relative;isolation:isolate;background:var(--sheet);overflow:hidden}
+.cover-art{position:absolute;z-index:-1;right:0;top:0;width:57%;height:100%;object-fit:cover;object-position:50% 48%;mask-image:linear-gradient(to right,transparent,#000 19%)}
+.cover-copy{max-width:43%;min-height:clamp(440px,36vw,605px);display:flex;flex-direction:column;justify-content:center;padding-block:54px 48px}
+main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88px)/1.08 var(--heading);letter-spacing:-.055em;color:var(--forest)}
+.cover h1 img{width:.85em;height:auto;transform:translateY(-.11em) rotate(5deg)}
+.cover p{font:var(--deck);max-width:35ch;margin-top:12px;letter-spacing:.005em;color:#394136}
+.links{display:flex;align-items:center;gap:12px 30px;margin-top:26px;flex-wrap:wrap}
+.links a,.outward{font:500 15px/1.5 CJGeist,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;letter-spacing:0;color:var(--forest);position:relative}
+.links span,.outward span{font:400 18px/1 Arial}
+.links a:after,.outward:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#6c896999}
+.links a:hover:after,.outward:hover:after{background:currentColor}
+.credits{display:grid;grid-template-columns:1.25fr 1.2fr 1fr .9fr;gap:18px 32px;border-bottom:1px solid var(--hair);padding-block:32px}
+.credits dt{font:var(--label);letter-spacing:-.01em;color:var(--forest)}
+.credits dd{font:var(--meta);margin-top:4px}
+.origin{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px var(--col);padding-block:var(--space);border-bottom:1px solid var(--hair)}
+.quote{padding:10px 0 10px 9%;border-left:1px solid var(--hair)}
+.quote blockquote{font:400 clamp(26px,2.45vw,38px)/1.24 var(--heading);letter-spacing:-.024em;color:var(--forest);text-wrap:pretty}
+.quote em{font-style:normal;white-space:nowrap;background:linear-gradient(transparent 62%,#ffe28a 62% 84%,transparent 84%)}
+.quote figcaption{margin-top:16px}
+.direction{grid-column:1/-1;display:grid;grid-template-columns:21% 1fr;align-items:baseline;gap:16px;padding-top:36px;border-top:1px solid var(--hair)}
+.direction p{max-width:75ch}
+.spread{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:var(--col);padding-block:var(--space)}
+.spread.after{grid-template-columns:1fr 1.45fr}
+.goals{font:var(--meta);margin-top:20px}
+.goals div{display:grid;grid-template-columns:95px 1fr;border-top:1px solid var(--hair);gap:8px;padding-top:13px}
+.goals div+div{margin-top:13px}
+.goals dt{font:var(--label);letter-spacing:-.015em;color:var(--forest)}
+.screen{display:block;position:relative;background:#f4f6ec;border-radius:3.2% / 4.6%;box-shadow:0 0 0 1px #162f2438,0 1px 2px #1b2a2030,0 15px 42px -18px #2c432a50;cursor:zoom-in}
+.screen img{border-radius:inherit;aspect-ratio:1194 / 834}
+.screen:after{position:absolute;right:12px;bottom:12px;content:'+';background:#fffffff5;color:var(--forest);border:1px solid var(--hair);font:400 21px/32px Arial;width:32px;border-radius:50%;text-align:center;opacity:0}
+.screen:is(:hover,:focus-visible):after{opacity:1}
+.reading{background:var(--sheet);padding-block:var(--space)}
+.reader-intro{max-width:78ch}
+.reader{display:grid;align-items:center;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:clamp(28px,5vw,74px);margin-top:clamp(30px,3.4vw,56px)}
+.frames,.commentary{min-width:0}
+.frames{position:relative;display:grid;gap:18px;touch-action:pan-y pinch-zoom}
+.announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.reveal{position:absolute;left:32%;top:29%;width:36%;height:27%;border-radius:12px}
+.reveal:after{content:"";position:absolute;top:43%;left:8%;width:27%;aspect-ratio:1;box-shadow:0 0 0 2px #fff;opacity:.85;border-radius:50%}
+.reveal:hover:after{box-shadow:0 0 0 3px #ffdf70}
+.commentary{align-self:start}
+.beats{padding:0;list-style:none;counter-reset:beat}
+.beats li{counter-increment:beat}
+.beats h3{font:var(--label);letter-spacing:-.012em}
+.beats p{font:var(--meta);margin:5px 0 14px;text-wrap:pretty}
+.reader-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px}
+.progress{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.turn{display:flex;gap:7px}
+.turn button,dialog button{border-radius:50%;width:40px;height:40px;background:#fffdf7;color:var(--forest);border:1px solid #4c654569;font:400 22px/1 Arial,sans-serif}
+.turn button:hover,dialog button:hover{background:var(--forest);color:white}
+.interactive li{border-top:1px solid #584e3330}
+.beats button{display:flex;align-items:center;width:100%;text-align:left;line-height:1.15;gap:18px;padding-block:13px;color:#695f4e}
+.beats button:before{content:counter(beat,decimal-leading-zero);font:400 12px/1 CJMono,monospace;color:var(--leaf)}
+.beats button[aria-expanded=true],.beats button:hover{color:var(--forest)}
+.beats button[aria-expanded=true]:before{background:#ffdc66;box-shadow:0 0 0 5px #ffdc66;border-radius:5px}
+.beats button[aria-expanded=true]{padding-bottom:3px}
+.interactive li p{margin-left:33px}
+.next{display:flex;align-items:center;gap:5%;padding:clamp(32px,4vw,64px) 6%;background:#eef7ed}
+.next p{max-width:69ch}
+.next img{width:18%;transform:rotate(-6deg)}
+.next .outward{margin-top:16px}
+[hidden]{display:none!important}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:none;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:white}
+dialog::backdrop{background:rgba(9,17,11,.93)}
+dialog form{position:absolute;top:10px;right:14px;z-index:1}
+dialog button{font-size:24px}
+.canvas{position:absolute;inset:60px 3vw 20px;overflow:auto;overscroll-behavior:contain;display:flex;cursor:zoom-in}
+.canvas img{width:min(100%,(100dvh - 80px) * 1.43165);margin:auto;flex:none}
+.canvas.large{cursor:zoom-out}
+.canvas.large img{width:max(1194px,145vw)}
+@media(max-width:1060px){
+ .cover-art{width:54%}
+ .cover-copy{max-width:47%;min-height:390px}
+ .cover p{font-size:19px;line-height:1.5}
+ .cover h1{max-width:100%}
+ .spread,.spread.after{grid-template-columns:1fr 1fr;gap:5%}
+ .credits{grid-template-columns:1.3fr 1.28fr 1fr 1fr;column-gap:16px}
+ .reader{grid-template-columns:minmax(0,1.34fr) minmax(318px,1fr)}
+}
+@media(max-width:840px){
+ .credits{grid-template-columns:1fr 1fr}
+ .cover-art{width:54%;object-position:52% 50%}
+ .cover-copy{max-width:47%;min-height:355px;padding-block:36px}
+ .cover h1 img{width:.68em}
+ .links{gap:4px 20px}
+ .origin{grid-template-columns:1fr;gap:28px}
+ .quote{padding:0 0 0 24px}
+ .direction{display:block;padding-top:28px}
+ .spread,.spread.after,.reader{grid-template-columns:1fr;gap:26px}
+ .before figure{order:1}
+ .reader-bar{padding-bottom:10px}
+ .turn button{width:44px;height:44px}
+ .screen:after{opacity:1;bottom:auto;top:8px;right:auto;left:8px;line-height:26px;width:26px;font-size:18px}
+ .beats button{min-height:44px}
+ .frames{align-self:start}
+ .reader.interactive{gap:15px}
+ .reader.interactive .commentary{display:flex;flex-direction:column}
+ .interactive .beats{display:grid}
+ .interactive .beats li{grid-area:1/1;visibility:hidden;pointer-events:none}
+ .interactive .beats li.current{visibility:visible;pointer-events:auto}
+ .interactive .beats li:not(.current) p[hidden]{display:block!important}
+ .interactive li p{margin:6px 0 0}
+ .interactive li h3{padding-top:10px}
+ .interactive .beats button{padding-block:0;min-height:32px;pointer-events:none}
+ .interactive .beats button:before{display:none}
+}
+@media(max-width:720px){
+ .cover-copy{min-height:0;max-width:none;padding-block:36px 0}
+ .cover-art{position:relative;width:100%;height:auto;mask-image:linear-gradient(transparent,#000 18%);margin-top:2px}
+ main #title{font-size:clamp(50px,13.4vw,72px)}
+ .cover h1 img{width:.82em}
+ .cover p{margin-top:8px;font:var(--deck);max-width:40ch}
+ .eyebrow{font-size:11px;margin-bottom:10px}
+ .links{margin-top:14px;gap:4px 24px}
+ .links a,.outward{font-size:14px}
+ .credits{padding-block:24px;gap:16px 12px}
+ .credits dd{margin-top:2px;letter-spacing:.005em}
+ .goals div{grid-template-columns:83px 1fr}
+ .reader{margin-top:24px}
+ .progress{font-size:11px;gap:6px}
+ .next{display:grid;position:relative;padding:28px 24px}
+ .next img{position:absolute;right:12px;bottom:14px;width:min(24%,96px)}
+ .next a{margin-right:55px}
+}
+@media(max-width:380px){
+ .progress{letter-spacing:0;font-size:10px;gap:4px}
+ .turn{gap:4px}
+ .credits dd{font-size:14px;line-height:1.5}
+ .next{padding:24px 18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .interactive .screen:not([hidden]) img{animation:fade .32s ease-out}
+ @keyframes fade{from{opacity:.45}to{opacity:1}}
+}
+</style>
+</head>
+<body id="top" data-case="storyforge">
+<header class="site-header work-header">
+  <div class="header-row">
+    <a class="wordmark" href="../../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="../../#work" aria-current="location">Work</a>
+      <a href="../../build/">Build</a>
+      <a href="../../archive/">Archive</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="cover" aria-labelledby="title">
+    <div class="wrap">
+      <div class="cover-copy">
+        <div class="eyebrow">UX mentorship project <span>·</span> 2026</div>
+        <h1 id="title">StoryForge<img width="86" height="65" src="../assets/sf-mark.webp" alt=""></h1>
+        <p>An interactive picture book that lets families revisit everyday moments through each child’s eyes.</p>
+        <div class="links">
+          <a class="outward" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">Visit project website <span aria-hidden="true">↗</span></a>
+          <a class="read" href="#read">Read a scene <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <img class="cover-art" fetchpriority="high" src="../assets/sf-tower.webp" width="1730" height="1208" alt="Robert reaches for a block while Mia builds a castle beside her toy dinosaur.">
+  </section>
+  <dl class="wrap credits">
+    <div><dt>My role</dt><dd>Lead Designer &amp; UX&nbsp;Mentor</dd></div>
+    <div><dt>Design team</dt><dd>6 designers</dd></div>
+    <div><dt>Platforms</dt><dd>Mobile &amp; tablet</dd></div>
+    <div><dt>Status</dt><dd>In development</dd></div>
+  </dl>
+  <section class="wrap origin" aria-labelledby="origin-title">
+    <div>
+      <div class="eyebrow">The starting point</div>
+      <h2 id="origin-title">What do I say when the tower falls?</h2>
+      <p>We interviewed 26 families. Parents told us how hard it was to find the right words in the middle of a disagreement. Even a favorite picture book could feel too far removed from what had just happened at home.</p>
+    </div>
+    <figure class="quote">
+      <blockquote>“Parenting books explain children’s psychology, but they don’t tell you <em>what to say.</em>”</blockquote>
+      <figcaption>Parent of multiple children · Family interviews</figcaption>
+    </figure>
+    <div class="direction">
+      <div class="eyebrow">My contribution</div>
+      <p>I started StoryForge with the idea of turning a family’s own experience into a book they could read together. I mentored the team and led visual design and storytelling, shaping the pace from the turn of a page to the pause before a parent asks a question.</p>
+    </div>
+  </section>
+
+  <section class="wrap spread before" aria-labelledby="before-title">
+    <figure>
+      <a class="screen" href="../assets/sf-library.webp" aria-label="Enlarge the StoryForge library"><img src="../assets/sf-library.webp" width="1194" height="834" loading="lazy" alt="Mia’s story library on a tablet, with Create a Story, a row of growth badges and a book called A Tower for Two."></a>
+    </figure>
+    <div>
+      <div class="eyebrow">01 &nbsp; Before reading</div>
+      <h2 id="before-title">One argument, two different goals</h2>
+      <p>On their phone, a parent describes the moment by voice or text. StoryForge asks for details and suggests a goal for each child. The parent can edit the story before sharing it on a tablet.</p>
+      <p>In <i>A Tower for Two</i>, Mia wants to finish her castle. Robert wants to join in.</p>
+      <dl class="goals">
+        <div><dt>For Mia</dt><dd>Understand why Robert wants to play while still being able to say “not yet.”</dd></div>
+        <div><dt>For Robert</dt><dd>Find a way to ask for a turn before reaching for a block.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="read" class="reading" aria-labelledby="reader-title">
+    <div class="wrap">
+      <div class="eyebrow">02 &nbsp; Reading together</div>
+      <h2 id="reader-title">Let the scene unfold before asking a question</h2>
+      <p class="reader-intro">We designed two ways to read. A choice-based story lets a child try different endings. For this story, I used a shift in perspective to let Mia discover why Robert reached for the block.</p>
+      <div class="reader" role="group" aria-label="A Tower for Two, six illustrated moments">
+        <div class="frames">
+          <a class="screen" href="../assets/sf-build.webp" aria-label="Enlarge the opening scene"><img src="../assets/sf-build.webp" width="1194" height="834" loading="lazy" alt="Mia stacks her blocks. Her castle will have a door only she knows how to open."></a>
+          <a class="screen" href="../assets/sf-pull.webp" aria-label="Enlarge the close-up"><img src="../assets/sf-pull.webp" width="1194" height="834" loading="lazy" alt="Two hands pull on opposite ends of the same yellow block."></a>
+          <a class="screen" href="../assets/sf-fall.webp" aria-label="Enlarge the fallen castle"><img src="../assets/sf-fall.webp" width="1194" height="834" loading="lazy" alt="Blocks tumble. Mia shouts that Robert broke her castle and he bursts into tears."></a>
+          <a class="screen" href="../assets/sf-thought.webp" aria-label="Enlarge the invitation to switch perspectives"><img src="../assets/sf-thought.webp" width="1194" height="834" loading="lazy" alt="A blue block invites the reader to see Robert’s thoughts."></a>
+          <a class="screen" href="../assets/sf-ask.webp" aria-label="Enlarge the parent prompt"><img src="../assets/sf-ask.webp" width="1194" height="834" loading="lazy" alt="Robert wanted to join his sister. The parent can ask Mia what she was thinking when Robert came over."></a>
+          <button class="reveal" hidden aria-label="Reveal Robert’s thoughts"></button>
+          <a class="screen" href="../assets/sf-bridge.webp" aria-label="Enlarge the bridge scene"><img src="../assets/sf-bridge.webp" width="1194" height="834" loading="lazy" alt="Mia works on her castle while Robert builds a bridge. A second prompt asks Mia how she sees Robert now."></a>
+        </div>
+        <div class="commentary">
+          <div class="reader-bar" hidden>
+            <div class="progress" aria-hidden="true">A Tower for Two <span aria-hidden="true">·</span> <output>1 / 6</output></div>
+            <div class="turn">
+              <button type="button" data-step="-1" aria-label="Previous scene">←</button>
+              <button type="button" data-step="1" aria-label="Next scene">→</button>
+            </div>
+          </div>
+          <span class="announcement" role="status"></span>
+          <ol class="beats">
+            <li><h3>Start with Mia</h3><p>The door to this castle is a secret only Mia knows. A small detail gives her something worth protecting.</p></li>
+            <li><h3>Move in close</h3><p>For one page, all we see are two hands pulling on the same block. The change in scale builds tension before the fall.</p></li>
+            <li><h3>Let the castle fall</h3><p>We stay with Mia’s anger and Robert’s tears for a beat. There’s no question to answer yet.</p></li>
+            <li><h3>Pause for Robert</h3><p>A falling block becomes an invitation. The reader chooses when to tap and hear what Robert was thinking.</p></li>
+            <li><h3>Give the parent an opening</h3><p>Robert wanted to join in. Now an optional AI prompt helps the parent ask Mia, “What were you thinking when Robert came over?”</p></li>
+            <li><h3>Leave room for both kids</h3><p>Mia keeps building her castle. Robert makes a bridge beside it. They can play together and still have something of their own.</p></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spread after" aria-labelledby="after-title">
+    <div>
+      <div class="eyebrow">03 &nbsp; After reading</div>
+      <h2 id="after-title">Bring the next conversation back home</h2>
+      <p>After the story, a short reflection gives parents something specific to look for. In Mia’s case, it’s finding the words to express what she needs.</p>
+      <p>A few days later, StoryForge asks whether a similar moment came up again. What the parent noticed can shape the next story.</p>
+    </div>
+    <figure>
+      <a class="screen" href="../assets/sf-reflection.webp" aria-label="Enlarge the reflection screen"><img src="../assets/sf-reflection.webp" width="1194" height="834" loading="lazy" alt="Today’s insight for Mia. A badge highlights expressing needs, alongside a brief reflection and an option to create the next story."></a>
+    </figure>
+  </section>
+  <section class="wrap next" aria-labelledby="next-title">
+    <img src="../assets/sf-dino.webp" width="352" height="352" alt="" loading="lazy">
+    <div>
+      <div class="eyebrow">In development</div>
+      <h2 id="next-title">From mentorship project to working product</h2>
+      <p>I’m now building StoryForge with a software developer. As we develop the reader, I want to find out when a prompt helps a parent start talking and when it interrupts a good story.</p>
+      <a class="outward" href="https://storyforge-design.pages.dev/" target="_blank" rel="noopener noreferrer">Explore StoryForge <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<dialog aria-label="Enlarged design">
+  <form method="dialog"><button type="submit" autofocus aria-label="Close enlarged design">×</button></form>
+  <div class="canvas"><img alt=""></div>
+</dialog>
+<nav class="project-pager" aria-label="Case studies">
+    <a rel="prev" href="../3bx/">
+      <span class="pager-label"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M25 8H1m6-6L1 8l6 6"/></svg>Previous</span>
+      <span class="pager-title">3BX Design System</span>
+    </a>
+    <a class="pager-work" aria-label="All work" title="All work" href="../../#work">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="12" y="1" width="7" height="7" rx="1"/><rect x="1" y="12" width="7" height="7" rx="1"/><rect x="12" y="12" width="7" height="7" rx="1"/></svg>
+      All work
+    </a>
+    <a rel="next" href="../clubhouse/">
+      <span class="pager-label">Next<svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h24m-6-6 6 6-6 6"/></svg></span>
+      <span class="pager-title">Clubhouse Redesign</span>
+    </a>
+  </nav>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+</footer>
+<script>;(() => {
+  const reader = document.querySelector('.reader')
+  const frames = reader.querySelector('.frames')
+  const screens = [...frames.querySelectorAll('.screen')]
+  const beats = [...reader.querySelectorAll('.beats li')]
+  const bar = reader.querySelector('.reader-bar')
+  const progress = bar.querySelector('output')
+  const reveal = frames.querySelector('.reveal')
+  const announce = reader.querySelector('.announcement')
+  const narrow = matchMedia('(max-width:840px)')
+  let current = 0
+  // Without JavaScript all six screens and notes remain in the document.
+  const steps = beats.map((item, index) => {
+    const heading = item.querySelector('h3')
+    const button = document.createElement('button')
+    const note = item.querySelector('p')
+    note.id = 'note-' + index
+    screens[index].id = 'scene-' + index
+    button.textContent = heading.textContent
+    button.setAttribute('aria-controls', screens[index].id + ' ' + note.id)
+    button.addEventListener('click', () => select(index))
+    heading.replaceChildren(button)
+    return {button,note}
+  })
+  function select(index) {
+    current = (index + screens.length) % screens.length
+    steps.forEach(({button,note},i) => {
+      const active = current === i
+      button.setAttribute('aria-expanded', String(active))
+      beats[i].classList.toggle("current",active)
+      button.tabIndex = narrow.matches ? -1 : 0
+      note.hidden = screens[i].hidden = !active
+    })
+    reveal.hidden = current !== 3
+    progress.textContent = (current + 1) + ' / ' + steps.length
+    announce.textContent = 'Scene ' + (current + 1) + ' of ' + steps.length + '. ' + steps[current].button.textContent + '. ' + steps[current].note.textContent
+  }
+  reveal.addEventListener('click', () => {
+    select(4)
+    screens[4].focus({preventScroll:true})
+  })
+  bar.querySelectorAll('[data-step]').forEach(button =>
+    button.addEventListener('click', () => select(current + Number(button.dataset.step))))
+  reader.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    if (!['ArrowRight','ArrowLeft'].includes(event.key)) return
+    event.preventDefault()
+    const inList = event.target.closest('.beats')
+    const inFrame = event.target.closest('.frames')
+    select(current + (event.key === 'ArrowRight' ? 1 : -1))
+    if (inList) steps[current].button.focus({preventScroll:true})
+    if (inFrame) screens[current].focus({preventScroll:true})
+  })
+  let start
+  frames.addEventListener('touchstart', e => { start = e.touches.length === 1 ? e.touches[0] : null },{passive:true})
+  frames.addEventListener('touchend', e => {
+    if(!start) return
+    const x = start.clientX - e.changedTouches[0].clientX
+    const y = start.clientY - e.changedTouches[0].clientY
+    if(Math.abs(x)>45 && Math.abs(x)>Math.abs(y)*1.4) select(current + Math.sign(x))
+    start = null
+  },{passive:true})
+  select(0)
+  narrow.addEventListener('change', () => select(current))
+  bar.hidden = false
+  reader.classList.add('interactive')
+
+  const viewer = document.querySelector('dialog')
+  const canvas = viewer.querySelector('.canvas')
+  const image = canvas.querySelector('img')
+  if(!viewer.showModal) return
+  document.querySelectorAll('a.screen').forEach(link => link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    image.alt = link.querySelector('img').alt
+    image.src = link.href
+    canvas.classList.remove('large')
+    viewer.showModal()
+    canvas.scrollTo(0,0)
+  }))
+  viewer.addEventListener('click', event => {
+    if(event.target===viewer || event.target===canvas) viewer.close()
+  })
+  function zoom(x,y) {
+    const before = image.getBoundingClientRect()
+    const fx = (x - before.left) / before.width, fy = (y - before.top) / before.height
+    const large = canvas.classList.toggle('large')
+    if(large) canvas.scrollTo(fx * image.clientWidth - canvas.clientWidth / 2, fy * image.clientHeight - canvas.clientHeight / 2)
+    canvas.setAttribute('aria-label',large ? 'Zoom out' : 'Zoom in')
+  }
+  canvas.tabIndex = 0
+  canvas.setAttribute('role','button')
+  canvas.setAttribute('aria-label','Zoom in')
+  viewer.addEventListener('close',()=>canvas.setAttribute('aria-label','Zoom in'))
+  image.addEventListener('click', e => zoom(e.clientX,e.clientY))
+  canvas.addEventListener('keydown', e => {
+    if(e.key!=='Enter' && e.key!==' ') return
+    e.preventDefault()
+    const box = canvas.getBoundingClientRect()
+    zoom(box.left + box.width / 2,box.top + box.height / 2)
+  })
+})()
+</script>
+</body>
+</html>
