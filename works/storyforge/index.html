@@ -70,10 +70,39 @@ main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88
 .direction p{max-width:75ch}
 .spread{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:var(--col);padding-block:var(--space)}
 .spread.after{grid-template-columns:1fr 1.45fr}
-.phones{display:flex;justify-content:center;align-items:center;gap:8%}
-.phones .screen{width:min(43%,229px);border-radius:10% / 4.6%}
-.phones .screen img{aspect-ratio:402/874}
-.phones .screen:after{left:auto;right:8px;top:auto;bottom:18%}
+.phones{container-type:inline-size;min-width:0}
+.flow{display:flex;align-items:center;justify-content:center;gap:8%}
+.flow .screen{width:min(46%,255px);aspect-ratio:402/874;border-radius:10% / 4.6%;overflow:hidden;isolation:isolate}
+.flow .screen img{position:absolute;inset:0;aspect-ratio:402/874;border-radius:0}
+.flow .screen:after{display:none}
+.flow .tap{position:absolute;z-index:2;width:8%;aspect-ratio:1;border-radius:50%;border:2px solid white;background:#203829b8;opacity:0;translate:-50% -50%;pointer-events:none}
+.flow-panel{width:min(46%,238px);color:var(--forest)}
+.flow-panel select{display:none}
+.flow-steps{counter-reset:stage;border-bottom:1px solid var(--hair)}
+.flow-steps button{display:flex;align-items:center;width:100%;text-align:left;font:var(--label);font-size:clamp(16px,3.5cqi,20px);letter-spacing:-.015em;line-height:1.2;min-height:clamp(48px,9cqi,58px);padding:9px 0;color:#566354;gap:12px;border-top:1px solid var(--hair);counter-increment:stage}
+.flow-steps button:before{content:counter(stage,decimal-leading-zero);font:400 12px/24px CJMono,monospace;text-align:center;width:26px;flex:none;border-radius:16px;color:var(--leaf)}
+.flow-steps button:is(:hover,[aria-current]){color:var(--forest)}
+.flow-steps button:hover:before{background:var(--sheet)}
+.flow-steps button[aria-current]:before{background:#ffdc66}
+.playback{display:flex;align-items:center;gap:9px;margin-top:20px;font:400 12px/1 CJMono,monospace;letter-spacing:0;white-space:nowrap}
+.playback button{display:grid;place-items:center;border-radius:50%;background:var(--forest);color:white;flex:none;width:40px;height:40px}
+.playback button:hover{background:var(--leaf)}
+.playback .expand{background:none;color:var(--forest);margin-right:-8px}
+.playback .expand:hover{background:var(--sheet)}
+.playback .pause-icon,.playback .playing .play-icon{display:none}
+.playback .playing .pause-icon{display:block}
+.playback input{width:100%;min-width:0;height:40px;cursor:pointer;margin:0;appearance:none;background:linear-gradient(90deg,var(--leaf) var(--played),var(--hair) var(--played)) center/100% 3px no-repeat}
+.playback input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+.playback input::-moz-range-thumb{border:0;width:14px;height:14px;border-radius:50%;background:var(--leaf)}
+.flow :is(input,select):focus-visible{outline:3px solid #986217;outline-offset:3px}
+@container (max-width:435px){
+ .flow{flex-direction:column;gap:22px}
+ .flow .screen{width:min(80%,264px,max(168px,32svh))}
+ .flow-panel{width:min(100%,292px)}
+ .flow-steps{display:none}
+ .flow-panel select{display:block;width:100%;min-height:44px;border:0;border-block:1px solid var(--hair);border-radius:0;background:white;color:var(--forest);font:var(--label);text-align:center}
+ .playback{margin-top:10px;gap:16px}
+}
 .after .outward,.prompts .outward{margin-top:16px}
 .goals{font:var(--meta);margin-top:20px}
 .goals div{display:grid;grid-template-columns:95px 1fr;border-top:1px solid var(--hair);gap:8px;padding-top:13px}
@@ -207,8 +236,6 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
  .direction{display:block;padding-top:28px}
  .spread,.spread.after,.reader,.prompts{grid-template-columns:1fr;gap:26px}
  .story-modes{gap:24px}
- .phones{gap:6%}
- .phones .screen{width:min(45%,212px)}
  .before figure{order:1}
  .screen:after{opacity:1;bottom:auto;top:8px;right:auto;left:8px;line-height:26px;width:26px;font-size:18px}
  .reader.interactive{gap:15px}
@@ -344,10 +371,54 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
     </div>
   </section>
 
-  <section class="wrap spread before" aria-labelledby="before-title">
-    <figure class="phones">
-      <a class="screen" href="../assets/sf-mode-hd.webp" aria-label="Enlarge the creation options"><img src="../assets/sf-mode-hd.webp" width="603" height="1311" loading="lazy" alt="A parent can lead with AI assistance, co-create with family or build on an earlier story."></a>
-      <a class="screen" href="../assets/sf-story-follow-up.webp" aria-label="Enlarge the parent’s story setup"><img src="../assets/sf-story-follow-up.webp" width="402" height="874" loading="lazy" alt="A parent describes a fight over toys. StoryForge asks how Robert asked for the toy and what Mia said."></a>
+  <section class="wrap spread before" id="before" aria-labelledby="before-title">
+    <figure class="phones" aria-label="Creating A Tower for Two on a phone">
+      <div class="flow">
+        <a class="screen" href="../assets/sf-create-home.webp" aria-label="Enlarge the current phone screen">
+          <img src="../assets/sf-create-home.webp" alt="Mia’s family library opens with a prompt to turn a real moment into a story." data-ms="1950" data-step="Start a story" data-tap="50 21" width="402" height="874" loading="lazy">
+          <img src="../assets/sf-create-mode.webp" alt="Choose between AI assistance, co-creation with family or building on a previous story." data-ms="1450" data-effect="push" data-tap="46 25" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-lead.webp" alt="The parent chooses to lead with AI assistance." data-ms="1000" data-tap="50 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-prompt.webp" alt="The parent can describe the situation by voice or text, or attach a note, photo or link." data-ms="1650" data-step="Describe the moment" data-effect="push" data-tap="90 92" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-voice.webp" alt="The parent records a question about Mia and Robert fighting over toys." data-ms="2500" data-effect="rise" data-tap="90 92" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-send.webp" alt="The parent reviews the transcript before sending it." data-ms="1100" data-tap="90 92" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-thinking.webp" alt="StoryForge considers the parent’s account." data-ms="950" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-follow-up.webp" alt="StoryForge asks how Robert asked for the toy and what Mia said in reply." data-ms="3200" data-tap="38 92" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-goals.webp" alt="The parent adds context and reviews separate goals for Robert and Mia." data-ms="3550" data-step="Set reading goals" data-effect="rise" data-tap="49 86" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-setup.webp" alt="For Mia, StoryForge suggests a story that pauses to show what Robert is thinking." data-ms="2650" data-effect="push" data-tap="50 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-edit-setup.webp" alt="The parent can edit the point of view and Mia’s reading goal before approving them." data-ms="2400" data-tap="50 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-styles.webp" alt="The parent compares illustration styles including crayon, gouache, pastel and plush." data-ms="1950" data-step="Pick a style" data-effect="push" data-tap="27 32" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-crayon.webp" alt="The parent selects textured crayon illustrations." data-ms="1150" data-tap="50 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-generating.webp" alt="StoryForge generates the illustrated draft." data-ms="1350" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-draft.webp" alt="Mia’s illustrated story is ready to preview or save as a draft." data-ms="2100" data-step="Preview and edit" data-tap="50 71" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-opening.webp" alt="On the opening page, Mia starts building a castle. The parent can request a change." data-ms="2300" data-effect="push" data-tap="20 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-edit.webp" alt="The parent can describe a revision by voice or text." data-ms="2150" data-effect="rise" data-tap="90 64" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-crash.webp" alt="On page six the castle falls. The parent can preview a change in perspective." data-ms="2300" data-effect="push" data-tap="87 72" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-viewpoint.webp" alt="Robert said he wanted the blocks, but he was thinking that he wanted to join in." data-ms="2450" data-tap="86 78" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-question.webp" alt="The parent expands the suggested conversation prompts for this page." data-ms="2100" data-tap="88 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-ending.webp" alt="On the final page, Mia and Robert celebrate the castle and bridge they built together." data-ms="2300" data-effect="push" data-tap="88 93" width="402" height="874" loading="lazy" hidden>
+          <img src="../assets/sf-create-ready.webp" alt="The finished story is ready to read on iPad or save to the family library." data-ms="3050" data-step="Read on iPad" width="402" height="874" loading="lazy" hidden>
+          <span class="tap" aria-hidden="true"></span>
+        </a>
+        <div class="flow-panel" hidden>
+          <div class="flow-steps" role="group" aria-label="Story creation steps"></div>
+          <select aria-label="Story creation step"></select>
+          <div class="playback">
+            <button type="button" aria-label="Play walkthrough">
+              <svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path class="play-icon" d="M6 3.5L16 10 6 16.5Z"/>
+                <path class="pause-icon" d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/>
+              </svg>
+            </button>
+            <input type="range" min="1" value="1" aria-label="Walkthrough screen">
+            <span aria-hidden="true"></span>
+            <button type="button" class="expand" aria-label="Enlarge walkthrough screen" title="Enlarge screen">
+              <svg viewBox="0 0 20 20" width="20" height="20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+                <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
     </figure>
     <div>
       <div class="eyebrow">01 &nbsp; Before reading</div>
@@ -747,13 +818,135 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
   }
 
   const viewer = document.querySelector('dialog')
+  initWalkthrough(document.querySelector('.flow'))
+
+  function initWalkthrough(flow) {
+    const screen = flow.querySelector('.screen')
+    const frames = [...screen.querySelectorAll('img')]
+    const tap = screen.querySelector('.tap')
+    const steps = flow.querySelector('.flow-steps')
+    const menu = flow.querySelector('select')
+    const toggle = flow.querySelector('.playback button')
+    const slider = flow.querySelector('input')
+    const counter = flow.querySelector('.playback span')
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let current = 0, paused = reduced.matches
+    let timer, pulse, finishTransition
+
+    const chapters = frames.map((frame,index) => frame.dataset.step ? index : -1).filter(index => index >= 0)
+    chapters.forEach(index => {
+      const label = frames[index].dataset.step
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.textContent = label
+      button.addEventListener('click', () => show(index))
+      steps.append(button)
+      menu.add(new Option(label, index))
+    })
+    slider.max = frames.length
+    flow.querySelector('.flow-panel').hidden = false
+
+    // Keep the phone still. Only the content inside it moves on navigation.
+    function show(index, animate = false) {
+      finishTransition?.()
+      const previous = frames[current]
+      const frame = frames[index]
+      current = index
+      frame.hidden = false
+      screen.href = frame.src
+      if(animate && !reduced.matches && frame.animate) {
+        previous.setAttribute('aria-hidden','true')
+        frame.style.zIndex = 1
+        const start = {
+          push:{transform:'translateX(100%)'},
+          rise:{clipPath:'inset(100% 0 0 0)'}
+        }[frame.dataset.effect] || {opacity:0}
+        const transition = frame.animate([start, {transform:'none',clipPath:'inset(0)',opacity:1}],
+          {duration:frame.dataset.effect ? 340 : 180,easing:'cubic-bezier(.2,.7,.2,1)'})
+        finishTransition = transition.onfinish = () => {
+          transition.onfinish = null
+          transition.cancel()
+          previous.hidden = true
+          previous.removeAttribute('aria-hidden')
+          frame.style.zIndex = ''
+          finishTransition = null
+        }
+      } else if(previous !== frame) previous.hidden = true
+
+      const chapter = chapters.filter(start => start <= index).at(-1)
+      menu.value = chapter
+      Array.from(steps.children).forEach((button,i) => {
+        if(chapter === chapters[i]) button.setAttribute('aria-current','step')
+        else button.removeAttribute('aria-current')
+      })
+      slider.value = index + 1
+      slider.style.setProperty('--played', 100 * index / (frames.length - 1) + '%')
+      slider.setAttribute('aria-valuetext', (index + 1) + ' of ' + frames.length + '. ' + frame.alt)
+      counter.textContent = String(index + 1).padStart(2,'0') + ' / ' + frames.length
+      schedule()
+    }
+
+    function schedule() {
+      clearTimeout(timer)
+      pulse?.cancel()
+      toggle.classList.toggle('playing', !paused)
+      toggle.setAttribute('aria-label', paused ? 'Play walkthrough' : 'Pause walkthrough')
+      if(paused || document.hidden || viewer.open) return
+      // A direct #before visit may cross several thresholds in a single layout.
+      const rect = screen.getBoundingClientRect()
+      const inView = Math.min(innerHeight,rect.bottom) - Math.max(0,rect.top)
+      if(inView < Math.min(innerHeight,rect.height) / 2) return
+      // Load one screen ahead. On a slow connection hold the current artwork.
+      const frame = frames[current]
+      const next = (current + 1) % frames.length
+      frames[next].loading = 'eager'
+      if(!frame.complete) return
+      const duration = Number(frame.dataset.ms)
+      if(frame.dataset.tap && !reduced.matches && tap.animate) {
+        const [x,y] = frame.dataset.tap.split(' ')
+        tap.style.left = x + '%'
+        tap.style.top = y + '%'
+        pulse = tap.animate([
+          {opacity:0,transform:'scale(1.25)'},
+          {opacity:1,transform:'scale(.86)',offset:.45},
+          {opacity:0,transform:'scale(1.25)',boxShadow:'0 0 0 10px #46633c33'}
+        ],{delay:duration - 520,duration:520})
+      }
+      timer = setTimeout(() => {
+        if(!frames[next].complete) schedule()
+        else if(frames[next].naturalWidth) show(next,true)
+        else { paused = true; schedule() }
+      }, duration)
+    }
+
+    frames.forEach(frame => frame.addEventListener('load', () => {
+      if(frame === frames[current]) schedule()
+    }))
+    menu.addEventListener('change', () => show(Number(menu.value)))
+    flow.querySelector('.expand').addEventListener('click', () => screen.click())
+    slider.addEventListener('input', () => {
+      paused = true
+      show(slider.valueAsNumber - 1)
+    })
+    toggle.addEventListener('click', () => { paused = !paused; schedule() })
+    reduced.addEventListener('change', () => {
+      if(reduced.matches) { paused = true; schedule() }
+    })
+    document.addEventListener('visibilitychange', schedule)
+    window.addEventListener('pageshow', schedule)
+    window.addEventListener('hashchange', schedule)
+    new MutationObserver(schedule).observe(viewer,{attributes:true,attributeFilter:['open']})
+    new IntersectionObserver(schedule,{threshold:[0,.5,1]}).observe(screen)
+    show(0)
+  }
+
   const canvas = viewer.querySelector('.canvas')
   const image = canvas.querySelector('img')
   if(!viewer.showModal) return
   document.querySelectorAll('a.screen,a[data-preview]').forEach(link => link.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
-    image.alt = link.querySelector('img')?.alt || link.getAttribute('aria-label') || 'Mia’s story library and growth badges on iPad.'
+    image.alt = link.querySelector('img:not([hidden],[aria-hidden])')?.alt || link.getAttribute('aria-label') || 'Mia’s story library and growth badges on iPad.'
     image.src = link.href
     canvas.classList.toggle('phone', !!link.closest('.phones'))
     canvas.classList.remove('large')
