@@ -269,12 +269,28 @@ body[data-case] main #title,.cover p,.links a{color:inherit}
 .links a:hover:after{background:#fff}
 .credits a{text-decoration-color:#a497c8}
 .field img{border-radius:clamp(10px,1vw,16px);background:#0b0b0b}
-main section[id]{scroll-margin-top:64px}
 figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pretty}
-.origin{row-gap:0}
+.problem,.origin{
+ display:grid;grid-template-columns:1fr 1.1fr;column-gap:var(--col);align-items:center;
+ padding-block:clamp(42px,5vw,76px)
+}
+.problem{border-bottom:1px solid var(--hair)}
+.audiences>div{display:grid;grid-template-columns:40px 1fr;gap:22px}
+.audiences>div+div{margin-top:24px}
+.audiences svg{width:100%;margin-top:3px;fill:none;stroke:var(--accent);stroke-width:1.65}
+.audiences circle{fill:#ede4ff}
+.audiences circle:first-of-type{fill:var(--accent)}
+.audiences h3,.decision h3{letter-spacing:-.015em}
+.audiences p,.team{font:var(--meta)}
+.audiences p{margin-top:5px}
+.origin{row-gap:26px;grid-template-columns:1fr 1.05fr}
+.finding{align-self:end}
+.field{grid-column:1;grid-row:1/3}
+.decision{align-self:start}
+.decision .eyebrow{margin-bottom:8px}
+.decision p{margin-top:10px}
 .direction{grid-template-columns:24% 1fr;border-color:var(--hair)}
 .direction p{max-width:78ch}
-.origin .direction{grid-column:1/-1}
 .wash{background:#f6f4fc}
 .notes li a{color:#56506b}
 .notes li a:hover:before,.player button:is(:hover,:focus-visible) svg{background:#e2d8f7}
@@ -300,8 +316,10 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
 @media(max-width:840px){
  .cover-copy{max-width:none}
  .cover-art{width:100%;object-position:50% 58%;mask-image:linear-gradient(transparent,#000 23%)}
- .origin{row-gap:24px}
- .origin .direction{margin-top:4px}
+ .problem,.origin{grid-template-columns:1fr;gap:24px}
+ .field{grid-area:auto;max-width:520px;justify-self:center}
+ .audiences>div{grid-template-columns:32px 1fr;gap:14px}
+ .audiences>div+div{margin-top:18px}
  .direction{grid-template-columns:1fr}
  .stage-views .media{grid-area:auto}
 }
@@ -327,8 +345,8 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
         <h1 id="title">HiveAI</h1>
         <p>An AI-powered learning platform that helps people build personalized knowledge systems and connect ideas across disciplines.</p>
         <div class="links">
-          <a href="https://hiveai-official.webflow.io/" target="_blank" rel="noopener noreferrer">Visit project website <svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
-          <a href="#setup">Explore the design <span aria-hidden="true">↓</span></a>
+          <a href="#problem">Design process <span aria-hidden="true">↓</span></a>
+          <a href="#setup">Product walkthrough <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>
@@ -341,29 +359,58 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     <div><dt>Recognition</dt><dd><a href="#awards">Red Dot, A’ Design <span>+ 3 more&nbsp;↓</span></a></dd></div>
   </dl>
 
-  <section class="wrap origin" aria-labelledby="origin">
+  <section id="problem" class="wrap problem" aria-labelledby="problem-title">
     <div>
-      <div class="eyebrow">The starting point</div>
-      <h2 id="origin">What gets lost in a chat history?</h2>
-      <p>Imagine studying feminism. You ask about Simone de Beauvoir, follow a reference to a book and end up reading about voting rights. A week later, you can find all three answers in your chat. Can you still see how one led to the next?</p>
-      <p>We looked at how students and researchers arranged their desks. The work in progress sat in the center, with a book or a second screen close by. Papers they might need later stayed at the edges. The arrangement itself told us what belonged together.</p>
-      <a class="outward" href="https://hiveai-official.webflow.io/design-process" target="_blank" rel="noopener noreferrer">See the research and design process <svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      <div class="eyebrow">The problem</div>
+      <h2 id="problem-title">Research rarely follows a single thread</h2>
+      <p>When one question leads in several directions, an AI chat can bury earlier ideas. On HiveAI’s canvas, you can place notes, videos and AI replies side by side and ask how they connect.</p>
+    </div>
+    <div class="audiences">
+      <div>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M10 24H14C25 24 20 9 31 9H35M14 24H35M14 24C25 24 20 39 31 39H35"/>
+          <circle cx="7" cy="24" r="4"/><circle cx="39" cy="9" r="4"/><circle cx="39" cy="24" r="4"/><circle cx="39" cy="39" r="4"/>
+        </svg>
+        <div>
+          <h3>Designers comparing ideas</h3>
+          <p>Comparing three concepts can mean scrolling between replies or copying them into another tool.</p>
+        </div>
+      </div>
+      <div>
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M11 10H31a7 7 0 0 1 0 14H16a7 7 0 0 0 0 14H36"/>
+          <circle cx="7" cy="10" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="40" cy="38" r="4"/>
+        </svg>
+        <div>
+          <h3>Researchers revisiting sources</h3>
+          <p>A researcher returning weeks later may have saved the answer. Which paper prompted the question, and where is it now?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap origin" aria-labelledby="origin">
+    <div class="finding">
+      <div class="eyebrow">Field research</div>
+      <h2 id="origin">Why we chose a canvas</h2>
+      <p>To see how people compare sources, we studied how students and researchers arranged their desks. They kept the references they were using close at hand and set other papers aside at the edges.</p>
     </div>
     <figure class="field">
-      <img src="../assets/hiveai-research.webp" width="1120" height="726" loading="lazy" alt="Two desks annotated to show the primary task, secondary references and material set aside for later.">
-      <figcaption>In our field research, even the distance between a book and a laptop gave us a clue about how someone was using them.</figcaption>
+      <img src="../assets/hiveai-research.webp" width="1120" height="726" loading="lazy" alt="Two desks with the main screen, nearby references and papers set aside for later marked in different colors.">
+      <figcaption>Our field notes show the main task in yellow and nearby references in blue.</figcaption>
     </figure>
-    <div class="direction">
-      <div class="eyebrow">Design direction</div>
-      <p>We took that idea of a working surface into HiveAI. I focused on the first few minutes on the canvas, when a learner has one useful piece of information and no idea yet how the rest will fit together.</p>
+    <div class="decision">
+      <div class="eyebrow">My design focus</div>
+      <h3>Keeping each answer beside its source</h3>
+      <p>I used that arrangement to design the first exchange with AI. When a learner asks about a note, they can save the reply as a card beside it. A line between the two marks the path back to the original note.</p>
     </div>
   </section>
 
   <section id="setup" class="chapter-block wash" aria-labelledby="setup-title">
     <div class="wrap">
-      <div class="eyebrow">01 &nbsp; The first note</div>
-      <h2 id="setup-title">A photograph leads to a question</h2>
-      <p>We gave the learner a blank canvas and a card that accepts text, images, links or video. In our walkthrough, a student starts with a definition of feminism. Adding a photograph gives her a reason to ask about one of the people in it.</p>
+      <div class="eyebrow">01 &nbsp; Product walkthrough</div>
+      <h2 id="setup-title">From one note to a research map</h2>
+      <p>For the demo, we chose a research task that spans literature and history. A student preparing a presentation on feminism wants to connect books with protest movements. She starts with a photo of the writer Simone de Beauvoir.</p>
       <div class="track"><div class="stage stage-setup" data-group="setup">
     <figure class="media">
       <div class="visual" id="setup-screen">
@@ -402,15 +449,15 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
   </div></div>
       <div class="direction">
         <div class="eyebrow">Why a hexagon?</div>
-        <p>A card large enough to read takes up too much space once there are a dozen on screen. I explored how the same card could fold down to a hexagon, keeping its place on the map. Its icon tells you what’s inside, and its edges let related notes fit together.</p>
+        <p>Full-size cards quickly fill the canvas. I explored how each card could shrink to a hexagon as the student zooms out. Its position stays fixed and its icon tells her whether it holds text, an image or a video.</p>
       </div>
     </div>
   </section>
 
   <section id="expand" class="wrap chapter-block" aria-labelledby="explore-title">
-    <div class="eyebrow">02 &nbsp; Following a reference</div>
-    <h2 id="explore-title">What should she read next?</h2>
-    <p>The student comes back to de Beauvoir’s <em>The Second Sex</em>. She wants another perspective, but a fresh search would take her away from the passage she’s reading. We put suggestions beside the source and let her choose which ones earn a place on the map.</p>
+    <div class="eyebrow">02 &nbsp; Comparing sources</div>
+    <h2 id="explore-title">Exploring related work without losing her place</h2>
+    <p>She asks HiveAI about de Beauvoir and discovers <em>The Second Sex</em>. We put reading suggestions in a side panel so she can explore other perspectives while keeping her notes on the book in view.</p>
     <div class="stage stage-play" data-group="play">
     <figure class="media">
       <div class="visual" id="play-screen">
@@ -448,8 +495,8 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
   <section id="bridge" class="chapter-block wash" aria-labelledby="bridge-title">
     <div class="wrap">
       <div class="eyebrow">03 &nbsp; Connecting ideas</div>
-      <h2 id="bridge-title">What belongs between two notes?</h2>
-      <p>One cluster now holds a photograph of a demonstration. Another holds a passage about how race, class and gender shape one another. What might the student notice if she read them together? We designed <em>Bridge Nodes</em> so she could ask that question directly on the map.</p>
+      <h2 id="bridge-title">Finding a link between two sources</h2>
+      <p>She selects a protest photo and a note on race and gender. HiveAI suggests investigating Black women’s experiences at the 1913 suffrage march in Washington, D.C. She saves that lead between the two sources.</p>
       <div class="stage stage-bridge" data-group="bridge">
     <figure class="media">
       <div class="visual" id="bridge-screen">
@@ -487,8 +534,8 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
 
   <section id="views" class="wrap chapter-block" aria-labelledby="views-title">
     <div class="eyebrow">04 &nbsp; Alternative maps</div>
-    <h2 id="views-title">The same notes can tell a different story</h2>
-    <p>The student read de Beauvoir’s book before she learned about the march decades earlier. Should her timeline follow the history of feminism or the path of her own research? We let her switch between the two and explore the same sources in 3D.</p>
+    <h2 id="views-title">Turning the map into a presentation</h2>
+    <p>She discovered the march after the book. For her presentation, she switches to a historical timeline that puts the march first. Switching back shows how her research unfolded, including which leads came from AI.</p>
     <div class="stage stage-views" data-group="views">
     <figure class="media">
       <div class="visual" id="views-screen">
@@ -523,7 +570,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
   </div>
     <div class="direction">
       <div class="eyebrow">Looking back</div>
-      <p>I kept thinking about how easy it was to slide a book next to a page on a desk. That small gesture expresses a judgment about what belongs together. It’s why we left the final step of creating a connection to the learner, even when HiveAI suggested it.</p>
+      <p>Placing a book beside a draft is a judgment about what belongs together. I wanted to preserve that choice in HiveAI. The AI suggests connections, and the learner decides which ones to keep.</p>
     </div>
   </section>
 
@@ -542,7 +589,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
       <div class="eyebrow">Recognition &nbsp; · &nbsp; 2025</div>
       <h2 id="awards-title">Design awards</h2>
       <p>Our team’s work on HiveAI earned recognition across five design competitions, including a MUSE Gold and two Indigo Golds.</p>
-      <a class="outward" href="https://hiveai-official.webflow.io/team" target="_blank" rel="noopener noreferrer">Meet the five designers <svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+      <p class="team">Designed by Sherry Chen, Yongwen Dai, Clara Jiao, Xuefei Wang and Kyrie Yang.</p>
     </div>
     <div class="records">
       <a href="https://www.red-dot.org/project/hive-ai-84885" target="_blank" rel="noopener noreferrer">
