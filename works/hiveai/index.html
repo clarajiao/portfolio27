@@ -63,6 +63,27 @@ body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 c
 .links span,.outward span{font:400 18px/1 Arial}
 .links a:after,.outward:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#855a8299}
 .links a:hover:after,.outward:hover:after{background:currentColor}
+.cover-awards{
+ --mark:clamp(30px,2.6vw,44px);
+ position:absolute;right:clamp(18px,2vw,40px);top:min(1.25vw,24px);
+ display:flex;align-items:center;gap:.33em;padding:.25em .35em;min-height:44px;
+ font-size:var(--mark);border-radius:.23em;background:white;
+ box-shadow:0 1px 3px #1d103118,0 4px 16px #1d103112
+}
+.cover-awards::before{content:"";order:1;width:1px;height:.88em;background:#e6e4e9}
+.cover-awards>:last-child{order:2}
+.cover-awards:hover,.cover-awards:focus-visible{box-shadow:0 2px 5px #1d103121,0 6px 20px #1d10311f}
+.cover-awards:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* Frame the symbol in each award's original artwork, independent of the hero crop. */
+.award-red,.award-a,.award-if{display:block;width:1em;height:1em;overflow:hidden}
+.cover-awards img{max-width:none}
+.award-red img{width:353.175%;margin:-19.048% 0 0 -19.048%}
+.award-a{width:.796em}
+.award-a img{width:100%}
+@media(min-width:841px) and (max-width:1050px){
+ /* The tablet fills the right edge at this crop. */
+ body[data-case=heartie] .cover-awards{left:48%;right:auto;transform:translateX(-50%)}
+}
 .credits{display:grid;grid-template-columns:1fr 1fr 1.25fr 1.24fr;gap:18px 32px;border-bottom:1px solid var(--hair);padding-block:32px}
 .credits dt{font:var(--label);letter-spacing:-.01em;color:var(--ink)}
 .credits dd{font:var(--meta);margin-top:4px}
@@ -195,7 +216,9 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .cover-art{object-position:50% 16%}
 }
 @media(max-width:840px){
- .cover-copy{max-width:none;min-height:0;padding-block:38px 28px}
+ .cover-copy{max-width:none;min-height:0;padding-block:38px calc(40px + 4vw)}
+ .cover-visual{position:relative}
+ .cover-awards{--mark:clamp(29px,6.3vw,38px);right:var(--gutter);top:-1.12em}
  .cover p{max-width:50ch}
  .links{margin-top:14px}
  .cover-art{
@@ -264,7 +287,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
 .cover .eyebrow{color:#eacffb}
 body[data-case] main #title,.cover p,.links a{color:inherit}
 .cover-copy{max-width:47%}
-.cover-art{width:54%;object-position:55% 47%;mask-image:linear-gradient(to right,transparent,#000 34%)}
+.cover-art{width:54%;object-position:55% 33%;mask-image:linear-gradient(to right,transparent,#000 34%)}
 .links a:after{background:#eacffb99}
 .links a:hover:after{background:#fff}
 .credits a{text-decoration-color:#a497c8}
@@ -305,7 +328,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
 .player{background:#0a1322}
 .player img{object-position:50% 60%}
 @media(min-width:1700px){
- .cover-art{width:50%;object-position:50% 40%}
+ .cover-art{width:50%;object-position:50% 30%}
 }
 @media(min-width:2020px){
  .cover-art{width:1010px;right:calc(50% - 1010px);mask-image:linear-gradient(to right,transparent,#000 28% 89%,transparent)}
@@ -350,7 +373,13 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
         </div>
       </div>
     </div>
-    <img class="cover-art" src="../assets/hiveai-cover.webp" fetchpriority="high" width="1820" height="1554" alt="A laptop displays a map of feminist thought with an open reading card and suggested texts.">
+    <div class="cover-visual">
+      <img class="cover-art" src="../assets/hiveai-cover.webp" fetchpriority="high" width="1820" height="1554" alt="A laptop displays a map of feminist thought with an open reading card and suggested texts.">
+      <a class="cover-awards" href="#awards" aria-label="View HiveAI’s Red Dot Award and Silver A’ Design Award" title="Red Dot Award · Silver A’ Design Award">
+        <span class="award-red"><img src="../assets/award-red-dot.png" width="445" height="256" alt="Red Dot Award"></span>
+        <span class="award-a"><img src="../assets/award-a-design.png" width="281" height="424" alt="A’ Design Award"></span>
+      </a>
+    </div>
   </section>
   <dl class="wrap credits">
     <div><dt>My role</dt><dd>Product Designer</dd></div>
