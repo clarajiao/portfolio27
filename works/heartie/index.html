@@ -104,8 +104,10 @@ body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 c
 .track.active{--step:clamp(300px,54svh,570px)}
 .track.active:after{content:"";display:block;height:calc(var(--turns) * var(--step))}
 .track.active .stage{position:sticky;top:var(--pin);min-height:430px}
-.visual{position:relative;isolation:isolate;aspect-ratio:1.44;overflow:hidden;background:#210c32;border-radius:clamp(12px,1.6vw,24px);box-shadow:0 1px 2px #21073330,0 14px 30px -14px #34164444}
+.visual{position:relative;isolation:isolate;--ratio:1.44;aspect-ratio:var(--ratio);overflow:hidden;background:#210c32;border-radius:clamp(12px,1.6vw,24px);box-shadow:0 1px 2px #21073330,0 14px 30px -14px #34164444}
 .visual img,.visual video{position:absolute;inset:0;display:block;background:#1d1024;width:100%;height:100%;object-fit:contain}
+.visual canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity 180ms ease-out}
+@media(prefers-reduced-motion:reduce){.visual canvas{transition:none}}
 .visual.is-still img{object-fit:cover}
 .visual[data-scene=calendar] img{object-fit:contain}
 .visual[data-scene=watch] img{object-fit:contain;background:#ffe5de}
@@ -157,12 +159,15 @@ body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 c
 .choice-target[data-path=chat]{top:31.7%}
 .choice-target[data-path=write]{top:49.4%}
 .choice-target[data-path=calendar]{top:67%}
-#parent{display:grid;grid-template-columns:1.08fr 1fr;column-gap:var(--col);row-gap:26px;align-items:center}
-.stage-parent{display:contents}
+#parent .track:has(.parent-intro){margin-top:0}
+#parent>.disclaimer{margin-top:22px}
+.stage-parent{grid-template-columns:1.08fr 1fr;column-gap:var(--col);row-gap:26px}
 .parent-intro{align-self:end}
-.stage-parent .media{grid-column:2;grid-row:1/4;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
-.stage-parent .notes{grid-column:1}
-.stage-parent .visual{width:clamp(220px,29svh,270px);aspect-ratio:780/1658;border-radius:10% / 4.7%}
+.stage-parent .media{grid-area:1/2;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.stage-parent:has(.parent-intro) .media{grid-row:1/4}
+/* Reserve four lines for the longer alert caption so the phone stays put. */
+.stage-parent:has(.parent-intro) .notes ol{min-height:221px}
+.stage-parent .visual{--ratio:calc(780 / 1658);width:min(29svh,270px);border-radius:10% / 4.7%}
 .stage-parent .controls{width:min(100%,340px)}
 .disclaimer{font:var(--caption);align-self:start;color:#695c71;max-width:62ch}
 .awards{grid-template-columns:1fr 2fr;align-items:start;border-top:1px solid var(--hair);padding-bottom:0}
@@ -223,13 +228,13 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
    rgb(0 0 0 / 56%) 11%,rgb(0 0 0 / 85%) 16%,rgb(0 0 0 / 96%) 20%,#000 24%)
  }
  .credits{grid-template-columns:1fr 1fr}
- .origin,.stage:not(.stage-parent),#parent,.awards{grid-template-columns:1fr;gap:25px}
+ .origin,.stage,.awards{grid-template-columns:1fr;gap:25px}
  .origin aside{padding-left:22px}
  .origin aside p{max-width:34ch}
  .direction{grid-template-columns:1fr;gap:0;padding-top:24px}
  .identity .direction{margin-top:18px}
  .stage-play .media,.stage-parent .media{grid-area:auto}
- .stage-parent .visual{width:clamp(185px,29svh,252px)}
+ .stage-parent .visual{width:min(29svh,252px)}
  .media .controls{margin-top:8px}
  .stage:not(.stage-parent) .visual{width:min(100%,78svh);margin-inline:auto}
  .notes li a{min-height:46px}
@@ -269,10 +274,23 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .track.active .stage{grid-template-columns:1.4fr 1fr;gap:4vw;min-height:0}
  .track.active .stage .notes li:has(a:not([aria-current])){display:none}
  .track.active .stage .notes{min-height:0}
- .track.active .stage .visual{width:min(100%,85svh);margin:auto}
+ .track.active .stage .media{grid-area:auto;align-self:start}
+ .track.active .stage:not(.stage-parent) .visual{width:min(100%,85svh);margin:auto}
+ .track.active .stage-parent .visual{width:calc((100svh - 120px) * var(--ratio))}
  .track .stage .notes a{min-height:38px;padding-block:6px;font-size:17px}
  .track .stage .notes li p{padding-bottom:2px;font-size:14px;line-height:1.45}
  .track .stage .controls{height:38px;margin-top:4px;gap:5px}
+}
+/* Leave space for the sticky navigation, caption and player controls. */
+@media(min-width:841px) and (min-height:601px){
+ .track .visual{max-width:calc((100svh - 150px) * var(--ratio));margin-inline:auto}
+}
+@media(max-width:539px), (min-height:601px) and (max-width:840px){
+ .track .visual{max-width:max(110px,(100svh - 304px) * var(--ratio))}
+ .track .stage-parent .visual{max-width:max(110px,(100svh - 334px) * var(--ratio))}
+}
+@media(max-height:600px) and (min-width:540px) and (max-width:720px){
+ .track .stage .notes li p{padding-left:0}
 }
 @media(prefers-reduced-motion:no-preference){
  .cover-awards img{transition:transform .16s}
@@ -403,7 +421,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
     <div class="eyebrow">02 &nbsp; Learning through play</div>
     <h2 id="play-title">A kitchen lesson that ends in a sticker book</h2>
     <p>In the kitchen, children sort food and put together a meal. The reward is something they can use later. An avocado earned in a game can become part of a diary entry about lunch.</p>
-    <div class="stage stage-play" data-group="play">
+    <div class="track"><div class="stage stage-play" data-group="play">
     <figure class="media">
       <div class="visual" id="play-screen">
         <img src="../assets/heartie-kitchen.webp" alt="In the kitchen game a child sorts food and earns a set of illustrated stickers." loading="lazy">
@@ -438,7 +456,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       </ol>
       <span class="live" role="status"></span>
     </div>
-  </div>
+  </div></div>
   </section>
 
   <section id="diary" class="chapter-block lilac" aria-labelledby="diary-title">
@@ -446,7 +464,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       <div class="eyebrow">03 &nbsp; The child’s diary</div>
       <h2 id="diary-title">“Wishing I Could Join”</h2>
       <p>In this entry, a child watches their classmates run a relay from the stands. We wanted to make room for that disappointment, even on a day when the child only feels up to tapping a face.</p>
-      <div class="stage stage-diary" data-group="diary">
+      <div class="track"><div class="stage stage-diary" data-group="diary">
     <figure class="media">
       <div class="visual" id="diary-screen">
         <img src="../assets/heartie-mood.webp" alt="The diary moves from a mood picker to a symptom check and three ways to continue." loading="lazy">
@@ -481,7 +499,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       </ol>
       <span class="live" role="status"></span>
     </div>
-  </div>
+  </div></div>
       <div class="direction">
         <div class="eyebrow">Why offer a choice?</div>
         <p>A conversation can help a child find the words. It can also feel like another thing to do after a long day. We put writing and a simple mood log alongside the AI chat so the child can decide when they’re done.</p>
@@ -495,7 +513,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       <h2 id="parent-title">A week of readings or a moment to act</h2>
       <p>For a checkup, parents need enough detail to explain what happened between visits. When an alert arrives, the next action has to be easy to find. We gave those two situations different layouts.</p>
     </div>
-    <div class="stage stage-parent" data-group="parent">
+    <div class="track"><div class="stage stage-parent" data-group="parent">
     <figure class="media">
       <div class="visual" id="parent-screen">
         <img src="../assets/heartie-report.webp" alt="The weekly report moves from a heart rate summary to individual readings and Export Report." loading="lazy">
@@ -522,7 +540,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       </ol>
       <span class="live" role="status"></span>
     </div>
-  </div>
+  </div></div>
     <p class="disclaimer">Design prototype with simulated readings. The monitoring and emergency flows would need clinical validation before use.</p>
   </section>
 
@@ -643,6 +661,51 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
   // Each prototype has its own timeline. Only the visible clip is requested.
   document.querySelectorAll('.stage').forEach(initStage)
 
+  // Keep the last decoded frame up while a new clip buffers. Release it only
+// after the new player can actually paint, including during quick scrolls.
+function prepareTransitions(screen,video,reduced){
+  let hold, expiry, raf
+  const release = () => {
+    clearTimeout(expiry)
+    if(!hold)return
+    const previous=hold
+    hold=null
+    if(reduced.matches || video.error)previous.remove()
+    else {
+      previous.style.opacity='0'
+      setTimeout(()=>previous.remove(),210)
+    }
+  }
+  video.addEventListener('playing',release)
+  video.addEventListener('error',release)
+  reduced.addEventListener('change',release)
+  // The native timeupdate event only fires a few times per second.
+  const range=screen.nextElementSibling.querySelector('input')
+  range.step='any'
+  const advance=()=>{
+    if(video.paused || video.ended || reduced.matches)return
+    if(video.duration>0 && !video.seeking){
+      range.value=video.currentTime
+      range.style.setProperty('--played',(video.currentTime/video.duration*100)+'%')
+    }
+    raf=requestAnimationFrame(advance)
+  }
+  video.addEventListener('playing',()=>{cancelAnimationFrame(raf);advance()})
+  return function holdPrevious(willPlay){
+    if(!willPlay){release();return}
+    if(reduced.matches || video.readyState<2 || !video.videoWidth)return
+    clearTimeout(expiry)
+    hold?.remove()
+    hold=document.createElement('canvas')
+    hold.width=video.videoWidth
+    hold.height=video.videoHeight
+    hold.setAttribute('aria-hidden','true')
+    hold.getContext('2d').drawImage(video,0,0)
+    screen.append(hold)
+    expiry=setTimeout(release,1400)
+  }
+}
+
   function initStage(stage) {
     const group = stage.dataset.group
     const track = stage.closest('.track')
@@ -672,12 +735,11 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       if(button)planet(button)
     })
     let current = 0, visible = false, paused = reduced.matches, still = false
-    let automatic = true
     const selected = () => links[current]
     const label = () => selected().textContent
-    const autoAdvance = !track && (group === 'play' || group === 'parent')
     controls.hidden = false
     video.muted = true
+    const holdPrevious = prepareTransitions(screen,video,reduced)
 
     // The last frame of the mood check has three buttons in the original prototype.
     if (group === 'diary') {
@@ -688,7 +750,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
         button.setAttribute('aria-label',link.textContent)
         button.hidden = true
         button.addEventListener('click',()=>{
-          choose(i+1)
+          jump(i+1)
           link.focus({preventScroll:true})
         })
         choices.push(button)
@@ -713,7 +775,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       toggle.setAttribute('aria-label',action+' '+label())
       toggle.title = action
       choices.forEach(b=>{b.hidden = current !== 0 || !video.ended})
-      if (group==='diary') hint.textContent = current===0 && video.ended ? 'Choose on screen' : 'Pick a path'
+      if (group==='diary' && current===0) hint.textContent = video.ended ? 'Choose or scroll' : 'Scroll to explore'
     }
     function update(){
       if (still || !visible || viewer.open || document.hidden) {
@@ -734,17 +796,18 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
     function select(index){
       current = index
       const item = selected()
+      if(reduced.matches) paused=true
+      still = !item.href.endsWith('.mp4')
+      holdPrevious(!still && !paused)
       links.forEach((link,i)=>{
         if(i===index)link.setAttribute('aria-current','step')
         else link.removeAttribute('aria-current')
         link.nextElementSibling.hidden = index!==i
       })
       count.textContent = ' · '+(index+1)+' / '+links.length
-      hint.textContent = track ? 'Scroll to explore' : 'Choose a demo'
-      if (palette && index===links.length-1) hint.textContent = 'On the go'
+      hint.textContent = 'Scroll to explore'
       live.textContent = label()+'. '+item.nextElementSibling.textContent
       screen.dataset.scene = item.dataset.id
-      still = !item.href.endsWith('.mp4')
       screen.classList.toggle('is-still',still)
       controls.classList.toggle('still',still)
       const worlds=item.dataset.id==='world-green'
@@ -769,23 +832,14 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       state()
       update()
     }
-    function choose(index){
-      automatic = false
-      paused = reduced.matches
-      select(index)
-      const rect = screen.getBoundingClientRect()
-      if (rect.top<42 || rect.bottom>innerHeight) screen.scrollIntoView({block:'center'})
-    }
     links.forEach((link,index)=>{
       link.addEventListener('click',e=>{
         if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return
         e.preventDefault()
-        if(track) jump(index)
-        else choose(index)
+        jump(index)
       })
     })
     toggle.addEventListener('click',()=>{
-      automatic=false
       if(video.paused){
         paused=false
         if(video.ended)video.currentTime=0
@@ -796,18 +850,13 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       }
     })
     range.addEventListener('input',()=>{
-      automatic=false
       paused=true
       video.pause()
       video.currentTime=range.valueAsNumber
       progress()
     })
-    for (const name of ['play','pause','seeked'])video.addEventListener(name,state)
+    for (const name of ['play','pause','seeked','ended'])video.addEventListener(name,state)
     for (const name of ['timeupdate','durationchange'])video.addEventListener(name,progress)
-    video.addEventListener('ended',()=>{
-      state()
-      if(autoAdvance && automatic && !reduced.matches && current+1<links.length)select(current+1)
-    })
     video.addEventListener('error',()=>{
       if(still || !video.hasAttribute('src')) return
       hint.textContent='Preview only'
@@ -873,6 +922,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       if (index!==current) select(index)
     }
     function jump(index){
+      if (index!==current) paused=reduced.matches
       const start=scrollY+track.getBoundingClientRect().top-top
       window.scrollTo({top:start+index*stride,behavior:'instant'})
       sync()
@@ -885,16 +935,31 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       stride=(track.offsetHeight-stage.offsetHeight)/(links.length-1)
       sync()
     }
-    select(0)
-    if(track){
-      track.style.setProperty('--turns',links.length-1)
-      track.classList.add('active')
-      measure()
-      new ResizeObserver(measure).observe(track)
-      window.addEventListener('resize',measure)
-      window.addEventListener('scroll',sync,{passive:true})
-      window.addEventListener('pageshow',measure)
+    // Keep the parent story beside the phone only when the entire panel fits.
+    if(group==='parent'){
+      const intro=track.previousElementSibling
+      const disclaimer=track.nextElementSibling
+      const roomy=matchMedia('(min-width:1050px) and (min-height:760px), (min-width:841px) and (min-height:860px)')
+      function arrange(){
+        if(roomy.matches){
+          stage.prepend(intro)
+          stage.append(disclaimer)
+        }else{
+          track.before(intro)
+          track.after(disclaimer)
+        }
+      }
+      arrange()
+      roomy.addEventListener('change',arrange)
     }
+    select(0)
+    track.style.setProperty('--turns',links.length-1)
+    track.classList.add('active')
+    measure()
+    new ResizeObserver(measure).observe(track)
+    window.addEventListener('resize',measure)
+    window.addEventListener('scroll',sync,{passive:true})
+    window.addEventListener('pageshow',measure)
   }
 
   viewer.addEventListener('click',e=>{if(e.target===canvas || e.target===viewer)viewer.close()})
