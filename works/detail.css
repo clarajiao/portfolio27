@@ -2,6 +2,8 @@
 :root{
  --heading:Vollkorn,Georgia,serif;
  --detail-font:"Kohinoor Bangla","Avenir Next","Helvetica Neue",Lato,Arial,sans-serif;
+ /* The bundled variable face provides a real 600 when system semibold is unavailable. */
+ --emphasis-font:"Kohinoor Bangla","Avenir Next",CJGeist,sans-serif;
  --ink-type:#101010;--text-type:#666;--secondary-type:#686868;
  --headline:600 40px/50px var(--heading);
  --deck:300 22px/34px var(--detail-font);
@@ -87,18 +89,21 @@ body[data-case] :is(.projectmainsection .lato_12pt,.projectmainsection .enc-capt
  font:var(--caption);letter-spacing:var(--tracking);color:var(--secondary-type)
 }
 body[data-case] :is(.bx-p-040-fidelity,.bx-p-048-fidelity){font:var(--caption);font-weight:700}
-body[data-case] :is(.bx-p-057-fidelity,.bx-p-034-fidelity,.bx-p-078-fidelity,.bx-p-083-fidelity){font:var(--meta);font-weight:700}
+body[data-case] :is(.bx-p-057-fidelity,.bx-p-034-fidelity,.bx-p-078-fidelity,.bx-p-083-fidelity){font:var(--meta)}
+body[data-case] :is(.bx-p-078-fidelity,.bx-p-083-fidelity){font-weight:700}
 
-/* Preserve inline emphasis and the existing bold labels. In the legacy
-   layout, .lato_16pt.bold and .boldcenter alone are normal weight. */
+/* Black emphasis is semibold. Retain the original weight for reversed and colored text. */
 body[data-case] :is(.projecttitlesection,.projecttimelinesection,.projectmainsection,main) strong{
- font-family:inherit;font-size:inherit;line-height:inherit;font-weight:700;color:#000
+ font-size:inherit;line-height:inherit
 }
-body[data-case] :is(.black,._333,.showcase,.white,.whitecenter,.whitelight) strong{color:#fff}
+body[data-case] :is(.projecttitlesection,.projecttimelinesection,.projectmainsection,main) strong,
+body[data-case] :is(.projectmainsection .lato_20pt.bold,.projectmainsection .lato_20pt.centerbold,
+ main .chapter h4,.bx-span-006-fidelity-kohinoor-2,.bx-p-034-fidelity,.bx-p-057-fidelity,.bx-p-079-fidelity){
+ font-family:var(--emphasis-font);font-weight:600;color:#000
+}
+body[data-case] :is(.black,._333,.showcase,.white,.whitecenter,.whitelight) strong{font-family:inherit;font-weight:700;color:#fff}
 body[data-case] .projectmainsection :is(.lato_20pt.blue,.lato_20pt.blue-copy,.lato_16pt.bold.orange,.lato_16pt.boldcenter.white),
 body[data-case] main .showcase h3{font-weight:700}
-body[data-case] :is(.projectmainsection .lato_20pt.bold,.projectmainsection .lato_20pt.centerbold,
- main .chapter h4,.bx-span-006-fidelity-kohinoor-2,.bx-p-034-fidelity,.bx-p-057-fidelity,.bx-p-079-fidelity){color:#000;font-weight:700}
 body[data-case=bx] .bx-p-032-fidelity-kohinoor{font-weight:500}
 body[data-case=bx] [class^=bx-span-]{line-height:inherit}
 body[data-case=lens] .study-pair :is(.pros,.cons){color:#333}
