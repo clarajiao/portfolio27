@@ -282,6 +282,8 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
 .notes li,.notes ol{border-color:#3d33652e}
 .visual,.visual.is-still img{aspect-ratio:1440/1024;background:#0a1322}
 .visual.is-still img{object-fit:contain}
+.visual canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity 180ms ease-out}
+@media(prefers-reduced-motion:reduce){.visual canvas{transition:none}}
 .stage-views{grid-template-columns:minmax(310px,1fr) minmax(0,1.65fr)}
 .stage-views .media{grid-area:1/2}
 .player{background:#0a1322}
@@ -379,15 +381,15 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
       <div class="status eyebrow"><span>On the canvas <span class="count"></span></span><span class="hint"></span></div>
       <ol>
         <li>
-          <a href="../assets/hiveai-note.webp" data-id="note" data-number="01" data-poster="../assets/hiveai-note.webp" data-alt="A definition of feminism and a photograph share the first card." aria-controls="setup-screen" aria-current="step">Start with a photo</a>
+          <a href="../assets/hiveai-note.mp4" data-id="note" data-number="01" data-poster="../assets/hiveai-note.webp" data-alt="A definition of feminism and a photograph share the first card." aria-controls="setup-screen" aria-current="step">Start with a photo</a>
           <p>She drops a photograph onto her note. Both the image and the definition stay together in one card.</p>
         </li>
         <li>
-          <a href="../assets/hiveai-question.webp" data-id="question" data-number="02" data-poster="../assets/hiveai-question.webp" data-alt="The AI assistant describes de Beauvoir’s work beside the photograph." aria-controls="setup-screen" >Ask about de Beauvoir</a>
+          <a href="../assets/hiveai-question.mp4" data-id="question" data-number="02" data-poster="../assets/hiveai-question.webp" data-alt="The AI assistant describes de Beauvoir’s work beside the photograph." aria-controls="setup-screen" >Ask about de Beauvoir</a>
           <p>She asks how Simone de Beauvoir understood feminism. The answer appears alongside the original note.</p>
         </li>
         <li>
-          <a href="../assets/hiveai-connection.webp" data-id="connection" data-number="03" data-poster="../assets/hiveai-connection.webp" data-alt="A short line connects the definition to a new card about Simone de Beauvoir." aria-controls="setup-screen" >Keep the answer</a>
+          <a href="../assets/hiveai-connection.mp4" data-id="connection" data-number="03" data-poster="../assets/hiveai-connection.webp" data-alt="A short line connects the definition to a new card about Simone de Beauvoir." aria-controls="setup-screen" >Keep the answer</a>
           <p>She saves the response as a second card. The line between them records where the question started.</p>
         </li>
         <li>
@@ -426,7 +428,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
       <div class="status eyebrow"><span>Exploring a topic <span class="count"></span></span><span class="hint"></span></div>
       <ol>
         <li>
-          <a href="../assets/hiveai-book.webp" data-id="book" data-number="01" data-poster="../assets/hiveai-book.webp" data-alt="An open video card about The Second Sex beside its cluster of notes." aria-controls="play-screen" aria-current="step">Reopen a source</a>
+          <a href="../assets/hiveai-book.mp4" data-id="book" data-number="01" data-poster="../assets/hiveai-book.webp" data-alt="An open video card about The Second Sex beside its cluster of notes." aria-controls="play-screen" aria-current="step">Reopen a source</a>
           <p>Opening one hexagon brings back the video and notes on The Second Sex. The surrounding map stays in view.</p>
         </li>
         <li>
@@ -465,7 +467,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
       <div class="status eyebrow"><span>Bridge Nodes <span class="count"></span></span><span class="hint"></span></div>
       <ol>
         <li>
-          <a href="../assets/hiveai-pair.webp" data-id="pair" data-number="01" data-poster="../assets/hiveai-pair.webp" data-alt="A photograph and a passage about intersecting forms of oppression open on opposite sides of the map." aria-controls="bridge-screen" aria-current="step">Pick two notes</a>
+          <a href="../assets/hiveai-pair.mp4" data-id="pair" data-number="01" data-poster="../assets/hiveai-pair.webp" data-alt="A photograph and a passage about intersecting forms of oppression open on opposite sides of the map." aria-controls="bridge-screen" aria-current="step">Pick two notes</a>
           <p>She selects a photograph of a demonstration and a note on intersectionality. They sit in different clusters.</p>
         </li>
         <li>
@@ -603,6 +605,50 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
   // Each prototype has its own timeline. Only the visible clip is requested.
   document.querySelectorAll('.stage').forEach(initStage)
 
+  // Keep the last decoded frame up while a new clip buffers. Release it only
+// after the new player can actually paint, including during quick scrolls.
+function prepareTransitions(screen,video,reduced){
+  let hold, expiry, raf
+  const release = () => {
+    clearTimeout(expiry)
+    if(!hold)return
+    const previous=hold
+    hold=null
+    if(reduced.matches || video.error)previous.remove()
+    else {
+      previous.style.opacity='0'
+      setTimeout(()=>previous.remove(),210)
+    }
+  }
+  video.addEventListener('playing',release)
+  video.addEventListener('error',release)
+  reduced.addEventListener('change',release)
+  // The native timeupdate event only fires a few times per second.
+  const range=screen.nextElementSibling.querySelector('input')
+  range.step='any'
+  const advance=()=>{
+    if(video.paused || video.ended || reduced.matches)return
+    if(video.duration>0 && !video.seeking){
+      range.value=video.currentTime
+      range.style.setProperty('--played',(video.currentTime/video.duration*100)+'%')
+    }
+    raf=requestAnimationFrame(advance)
+  }
+  video.addEventListener('playing',()=>{cancelAnimationFrame(raf);advance()})
+  return function holdPrevious(){
+    if(reduced.matches || video.readyState<2 || !video.videoWidth)return
+    clearTimeout(expiry)
+    hold?.remove()
+    hold=document.createElement('canvas')
+    hold.width=video.videoWidth
+    hold.height=video.videoHeight
+    hold.setAttribute('aria-hidden','true')
+    hold.getContext('2d').drawImage(video,0,0)
+    screen.append(hold)
+    expiry=setTimeout(release,1400)
+  }
+}
+
   function initStage(stage) {
     const group = stage.dataset.group
     const links = [...stage.querySelectorAll('li a')]
@@ -637,6 +683,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     const multi = group === 'play' || group === 'parent'
     controls.hidden = false
     video.muted = true
+    const holdPrevious=prepareTransitions(screen,video,reduced)
 
     // The last frame of the mood check has three buttons in the original prototype.
     if (group === 'diary') {
@@ -691,6 +738,8 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
       }
     }
     function select(index){
+      holdPrevious()
+      if(reduced.matches)paused=true
       current = index
       const item = selected()
       links.forEach((link,i)=>{
