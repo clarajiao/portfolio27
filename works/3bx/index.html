@@ -32,6 +32,103 @@
   <link rel="stylesheet" href="../detail.css?v=988103013f7f">
   <style>
     #final-screens, #reflection { scroll-margin-top: 88px }
+    #components, #team-use, .bx-demo, .bx-palette { scroll-margin-top: 96px }
+    .bx-jump { color: #000041; text-underline-offset: 4px; text-decoration-color: #b85a00 }
+    .bx-jump:hover { text-decoration-thickness: 2px }
+    .bx-closing { padding-bottom: 0 }
+    .bx-palette, .bx-demo {
+      width: 100%; box-sizing: border-box; color: #000041; background: #fff;
+      border: 1px solid #00004126; border-radius: 14px; overflow: hidden;
+      font: 500 15px/1.4 var(--detail-font);
+    }
+    .bx-palette { border-collapse: separate; border-spacing: 0; table-layout: fixed; text-align: left }
+    .bx-palette th, .bx-palette td { text-align: left; padding: 10px clamp(10px,1.75vw,24px); vertical-align: middle }
+    .bx-palette thead { background: #f8f7f5 }
+    .bx-palette tbody th { font-weight: 400 }
+    .bx-palette tbody :is(th,td) { border-top: 1px solid #00004114 }
+    .bx-palette td { font: 13px/1.4 CJMono,monospace; white-space: nowrap }
+    .bx-palette td span {
+      display: inline-block; width: 24px; height: 24px; vertical-align: middle;
+      background: var(--swatch); border-radius: 50%; border: 1px solid #00004120; margin-right: 12px;
+    }
+    .bx-demo { container-type: inline-size }
+    .bx-demo [hidden] { display: none }
+    .bx-demo .bx-tools {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 14px 18px; gap: 8px; background: white;
+    }
+    .bx-demo .bx-switch { display: inline-flex; gap: 2px; background: #f2f2f5; border-radius: 10px; padding: 3px }
+    .bx-demo label { position: relative; margin: 0; cursor: pointer }
+    .bx-switch label span {
+      display: grid; align-items: center; text-align: center; padding: 0 16px;
+      min-height: 36px; color: #494954; border-radius: 8px; font: 500 15px/1.3 var(--detail-font);
+    }
+    .bx-demo input {
+      position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+      opacity: 0; cursor: pointer;
+    }
+    .bx-switch input:checked + span { color: #fff; background: #000041 }
+    .bx-switch input:not(:checked):hover + span { background: #e6e6ef }
+    .bx-demo input:focus-visible + span, .bx-demo summary:focus-visible {
+      outline: 3px solid #108cff; outline-offset: 1px;
+    }
+    .bx-demo summary { cursor: pointer; padding: 13px 18px; font-size: 14px; color: #48485c }
+    .bx-demo summary:focus-visible { outline-offset: -4px }
+    .bx-demo summary:hover { color: #000041; text-decoration: underline; text-underline-offset: 3px }
+    .bx-demo details[open] summary { margin-bottom: 2px }
+    .bx-demo .bx-stage {
+      --paper: #fffdfa; --ink: #000041; --dots: #d499583d; --mat: #ffe7bf;
+      background: radial-gradient(circle, var(--dots) .9px, transparent 1px) 0 0 / 7px 7px, var(--mat);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 30px 22px; gap: 18px; min-height: 306px; box-sizing: border-box;
+    }
+    .bx-demo[data-theme="dark"] .bx-stage { --paper: #000041; --ink: #fffdfa; --mat: #d5dcff; --dots: #7f8edc44 }
+    .bx-stage .bx-preview {
+      width: 100%; max-width: 390px; border-radius: 12px; box-sizing: border-box;
+      background: var(--paper); color: var(--ink); border: 2px solid #000041; box-shadow: 3px 3px 0 #108cff;
+      overflow: hidden;
+    }
+    .bx-demo[data-device="web"] .bx-preview { max-width: 670px }
+    .bx-stage .bx-art { display: flex; position: relative; width: 100%; background-repeat: no-repeat }
+    .bx-art label { display: flex; align-items: center; flex-shrink: 0 }
+    .bx-art label span { display: block; width: 100%; height: 92%; border-radius: 5px }
+    .bx-art label:hover span { background: #108cff15 }
+    .bx-art input:focus-visible + span { outline-offset: -3px }
+    .bx-art label input { height: max(100%,44px); margin: auto 0; top: 50%; bottom: auto; transform: translateY(-50%) }
+    .bx-stage .bx-hint { font-size: 14px; line-height: 1.45; text-align: center; color: #393542 }
+    .bx-demo .bx-tabcard { padding: 18px 2% }
+    .bx-demo .bx-tabcard b { display: block; margin: 0 0 5px 4%; font-size: 14px; font-weight: 600 }
+    .bx-demo .bx-tabcard .bx-art { margin: 5px auto 14px }
+    .bx-demo .bx-tabcard .bx-art:last-child { margin-bottom: 0 }
+    .bx-demo .bx-webbar { display: flex; justify-content: space-between; align-items: center }
+    .bx-demo .bx-webbar .bx-brand { width: 29% }
+    .bx-demo .bx-webbar .bx-actions { width: 57% }
+    .bx-stage .bx-switch { background: white; border: 1px solid #00004121 }
+    .bx-demo .bx-destination {
+      position: absolute; left: 31%; right: 31%; top: 49%; bottom: 17%; font: 700 17px/1 Arial,sans-serif;
+      display: grid; place-items: center; background: var(--paper);
+    }
+    @container (max-width: 600px) {
+      .bx-demo .bx-webbar .bx-brand { display: none }
+      .bx-demo .bx-webbar .bx-actions { width: 100% }
+      .bx-demo[data-device="web"] .bx-webbar { max-width: 420px }
+    }
+    @container (max-width: 485px) {
+      .bx-demo .bx-tools { padding: 10px; gap: 6px }
+      .bx-switch label span { font-size: 14px; padding: 0 clamp(8px,2.5cqw,12px); min-height: 38px }
+      .bx-demo .bx-stage { padding: 24px 12px; min-height: 250px }
+      .bx-demo .bx-destination { font-size: clamp(11px,4cqw,16px) }
+      .bx-demo .bx-tabcard { padding-inline: 1.5% }
+      .bx-demo .bx-tabcard .bx-art { margin-block: 10px 18px }
+      .bx-stage .bx-switch label span { font-size: 13px; padding: 0 7px }
+    }
+    @media(max-width:540px) {
+      .bx-palette { font-size: 13px }
+      .bx-palette th, .bx-palette td { padding: 10px 5px }
+      .bx-palette th:first-child { width: 29%; padding-left: 10px }
+      .bx-palette td { font-size: clamp(10px,3vw,12px) }
+      .bx-palette td span { width: 16px; height: 16px; margin-right: 5px }
+    }
     /* The case navigation already provides the space after the last paragraph. */
     .bx-3bx-creator-platform-design-system-001-fidelity-3, #reflection { padding-bottom: 0 }
     .bx-film { position: relative }
@@ -94,14 +191,14 @@
           <div class="bx-timeline-011-fidelity">
             <p class="bx-p-012-fidelity">Our Team</p>
             <div class="bx-div-014-fidelity">
-              <p class="bx-p-015-fidelity">2 Product Designers → 3</p>
+              <p class="bx-p-015-fidelity">2 Product Designers → 4</p>
               <p class="bx-p-015-fidelity">2 Software Engineers</p>
               <p class="bx-p-015-fidelity">1 Product Manager</p>
             </div>
           </div>
           <div class="bx-timeline-011-fidelity">
             <p class="bx-p-012-fidelity">Responsibility</p>
-            <p class="bx-p-013-fidelity">visual identity development, design systems, component libraries, interaction design, cross-functional collaboration</p>
+            <p class="bx-p-013-fidelity">Shared component library, inventory management, and creator profiles</p>
           </div>
         </div>
       </div>
@@ -129,21 +226,20 @@
       <div class="bx-section-divider-019-fidelity-2">
       </div>
       <div class="bx-introduction-020-fidelity-2">
-        <h3 class="bx-h3-021-fidelity">From foundations to complete experiences</h3>
+        <h3 class="bx-h3-021-fidelity">Why we built a shared library</h3>
         <div class="bx-introduction-content-022-fidelity-kohinoor">
-          <p class="bx-p-023-fidelity"><span class="bx-span-005-fidelity">3BX combined a marketplace, a social space, and tools for managing creative work. Our design system needed to </span><span class="bx-span-006-fidelity-kohinoor-2">connect these experiences while leaving room for different content types and interactions</span><span class="bx-span-005-fidelity">.</span></p>
-          <p class="bx-p-023-fidelity">When I joined, the design lead had established the visual direction. I turned those decisions into reusable components and applied them to inventory and profile screens. As our design team grew from two to three, the shared library helped us keep those patterns consistent across the product.</p>
-          <p class="bx-p-023-fidelity"><span class="bx-span-005-fidelity">The system can be understood in </span><span class="bx-span-006-fidelity-kohinoor-2">three layers</span><span class="bx-span-005-fidelity">: a </span><span class="bx-span-006-fidelity-kohinoor-2">visual foundation</span><span class="bx-span-005-fidelity">, </span><span class="bx-span-006-fidelity-kohinoor-2">reusable interface components</span><span class="bx-span-005-fidelity">, and </span><span class="bx-span-006-fidelity-kohinoor-2">product patterns</span><span class="bx-span-005-fidelity"> that combine those components.</span></p>
+          <p class="bx-p-023-fidelity">Our CEO wanted creators to recognize 3BX whether they were browsing music, selling a book, or visiting a profile. As the product grew, two more designers joined us. We needed a way for them to <strong class="bx-span-006-fidelity-kohinoor-2">pick up the brand’s visual language quickly</strong> and apply it across web and mobile.</p>
+          <p class="bx-p-023-fidelity">Our design lead had established the visual direction before I joined. I helped turn it into a shared library of type styles, colors, and reusable components. I used that library to design the <a class="bx-jump" href="#final-screens">inventory and profile experiences</a>.</p>
         </div>
       </div>
       <div class="bx-visual-direction-026-fidelity-2">
         <div class="bx-div-027-fidelity">
           <h3 class="bx-h3-021-fidelity">Visual Direction</h3>
           <div class="bx-visual-direction-content-028-fidelity">
-            <p class="bx-p-029-fidelity-kohinoor"><span class="bx-span-005-fidelity">Inspired by </span><span class="bx-span-006-fidelity-kohinoor-2">late-1990s games and music</span><span class="bx-span-005-fidelity">, the visual language uses bold outlines, offset shadows, and references to vinyl records and arcade interfaces. These details give the marketplace and community a shared identity.</span></p>
+            <p class="bx-p-029-fidelity-kohinoor">The visual direction drew from <strong class="bx-span-006-fidelity-kohinoor-2">retro print design, vinyl packaging, and arcade games.</strong> Bold outlines, offset shadows, and playful illustrations gave digital works a tangible, collectible quality.</p>
           </div>
         </div>
-        <img src="../assets/3bx-113-3bx-visual-references.webp" loading="lazy" width="3200" height="1991" alt="Visual references / artwork collage" srcset="../assets/3bx-114-3bx-visual-references-p-500.webp 500w, ../assets/3bx-115-3bx-visual-references-p-800.webp 800w, ../assets/3bx-116-3bx-visual-references-p-1080.webp 1080w, ../assets/3bx-117-3bx-visual-references-p-1600.webp 1600w, ../assets/3bx-118-3bx-visual-references-p-2000.webp 2000w, ../assets/3bx-119-3bx-visual-references-p-2600.webp 2600w, ../assets/3bx-113-3bx-visual-references.webp 3200w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 94vw, 76vw" class="bx-cover-5-016-fidelity"/>
+        <img src="../assets/3bx-113-3bx-visual-references.webp" loading="lazy" width="3200" height="1991" alt="Book covers, a vinyl sleeve, posters, and illustration from the 1960s that inspired 3BX’s visual language" srcset="../assets/3bx-114-3bx-visual-references-p-500.webp 500w, ../assets/3bx-115-3bx-visual-references-p-800.webp 800w, ../assets/3bx-116-3bx-visual-references-p-1080.webp 1080w, ../assets/3bx-117-3bx-visual-references-p-1600.webp 1600w, ../assets/3bx-118-3bx-visual-references-p-2000.webp 2000w, ../assets/3bx-119-3bx-visual-references-p-2600.webp 2600w, ../assets/3bx-113-3bx-visual-references.webp 3200w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 94vw, 76vw" class="bx-cover-5-016-fidelity"/>
       </div>
     </div>
     <div class="bx-01-background-017-fidelity-2">
@@ -157,7 +253,18 @@
             <p class="bx-p-032-fidelity-kohinoor">Keeping the product recognizable across themes</p>
             <p class="bx-p-029-fidelity-kohinoor">The color palette pairs deep navy text and outlines with a warm light background. Orange highlights key elements, while supporting colors distinguish other interface details. Light and dark palettes retain the same visual character.</p>
           </div>
-          <img src="../assets/3bx-120-3bx-reference-figure-image250.webp" loading="lazy" width="1920" height="900" alt="Color Roles — Reference figure — image 250" srcset="../assets/3bx-121-3bx-reference-figure-image250-p-500.webp 500w, ../assets/3bx-122-3bx-reference-figure-image250-p-800.webp 800w, ../assets/3bx-123-3bx-reference-figure-image250-p-1080.webp 1080w, ../assets/3bx-124-3bx-reference-figure-image250-p-1600.webp 1600w, ../assets/3bx-120-3bx-reference-figure-image250.webp 1920w" sizes="(max-width: 767px) 92vw, (max-width: 991px) 94vw, 50vw" class="bx-cover-5-016-fidelity"/>
+          <table class="bx-palette" aria-label="3BX color roles by theme">
+            <thead><tr><th scope="col">Color role</th><th scope="col">Light mode</th><th scope="col">Dark mode</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Background</th><td><span style="--swatch:#FFFDFA"></span>#FFFDFA</td><td><span style="--swatch:#000041"></span>#000041</td></tr>
+              <tr><th scope="row">Primary text</th><td><span style="--swatch:#000041"></span>#000041</td><td><span style="--swatch:#FFFDFA"></span>#FFFDFA</td></tr>
+              <tr><th scope="row">Highlight</th><td><span style="--swatch:#FC7B03"></span>#FC7B03</td><td><span style="--swatch:#FFB11B"></span>#FFB11B</td></tr>
+              <tr><th scope="row">Dark gray</th><td><span style="--swatch:#7979AA"></span>#7979AA</td><td><span style="--swatch:#B4B4CE"></span>#B4B4CE</td></tr>
+              <tr><th scope="row">Light gray</th><td><span style="--swatch:#F0F0F0"></span>#F0F0F0</td><td><span style="--swatch:#CECED9"></span>#CECED9</td></tr>
+              <tr><th scope="row">Blue</th><td><span style="--swatch:#108CFF"></span>#108CFF</td><td><span style="--swatch:#108CFF"></span>#108CFF</td></tr>
+              <tr><th scope="row">Green</th><td><span style="--swatch:#89D961"></span>#89D961</td><td><span style="--swatch:#89D961"></span>#89D961</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
       <div class="bx-introduction-020-fidelity-2">
@@ -190,32 +297,37 @@
       </div>
     </div>
     <div class="bx-02-design-system-025-fidelity-2">
-      <h2 class="bx-h2-018-fidelity-2">Core Components</h2>
+      <h2 class="bx-h2-018-fidelity-2" id="components">Core Components</h2>
       <div class="bx-section-divider-019-fidelity-2">
       </div>
       <div class="bx-introduction-020-fidelity-2">
         <h3 class="bx-h3-021-fidelity">Navigation &amp; Menus</h3>
         <div class="bx-color-roles-content-030-fidelity">
           <div class="bx-div-008-fidelity">
-            <p class="bx-p-029-fidelity-kohinoor">Navigation provides access to the marketplace, community, learning content, and personal profile. Desktop and mobile layouts adapt the same destinations to different amounts of space.</p>
+            <p class="bx-p-029-fidelity-kohinoor">On mobile, the bottom bar keeps five destinations within thumb’s reach. On the web, the header pairs the main menu with account actions that change when someone signs in.</p>
           </div>
-          <div class="bx-navigation-menus-038-fidelity">
-            <div class="bx-navigation-menus-039-fidelity">
-              <p class="bx-p-040-fidelity">Mobile</p>
-              <img src="../assets/3bx-137-3bx-image252.webp" loading="lazy" width="1822" height="574" alt="Navigation &amp; Menus — image 252" srcset="../assets/3bx-138-3bx-image252-p-500.webp 500w, ../assets/3bx-139-3bx-image252-p-800.webp 800w, ../assets/3bx-140-3bx-image252-p-1080.webp 1080w, ../assets/3bx-141-3bx-image252-p-1600.webp 1600w, ../assets/3bx-137-3bx-image252.webp 1822w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
-              <img src="../assets/3bx-142-3bx-image251.webp" loading="lazy" width="1822" height="1262" alt="Navigation &amp; Menus — image 251" srcset="../assets/3bx-143-3bx-image251-p-500.webp 500w, ../assets/3bx-144-3bx-image251-p-800.webp 800w, ../assets/3bx-145-3bx-image251-p-1080.webp 1080w, ../assets/3bx-146-3bx-image251-p-1600.webp 1600w, ../assets/3bx-142-3bx-image251.webp 1822w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
-              <img src="../assets/3bx-147-3bx-image257.webp" loading="lazy" width="1336" height="1568" alt="Navigation &amp; Menus — image 257" srcset="../assets/3bx-148-3bx-image257-p-500.webp 500w, ../assets/3bx-149-3bx-image257-p-800.webp 800w, ../assets/3bx-150-3bx-image257-p-1080.webp 1080w, ../assets/3bx-147-3bx-image257.webp 1336w" sizes="(max-width: 767px) 50vw, (max-width: 991px) 51vw, 27vw" class="bx-image-257-042-fidelity"/>
-              <div class="bx-g2-043-fidelity">
-                <img src="../assets/3bx-151-3bx-image253.webp" loading="lazy" width="948" height="824" alt="Navigation &amp; Menus — image 253" srcset="../assets/3bx-152-3bx-image253-p-500.webp 500w, ../assets/3bx-153-3bx-image253-p-800.webp 800w, ../assets/3bx-151-3bx-image253.webp 948w" sizes="(max-width: 767px) 39vw, (max-width: 991px) 40vw, (max-width: 1439px) 21vw, 22vw" class="bx-image-253-044-fidelity"/>
-                <img src="../assets/3bx-154-3bx-image255.webp" loading="lazy" width="816" height="356" alt="Navigation &amp; Menus — image 255" srcset="../assets/3bx-155-3bx-image255-p-500.webp 500w, ../assets/3bx-156-3bx-image255-p-800.webp 800w, ../assets/3bx-154-3bx-image255.webp 816w" sizes="(max-width: 767px) 34vw, (max-width: 991px) 35vw, (max-width: 1439px) 19vw, 18vw" class="bx-image-255-045-fidelity"/>
+          <div class="bx-demo" id="navigation-preview">
+            <details>
+              <summary>View all navigation variants</summary>
+              <div class="bx-navigation-menus-038-fidelity">
+                <div class="bx-navigation-menus-039-fidelity">
+                  <p class="bx-p-040-fidelity">Mobile</p>
+                  <img src="../assets/3bx-137-3bx-image252.webp" loading="lazy" width="1822" height="574" alt="Mobile headers with menu and back actions" srcset="../assets/3bx-138-3bx-image252-p-500.webp 500w, ../assets/3bx-139-3bx-image252-p-800.webp 800w, ../assets/3bx-140-3bx-image252-p-1080.webp 1080w, ../assets/3bx-141-3bx-image252-p-1600.webp 1600w, ../assets/3bx-137-3bx-image252.webp 1822w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
+                  <img src="../assets/3bx-142-3bx-image251.webp" loading="lazy" width="1822" height="1262" alt="Five selected states of the mobile bottom bar" srcset="../assets/3bx-143-3bx-image251-p-500.webp 500w, ../assets/3bx-144-3bx-image251-p-800.webp 800w, ../assets/3bx-145-3bx-image251-p-1080.webp 1080w, ../assets/3bx-146-3bx-image251-p-1600.webp 1600w, ../assets/3bx-142-3bx-image251.webp 1822w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
+                  <img src="../assets/3bx-147-3bx-image257.webp" loading="lazy" width="1336" height="1568" alt="Feature menus in light and dark themes" srcset="../assets/3bx-148-3bx-image257-p-500.webp 500w, ../assets/3bx-149-3bx-image257-p-800.webp 800w, ../assets/3bx-150-3bx-image257-p-1080.webp 1080w, ../assets/3bx-147-3bx-image257.webp 1336w" sizes="(max-width: 767px) 50vw, (max-width: 991px) 51vw, 27vw" class="bx-image-257-042-fidelity"/>
+                  <div class="bx-g2-043-fidelity">
+                    <img src="../assets/3bx-151-3bx-image253.webp" loading="lazy" width="948" height="824" alt="Account menus with and without notifications" srcset="../assets/3bx-152-3bx-image253-p-500.webp 500w, ../assets/3bx-153-3bx-image253-p-800.webp 800w, ../assets/3bx-151-3bx-image253.webp 948w" sizes="(max-width: 767px) 39vw, (max-width: 991px) 40vw, (max-width: 1439px) 21vw, 22vw" class="bx-image-253-044-fidelity"/>
+                    <img src="../assets/3bx-154-3bx-image255.webp" loading="lazy" width="816" height="356" alt="Mobile search field widths" srcset="../assets/3bx-155-3bx-image255-p-500.webp 500w, ../assets/3bx-156-3bx-image255-p-800.webp 800w, ../assets/3bx-154-3bx-image255.webp 816w" sizes="(max-width: 767px) 34vw, (max-width: 991px) 35vw, (max-width: 1439px) 19vw, 18vw" class="bx-image-255-045-fidelity"/>
+                  </div>
+                </div>
+                <div class="bx-navigation-menus-039-fidelity">
+                  <p class="bx-p-040-fidelity">Web</p>
+                  <img src="../assets/3bx-157-3bx-image256.webp" loading="lazy" width="3104" height="2840" alt="Web headers for visitors and members, and footers" srcset="../assets/3bx-158-3bx-image256-p-500.webp 500w, ../assets/3bx-159-3bx-image256-p-800.webp 800w, ../assets/3bx-160-3bx-image256-p-1080.webp 1080w, ../assets/3bx-161-3bx-image256-p-1600.webp 1600w, ../assets/3bx-162-3bx-image256-p-2000.webp 2000w, ../assets/3bx-163-3bx-image256-p-2600.webp 2600w, ../assets/3bx-157-3bx-image256.webp 3104w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
+                  <img src="../assets/3bx-164-3bx-image258.webp" loading="lazy" width="1868" height="2558" alt="Expanded web navigation menus" srcset="../assets/3bx-165-3bx-image258-p-500.webp 500w, ../assets/3bx-166-3bx-image258-p-800.webp 800w, ../assets/3bx-167-3bx-image258-p-1080.webp 1080w, ../assets/3bx-168-3bx-image258-p-1600.webp 1600w, ../assets/3bx-164-3bx-image258.webp 1868w" sizes="(max-width: 767px) 58vw, (max-width: 991px) 60vw, 32vw" class="bx-image-258-046-fidelity"/>
+                  <img src="../assets/3bx-169-3bx-image259.webp" loading="lazy" width="2880" height="352" alt="Web search fields" srcset="../assets/3bx-170-3bx-image259-p-500.webp 500w, ../assets/3bx-171-3bx-image259-p-800.webp 800w, ../assets/3bx-172-3bx-image259-p-1080.webp 1080w, ../assets/3bx-173-3bx-image259-p-1600.webp 1600w, ../assets/3bx-174-3bx-image259-p-2000.webp 2000w, ../assets/3bx-175-3bx-image259-p-2600.webp 2600w, ../assets/3bx-169-3bx-image259.webp 2880w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
+                </div>
               </div>
-            </div>
-            <div class="bx-navigation-menus-039-fidelity">
-              <p class="bx-p-040-fidelity">Web</p>
-              <img src="../assets/3bx-157-3bx-image256.webp" loading="lazy" width="3104" height="2840" alt="Navigation &amp; Menus — image 256" srcset="../assets/3bx-158-3bx-image256-p-500.webp 500w, ../assets/3bx-159-3bx-image256-p-800.webp 800w, ../assets/3bx-160-3bx-image256-p-1080.webp 1080w, ../assets/3bx-161-3bx-image256-p-1600.webp 1600w, ../assets/3bx-162-3bx-image256-p-2000.webp 2000w, ../assets/3bx-163-3bx-image256-p-2600.webp 2600w, ../assets/3bx-157-3bx-image256.webp 3104w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
-              <img src="../assets/3bx-164-3bx-image258.webp" loading="lazy" width="1868" height="2558" alt="Navigation &amp; Menus — image 258" srcset="../assets/3bx-165-3bx-image258-p-500.webp 500w, ../assets/3bx-166-3bx-image258-p-800.webp 800w, ../assets/3bx-167-3bx-image258-p-1080.webp 1080w, ../assets/3bx-168-3bx-image258-p-1600.webp 1600w, ../assets/3bx-164-3bx-image258.webp 1868w" sizes="(max-width: 767px) 58vw, (max-width: 991px) 60vw, 32vw" class="bx-image-258-046-fidelity"/>
-              <img src="../assets/3bx-169-3bx-image259.webp" loading="lazy" width="2880" height="352" alt="Navigation &amp; Menus — image 259" srcset="../assets/3bx-170-3bx-image259-p-500.webp 500w, ../assets/3bx-171-3bx-image259-p-800.webp 800w, ../assets/3bx-172-3bx-image259-p-1080.webp 1080w, ../assets/3bx-173-3bx-image259-p-1600.webp 1600w, ../assets/3bx-174-3bx-image259-p-2000.webp 2000w, ../assets/3bx-175-3bx-image259-p-2600.webp 2600w, ../assets/3bx-169-3bx-image259.webp 2880w" sizes="(max-width: 767px) 79vw, (max-width: 991px) 80vw, 43vw" class="bx-image-252-041-fidelity"/>
-            </div>
+            </details>
           </div>
         </div>
       </div>
@@ -224,27 +336,32 @@
         <div class="bx-color-roles-content-030-fidelity">
           <div class="bx-div-031-fidelity">
             <p class="bx-p-032-fidelity-kohinoor">Keeping related information organized</p>
-            <p class="bx-p-029-fidelity-kohinoor">Account and profile tabs share a consistent selected-state pattern across mobile and web. Light and dark variants keep the active section distinct while preserving the same information hierarchy.</p>
+            <p class="bx-p-029-fidelity-kohinoor">Account and profile tabs use the same underline and heavier type to mark the current section. The accent color changes with the platform and theme.</p>
           </div>
-          <div class="bx-navigation-menus-038-fidelity">
-            <div class="bx-controls-047-fidelity">
-              <p class="bx-p-048-fidelity">Mobile</p>
-              <div class="bx-g1-049-fidelity">
-                <img src="../assets/3bx-176-3bx-image260.webp" loading="lazy" width="900" height="360" alt="Controls — image 260" srcset="../assets/3bx-177-3bx-image260-p-500.webp 500w, ../assets/3bx-178-3bx-image260-p-800.webp 800w, ../assets/3bx-176-3bx-image260.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
-                <img src="../assets/3bx-179-3bx-image261.webp" loading="lazy" width="900" height="360" alt="Controls — image 261" srcset="../assets/3bx-180-3bx-image261-p-500.webp 500w, ../assets/3bx-181-3bx-image261-p-800.webp 800w, ../assets/3bx-179-3bx-image261.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
+          <div class="bx-demo" id="controls-preview">
+            <details>
+              <summary>View all tab variants</summary>
+              <div class="bx-navigation-menus-038-fidelity">
+                <div class="bx-controls-047-fidelity">
+                  <p class="bx-p-048-fidelity">Mobile</p>
+                  <div class="bx-g1-049-fidelity">
+                    <img src="../assets/3bx-176-3bx-image260.webp" loading="lazy" width="900" height="360" alt="Mobile account tabs in light mode" srcset="../assets/3bx-177-3bx-image260-p-500.webp 500w, ../assets/3bx-178-3bx-image260-p-800.webp 800w, ../assets/3bx-176-3bx-image260.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
+                    <img src="../assets/3bx-179-3bx-image261.webp" loading="lazy" width="900" height="360" alt="Mobile account tabs in dark mode" srcset="../assets/3bx-180-3bx-image261-p-500.webp 500w, ../assets/3bx-181-3bx-image261-p-800.webp 800w, ../assets/3bx-179-3bx-image261.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
+                  </div>
+                  <div class="bx-g1-049-fidelity">
+                    <img src="../assets/3bx-182-3bx-image262.webp" loading="lazy" width="900" height="416" alt="Mobile profile tabs in light mode" srcset="../assets/3bx-183-3bx-image262-p-500.webp 500w, ../assets/3bx-184-3bx-image262-p-800.webp 800w, ../assets/3bx-182-3bx-image262.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
+                    <img src="../assets/3bx-185-3bx-image263.webp" loading="lazy" width="900" height="416" alt="Mobile profile tabs in dark mode" srcset="../assets/3bx-186-3bx-image263-p-500.webp 500w, ../assets/3bx-187-3bx-image263-p-800.webp 800w, ../assets/3bx-185-3bx-image263.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
+                  </div>
+                </div>
+                <div class="bx-controls-047-fidelity">
+                  <p class="bx-p-048-fidelity">Web</p>
+                  <img src="../assets/3bx-188-3bx-image268.webp" loading="lazy" width="1600" height="480" alt="Web account tabs in light mode" srcset="../assets/3bx-189-3bx-image268-p-500.webp 500w, ../assets/3bx-190-3bx-image268-p-800.webp 800w, ../assets/3bx-191-3bx-image268-p-1080.webp 1080w, ../assets/3bx-188-3bx-image268.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
+                  <img src="../assets/3bx-192-3bx-image269.webp" loading="lazy" width="1600" height="480" alt="Web account tabs in dark mode" srcset="../assets/3bx-193-3bx-image269-p-500.webp 500w, ../assets/3bx-194-3bx-image269-p-800.webp 800w, ../assets/3bx-195-3bx-image269-p-1080.webp 1080w, ../assets/3bx-192-3bx-image269.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
+                  <img src="../assets/3bx-196-3bx-image266.webp" loading="lazy" width="1600" height="640" alt="Web profile tabs in light mode" srcset="../assets/3bx-197-3bx-image266-p-500.webp 500w, ../assets/3bx-198-3bx-image266-p-800.webp 800w, ../assets/3bx-199-3bx-image266-p-1080.webp 1080w, ../assets/3bx-196-3bx-image266.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
+                  <img src="../assets/3bx-200-3bx-image267.webp" loading="lazy" width="1600" height="640" alt="Web profile tabs in dark mode" srcset="../assets/3bx-201-3bx-image267-p-500.webp 500w, ../assets/3bx-202-3bx-image267-p-800.webp 800w, ../assets/3bx-203-3bx-image267-p-1080.webp 1080w, ../assets/3bx-200-3bx-image267.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
+                </div>
               </div>
-              <div class="bx-g1-049-fidelity">
-                <img src="../assets/3bx-182-3bx-image262.webp" loading="lazy" width="900" height="416" alt="Controls — image 262" srcset="../assets/3bx-183-3bx-image262-p-500.webp 500w, ../assets/3bx-184-3bx-image262-p-800.webp 800w, ../assets/3bx-182-3bx-image262.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
-                <img src="../assets/3bx-185-3bx-image263.webp" loading="lazy" width="900" height="416" alt="Controls — image 263" srcset="../assets/3bx-186-3bx-image263-p-500.webp 500w, ../assets/3bx-187-3bx-image263-p-800.webp 800w, ../assets/3bx-185-3bx-image263.webp 900w" sizes="(max-width: 767px) 37vw, (max-width: 991px) 38vw, 20vw" class="bx-image-260-050-fidelity"/>
-              </div>
-            </div>
-            <div class="bx-controls-047-fidelity">
-              <p class="bx-p-048-fidelity">Web</p>
-              <img src="../assets/3bx-188-3bx-image268.webp" loading="lazy" width="1600" height="480" alt="Controls — image 268" srcset="../assets/3bx-189-3bx-image268-p-500.webp 500w, ../assets/3bx-190-3bx-image268-p-800.webp 800w, ../assets/3bx-191-3bx-image268-p-1080.webp 1080w, ../assets/3bx-188-3bx-image268.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
-              <img src="../assets/3bx-192-3bx-image269.webp" loading="lazy" width="1600" height="480" alt="Controls — image 269" srcset="../assets/3bx-193-3bx-image269-p-500.webp 500w, ../assets/3bx-194-3bx-image269-p-800.webp 800w, ../assets/3bx-195-3bx-image269-p-1080.webp 1080w, ../assets/3bx-192-3bx-image269.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
-              <img src="../assets/3bx-196-3bx-image266.webp" loading="lazy" width="1600" height="640" alt="Controls — image 266" srcset="../assets/3bx-197-3bx-image266-p-500.webp 500w, ../assets/3bx-198-3bx-image266-p-800.webp 800w, ../assets/3bx-199-3bx-image266-p-1080.webp 1080w, ../assets/3bx-196-3bx-image266.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
-              <img src="../assets/3bx-200-3bx-image267.webp" loading="lazy" width="1600" height="640" alt="Controls — image 267" srcset="../assets/3bx-201-3bx-image267-p-500.webp 500w, ../assets/3bx-202-3bx-image267-p-800.webp 800w, ../assets/3bx-203-3bx-image267-p-1080.webp 1080w, ../assets/3bx-200-3bx-image267.webp 1600w" sizes="(max-width: 767px) 66vw, (max-width: 991px) 68vw, 36vw" class="bx-image-268-051-fidelity"/>
-            </div>
+            </details>
           </div>
         </div>
       </div>
@@ -396,7 +513,31 @@
       </div>
       <div class="bx-01-home-walkthrough-076-fidelity-2">
         <div class="bx-home-description-077-fidelity">
-          <p class="bx-p-078-fidelity">Feature 01 · Home</p>
+          <p class="bx-p-078-fidelity">Feature 01 · Digital Inventory Management (DIM)</p>
+          <p class="bx-p-079-fidelity">Manage work in one place</p>
+          <p class="bx-p-080-fidelity">I designed a five-step flow for publishing a beat. Creators add cover art, upload a preview and the full track, set a price and quantity, then see how their work will appear on different card sizes before publishing.</p>
+        </div>
+        <div class="bx-home-recording-slot-800-588-081-fidelity">
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="Digital Inventory Management (DIM) — browse the inventory, publish a Beat and review its details"
+            poster="../assets/3bx-final-dim.jpg" src="../assets/3bx-final-dim.mp4"></video>
+        </div>
+      </div>
+      <div class="bx-01-home-walkthrough-076-fidelity-2">
+        <div class="bx-home-recording-slot-800-588-081-fidelity">
+          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
+            aria-label="Profile — choose a work from Created to feature on the profile"
+            poster="../assets/3bx-final-profile.jpg" src="../assets/3bx-final-profile.mp4"></video>
+        </div>
+        <div class="bx-home-description-077-fidelity">
+          <p class="bx-p-078-fidelity">Feature 02 · Profile</p>
+          <p class="bx-p-079-fidelity">Give creative work a personal home</p>
+          <p class="bx-p-080-fidelity">I designed the Featured section so creators could choose which pieces to highlight on their profiles. Separate tabs keep the work they’ve created, purchased, and saved easy to find.</p>
+        </div>
+      </div>
+      <div class="bx-01-home-walkthrough-076-fidelity-2">
+        <div class="bx-home-description-077-fidelity">
+          <p class="bx-p-078-fidelity">Feature 03 · Home</p>
           <p class="bx-p-079-fidelity">Discover the world of 3BX</p>
           <p class="bx-p-080-fidelity">The homepage introduces creative work and the people behind it, giving visitors a starting point to explore the marketplace and community.</p>
         </div>
@@ -409,30 +550,6 @@
       <div class="bx-01-home-walkthrough-076-fidelity-2">
         <div class="bx-home-recording-slot-800-588-081-fidelity">
           <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
-            aria-label="DIM — browse the inventory, publish a Beat and review its details"
-            poster="../assets/3bx-final-dim.jpg" src="../assets/3bx-final-dim.mp4"></video>
-        </div>
-        <div class="bx-home-description-077-fidelity">
-          <p class="bx-p-078-fidelity">Feature 02 · DIM</p>
-          <p class="bx-p-079-fidelity">Manage work in one place</p>
-          <p class="bx-p-080-fidelity">A dedicated inventory separates managing work from displaying it. Creators can browse Books and Beats, add a new asset, and review its details.</p>
-        </div>
-      </div>
-      <div class="bx-01-home-walkthrough-076-fidelity-2">
-        <div class="bx-home-description-077-fidelity">
-          <p class="bx-p-078-fidelity">Feature 03 · Profile</p>
-          <p class="bx-p-079-fidelity">Give creative work a personal home</p>
-          <p class="bx-p-080-fidelity">Profiles connect a creator’s introduction with their work and posts. Featured selections highlight chosen assets, while tabs keep Created, Purchased, and Saved content organized.</p>
-        </div>
-        <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
-            aria-label="Profile — choose a work from Created to feature on the profile"
-            poster="../assets/3bx-final-profile.jpg" src="../assets/3bx-final-profile.mp4"></video>
-        </div>
-      </div>
-      <div class="bx-01-home-walkthrough-076-fidelity-2">
-        <div class="bx-home-recording-slot-800-588-081-fidelity">
-          <video muted playsinline loop preload="none" loading="lazy" controls width="1600" height="1176"
             aria-label="Collaboration — invite a teammate, check a project milestone and open a chat"
             poster="../assets/3bx-final-collaboration.jpg" src="../assets/3bx-final-collaboration.mp4"></video>
         </div>
@@ -440,6 +557,15 @@
           <p class="bx-p-078-fidelity">Feature 04 · Collaboration</p>
           <p class="bx-p-079-fidelity">Keep shared projects moving</p>
           <p class="bx-p-080-fidelity">The Collaboration Board brings projects, people, and schedules into one workspace. Expanded project views bring checklists and shared documents into focus.</p>
+        </div>
+      </div>
+    </div>
+    <div class="bx-04-reflection-next-steps-085-fidelity-2 bx-closing">
+      <div class="bx-introduction-020-fidelity-2" id="team-use">
+        <h3 class="bx-h3-021-fidelity">How the team used the system</h3>
+        <div class="bx-color-roles-content-030-fidelity">
+          <p class="bx-p-029-fidelity-kohinoor">Our third designer started with the type styles and colors already in the library. She focused on <strong class="bx-span-006-fidelity-kohinoor-2">expanding our hand-drawn icon set</strong>, carrying the same outlines and shadows into new features.</p>
+          <p class="bx-p-029-fidelity-kohinoor">We also shared the library with our engineers so they could refer to the same colors, typography, and component states during implementation.</p>
         </div>
       </div>
     </div>
@@ -481,6 +607,129 @@
   <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
   <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
 </footer>
+<script>
+(() => {
+  // Each preview uses the original component sheets. All rectangles are in source pixels.
+  for (const demo of document.querySelectorAll('.bx-demo')) {
+    const navigation = demo.id === 'navigation-preview'
+    const sheets = demo.querySelectorAll('details img')
+    const tools = element('div', 'bx-tools')
+    const stage = element('div', 'bx-stage')
+    const prefix = navigation ? 'Navigation' : 'Controls'
+    const state = {device: 'Mobile', theme: 'Light', destination: 'Home', session: 'Signed in',
+      account: 'Personal information', profile: 'Purchased'}
+
+    function element(tag, className, text) {
+      const el = document.createElement(tag)
+      el.className = className
+      if (text) el.textContent = text
+      return el
+    }
+    function options(root, key, title, names, edges) {
+      root.setAttribute('role', 'radiogroup')
+      root.setAttribute('aria-label', prefix + ' ' + title)
+      names.forEach((name, i) => {
+        const input = document.createElement('input')
+        input.type = 'radio'
+        input.name = demo.id + '-' + key
+        input.value = name
+        input.checked = name === state[key]
+        input.setAttribute('aria-label', name)
+        const label = document.createElement('label')
+        if (edges) label.style.width = (edges[i + 1] - edges[i]) + '%'
+        label.append(input, element('span', '', edges ? '' : name))
+        root.append(label)
+        input.addEventListener('change', () => {
+          state[key] = name
+          if (key === 'device') layout()
+          paint()
+        })
+      })
+    }
+    function switcher(key, title, names) {
+      const group = element('div', 'bx-switch')
+      options(group, key, title, names)
+      return group
+    }
+    function show(target, index, x, y, width, height) {
+      const sheet = sheets[index]
+      const w = Number(sheet.getAttribute('width')), h = Number(sheet.getAttribute('height'))
+      target.style.aspectRatio = width + ' / ' + height
+      target.style.backgroundImage = 'url(' + JSON.stringify(sheet.src) + ')'
+      target.style.backgroundSize = (100*w/width) + '% ' + (100*h/height) + '%'
+      target.style.backgroundPosition = (100*x/(w-width)) + '% ' + (100*y/(h-height)) + '%'
+    }
+    const destinations = ['Home','Market','TUTI','Community','Profile']
+    const sessions = ['Guest','Signed in','Notification']
+    const account = ['Personal information','Security','KYC']
+    const profile = ['Purchased','Created','Saved','Posts']
+    const topBar = element('div', 'bx-art')
+    const bottomBar = element('div', 'bx-art')
+    const title = element('span', 'bx-destination')
+    const webBrand = element('div', 'bx-art bx-brand')
+    const webActions = element('div', 'bx-art bx-actions')
+    const accountTabs = element('div', 'bx-art')
+    const profileTabs = element('div', 'bx-art')
+    function layout() {
+      const mobile = state.device === 'Mobile'
+      demo.dataset.device = state.device.toLowerCase()
+      const hint = element('div','bx-hint')
+      const preview = element('div','bx-preview')
+      stage.replaceChildren()
+      if (navigation && mobile) {
+        topBar.replaceChildren(title)
+        bottomBar.replaceChildren()
+        options(bottomBar, 'destination', 'destination', destinations, [0,23,41,59,77,100])
+        preview.append(topBar,bottomBar)
+        hint.textContent = 'Select a destination in the bottom bar.'
+        stage.append(preview,hint)
+      } else if (navigation) {
+        preview.classList.add('bx-webbar')
+        preview.append(webBrand,webActions)
+        hint.textContent = 'Switch between account states in the web header.'
+        stage.append(preview,switcher('session','account state',sessions),hint)
+      } else {
+        preview.classList.add('bx-tabcard')
+        accountTabs.replaceChildren()
+        profileTabs.replaceChildren()
+        options(accountTabs,'account','account tabs',account,mobile ? [0,45,75,100] : [0,53,73,100])
+        options(profileTabs,'profile','profile tabs',profile,mobile ? [0,32,56,76,100] : [0,29,54,76,100])
+        preview.append(element('b','','Account'),accountTabs,element('b','','Profile'),profileTabs)
+        hint.textContent = 'Select a tab in either row to change the active state.'
+        stage.append(preview,hint)
+      }
+    }
+    function paint() {
+      const dark = Number(state.theme === 'Dark'), mobile = state.device === 'Mobile'
+      demo.dataset.theme = state.theme.toLowerCase()
+      if (navigation && mobile) {
+        const left = dark ? 975 : 70
+        title.textContent = state.destination
+        show(topBar,0,left,86,778,178)
+        show(bottomBar,1,left,90 + 226*destinations.indexOf(state.destination),778,178)
+      } else if (navigation) {
+        // Keep the changing part of the desktop header legible even on a phone.
+        const y = 330 + 284*sessions.indexOf(state.session) + 1420*dark
+        show(webBrand,5,44,y,495,192)
+        show(webActions,5,2087,y,970,192)
+      } else {
+        const a = account.indexOf(state.account), p = profile.indexOf(state.profile)
+        if (mobile) {
+          show(accountTabs,dark,98,42 + 94*a,704,92)
+          show(profileTabs,2+dark,80,22 + 94*p,740,92)
+        } else {
+          show(accountTabs,4+dark,12,54 + 128*a,1576,126)
+          show(profileTabs,6+dark,12,22 + 148*p,1576,146)
+        }
+      }
+    }
+    tools.append(switcher('device','platform',['Mobile','Web']),switcher('theme','theme',['Light','Dark']))
+    layout()
+    paint()
+    demo.prepend(tools,stage)
+  }
+})()
+</script>
 <script>
   // Use compact inline controls and leave seeking to the native full-screen player.
   const clips = [...document.querySelectorAll('#final-screens video')]
