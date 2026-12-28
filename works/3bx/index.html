@@ -31,7 +31,9 @@
   <script defer src="../navigation.js?v=a5c4da757fab"></script>
   <link rel="stylesheet" href="../detail.css?v=1aa24a703918">
   <style>
-    #final-screens { scroll-margin-top: 88px }
+    #final-screens, #reflection { scroll-margin-top: 88px }
+    /* The case navigation already provides the space after the last paragraph. */
+    .bx-3bx-creator-platform-design-system-001-fidelity-3, #reflection { padding-bottom: 0 }
     .bx-film { position: relative }
     #final-screens video { display: block; width: 100%; height: auto; border-radius: 13px }
     .bx-film video:not([controls]) { cursor: pointer }
@@ -441,12 +443,14 @@
         </div>
       </div>
     </div>
-    <div class="bx-04-reflection-next-steps-085-fidelity-2">
+    <div class="bx-04-reflection-next-steps-085-fidelity-2" id="reflection">
       <div class="bx-introduction-020-fidelity-2">
         <h3 class="bx-h3-021-fidelity">Reflection</h3>
         <div class="bx-color-roles-content-030-fidelity">
-          <p class="bx-p-032-fidelity-kohinoor">Translating a visual direction into components and product experiences.</p>
-          <p class="bx-p-029-fidelity-kohinoor"><span class="bx-span-005-fidelity">3BX was one of my first opportunities to work across a 0-to-1 product, from early concepts to detailed screens. It was also </span><span class="bx-span-006-fidelity-kohinoor-2">my first time building a design system in this much depth</span><span class="bx-span-005-fidelity">, working with the team to translate a distinctive visual direction into reusable components and a cohesive product experience.</span></p>
+          <h4 class="bx-p-032-fidelity-kohinoor">Learning what to standardize and what to leave flexible</h4>
+          <p class="bx-p-029-fidelity-kohinoor">Building my first design system at an early-stage startup taught me how much judgment goes into deciding what should be reusable, especially when the product itself was still evolving.</p>
+          <p class="bx-p-029-fidelity-kohinoor"><strong class="bx-span-006-fidelity-kohinoor-2">I learned to separate what makes a product recognizable from what makes each experience useful.</strong> A consistent visual language gave 3BX its identity, while information hierarchy and interactions needed the flexibility to adapt to different user needs.</p>
+          <p class="bx-p-029-fidelity-kohinoor">Looking back, I would be more deliberate about when to introduce a new component or variant. I would start with the patterns we used most often, document the reasoning behind them, and expand the library as recurring needs emerged.</p>
         </div>
       </div>
     </div>
