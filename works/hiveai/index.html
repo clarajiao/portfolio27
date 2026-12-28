@@ -297,15 +297,21 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
  display:grid;grid-template-columns:1fr 1.1fr;column-gap:var(--col);align-items:center;
  padding-block:clamp(42px,5vw,76px)
 }
-.problem{border-bottom:1px solid var(--hair)}
-.audiences>div{display:grid;grid-template-columns:40px 1fr;gap:22px}
-.audiences>div+div{margin-top:24px}
-.audiences svg{width:100%;margin-top:3px;fill:none;stroke:var(--accent);stroke-width:1.65}
-.audiences circle{fill:#ede4ff}
-.audiences circle:first-of-type{fill:var(--accent)}
+.problem{row-gap:clamp(36px,4vw,56px);border-bottom:1px solid var(--hair)}
+.survey{padding:clamp(20px,2.3vw,34px);background:#f6f4fc;border-radius:14px}
+.survey>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.25vw,36px)}
+.survey p{font:var(--meta);margin:0}
+.survey p span{display:block;font:500 clamp(38px,4vw,56px)/1.1 var(--heading);color:var(--accent);letter-spacing:-.04em}
+.survey figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:18px;padding-top:14px;border-top:1px solid #dcd4ef}
+.survey a,.study a{color:var(--accent);text-decoration:underline;text-decoration-color:#b7a6d0;text-underline-offset:4px}
+.survey a:hover,.study a:hover{color:var(--ink);text-decoration-color:currentColor}
+.profiles,.study{grid-column:1/-1}
+.profiles .eyebrow{margin-bottom:20px}
+.audiences{display:grid;grid-template-columns:1fr 1fr;gap:var(--col);align-items:start}
+.audiences>div{display:grid;grid-template-columns:clamp(62px,6vw,84px) 1fr;gap:clamp(16px,1.7vw,26px)}
 .audiences h3,.decision h3{letter-spacing:-.015em}
 .audiences p,.team{font:var(--meta)}
-.audiences p{margin-top:5px}
+.audiences p{margin-top:8px}
 .origin{row-gap:26px;grid-template-columns:1fr 1.05fr}
 .finding{align-self:end}
 .field{grid-column:1;grid-row:1/3}
@@ -314,6 +320,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
 .decision p{margin-top:10px}
 .direction{grid-template-columns:24% 1fr;border-color:var(--hair)}
 .direction p{max-width:78ch}
+.study{margin-top:12px}
 .wash{background:#f6f4fc}
 .notes li a{color:#56506b}
 .notes li a:hover:before,.player button:is(:hover,:focus-visible) svg{background:#e2d8f7}
@@ -341,10 +348,16 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
  .cover-art{width:100%;object-position:50% 58%;mask-image:linear-gradient(transparent,#000 23%)}
  .problem,.origin{grid-template-columns:1fr;gap:24px}
  .field{grid-area:auto;max-width:520px;justify-self:center}
- .audiences>div{grid-template-columns:32px 1fr;gap:14px}
- .audiences>div+div{margin-top:18px}
+ .audiences{grid-template-columns:1fr;gap:22px}
+ .audiences>div{grid-template-columns:60px 1fr}
+ .study{margin-top:0;padding-top:24px}
  .direction{grid-template-columns:1fr}
  .stage-views .media{grid-area:auto}
+}
+@media(max-width:550px){
+ .audiences>div{grid-template-columns:52px 1fr;align-items:center;gap:10px 14px}
+ .audiences>div>div{display:contents}
+ .audiences p{grid-column:1/-1;margin:0}
 }
 </style>
 </head>
@@ -392,27 +405,31 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     <div>
       <div class="eyebrow">The problem</div>
       <h2 id="problem-title">Research rarely follows a single thread</h2>
-      <p>When one question leads in several directions, an AI chat can bury earlier ideas. On HiveAI’s canvas, you can place notes, videos and AI replies side by side and ask how they connect.</p>
+      <p>When a question leads in several directions, it’s hard to compare answers scattered across weeks of AI chats. We designed HiveAI so people can arrange notes, videos and AI replies on one map and see how one idea led to another.</p>
     </div>
-    <div class="audiences">
+    <figure class="survey">
       <div>
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M10 24H14C25 24 20 9 31 9H35M14 24H35M14 24C25 24 20 39 31 39H35"/>
-          <circle cx="7" cy="24" r="4"/><circle cx="39" cy="9" r="4"/><circle cx="39" cy="24" r="4"/><circle cx="39" cy="39" r="4"/>
-        </svg>
-        <div>
-          <h3>Designers comparing ideas</h3>
-          <p>Comparing three concepts can mean scrolling between replies or copying them into another tool.</p>
-        </div>
+        <p><span>76%</span> of researchers surveyed had used AI in their research.</p>
+        <p><span>43%</span> of respondents had used AI chatbots.</p>
       </div>
-      <div>
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <path d="M11 10H31a7 7 0 0 1 0 14H16a7 7 0 0 0 0 14H36"/>
-          <circle cx="7" cy="10" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="40" cy="38" r="4"/>
-        </svg>
+      <figcaption><a href="https://fdslive.oup.com/www.oup.com/academic/pdf/Researchers-and-AI-survey-findings.pdf#page=4" target="_blank" rel="noopener noreferrer">Oxford University Press, 2024 survey&nbsp;<svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a> <span>2,345 responses overall</span></figcaption>
+    </figure>
+    <div class="profiles">
+      <div class="eyebrow">Who we designed for</div>
+      <div class="audiences">
         <div>
-          <h3>Researchers revisiting sources</h3>
-          <p>A researcher returning weeks later may have saved the answer. Which paper prompted the question, and where is it now?</p>
+          <img src="../assets/hiveai-designer.png" width="331" height="331" alt="">
+          <div>
+            <h3>Designers exploring alternatives</h3>
+            <p>A designer asks AI for three ways to introduce a new feature. After a few follow-ups on one idea, they have to scroll back and forth to compare all three against the brief.</p>
+          </div>
+        </div>
+        <div>
+          <img src="../assets/hiveai-researcher.png" width="331" height="331" alt="">
+          <div>
+            <h3>Researchers tracing sources</h3>
+            <p>Months into a literature review, a researcher finds an AI summary in their notes. Which paper did it describe? They need to check the original passage before citing the finding.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -422,7 +439,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     <div class="finding">
       <div class="eyebrow">Field research</div>
       <h2 id="origin">Why we chose a canvas</h2>
-      <p>To see how people compare sources, we studied how students and researchers arranged their desks. They kept the references they were using close at hand and set other papers aside at the edges.</p>
+      <p>We looked at how students and researchers kept track of related material on their desks. They placed the references they were comparing beside their work and moved papers they might need later to the edges.</p>
     </div>
     <figure class="field">
       <img src="../assets/hiveai-research.webp" width="1120" height="726" loading="lazy" alt="Two desks with the main screen, nearby references and papers set aside for later marked in different colors.">
@@ -431,7 +448,11 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     <div class="decision">
       <div class="eyebrow">Design decision</div>
       <h3>Keeping each answer beside its source</h3>
-      <p>We used the desk as a model for HiveAI’s canvas. Learners can save an AI reply beside the note that prompted the question. A line connects the two so they can retrace their thinking.</p>
+      <p>We borrowed that arrangement for HiveAI’s canvas. Designers can place alternatives side by side. When a researcher saves an AI reply, a line connects it to the note that prompted the question.</p>
+    </div>
+    <div class="direction study">
+      <div class="eyebrow">Our user research</div>
+      <p>Our surveys, interviews and usability tests involved <a href="https://competition.adesignaward.com/design.php?ID=169652" target="_blank" rel="noopener noreferrer" title="HiveAI research abstract · A’ Design Award">100 participants</a> with an interest in technology. We used feedback from prototype tests to refine how icons and motion guide the eye from one note to the next.</p>
     </div>
   </section>
 
@@ -439,7 +460,7 @@ figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pr
     <div class="wrap">
       <div class="eyebrow">01 &nbsp; Product walkthrough</div>
       <h2 id="setup-title">From one note to a research map</h2>
-      <p>For the demo, we chose a research task that spans literature and history. A student preparing a presentation on feminism wants to connect books with protest movements. She starts with a photo of the writer Simone de Beauvoir.</p>
+      <p>In our demo, a student preparing a presentation on the history of feminism needs to explore connections between books and protest movements, then show the sources behind each one. She starts with a photo of the writer Simone de Beauvoir.</p>
       <div class="track"><div class="stage stage-setup" data-group="setup">
     <figure class="media">
       <div class="visual" id="setup-screen">
