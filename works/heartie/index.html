@@ -64,22 +64,12 @@ body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 c
 .links a:after,.outward:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#855a8299}
 .links a:hover:after,.outward:hover:after{background:currentColor}
 .cover-awards{
- --mark:clamp(30px,2.6vw,44px);
+ --mark:clamp(34px,3vw,50px);
  position:absolute;right:clamp(18px,2vw,40px);top:min(1.25vw,24px);
- display:flex;align-items:center;gap:.33em;padding:.25em .35em;min-height:44px;
- font-size:var(--mark);border-radius:.23em;background:white;
- box-shadow:0 1px 3px #1d103118,0 4px 16px #1d103112
+ display:flex;align-items:center;gap:.36em;min-height:44px;font-size:var(--mark)
 }
-.cover-awards::before{content:"";order:1;width:1px;height:.88em;background:#e6e4e9}
-.cover-awards>:last-child{order:2}
-.cover-awards:hover,.cover-awards:focus-visible{box-shadow:0 2px 5px #1d103121,0 6px 20px #1d10311f}
-.cover-awards:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-/* Frame the symbol in each award's original artwork, independent of the hero crop. */
-.award-red,.award-a,.award-if{display:block;width:1em;height:1em;overflow:hidden}
-.cover-awards img{max-width:none}
-.award-red img{width:353.175%;margin:-19.048% 0 0 -19.048%}
-.award-a{width:.796em}
-.award-a img{width:100%}
+.cover-awards img{width:1em;height:1em;filter:drop-shadow(0 1px 2px #24081a3d)}
+.cover-awards:focus-visible{outline:2px solid white;outline-offset:5px;box-shadow:0 0 0 5px var(--accent)}
 @media(min-width:841px) and (max-width:1050px){
  /* The tablet fills the right edge at this crop. */
  body[data-case=heartie] .cover-awards{left:48%;right:auto;transform:translateX(-50%)}
@@ -176,13 +166,22 @@ body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 c
 .stage-parent .controls{width:min(100%,340px)}
 .disclaimer{font:var(--caption);align-self:start;color:#695c71;max-width:62ch}
 .awards{grid-template-columns:1fr 2fr;align-items:start;border-top:1px solid var(--hair);padding-bottom:0}
-.records a{display:grid;grid-template-columns:4ch 1.18fr 1.65fr 20px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);color:var(--ink)}
-.records a:first-child{border-top:1px solid var(--hair)}
-.year{font:400 13px CJMono,monospace;color:var(--accent)}
-.prize{font:var(--label);letter-spacing:-.02em}
+.records{border-top:1px solid var(--hair)}
+.record{
+ position:relative;display:grid;grid-template-columns:40px 36px 1fr 1.45fr;
+ grid-template-areas:"year logo prize results";gap:0 16px;align-items:center;
+ padding-block:12px;border-bottom:1px solid var(--hair);color:var(--ink)
+}
+.record img{grid-area:logo}
+.year{grid-area:year;font:400 13px CJMono,monospace;color:var(--accent)}
+.prize{grid-area:prize;font:var(--label);letter-spacing:-.02em;text-wrap:balance}
+.results{grid-area:results}
+.results a{display:grid;grid-template-columns:1fr 18px;align-items:center;gap:12px;min-height:44px;padding-block:7px}
+.results a+a{border-top:1px solid var(--hair)}
+.results a:only-child::after{content:"";position:absolute;inset:0}
 .category{font:var(--meta);color:var(--text-type)}
 .arrow{display:flex;justify-content:flex-end;font-size:16px}
-.records a:hover .prize{text-decoration:underline;text-underline-offset:4px}
+.results a:hover .category{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
 .records a:hover .arrow{transform:translate(2px,-2px)}
 .film{border-top:1px solid var(--hair);padding-block:clamp(30px,4vw,58px) var(--space)}
 .film-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;margin-bottom:20px}
@@ -207,10 +206,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .cover-art{width:54%;object-position:40% 45%}
  .credits{gap:22px}
  .awards{grid-template-columns:1fr 1.9fr;gap:36px}
- .records a{grid-template-columns:4ch 1fr 18px;gap:2px 14px}
- .prize,.category{grid-column:2}
- .year,.arrow{grid-row:1/3}
- .arrow{grid-column:3}
+ .record{grid-template-columns:36px 34px 1fr;grid-template-areas:"year logo prize" "year logo results";column-gap:14px;padding:16px 0 10px}
 }
 @media(min-width:1700px){
  .cover-art{object-position:50% 16%}
@@ -218,7 +214,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
 @media(max-width:840px){
  .cover-copy{max-width:none;min-height:0;padding-block:38px calc(40px + 4vw)}
  .cover-visual{position:relative}
- .cover-awards{--mark:clamp(29px,6.3vw,38px);right:var(--gutter);top:-1.12em}
+ .cover-awards{--mark:clamp(32px,6.3vw,42px);right:var(--gutter);top:-1.04em}
  .cover p{max-width:50ch}
  .links{margin-top:14px}
  .cover-art{
@@ -251,7 +247,9 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .outward,.links a{font-size:14px;gap:4px}
  .links{gap:2px 18px}
  .origin .outward{font-size:13px}
- .records a{padding-block:14px}
+ .record{grid-template-columns:32px 1fr auto;grid-template-areas:"logo prize year" "logo results results";column-gap:12px}
+ .record img{align-self:start}
+ .results a{gap:8px}
  .notes li p{padding-bottom:12px}
  .active .stage-setup .notes{min-height:212px}
  .stage-setup .controls{margin-top:4px}
@@ -277,6 +275,8 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  .stage-setup .controls{height:38px;margin-top:4px;gap:5px}
 }
 @media(prefers-reduced-motion:no-preference){
+ .cover-awards img{transition:transform .16s}
+ .cover-awards:hover img{transform:translateY(-2px)}
  .arrow{transition:transform .16s}
  .visual img,.notes li p{animation:enter .25s ease-out}
  @keyframes enter{from{opacity:.5}to{opacity:1}}
@@ -311,14 +311,8 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
     <div class="cover-visual">
       <img class="cover-art" src="../assets/heartie-cover.webp" fetchpriority="high" width="1920" height="1440" alt="A child picks a destination on the tablet, surrounded by ECG patches that match the planets on screen.">
       <a class="cover-awards" href="#awards" aria-label="View Heartie’s two Red Dot Awards and iF Design Award" title="Red Dot Awards · iF Design Award">
-        <span class="award-red"><img src="../assets/award-red-dot.png" width="445" height="256" alt="Red Dot Award"></span>
-        <svg aria-hidden="true" viewBox="0 0 200 200" class="award-if">
-          <path fill="#ed1c24" d="M0 0h200v200H0z"/>
-          <g fill="white">
-            <circle cx="59.3" cy="59.48" r="19.18"/>
-            <path d="M42.91 84.5h33.42v75.2H42.91zM84.68 42.72h33.42V159.7H84.68zM126.46 42.72h33.42v33.42h-33.42zM126.46 84.5h33.42v33.42h-33.42z"/>
-          </g>
-        </svg>
+        <img src="../assets/award-red-dot.png?v=2" width="196" height="196" alt="Red Dot Award">
+        <img src="../assets/award-if.png?v=2" width="196" height="196" alt="iF Design Award">
       </a>
     </div>
   </section>
@@ -550,30 +544,65 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       <a class="outward" href="https://heartie.webflow.io/team" target="_blank" rel="noopener noreferrer">Meet the five designers <svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
     </div>
     <div class="records">
-      <a href="https://ifdesign.com/en/winner-ranking/project/heartie/741647" target="_blank" rel="noopener noreferrer">
-        <span class="year">2026</span><span class="prize">iF DESIGN AWARD</span>
-        <span class="category">Health/Wellness UX</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a>
-      <a href="https://www.red-dot.org/project/heartie-smart-companion-for-kids-with-heart-conditions-84922" target="_blank" rel="noopener noreferrer">
-        <span class="year">2025</span><span class="prize">Red Dot Award</span>
-        <span class="category">Apps</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a>
-      <a href="https://www.red-dot.org/project/heartie-smart-companion-for-kids-with-heart-conditions-85163" target="_blank" rel="noopener noreferrer">
-        <span class="year">2025</span><span class="prize">Red Dot Award</span>
-        <span class="category">Interface &amp; User Experience Design</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a>
-      <a href="https://thelondondesignawards.com/winner-info.php?id=6033" target="_blank" rel="noopener noreferrer">
-        <span class="year">2025</span><span class="prize">London Design Awards</span>
-        <span class="category">Gold · Best User Interface / Experience</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a>
-      <a href="https://design.museaward.com/winners-info.php?id=31579" target="_blank" rel="noopener noreferrer">
-        <span class="year">2025</span><span class="prize">MUSE Design Awards</span>
-        <span class="category">Silver · UX / UI / IxD</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a>
-      <a href="https://nydesignawards.com/winner-info/heartie" target="_blank" rel="noopener noreferrer">
-        <span class="year">2025</span><span class="prize">NY Product Design Awards</span>
-        <span class="category">Silver · Gamification UX</span><span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
-      </a></div>
+      <div class="record">
+        <span class="year" id="award-if-2026-year">2026</span>
+        <img src="../assets/award-if.png?v=2" width="196" height="196" alt="" loading="lazy">
+        <span class="prize" id="award-if-2026">iF DESIGN AWARD</span>
+        <div class="results">
+          <a href="https://ifdesign.com/en/winner-ranking/project/heartie/741647" target="_blank" rel="noopener noreferrer" aria-labelledby="award-if-2026-year award-if-2026 award-if-2026-0">
+            <span class="category" id="award-if-2026-0">Health/Wellness UX</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="record">
+        <span class="year" id="award-red-dot-2025-year">2025</span>
+        <img src="../assets/award-red-dot.png?v=2" width="196" height="196" alt="" loading="lazy">
+        <span class="prize" id="award-red-dot-2025">Red Dot Award</span>
+        <div class="results">
+          <a href="https://www.red-dot.org/project/heartie-smart-companion-for-kids-with-heart-conditions-84922" target="_blank" rel="noopener noreferrer" aria-labelledby="award-red-dot-2025-year award-red-dot-2025 award-red-dot-2025-0">
+            <span class="category" id="award-red-dot-2025-0">Apps</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+          <a href="https://www.red-dot.org/project/heartie-smart-companion-for-kids-with-heart-conditions-85163" target="_blank" rel="noopener noreferrer" aria-labelledby="award-red-dot-2025-year award-red-dot-2025 award-red-dot-2025-1">
+            <span class="category" id="award-red-dot-2025-1">Interface &amp; User Experience Design</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="record">
+        <span class="year" id="award-london-2025-year">2025</span>
+        <img src="../assets/award-london.png?v=2" width="196" height="196" alt="" loading="lazy">
+        <span class="prize" id="award-london-2025">London Design Awards</span>
+        <div class="results">
+          <a href="https://thelondondesignawards.com/winner-info.php?id=6033" target="_blank" rel="noopener noreferrer" aria-labelledby="award-london-2025-year award-london-2025 award-london-2025-0">
+            <span class="category" id="award-london-2025-0">Gold · Best User Interface / Experience</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="record">
+        <span class="year" id="award-muse-2025-year">2025</span>
+        <img src="../assets/award-muse.png?v=2" width="196" height="196" alt="" loading="lazy">
+        <span class="prize" id="award-muse-2025">MUSE Design Awards</span>
+        <div class="results">
+          <a href="https://design.museaward.com/winners-info.php?id=31579" target="_blank" rel="noopener noreferrer" aria-labelledby="award-muse-2025-year award-muse-2025 award-muse-2025-0">
+            <span class="category" id="award-muse-2025-0">Silver · UX / UI / IxD</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+        </div>
+      </div>
+      <div class="record">
+        <span class="year" id="award-ny-2025-year">2025</span>
+        <img src="../assets/award-ny.png?v=2" width="196" height="196" alt="" loading="lazy">
+        <span class="prize" id="award-ny-2025">NY Product Design Awards</span>
+        <div class="results">
+          <a href="https://nydesignawards.com/winner-info/heartie" target="_blank" rel="noopener noreferrer" aria-labelledby="award-ny-2025-year award-ny-2025 award-ny-2025-0">
+            <span class="category" id="award-ny-2025-0">Silver · Gamification UX</span>
+            <span class="arrow" aria-hidden="true"><svg class="outward-icon" aria-hidden="true" viewBox="0 0 16 16" width="1em" height="1em" style="vertical-align:-.125em;flex:none" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13 13 3M3 3h10v10"/></svg></span>
+          </a>
+        </div>
+      </div></div>
   </section>
 </main>
 <nav class="project-pager" aria-label="Case studies">
