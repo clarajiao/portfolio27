@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiveAI — From a single note to a knowledge map | Clara Jiao</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clara Jiao">
+<meta property="og:url" content="https://clarajiao.github.io/portfolio27/works/hiveai/">
+<meta property="og:title" content="HiveAI — From a single note to a knowledge map | Clara Jiao">
+<meta property="og:description" content="I worked with four other designers on HiveAI, a visual workspace for research. Follow one question about feminism from a first note to a timeline and a 3D map.">
+<meta property="og:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HiveAI — From a single note to a knowledge map | Clara Jiao">
+<meta name="twitter:description" content="I worked with four other designers on HiveAI, a visual workspace for research. Follow one question about feminism from a first note to a timeline and a 3D map.">
+<meta name="twitter:image" content="https://clarajiao.github.io/portfolio27/share/islands.jpg?v=b2ab81f2c23e">
+<meta name="twitter:image:alt" content="Seven illustrated islands connect Hong Kong, Pittsburgh and Toronto.">
+<link rel="icon" type="image/png" sizes="96x96" href="../../share/favicon-96.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../../share/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../../share/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../share/apple-touch-icon.png">
+<meta name="description" content="I worked with four other designers on HiveAI, a visual workspace for research. Follow one question about feminism from a first note to a timeline and a 3D map.">
+<link rel="stylesheet" href="../navigation.css?v=e097e6568a9a">
+<link rel="stylesheet" href="../project-pager.css?v=a7db9b9c63b1">
+<link rel="stylesheet" href="../detail.css?v=988103013f7f">
+<script defer src="../navigation.js?v=a5c4da757fab"></script>
+<style>@font-face{font-family:Vollkorn;src:url("../../work-assets/vollkorn.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-300.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:Lato;src:url("../../work-assets/lato-400.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#321c49;--accent:#784168;--hair:#e6dce6;--sheet:#fff0f2;--text-type:#534b58;--space:clamp(56px,6.4vw,96px);--col:clamp(36px,6.4vw,96px)}
+*{box-sizing:border-box}
+body,p,figure,h1,h2,h3,dl,dd,blockquote,ol{margin:0}
+body{font:var(--paragraph);letter-spacing:var(--tracking);color:var(--text-type);background:#fff;-webkit-font-smoothing:antialiased}
+a,button{color:inherit;font:inherit;text-decoration:none}
+button{cursor:pointer;padding:0;border:0;background:none}
+a:focus-visible,button:focus-visible,.canvas:focus-visible{outline:3px solid #b63565;outline-offset:4px}
+main img,dialog img{width:100%;height:auto;display:block}
+main .wrap{margin-inline:auto}
+main :is(h2,h3){font:var(--chapter);color:var(--ink);letter-spacing:-.025em;line-height:1.16;text-wrap:balance}
+main h3{font:var(--subhead)}
+main h2+p,main p+p{margin-top:16px}
+main p{text-wrap:pretty}
+.eyebrow,.progress{font:500 12px/1.55 CJMono,monospace;letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}
+.eyebrow{margin-bottom:14px}
+.status .count{white-space:nowrap}
+.cover{position:relative;isolation:isolate;background:var(--sheet);overflow:hidden}
+.cover-art{
+ position:absolute;z-index:-1;right:0;top:0;width:min(59%,50% + 144px);height:100%;object-fit:cover;object-position:50% 26%;
+ mask-image:linear-gradient(to right,transparent,rgb(0 0 0 / 4%) 4%,rgb(0 0 0 / 16%) 9%,
+  rgb(0 0 0 / 44%) 15%,rgb(0 0 0 / 72%) 21%,rgb(0 0 0 / 92%) 27%,rgb(0 0 0 / 98%) 32%,#000 36%)
+}
+.cover-copy{max-width:44%;min-height:clamp(440px,36vw,605px);display:flex;flex-direction:column;justify-content:center;padding-block:54px 48px}
+body[data-case] main #title{display:flex;align-items:center;gap:.19em;font:500 clamp(55px,6vw,88px)/1.08 var(--heading);letter-spacing:-.055em;color:var(--ink)}
+.astronaut{display:block;width:.92em;aspect-ratio:.85;overflow:hidden;position:relative;transform:translateY(-.1em) rotate(10deg)}
+.astronaut img{position:absolute;max-width:none;width:1000%;left:-8%;top:-40%}
+.cover p{font:var(--deck);max-width:35ch;margin-top:12px;letter-spacing:.005em;color:#47384b}
+.links{display:flex;align-items:center;gap:12px 30px;margin-top:26px;flex-wrap:wrap}
+.links a,.outward{font:500 15px/1.5 CJGeist,sans-serif;display:inline-flex;align-items:center;gap:8px;min-height:40px;letter-spacing:0;color:var(--ink);position:relative}
+.links span,.outward span{font:400 18px/1 Arial}
+.links a:after,.outward:after{content:"";position:absolute;bottom:4px;left:0;right:0;height:1px;background:#855a8299}
+.links a:hover:after,.outward:hover:after{background:currentColor}
+.credits{display:grid;grid-template-columns:1fr 1fr 1.25fr 1.24fr;gap:18px 32px;border-bottom:1px solid var(--hair);padding-block:32px}
+.credits dt{font:var(--label);letter-spacing:-.01em;color:var(--ink)}
+.credits dd{font:var(--meta);margin-top:4px}
+
+[hidden]{display:none!important}
+.credits a{color:var(--accent);text-decoration:underline;text-decoration-color:#ccacbf;text-underline-offset:5px}
+.credits a:hover{color:var(--ink);text-decoration-color:currentColor}
+.credits a span{white-space:nowrap}
+.origin,.awards{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--col);align-items:center;padding-block:var(--space)}
+.origin aside{padding:10px 0 10px 14%;border-left:1px solid var(--hair)}
+.origin aside p{font:400 clamp(24px,2.08vw,32px)/1.23 var(--heading);letter-spacing:-.025em;color:var(--ink);text-wrap:pretty}
+.origin strong{font-weight:500;background:linear-gradient(transparent 58%,#ffcddc 58% 84%,transparent 84%)}
+.origin .outward,.awards .outward{margin-top:16px}
+.chapter-block{padding-block:var(--space)}
+.blush{background:#fff3f1}
+.lilac{background:#f6f1fc}
+.chapter-block h2+p{max-width:77ch}
+.direction{display:grid;grid-template-columns:21% 1fr;gap:16px;align-items:baseline;border-top:1px solid #48232929;padding-top:32px;margin-top:clamp(36px,4vw,66px)}
+.direction p{max-width:74ch}
+.identity img{margin-top:clamp(20px,3vw,52px)}
+.identity .direction{margin-top:10px}
+.stage,.parent-intro{min-width:0}
+.stage{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:clamp(34px,5vw,76px);align-items:center;margin-top:clamp(32px,4vw,56px)}
+.stage-play{grid-template-columns:minmax(310px,1fr) minmax(0,1.65fr)}
+.stage-play .media{grid-area:1/2}
+.track{margin-top:clamp(32px,4vw,56px)}
+.stage-setup{margin-top:0}
+.track.active{--step:clamp(300px,54svh,570px)}
+.track.active:after{content:"";display:block;height:calc(var(--turns) * var(--step))}
+.active .stage-setup{position:sticky;top:var(--pin);min-height:430px}
+.visual{position:relative;isolation:isolate;aspect-ratio:1.44;overflow:hidden;background:#210c32;border-radius:clamp(12px,1.6vw,24px);box-shadow:0 1px 2px #21073330,0 14px 30px -14px #34164444}
+.visual img,.visual video{position:absolute;inset:0;display:block;background:#1d1024;width:100%;height:100%;object-fit:contain}
+.visual.is-still img{object-fit:cover}
+.visual[data-scene=calendar] img{object-fit:contain}
+.visual[data-scene=watch] img{object-fit:contain;background:#ffe5de}
+.media{min-width:0}
+.media .visual{cursor:zoom-in}
+.media .controls{margin:14px auto 0;display:flex;align-items:center;gap:12px;height:44px;max-width:432px}
+.controls button{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:var(--ink)}
+.controls .toggle{background:var(--ink);fill:white}
+.controls .toggle:hover{background:var(--accent)}
+.controls .expand:hover{background:#63355213}
+.controls .stop,.controls .playing .start{display:none}
+.controls .playing .stop{display:block}
+.controls input{appearance:none;flex:1;min-width:0;height:40px;cursor:pointer;margin:0;background:linear-gradient(90deg,var(--accent) var(--played,0%),#62305238 var(--played,0%)) center/100% 3px no-repeat}
+.controls input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.controls input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--accent)}
+.controls .clock,.status .hint{font:400 12px/1.35 CJMono,monospace;letter-spacing:0;color:var(--accent);white-space:nowrap}
+.controls .clock{min-width:4ch}
+.controls.still :is(input,.toggle,.clock){visibility:hidden}
+.controls.still .expand:before{content:"Enlarge";position:absolute;right:44px;font:400 14px CJGeist,sans-serif}
+.controls.still .expand{position:relative}
+.controls.still{max-width:100%}
+.status{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px;text-transform:uppercase}
+.status .hint{font-family:CJGeist,sans-serif;text-transform:none;font-size:14px}
+.notes ol{list-style:none;padding:0;border-bottom:1px solid #62305233}
+.notes li{border-top:1px solid #62305233}
+.notes li a{letter-spacing:-.016em;font:var(--label);min-height:50px;color:#5f5067;display:flex;align-items:center;gap:12px;padding:10px 0;text-decoration:none}
+.notes a:before{content:attr(data-number);flex:none;border-radius:20px;font:400 12px/26px CJMono,monospace;color:var(--accent);width:27px;text-align:center}
+.notes li a:hover:before{background:#f9dce9}
+.notes li a[aria-current]{color:var(--ink)}
+.notes li a[aria-current]:before{background:#ffbfd2;color:#461c3f}
+.notes li p{font:var(--meta);padding:0 0 18px 39px;text-wrap:pretty}
+.palette{display:flex;align-items:stretch;flex:1;justify-content:center;gap:clamp(0px,1vw,20px)}
+.palette:not([hidden])~:is(.toggle,input,.clock),.palette:not([hidden])~.expand:before{display:none}
+.palette button{display:flex;gap:6px;height:44px;width:auto;padding:0 8px;border-radius:0;font:500 14px CJGeist,sans-serif}
+.palette button:before{content:'';width:13px;height:13px;border-radius:50%;background:#65cfaa}
+.palette [data-color=Pink]:before{background:#ed4c9d}
+.palette [data-color=Blue]:before{background:#4ca9f7}
+.palette [data-color=Yellow]:before{background:#ffb442}
+.palette button:is(:hover,[aria-pressed=true]){text-decoration:underline;text-underline-offset:5px}
+.visual[data-scene=world-green] img{object-fit:contain;background:transparent}
+.visual[data-scene=world-green]{background:none;box-shadow:none}
+@media(max-width:550px),(max-height:600px){
+ .palette{gap:0;justify-content:space-between}
+ .palette button{font-size:12px;flex-direction:column;gap:4px;padding:2px 4px}
+}
+.live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.choice-target{position:absolute;z-index:3;right:3.2%;width:53.2%;height:15%;border-radius:8px}
+.choice-target:is(:hover,:focus-visible){box-shadow:inset 0 0 0 2px #ffcc97;outline:none;background:#ffc7d918}
+.choice-target[data-path=chat]{top:31.7%}
+.choice-target[data-path=write]{top:49.4%}
+.choice-target[data-path=calendar]{top:67%}
+#parent{display:grid;grid-template-columns:1.08fr 1fr;column-gap:var(--col);row-gap:26px;align-items:center}
+.stage-parent{display:contents}
+.parent-intro{align-self:end}
+.stage-parent .media{grid-column:2;grid-row:1/4;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+.stage-parent .notes{grid-column:1}
+.stage-parent .visual{width:clamp(220px,29svh,270px);aspect-ratio:780/1658;border-radius:10% / 4.7%}
+.stage-parent .controls{width:min(100%,340px)}
+.disclaimer{font:var(--caption);align-self:start;color:#695c71;max-width:62ch}
+.awards{grid-template-columns:1fr 2fr;align-items:start;border-top:1px solid var(--hair);padding-bottom:0}
+.records a{display:grid;grid-template-columns:4ch 1.18fr 1.65fr 20px;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);color:var(--ink)}
+.records a:first-child{border-top:1px solid var(--hair)}
+.year{font:400 13px CJMono,monospace;color:var(--accent)}
+.prize{font:var(--label);letter-spacing:-.02em}
+.category{font:var(--meta);color:var(--text-type)}
+.arrow{font:400 20px Arial;text-align:right}
+.records a:hover .prize{text-decoration:underline;text-underline-offset:4px}
+.records a:hover .arrow{transform:translate(2px,-2px)}
+.film{border-top:1px solid var(--hair);padding-block:clamp(30px,4vw,58px) var(--space)}
+.film-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;margin-bottom:20px}
+.player{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:clamp(10px,1.5vw,20px);background:#291138}
+.player img,.player iframe{display:block;width:100%;height:100%;border:0;object-fit:cover;object-position:50% 38%}
+.player button{position:absolute;inset:0;display:grid;place-items:center;background:#251a0b19}
+.player button:focus-visible{outline:3px solid white;outline-offset:-6px}
+.player svg{width:clamp(58px,7vw,88px);border-radius:50%;background:var(--sheet);fill:var(--ink);box-shadow:0 3px 26px #2e1e1360;padding:clamp(11px,1.4vw,18px)}
+.player button:is(:hover,:focus-visible) svg{background:#ffc7d9}
+
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;background:transparent}
+dialog::backdrop{background:rgb(20 8 31 / .95)}
+dialog form{position:absolute;right:14px;top:10px;z-index:1}
+dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 24px Arial;border-radius:50%}
+.canvas{position:absolute;inset:60px 3vw 18px;overflow:auto;overscroll-behavior:contain;display:flex}
+.canvas img,.canvas video{object-fit:contain;max-height:100%;width:100%;height:100%;margin:auto;flex:none}
+.canvas img{cursor:zoom-in}
+.canvas.large img{width:max(1200px,150vw);height:auto;max-height:none;cursor:zoom-out}
+@media(max-width:1050px){
+ .cover-copy{max-width:49%}
+ .cover-art{width:54%;object-position:40% 45%}
+ .credits{gap:22px}
+ .awards{grid-template-columns:1fr 1.9fr;gap:36px}
+ .records a{grid-template-columns:4ch 1fr 18px;gap:2px 14px}
+ .prize,.category{grid-column:2}
+ .year,.arrow{grid-row:1/3}
+ .arrow{grid-column:3}
+}
+@media(min-width:1700px){
+ .cover-art{object-position:50% 16%}
+}
+@media(max-width:840px){
+ .cover-copy{max-width:none;min-height:0;padding-block:38px 28px}
+ .cover p{max-width:50ch}
+ .links{margin-top:14px}
+ .cover-art{
+  position:static;width:100%;height:auto;max-height:68vw;object-position:50% 0%;
+  mask-image:linear-gradient(transparent,rgb(0 0 0 / 5%) 3%,rgb(0 0 0 / 21%) 6%,
+   rgb(0 0 0 / 56%) 11%,rgb(0 0 0 / 85%) 16%,rgb(0 0 0 / 96%) 20%,#000 24%)
+ }
+ .credits{grid-template-columns:1fr 1fr}
+ .origin,.stage:not(.stage-parent),#parent,.awards{grid-template-columns:1fr;gap:25px}
+ .origin aside{padding-left:22px}
+ .origin aside p{max-width:34ch}
+ .direction{grid-template-columns:1fr;gap:0;padding-top:24px}
+ .identity .direction{margin-top:18px}
+ .stage-play .media,.stage-parent .media{grid-area:auto}
+ .stage-parent .visual{width:clamp(185px,29svh,252px)}
+ .media .controls{margin-top:8px}
+ .stage:not(.stage-parent) .visual{width:min(100%,78svh);margin-inline:auto}
+ .notes li a{min-height:46px}
+ .active .stage-setup{min-height:0;gap:8px}
+ .track.active{--step:clamp(270px,47svh,440px)}
+ .active .stage-setup .notes li:has(a:not([aria-current])){display:none}
+ .active .stage-setup .notes{min-height:196px}
+ .active .stage-setup .notes ol{border-bottom:none}
+ .status{margin-bottom:8px}
+ .film-heading{margin-bottom:12px}
+}
+@media(max-width:550px){
+ .credits{gap:18px 14px;padding-block:24px}
+ .credits dd{font-size:14px;line-height:1.55}
+ .outward,.links a{font-size:14px;gap:4px}
+ .links{gap:2px 18px}
+ .origin .outward{font-size:13px}
+ .records a{padding-block:14px}
+ .notes li p{padding-bottom:12px}
+ .active .stage-setup .notes{min-height:212px}
+ .stage-setup .controls{margin-top:4px}
+}
+@media(max-width:400px),(max-height:600px){
+ .status{font-size:10px;letter-spacing:.025em}
+ .status .hint{font-size:12px}
+ .media .controls{gap:6px}
+ .controls .clock{font-size:11px}
+}
+@media(max-width:360px){
+ .links a{font-size:13px}
+ .links{gap:2px 12px}
+ .credits dd{font-size:13px}
+}
+@media(max-height:600px) and (min-width:570px){
+ .active .stage-setup{grid-template-columns:1.4fr 1fr;gap:4vw;min-height:0}
+ .active .stage-setup .notes li:has(a:not([aria-current])){display:none}
+ .active .stage-setup .notes{min-height:0}
+ .active .stage-setup .visual{width:min(100%,85svh);margin:auto}
+ .stage-setup .notes a{min-height:38px;padding-block:6px;font-size:17px}
+ .stage-setup .notes li p{padding-bottom:2px;font-size:14px;line-height:1.45}
+ .stage-setup .controls{height:38px;margin-top:4px;gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .arrow{transition:transform .16s}
+ .visual img,.notes li p{animation:enter .25s ease-out}
+ @keyframes enter{from{opacity:.5}to{opacity:1}}
+}
+
+:root{--ink:#211839;--accent:#684498;--sheet:#f3f0fc;--hair:#e2deed;--text-type:#544f62}
+.cover{background:linear-gradient(117deg,#191731 6%,#362556 56%,#924e85);color:white}
+.cover .eyebrow{color:#eacffb}
+body[data-case] main #title,.cover p,.links a{color:inherit}
+.cover-copy{max-width:47%}
+.cover-art{width:54%;object-position:55% 47%;mask-image:linear-gradient(to right,transparent,#000 34%)}
+.links a:after{background:#eacffb99}
+.links a:hover:after{background:#fff}
+.credits a{text-decoration-color:#a497c8}
+.field img{border-radius:clamp(10px,1vw,16px);background:#0b0b0b}
+main section[id]{scroll-margin-top:64px}
+figcaption{font:var(--caption);margin-top:12px;letter-spacing:.01em;text-wrap:pretty}
+.origin{row-gap:0}
+.direction{grid-template-columns:24% 1fr;border-color:var(--hair)}
+.direction p{max-width:78ch}
+.origin .direction{grid-column:1/-1}
+.wash{background:#f6f4fc}
+.notes li a{color:#56506b}
+.notes li a:hover:before,.player button:is(:hover,:focus-visible) svg{background:#e2d8f7}
+.notes li a[aria-current]:before{background:#dac8ff;color:#281548}
+.notes li,.notes ol{border-color:#3d33652e}
+.visual,.visual.is-still img{aspect-ratio:1440/1024;background:#0a1322}
+.visual.is-still img{object-fit:contain}
+.stage-views{grid-template-columns:minmax(310px,1fr) minmax(0,1.65fr)}
+.stage-views .media{grid-area:1/2}
+.player{background:#0a1322}
+.player img{object-position:50% 60%}
+@media(min-width:1700px){
+ .cover-art{width:50%;object-position:50% 40%}
+}
+@media(min-width:2020px){
+ .cover-art{width:1010px;right:calc(50% - 1010px);mask-image:linear-gradient(to right,transparent,#000 28% 89%,transparent)}
+}
+@media(max-width:1050px){
+ .cover-art{object-position:68% 50%}
+}
+@media(max-width:840px){
+ .cover-copy{max-width:none}
+ .cover-art{width:100%;object-position:50% 58%;mask-image:linear-gradient(transparent,#000 23%)}
+ .origin{row-gap:24px}
+ .origin .direction{margin-top:4px}
+ .direction{grid-template-columns:1fr}
+ .stage-views .media{grid-area:auto}
+}
+</style>
+</head>
+<body id="top" data-case="hiveai">
+<header class="site-header work-header">
+  <div class="header-row">
+    <a class="wordmark" href="../../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
+    <nav aria-label="Main">
+      <a href="../../#work" aria-current="location">Work</a>
+      <a href="../../build/">Build</a>
+      <a href="../../archive/">Archive</a>
+      <a href="../../about/">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="cover" aria-labelledby="title">
+    <div class="wrap">
+      <div class="cover-copy">
+        <div class="eyebrow">Knowledge mapping &nbsp; · &nbsp; 2024</div>
+        <h1 id="title">HiveAI</h1>
+        <p>A visual workspace where learners can turn notes, videos and AI responses into a map of how their ideas connect.</p>
+        <div class="links">
+          <a href="https://hiveai-official.webflow.io/" target="_blank" rel="noopener noreferrer">Visit project website <span aria-hidden="true">↗</span></a>
+          <a href="#setup">Explore the design <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+    <img class="cover-art" src="../assets/hiveai-cover.webp" fetchpriority="high" width="1820" height="1554" alt="A laptop displays a map of feminist thought with an open reading card and suggested texts.">
+  </section>
+  <dl class="wrap credits">
+    <div><dt>My role</dt><dd>Product Designer</dd></div>
+    <div><dt>Design team</dt><dd>5 designers</dd></div>
+    <div><dt>Project type</dt><dd>Desktop app concept</dd></div>
+    <div><dt>Recognition</dt><dd><a href="#awards">Red Dot, A’ Design <span>+ 3 more&nbsp;↓</span></a></dd></div>
+  </dl>
+
+  <section class="wrap origin" aria-labelledby="origin">
+    <div>
+      <div class="eyebrow">The starting point</div>
+      <h2 id="origin">What gets lost in a chat history?</h2>
+      <p>Imagine studying feminism. You ask about Simone de Beauvoir, follow a reference to a book and end up reading about voting rights. A week later, you can find all three answers in your chat. Can you still see how one led to the next?</p>
+      <p>We looked at how students and researchers arranged their desks. The work in progress sat in the center, with a book or a second screen close by. Papers they might need later stayed at the edges. The arrangement itself told us what belonged together.</p>
+      <a class="outward" href="https://hiveai-official.webflow.io/design-process" target="_blank" rel="noopener noreferrer">See the research and design process <span aria-hidden="true">↗</span></a>
+    </div>
+    <figure class="field">
+      <img src="../assets/hiveai-research.webp" width="1120" height="726" loading="lazy" alt="Two desks annotated to show the primary task, secondary references and material set aside for later.">
+      <figcaption>In our field research, even the distance between a book and a laptop gave us a clue about how someone was using them.</figcaption>
+    </figure>
+    <div class="direction">
+      <div class="eyebrow">Design direction</div>
+      <p>We took that idea of a working surface into HiveAI. I focused on the first few minutes on the canvas, when a learner has one useful piece of information and no idea yet how the rest will fit together.</p>
+    </div>
+  </section>
+
+  <section id="setup" class="chapter-block wash" aria-labelledby="setup-title">
+    <div class="wrap">
+      <div class="eyebrow">01 &nbsp; The first note</div>
+      <h2 id="setup-title">A photograph leads to a question</h2>
+      <p>We gave the learner a blank canvas and a card that accepts text, images, links or video. In our walkthrough, a student starts with a definition of feminism. Adding a photograph gives her a reason to ask about one of the people in it.</p>
+      <div class="track"><div class="stage stage-setup" data-group="setup">
+    <figure class="media">
+      <div class="visual" id="setup-screen">
+        <img src="../assets/hiveai-note.webp" alt="A definition of feminism and a photograph share the first card." loading="lazy">
+        <video playsinline muted preload="none" hidden></video>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="toggle" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path class="start" d="M7 4l13 8-13 8z"/><path class="stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position">
+        <span class="clock" aria-hidden="true"></span>
+        <button type="button" class="expand" aria-label="Enlarge"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </figure>
+    <div class="notes">
+      <div class="status eyebrow"><span>On the canvas <span class="count"></span></span><span class="hint"></span></div>
+      <ol>
+        <li>
+          <a href="../assets/hiveai-note.webp" data-id="note" data-number="01" data-poster="../assets/hiveai-note.webp" data-alt="A definition of feminism and a photograph share the first card." aria-controls="setup-screen" aria-current="step">Start with a photo</a>
+          <p>She drops a photograph onto her note. Both the image and the definition stay together in one card.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-question.webp" data-id="question" data-number="02" data-poster="../assets/hiveai-question.webp" data-alt="The AI assistant describes de Beauvoir’s work beside the photograph." aria-controls="setup-screen" >Ask about de Beauvoir</a>
+          <p>She asks how Simone de Beauvoir understood feminism. The answer appears alongside the original note.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-connection.webp" data-id="connection" data-number="03" data-poster="../assets/hiveai-connection.webp" data-alt="A short line connects the definition to a new card about Simone de Beauvoir." aria-controls="setup-screen" >Keep the answer</a>
+          <p>She saves the response as a second card. The line between them records where the question started.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-map.mp4" data-id="map" data-number="04" data-poster="../assets/hiveai-map.webp" data-alt="A wider view shows clusters of hexagons representing text, images and video." aria-controls="setup-screen" >Step back</a>
+          <p>As the collection grows, each card becomes a node. From here she can see a group of foundational texts and another on the history of feminism.</p>
+        </li>
+      </ol>
+      <span class="live" role="status"></span>
+    </div>
+  </div></div>
+      <div class="direction">
+        <div class="eyebrow">Why a hexagon?</div>
+        <p>A card large enough to read takes up too much space once there are a dozen on screen. I explored how the same card could fold down to a hexagon, keeping its place on the map. Its icon tells you what’s inside, and its edges let related notes fit together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="expand" class="wrap chapter-block" aria-labelledby="explore-title">
+    <div class="eyebrow">02 &nbsp; Following a reference</div>
+    <h2 id="explore-title">What should she read next?</h2>
+    <p>The student comes back to de Beauvoir’s <em>The Second Sex</em>. She wants another perspective, but a fresh search would take her away from the passage she’s reading. We put suggestions beside the source and let her choose which ones earn a place on the map.</p>
+    <div class="stage stage-play" data-group="play">
+    <figure class="media">
+      <div class="visual" id="play-screen">
+        <img src="../assets/hiveai-book.webp" alt="An open video card about The Second Sex beside its cluster of notes." loading="lazy">
+        <video playsinline muted preload="none" hidden></video>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="toggle" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path class="start" d="M7 4l13 8-13 8z"/><path class="stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position">
+        <span class="clock" aria-hidden="true"></span>
+        <button type="button" class="expand" aria-label="Enlarge"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </figure>
+    <div class="notes">
+      <div class="status eyebrow"><span>Exploring a topic <span class="count"></span></span><span class="hint"></span></div>
+      <ol>
+        <li>
+          <a href="../assets/hiveai-book.webp" data-id="book" data-number="01" data-poster="../assets/hiveai-book.webp" data-alt="An open video card about The Second Sex beside its cluster of notes." aria-controls="play-screen" aria-current="step">Reopen a source</a>
+          <p>Opening one hexagon brings back the video and notes on The Second Sex. The surrounding map stays in view.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-expand.mp4" data-id="expand" data-number="02" data-poster="../assets/hiveai-expand.webp" data-alt="The assistant recommends related texts beside the open book card." aria-controls="play-screen" >Expand the reading list</a>
+          <p>She opens Foundational Feminist Texts in the side panel. HiveAI suggests Sojourner Truth’s speech “Ain’t I a Woman?” and Betty Friedan’s The Feminine Mystique.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-group.mp4" data-id="group" data-number="03" data-poster="../assets/hiveai-group.webp" data-alt="The Group Nodes menu offers four colors for the selected notes." aria-controls="play-screen" >Group related material</a>
+          <p>She groups the material on existentialism and feminism in orange. The color makes that thread easy to find again as other topics fill the canvas.</p>
+        </li>
+      </ol>
+      <span class="live" role="status"></span>
+    </div>
+  </div>
+  </section>
+
+  <section id="bridge" class="chapter-block wash" aria-labelledby="bridge-title">
+    <div class="wrap">
+      <div class="eyebrow">03 &nbsp; Connecting ideas</div>
+      <h2 id="bridge-title">What belongs between two notes?</h2>
+      <p>One cluster now holds a photograph of a demonstration. Another holds a passage about how race, class and gender shape one another. What might the student notice if she read them together? We designed <em>Bridge Nodes</em> so she could ask that question directly on the map.</p>
+      <div class="stage stage-bridge" data-group="bridge">
+    <figure class="media">
+      <div class="visual" id="bridge-screen">
+        <img src="../assets/hiveai-pair.webp" alt="A photograph and a passage about intersecting forms of oppression open on opposite sides of the map." loading="lazy">
+        <video playsinline muted preload="none" hidden></video>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="toggle" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path class="start" d="M7 4l13 8-13 8z"/><path class="stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position">
+        <span class="clock" aria-hidden="true"></span>
+        <button type="button" class="expand" aria-label="Enlarge"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </figure>
+    <div class="notes">
+      <div class="status eyebrow"><span>Bridge Nodes <span class="count"></span></span><span class="hint"></span></div>
+      <ol>
+        <li>
+          <a href="../assets/hiveai-pair.webp" data-id="pair" data-number="01" data-poster="../assets/hiveai-pair.webp" data-alt="A photograph and a passage about intersecting forms of oppression open on opposite sides of the map." aria-controls="bridge-screen" aria-current="step">Pick two notes</a>
+          <p>She selects a photograph of a demonstration and a note on intersectionality. They sit in different clusters.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-bridge.mp4" data-id="bridge" data-number="02" data-poster="../assets/hiveai-bridge.webp" data-alt="The assistant offers a historical example in the side panel and an option to create a new node." aria-controls="bridge-screen" >Look for common ground</a>
+          <p>With freedom and race selected, HiveAI suggests the 1913 suffrage procession in Washington, D.C. How did Black women experience that march?</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-saved.mp4" data-id="saved" data-number="03" data-poster="../assets/hiveai-saved.webp" data-alt="The new card appears between the two groups and opens to show a portrait and a description of the procession." aria-controls="bridge-screen" >Save a research lead</a>
+          <p>She saves the suggestion as a card to investigate. It sits between the original notes, so she can retrace the question that led her there.</p>
+        </li>
+      </ol>
+      <span class="live" role="status"></span>
+    </div>
+  </div>
+    </div>
+  </section>
+
+  <section id="views" class="wrap chapter-block" aria-labelledby="views-title">
+    <div class="eyebrow">04 &nbsp; Alternative maps</div>
+    <h2 id="views-title">The same notes can tell a different story</h2>
+    <p>The student read de Beauvoir’s book before she learned about the march decades earlier. Should her timeline follow the history of feminism or the path of her own research? We let her switch between the two and explore the same sources in 3D.</p>
+    <div class="stage stage-views" data-group="views">
+    <figure class="media">
+      <div class="visual" id="views-screen">
+        <img src="../assets/hiveai-gallery.webp" alt="The Alternative Maps gallery with two-dimensional and three-dimensional templates." loading="lazy">
+        <video playsinline muted preload="none" hidden></video>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="toggle" aria-label="Play"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path class="start" d="M7 4l13 8-13 8z"/><path class="stop" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+        <input type="range" min="0" max="100" step="0.1" value="0" aria-label="Playback position">
+        <span class="clock" aria-hidden="true"></span>
+        <button type="button" class="expand" aria-label="Enlarge"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+    </figure>
+    <div class="notes">
+      <div class="status eyebrow"><span>Map views <span class="count"></span></span><span class="hint"></span></div>
+      <ol>
+        <li>
+          <a href="../assets/hiveai-gallery.mp4" data-id="gallery" data-number="01" data-poster="../assets/hiveai-gallery.webp" data-alt="The Alternative Maps gallery with two-dimensional and three-dimensional templates." aria-controls="views-screen" aria-current="step">Choose a map</a>
+          <p>The gallery previews different arrangements. She can narrow the choices by dimension or shape before applying one.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-timeline.mp4" data-id="timeline" data-number="02" data-poster="../assets/hiveai-timeline.webp" data-alt="A timeline of feminist movements changes to a weekly record of the student’s research." aria-controls="views-screen" >Trace change over time</a>
+          <p>Presentation mode places events in historical order. Switching to Learning mode shows when she added each note and which ones came from AI.</p>
+        </li>
+        <li>
+          <a href="../assets/hiveai-layers.mp4" data-id="layers" data-number="03" data-poster="../assets/hiveai-layers.webp" data-alt="The stacked map turns to reveal a collage of archival photographs and protest signs." aria-controls="views-screen" >Open a 3D layer</a>
+          <p>She spots the 1968 Miss America protest on one layer. Turning the stack on its side reveals the photographs and posters behind the dots.</p>
+        </li>
+      </ol>
+      <span class="live" role="status"></span>
+    </div>
+  </div>
+    <div class="direction">
+      <div class="eyebrow">Looking back</div>
+      <p>I kept thinking about how easy it was to slide a book next to a page on a desk. That small gesture expresses a judgment about what belongs together. It’s why we left the final step of creating a connection to the learner, even when HiveAI suggested it.</p>
+    </div>
+  </section>
+
+  <section class="wrap film" id="film" aria-labelledby="film-title">
+    <div class="film-heading">
+      <h2 id="film-title">Introducing HiveAI</h2>
+      <a class="outward" href="https://www.youtube.com/watch?v=EguNWqQxAso" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="player">
+      <img src="../assets/hiveai-film.webp" loading="lazy" width="1440" height="1024" alt="The student's map of feminist thought.">
+      <button type="button" hidden aria-label="Play Introducing HiveAI"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M17 11a2 2 0 0 1 3-1.7l21 13a2 2 0 0 1 0 3.4l-21 13a2 2 0 0 1-3-1.7z"/></svg></button>
+    </div>
+  </section>
+  <section class="wrap awards" id="awards" aria-labelledby="awards-title">
+    <div>
+      <div class="eyebrow">Recognition &nbsp; · &nbsp; 2025</div>
+      <h2 id="awards-title">Design awards</h2>
+      <p>Our team’s work on HiveAI earned recognition across five design competitions, including a MUSE Gold and two Indigo Golds.</p>
+      <a class="outward" href="https://hiveai-official.webflow.io/team" target="_blank" rel="noopener noreferrer">Meet the five designers <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="records">
+      <a href="https://www.red-dot.org/project/hive-ai-84885" target="_blank" rel="noopener noreferrer">
+        <span class="year">2025</span><span class="prize">Red Dot Award</span>
+        <span class="category">Brands &amp; Communication Design · Educational App</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://competition.adesignaward.com/design.php?ID=169652" target="_blank" rel="noopener noreferrer">
+        <span class="year">2025</span><span class="prize">A’ Design Award</span>
+        <span class="category">Silver · Interface, Interaction and User Experience Design</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://www.indigoaward.com/winners/10621" target="_blank" rel="noopener noreferrer">
+        <span class="year">2025</span><span class="prize">Indigo Design Award</span>
+        <span class="category">Gold · UX, Interface &amp; Navigation<br>Gold · Digital Tools and Utilities<br>Silver · Interactive Design</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://design.museaward.com/winners-info.php?id=30390" target="_blank" rel="noopener noreferrer">
+        <span class="year">2025</span><span class="prize">MUSE Design Awards</span>
+        <span class="category">Gold · UX / UI / IxD</span><span class="arrow" aria-hidden="true">↗</span>
+      </a>
+      <a href="https://nydesignawards.com/winner-info/hive-ai-3262" target="_blank" rel="noopener noreferrer">
+        <span class="year">2025</span><span class="prize">NY Product Design Awards</span>
+        <span class="category">Silver · Interface &amp; User Experience</span><span class="arrow" aria-hidden="true">↗</span>
+      </a></div>
+  </section>
+</main>
+<nav class="project-pager" aria-label="Case studies">
+    <a rel="prev" href="../heartie/">
+      <span class="pager-label"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M25 8H1m6-6L1 8l6 6"/></svg>Previous</span>
+      <span class="pager-title">Heartie</span>
+    </a>
+    <a rel="next" href="../storyforge/">
+      <span class="pager-label">Next<svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h24m-6-6 6 6-6 6"/></svg></span>
+      <span class="pager-title">StoryForge</span>
+    </a>
+  </nav>
+<dialog aria-label="Enlarged design">
+  <form method="dialog"><button type="submit" aria-label="Close enlarged view" autofocus>×</button></form>
+  <div class="canvas"></div>
+</dialog>
+<footer class="site-footer">
+  <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
+    <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
+      <g stroke="#44414c" stroke-width="1.2">
+        <path d="m72 17 36-11-12 26-9-9-6 6-1-9Z" fill="#ffdfa3"/>
+        <path d="m80 20 28-14-21 17-6 6Z" fill="#87bcb3"/>
+        <path d="M87 23 108 6 96 32Z" fill="#ffa78f"/>
+        <path d="M81 29 84 22 108 6"/>
+      </g>
+    </svg>
+  </a>
+  <p class="footer-thanks">Thanks for stopping by :)</p>
+  <p>Made in Toronto with a little help from AI<br class="footer-break"> and a lot of K-pop.</p>
+  <div class="social-links" role="group" aria-label="Contact and social links"><a href="mailto:kjiao@andrew.cmu.edu" target="_blank" rel="noopener noreferrer">Email</a><a href="https://www.linkedin.com/in/keqing-jiao-6976b4157/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://www.instagram.com/claudia_de_stuart/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+</footer>
+<script>;(() => {
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+  const viewer = document.querySelector('dialog')
+  const canvas = viewer.querySelector('.canvas')
+
+  // Each prototype has its own timeline. Only the visible clip is requested.
+  document.querySelectorAll('.stage').forEach(initStage)
+
+  function initStage(stage) {
+    const group = stage.dataset.group
+    const links = [...stage.querySelectorAll('li a')]
+    const screen = stage.querySelector('.visual')
+    const image = screen.querySelector('img')
+    const video = screen.querySelector('video')
+    const controls = stage.querySelector('.controls')
+    const toggle = stage.querySelector('.toggle')
+    const expand = stage.querySelector('.expand')
+    const range = stage.querySelector('input')
+    const clock = stage.querySelector('.clock')
+    const count = stage.querySelector('.count')
+    const hint = stage.querySelector('.hint')
+    const live = stage.querySelector('.live')
+    const choices = []
+    const palette = stage.querySelector('.palette')
+    function planet(button) {
+      for(const color of palette.children)color.setAttribute('aria-pressed',String(color===button))
+      image.src=button.dataset.src
+      image.alt='Planet '+button.dataset.color+'. '+button.dataset.alt
+      live.textContent=image.alt
+      expand.setAttribute('aria-label','Enlarge Planet '+button.dataset.color)
+    }
+    palette?.addEventListener('click',e=>{
+      const button=e.target.closest('button')
+      if(button)planet(button)
+    })
+    let current = 0, visible = false, paused = reduced.matches, still = false
+    let automatic = true
+    const selected = () => links[current]
+    const label = () => selected().textContent
+    const multi = group === 'play' || group === 'parent'
+    controls.hidden = false
+    video.muted = true
+
+    // The last frame of the mood check has three buttons in the original prototype.
+    if (group === 'diary') {
+      links.slice(1).forEach((link,i)=>{
+        const button = document.createElement('button')
+        button.className = 'choice-target'
+        button.dataset.path = link.dataset.id
+        button.setAttribute('aria-label',link.textContent)
+        button.hidden = true
+        button.addEventListener('click',()=>{
+          choose(i+1)
+          link.focus({preventScroll:true})
+        })
+        choices.push(button)
+        screen.append(button)
+      })
+    }
+    const format = time => Math.floor(time/60) + ':' + String(Math.floor(time%60)).padStart(2,'0')
+    function progress(){
+      const time = video.currentTime || 0
+      const duration = Number.isFinite(video.duration) ? video.duration : 0
+      range.max = duration || 1
+      range.value = time
+      range.disabled = !duration
+      range.style.setProperty('--played',(duration ? 100*time/duration : 0)+'%')
+      clock.textContent = format(time) + ' / ' + format(duration)
+      range.setAttribute('aria-valuetext',format(time)+' of '+format(duration))
+    }
+    function state(){
+      const playing = !video.paused && !video.ended
+      toggle.classList.toggle('playing',playing)
+      const action = playing ? 'Pause' : video.ended ? 'Replay' : 'Play'
+      toggle.setAttribute('aria-label',action+' '+label())
+      toggle.title = action
+      choices.forEach(b=>{b.hidden = current !== 0 || !video.ended})
+      if (group==='diary') hint.textContent = current===0 && video.ended ? 'Choose on screen' : 'Pick a path'
+    }
+    function update(){
+      if (still || !visible || viewer.open || document.hidden) {
+        video.pause()
+        return
+      }
+      if (!video.hasAttribute('src')) {
+        video.src = selected().href
+        video.preload = 'metadata'
+      }
+      if (!paused && video.paused && !video.ended) {
+        video.play().catch(error=>{
+          if(error.name==='NotAllowedError') paused=true
+          state()
+        })
+      }
+    }
+    function select(index){
+      current = index
+      const item = selected()
+      links.forEach((link,i)=>{
+        if(i===index)link.setAttribute('aria-current','step')
+        else link.removeAttribute('aria-current')
+        link.nextElementSibling.hidden = index!==i
+      })
+      count.textContent = ' · '+(index+1)+' / '+links.length
+      hint.textContent = group==='setup' ? palette && index===links.length-1 ? 'On the go' : 'Scroll to explore' : 'Choose a demo'
+      live.textContent = label()+'. '+item.nextElementSibling.textContent
+      screen.dataset.scene = item.dataset.id
+      still = !item.href.endsWith('.mp4')
+      screen.classList.toggle('is-still',still)
+      controls.classList.toggle('still',still)
+      const worlds=item.dataset.id==='world-green'
+      if(palette)palette.hidden=!worlds
+      expand.setAttribute('aria-label','Enlarge '+label())
+      range.setAttribute('aria-label','Playback position for '+label())
+      video.pause()
+      video.removeAttribute('src')
+      video.load()
+      video.hidden = still
+      image.hidden = !still
+      if(worlds){
+        planet(palette.querySelector('[aria-pressed=true]'))
+      }else if(still){
+        image.src = item.dataset.poster
+        image.alt = item.dataset.alt
+      }else{
+        video.poster = item.dataset.poster
+        video.setAttribute('aria-label',item.dataset.alt)
+      }
+      progress()
+      state()
+      update()
+    }
+    function choose(index){
+      automatic = false
+      paused = reduced.matches
+      select(index)
+      const rect = screen.getBoundingClientRect()
+      if (rect.top<42 || rect.bottom>innerHeight) screen.scrollIntoView({block:'center'})
+    }
+    links.forEach((link,index)=>{
+      link.addEventListener('click',e=>{
+        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return
+        e.preventDefault()
+        if(group==='setup') jump(index)
+        else choose(index)
+      })
+    })
+    toggle.addEventListener('click',()=>{
+      automatic=false
+      if(video.paused){
+        paused=false
+        if(video.ended)video.currentTime=0
+        update()
+      }else{
+        paused=true
+        video.pause()
+      }
+    })
+    range.addEventListener('input',()=>{
+      automatic=false
+      paused=true
+      video.pause()
+      video.currentTime=range.valueAsNumber
+      progress()
+    })
+    for (const name of ['play','pause','seeked'])video.addEventListener(name,state)
+    for (const name of ['timeupdate','durationchange'])video.addEventListener(name,progress)
+    video.addEventListener('ended',()=>{
+      state()
+      if(multi && automatic && !reduced.matches && current+1<links.length)select(current+1)
+    })
+    video.addEventListener('error',()=>{
+      if(still || !video.hasAttribute('src')) return
+      hint.textContent='Preview only'
+      image.src=selected().dataset.poster
+      image.alt=selected().dataset.alt
+      video.hidden=true
+      image.hidden=false
+      still=true
+      controls.classList.add('still')
+    })
+    screen.addEventListener('click',e=>{
+      if(!e.target.closest('button'))expand.click()
+    })
+    expand.addEventListener('click',()=>{
+      if(!viewer.showModal){ location.href=selected().href; return }
+      const media=document.createElement(still?'img':'video')
+      if(still){
+        media.alt=image.alt
+        media.src=image.src
+        media.addEventListener('click',e=>{
+          const rect=media.getBoundingClientRect()
+          const x=(e.clientX-rect.left)/rect.width
+          const y=(e.clientY-rect.top)/rect.height
+          if(canvas.classList.toggle('large'))canvas.scrollTo(x*media.clientWidth-canvas.clientWidth/2,y*media.clientHeight-canvas.clientHeight/2)
+        })
+      }else{
+        const playing=!video.paused
+        video.pause()
+        media.controls=media.playsInline=media.muted=true
+        media.setAttribute('aria-label',selected().dataset.alt)
+        media.poster=video.poster
+        media.src=selected().href
+        media.currentTime=video.currentTime
+        if(playing)media.play().catch(()=>{})
+      }
+      canvas.classList.remove('large')
+      canvas.replaceChildren(media)
+      viewer.showModal()
+      viewer.addEventListener('close',()=>{
+        if(media.tagName==='VIDEO' && media.src===video.src){
+          paused=media.paused
+          video.currentTime=media.currentTime
+          media.pause()
+        }
+        canvas.replaceChildren()
+        update()
+      },{once:true})
+    })
+    document.addEventListener('visibilitychange',update)
+    reduced.addEventListener('change',()=>{
+      if(reduced.matches){paused=true;video.pause()}
+    })
+    new IntersectionObserver(([entry])=>{
+      visible=entry.intersectionRatio>=.5
+      update()
+    },{threshold:[0,.5]}).observe(screen)
+
+    // Sticky positioning keeps normal scrolling and link navigation intact.
+    const track = stage.closest('.track')
+    let top, stride
+    function sync(){
+      const position=(top-track.getBoundingClientRect().top)/stride
+      const index=Math.min(links.length-1,Math.max(0,Math.round(position)))
+      if (index!==current) select(index)
+    }
+    function jump(index){
+      const start=scrollY+track.getBoundingClientRect().top-top
+      window.scrollTo({top:start+index*stride,behavior:'instant'})
+      sync()
+    }
+    function measure(){
+      const compact = matchMedia('(max-width:840px),(max-height:600px)').matches
+      links.forEach(link=>link.tabIndex=compact?-1:0)
+      top=Math.max(document.querySelector('.site-header').offsetHeight+10,(innerHeight-stage.offsetHeight)/2)
+      stage.style.setProperty('--pin',top+'px')
+      stride=(track.offsetHeight-stage.offsetHeight)/(links.length-1)
+      sync()
+    }
+    select(0)
+    if(track){
+      track.style.setProperty('--turns',links.length-1)
+      track.classList.add('active')
+      measure()
+      new ResizeObserver(measure).observe(track)
+      window.addEventListener('resize',measure)
+      window.addEventListener('scroll',sync,{passive:true})
+      window.addEventListener('pageshow',measure)
+    }
+  }
+
+  viewer.addEventListener('click',e=>{if(e.target===canvas || e.target===viewer)viewer.close()})
+  const film = document.querySelector('#film')
+  const play = film.querySelector('button')
+  play.hidden=false
+  play.addEventListener('click',()=>{
+    const frame=document.createElement('iframe')
+    frame.title=film.querySelector('h2').textContent
+    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+    frame.allowFullscreen=true
+    frame.referrerPolicy='strict-origin-when-cross-origin'
+    frame.src='https://www.youtube-nocookie.com/embed/'+new URL(film.querySelector('a').href).searchParams.get('v')+'?autoplay=1&playsinline=1&rel=0'
+    film.querySelector('.player').replaceChildren(frame)
+    frame.focus({preventScroll:true})
+  })
+})()
+</script>
+</body>
+</html>

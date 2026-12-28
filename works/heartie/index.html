@@ -546,9 +546,9 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
       <span class="pager-label"><svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M25 8H1m6-6L1 8l6 6"/></svg>Previous</span>
       <span class="pager-title">3BX Design System</span>
     </a>
-    <a rel="next" href="../storyforge/">
+    <a rel="next" href="../hiveai/">
       <span class="pager-label">Next<svg aria-hidden="true" width="26" height="16" viewBox="0 0 26 16"><path d="M1 8h24m-6-6 6 6-6 6"/></svg></span>
-      <span class="pager-title">StoryForge</span>
+      <span class="pager-title">HiveAI</span>
     </a>
   </nav>
 <dialog aria-label="Enlarged prototype">
@@ -675,7 +675,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
         link.nextElementSibling.hidden = index!==i
       })
       count.textContent = ' · '+(index+1)+' / '+links.length
-      hint.textContent = group==='setup' ? index===links.length-1 ? 'On the go' : 'Scroll to explore' : 'Choose a demo'
+      hint.textContent = group==='setup' ? palette && index===links.length-1 ? 'On the go' : 'Scroll to explore' : 'Choose a demo'
       live.textContent = label()+'. '+item.nextElementSibling.textContent
       screen.dataset.scene = item.dataset.id
       still = !item.href.endsWith('.mp4')
