@@ -51,7 +51,8 @@ h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spa
 .thumb img{display:block;width:100%;height:auto}
 img[src*="/drawing-room"]{filter:brightness(1.045)}
 img[src*="/drawing-paving"]{filter:brightness(1.035)}
-img[src*="/drawing-doors"],img[src*="/drawing-house"]{filter:brightness(1.09)}
+img[src*="/drawing-doors"]{filter:grayscale(1) brightness(1.18) contrast(1.26) url(#ink-detail)}
+img[src*="/drawing-house"]{filter:grayscale(1) brightness(1.39) contrast(1.4) url(#ink-detail)}
 .favorites p{margin:10px 0 24px}
 .masonry{--gutter:clamp(10px,1.3vw,16px);columns:3;column-gap:var(--gutter)}
 @media(min-width:960px){.masonry{columns:4}}
@@ -507,6 +508,13 @@ html:has(.viewer[open]){overflow:hidden}
   </a>
 </footer>
 </main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink-detail" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -1 0  -1 20 -1  0 -1 0" divisor="16" preserveAlpha="true"/>
+    </filter>
+  </defs>
+</svg>
 <dialog class="viewer" aria-labelledby="album-name" aria-describedby="description">
   <div class="viewer-head">
     <h2 id="album-name"></h2>
