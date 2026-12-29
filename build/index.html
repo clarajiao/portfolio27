@@ -441,12 +441,146 @@ button{cursor:pointer}
  .tj-avenue{text-align:left}
  .tj-avenue i{margin-left:1.5cqw}
 }
+/* The original list remains scrollable on short screens or without scripting. */
+html:not(.deck) :is(.deck-run,.deck-pin,.deck-body,.deck-stage,.deck-pile) { display:contents }
+.deck-stops, .deck-rail, .deck-next { display:none }
+html.deck { background:#08090a; scroll-padding-top:0; scroll-snap-type:y mandatory; overflow-anchor:none }
+.deck .deck-run { position:relative; height:calc(100svh * var(--count)); }
+.deck .deck-stops { position:absolute; inset:0; pointer-events:none; display:block }
+.deck-stops i { display:block; height:100svh; scroll-snap-align:start; scroll-snap-stop:always }
+.deck .site-footer { scroll-snap-align:end }
+.deck .deck-pin { position:sticky; top:0; height:100svh; overflow:clip; display:flex; flex-direction:column }
+.deck .deck-pin .cj-shell { margin:0 auto; min-height:0; display:flex; flex-direction:column; flex:1 }
+.deck .cj-projects { display:flex; flex:1; min-height:0; flex-direction:column }
+html.deck #cj-build .site-header { position:relative; transform:none }
+.deck .cj-intro { padding:clamp(14px,4svh,43px) 0; flex:none }
+.deck .deck-body {
+  --below:clamp(60px,9svh,96px); --above:clamp(18px,4svh,52px);
+  flex:1; display:grid; grid-template-rows:minmax(0,1fr) var(--below);
+  min-height:0; padding-top:var(--above); max-height:calc(625px + var(--above) + var(--below)); margin-block:auto;
+}
+.deck .deck-stage { z-index:1; --frame-height:calc(var(--card-height) - 2px); min-width:0; position:relative; isolation:isolate }
+.deck .deck-pile { height:100%; position:relative; isolation:isolate }
+.deck .cj-page .deck-pile .cj-piece {
+  width:100%; height:100%; position:absolute; inset:0; margin:0;
+  visibility:hidden; pointer-events:none;
+  border:none; padding:0; grid-template-columns:minmax(0,1fr) minmax(0,1.07fr)
+}
+.deck .cj-page .deck-pile .cj-piece:is(.current,.leaving) {visibility:visible}
+.deck .cj-page .deck-pile .cj-piece.current {pointer-events:auto}
+.deck .deck-pile .cj-piece.current {z-index:2}
+.deck .deck-pile .cj-piece.leaving {z-index:1}
+.deck .deck-pile.reverse .cj-piece.leaving{z-index:3}
+.deck .deck-pile .cj-copy {padding:0 7% 0 0}
+.deck .deck-pile .cj-copy h2 {font-size:clamp(36px,4.12vw,63px); text-wrap:balance}
+.deck .deck-pile .cj-copy h2 a {width:fit-content}
+.deck .deck-pile .cj-copy p {max-width:40ch}
+.deck .deck-pile .cj-frame {justify-self:end; max-width:calc(var(--frame-height) * 5 / 3); --r:clamp(9px,.86vw,14px)}
+.deck .deck-pile .cj-story {max-width:calc(var(--frame-height) * 1.432)}
+.deck .deck-pile .cj-copy .cj-visit {margin-top:clamp(16px,3.2svh,32px)}
+.deck-run.at-footer .deck-next {visibility:hidden}
+.deck .deck-next {
+  cursor:pointer; padding:8px 10px; border:0; display:flex; gap:10px; background:none; color:var(--detail);
+  align-self:center; align-items:center; justify-self:center; min-height:42px;
+  font:440 clamp(12px,.9vw,14px)/1.4 var(--code); letter-spacing:-.025em;
+  margin:0; position:relative; transition:color .24s;
+}
+.deck-next b {font-weight:460; color:#dddee0}
+.deck-next svg {width:16px; height:16px; color:var(--lime); transition:transform .25s}
+.deck-next:hover b,.deck-next:focus-visible b {color:var(--lime)}
+.deck-next:hover svg {transform:translateY(3px)}
+/* The capsule stays on a fixed pitch so targets never shift when the active project changes. */
+.deck .deck-rail {
+  --pitch:clamp(32px,4.1svh,42px); --cap:calc(var(--pitch) * .935);
+  display:flex; flex-direction:column; position:absolute; z-index:6; right:calc(100% + clamp(35px,3vw,56px));
+  top:50%; transform:translate(50%,-50%); align-items:center; width:40px;
+}
+.deck-rail button {width:100%; height:var(--pitch); position:relative; display:grid; place-items:center; padding:0; border:0; background:none; color:var(--ink); border-radius:10px}
+.deck-rail button::before {content:""; width:7px; height:7px; border-radius:8px; background:#63656b; transition:background .2s}
+.deck-rail button[aria-current]::before {background:transparent}
+.deck-rail i {
+  position:absolute; inset-inline:0; margin:auto; top:calc((var(--pitch) - var(--cap)) * .5); height:var(--cap); width:7px;
+  transform:translateY(calc(var(--pitch) * var(--active,0))); border-radius:8px; background:var(--lime);
+  pointer-events:none; transition:transform .45s cubic-bezier(.22,.85,.22,1)
+}
+.deck-rail button span {
+  position:absolute; white-space:nowrap; left:calc(50% + 16px); font:460 12px/1.2 var(--code); background:#232528;
+  border-radius:7px; box-shadow:0 3px 12px #0004; padding:9px 12px; border:1px solid #3b3d40;
+  pointer-events:none; opacity:0; transform:translateX(-4px); transition:opacity .16s,transform .16s
+}
+@media(hover:hover){
+  .deck-rail button:not([aria-current]):hover span {opacity:1; transform:none; transition-delay:.12s}
+  .deck-rail button:hover::before {background:#d1d2d4}
+}
+.deck-rail button:not([aria-current]):focus-visible span {opacity:1;transform:none}
+.deck .deck-rail button:focus-visible {outline-offset:-3px}
+.deck-next::before,.deck-next::after {content:""; position:absolute; top:50%; width:max(0px,calc(min(44vw,672px) - 50% - 22px)); border-top:1px solid var(--hair)}
+.deck-next::before {right:100%}
+.deck-next::after {left:100%}
+@media(min-width:721px) and (max-height:740px) {
+  .deck .cj-intro{padding:2.75svh 0}
+  .deck .cj-intro p{font-size:clamp(16px,2.65svh,20px)}
+  .deck .deck-pile .cj-copy h2,.deck #photography h2{font-size:clamp(32px,min(4vw,7.7svh),56px)}
+  .deck .deck-pile .cj-copy p {font-size:clamp(14px,min(2.5svh,1.3vw),17px)}
+}
+@media(max-width:920px) {
+  .deck .deck-rail {right:calc(100% + 2.05vw);width:4vw}
+  .deck .deck-rail i,.deck-rail button::before {width:6px}
+  .deck-rail button::before {height:6px}
+  .deck .deck-pile .cj-copy {padding-right:5%}
+  .deck .deck-pile .cj-copy .cj-index {font-size:10.5px;letter-spacing:.012em;gap:6px}
+  .deck .deck-pile .cj-index span::after{width:12px}
+}
+@media(max-width:720px), (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:1/1) {
+  .deck .cj-intro {padding:clamp(12px,2.35svh,24px) 0}
+  .deck .cj-intro p {font-size:clamp(15px,3.85vw,17px);line-height:1.42}
+  .deck .deck-body {--above:2svh;--below:7svh;max-height:calc(655px + var(--above) + var(--below))}
+  .deck .deck-stage{margin-left:14px}
+  .deck .deck-rail{right:calc(100% + 14px);width:30px;--pitch:clamp(31px,4.6svh,42px)}
+  .deck .deck-rail i,.deck-rail button::before {width:5px}
+  .deck-rail button::before{height:5px}
+  .deck .cj-page .deck-pile .cj-piece {display:flex; flex-direction:column-reverse; gap:clamp(12px,3.1svh,33px); justify-content:center; align-items:center}
+  .deck .cj-page .deck-pile .cj-copy {width:100%; padding:0 2px}
+  .deck .deck-pile .cj-copy h2,.deck #photography h2 {font-size:clamp(27px,8.6vw,37px); margin:.32em 0 .24em}
+  .deck .deck-pile .cj-copy p {font-size:clamp(14px,4.1vw,16px);line-height:1.46}
+  .deck .deck-pile .cj-copy .cj-visit {margin-top:clamp(10px,1.9svh,22px);padding:1px 0; min-height:26px;font-size:13px}
+  .deck .deck-pile .cj-frame{max-width:min(100%,calc(var(--media-room) * 5 / 3));flex:none}
+  .deck .deck-pile .cj-story{max-width:min(100%,calc(var(--media-room) * 1.432))}
+  .deck .deck-pile .cj-copy .cj-index{font-size:clamp(10px,2.55vw,12px)!important}
+  .deck .deck-next {font-size:11px;gap:6px}
+  .deck .deck-next::before,.deck .deck-next::after{width:max(0px,calc(45vw - 50% - 12px))}
+}
+@media(min-width:521px) and (max-width:1100px) and (max-aspect-ratio:1/1) {
+  .deck .deck-body {max-height:calc(840px + var(--above) + var(--below))}
+  .deck .deck-stage {margin-inline:clamp(18px,3.5vw,44px)}
+  .deck .deck-rail {right:calc(100% + 4vw);width:44px}
+  .deck .deck-pile .cj-copy h2,.deck #photography h2 {font-size:clamp(31px,5.4vw,46px)}
+  .deck .deck-pile .cj-copy p {font-size:clamp(15px,2.22vw,19px); max-width:59ch}
+  .deck .deck-pile .cj-copy .cj-visit {font-size:15px}
+  .deck .deck-pile .cj-copy .cj-index {font-size:12px!important}
+  .deck .cj-intro p {font-size:clamp(16px,2.4vw,20px)}
+}
+@media(max-width:720px) and (max-height:699px) {
+  .deck .cj-intro{padding:10px 0}
+  .deck .cj-intro p{font-size:14px;line-height:1.35}
+  .deck .cj-page .deck-pile .cj-piece{gap:11px}
+  .deck .deck-pile .cj-copy h2,.deck #photography h2 {font-size:25px}
+  .deck .deck-pile .cj-copy p{font-size:13px;line-height:1.37}
+  .deck .deck-pile .cj-copy .cj-visit{font-size:12px; margin-top:6px;min-height:22px}
+  .deck .deck-next{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .deck-run *, .deck-run *::before,.deck-run *::after {transition:none!important}
+}
 </style>
 <link rel="stylesheet" href="../works/navigation.css?v=e097e6568a9a">
 <script defer src="../works/navigation.js?v=a5c4da757fab"></script>
 </head>
 <body id="top">
 <div class="cj-page" id="cj-build">
+<div class="deck-run">
+<div class="deck-stops" aria-hidden="true"></div>
+<div class="deck-pin">
 <header class="site-header">
   <div class="header-row">
     <a class="wordmark" href="../"><svg aria-hidden="true" focusable="false" viewBox="0 0 18 17" shape-rendering="crispEdges"><path d="M6 0h6v1h-6zM4 1h10v1h-10zM3 2h12v1h-12zM2 3h14v1h-14zM2 4h8v1h-8zM11 4h5v1h-5zM1 5h7v1h-7zM12 5h5v1h-5zM1 6h4v1h-4zM14 6h3v1h-3zM1 7h3v1h-3zM15 7h2v1h-2zM1 8h16v1h-16zM1 9h3v1h-3zM8 9h2v1h-2zM14 9h3v1h-3zM1 10h3v1h-3zM8 10h2v1h-2zM14 10h3v1h-3zM0 11h4v1h-4zM8 11h2v1h-2zM14 11h4v1h-4zM0 12h3v1h-3zM4 12h4v1h-4zM10 12h4v1h-4zM15 12h3v1h-3zM0 13h3v1h-3zM15 13h3v1h-3zM0 14h4v1h-4zM8 14h2v1h-2zM14 14h4v1h-4zM0 15h4v1h-4zM5 15h1v1h-1zM12 15h1v1h-1zM14 15h4v1h-4zM6 16h6v1h-6z"/><g class="blink"><path d="M6 10h1v2H6zM12 10h1v2h-1z"/></g></svg>Clara Jiao.</a>
@@ -464,6 +598,10 @@ button{cursor:pointer}
   <div class="cj-intro">
     <p><strong>I explore design through code.</strong> With Claude and Codex, I turn ideas into working products, experiment with new interactions, and build tools that solve problems I encounter in work and life.</p>
   </div>
+  <div class="deck-body">
+  <div class="deck-stage">
+  <nav class="deck-rail" aria-label="Build projects"><i aria-hidden="true"></i></nav>
+  <div class="deck-pile">
   <article class="cj-piece" id="katch" data-name="Katch">
     <div class="cj-copy">
       <div class="cj-index"><span>01</span> Music discovery <small class="cj-team"><svg viewBox="0 0 19 17" aria-hidden="true"><circle cx="7" cy="5.4" r="3"/><path d="M1.5 14.6c0-5.9 11-5.9 11 0"/></svg>Solo project</small></div>
@@ -833,7 +971,19 @@ button{cursor:pointer}
       <button type="button" class="cj-pause" aria-label="Pause UBS DocPilot demo" hidden></button>
     </div>
   </article>
+  </div>
+  </div>
+  <button class="deck-next" type="button">
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span>Next</span><b></b>
+  </button>
+  <div class="sr-only deck-status" role="status" aria-atomic="true"></div>
+  </div>
 </main>
+</div>
+</div>
+</div>
+<div class="cj-shell">
 <footer class="site-footer">
   <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
     <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
@@ -1055,6 +1205,7 @@ function docPilotDemo(frame) {
 // A demo keeps its position when scrolled away, paused, or in a background tab.
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 function playDemo(frame, renderer) {
+  const card = frame.closest('article')
   const button = frame.querySelector('.cj-pause')
   const video = frame.querySelector('video')
   const isMap = frame.classList.contains('cj-map')
@@ -1076,12 +1227,12 @@ function playDemo(frame, renderer) {
     request = requestAnimationFrame(tick)
   }
   function sync() {
-    const away = !visible || document.hidden
+    const away = !visible || document.hidden || card.inert
     frame.classList.toggle('cj-away', away)
     frame.classList.toggle('cj-paused', paused)
     frame.classList.toggle('is-playing', !paused)
     button.classList.toggle('is-paused', paused)
-    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + frame.closest('article').dataset.name + ' demo')
+    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + card.dataset.name + ' demo')
     button.hidden = !ready
     cancelAnimationFrame(request)
     last = 0
@@ -1100,6 +1251,7 @@ function playDemo(frame, renderer) {
   button.addEventListener('click', () => { paused = !paused; sync() })
   reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
   document.addEventListener('visibilitychange', sync)
+  card.addEventListener('deckchange', sync)
   new IntersectionObserver(entries => {
     // A hash jump or scroll restoration can queue both the old and new position.
     visible = entries[entries.length - 1].intersectionRatio >= .2
@@ -1364,5 +1516,243 @@ function buildRenderer(frame, isMap, sheet, photos) {
 document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRenderer))
 
 })()</script>
+<script>(() => {
+  // Leave the full project list usable if a browser lacks the layout or motion APIs.
+  if (!CSS.supports('height:100svh') || !CSS.supports('scroll-snap-stop:always') ||
+      !Element.prototype.animate || !('inert' in HTMLElement.prototype)) return
+
+  const root = document.documentElement
+  const run = document.querySelector('.deck-run')
+  const pin = run.querySelector('.deck-pin')
+  const stops = run.querySelector('.deck-stops')
+  const stage = run.querySelector('.deck-stage')
+  const pile = stage.querySelector('.deck-pile')
+  const rail = stage.querySelector('.deck-rail')
+  const more = run.querySelector('.deck-next')
+  const footer = document.querySelector('.site-footer')
+  const status = run.querySelector('.deck-status')
+  const cards = [...pile.querySelectorAll('.cj-piece')]
+  const last = cards.length - 1
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  const compact = matchMedia('(max-height:510px), (max-width:720px) and (max-height:549px)')
+  let step = 0, current = -1, motions = [], enabled = false, resizeFrame = 0
+
+  // Keep the native scroll stops and accessible targets in the same order as the articles.
+  run.style.setProperty('--count', cards.length)
+  const dots = cards.map((card, i) => {
+    stops.append(document.createElement('i'))
+    const dot = document.createElement('button')
+    const label = document.createElement('span')
+    label.textContent = String(i+1).padStart(2, '0') + ' · ' + card.dataset.name
+    dot.type = 'button'
+    dot.setAttribute('aria-controls', card.id)
+    dot.append(label)
+    dot.addEventListener('click', () => scrollHere(i))
+    rail.insertBefore(dot, rail.lastElementChild)
+    return dot
+  })
+
+  function activate(card, active) {
+    card.inert = !active
+    card.classList.toggle('current', active)
+    card.dispatchEvent(new Event('deckchange'))
+  }
+
+  function stop() {
+    motions.forEach(a => a.cancel())
+    motions = []
+    cards.forEach(card => card.classList.remove('leaving'))
+    pile.classList.remove('reverse')
+  }
+
+  function play(el, frames, duration, delay = 0) {
+    motions.push(el.animate(frames, { duration, delay, fill:'both' }))
+  }
+
+  function transition(old, next, direction) {
+    const backwards = direction < 0
+    old.classList.add('leaving')
+    pile.classList.toggle('reverse', backwards)
+    const front = (backwards ? old : next).querySelector('.cj-frame')
+    const back = (backwards ? next : old).querySelector('.cj-frame')
+    const travel = Math.ceil(pin.getBoundingClientRect().bottom - front.getBoundingClientRect().top + 20)
+    const down = 'translate3d(0,' + travel + 'px,0) scale(.978)'
+    const flat = 'translate3d(0,0,0) scale(1)'
+    const sunk = 'translate3d(0,-4.5%,0) scale(.945)'
+    play(more, [
+      {opacity:1}, {opacity:0,offset:.1}, {opacity:0,offset:.7}, {opacity:1}
+    ], 590)
+    if (!backwards) {
+      play(back, [
+        {transform:flat,opacity:1,easing:'cubic-bezier(.24,.66,.28,1)'},
+        {transform:sunk,opacity:.42,offset:.8}, {transform:sunk,opacity:0}
+      ], 540)
+      play(front, [
+        {transform:down,easing:'cubic-bezier(.34,.61,.22,1)'},
+        {transform:'translate3d(0,-1.1%,0)',offset:.75,easing:'cubic-bezier(.22,.62,.3,1)'},
+        {transform:flat}
+      ], 630)
+    } else {
+      play(back, [
+        {transform:sunk,opacity:.42,easing:'cubic-bezier(.24,.55,.24,1)'}, {transform:flat,opacity:1}
+      ], 535)
+      play(front, [{transform:flat,easing:'cubic-bezier(.47,.01,.22,1)'},{transform:down}], 495)
+    }
+    play(old.querySelector('.cj-copy'), [
+      {transform:'none',opacity:1,easing:'ease-in'},
+      {transform:'translateY(' + (-direction*22) + 'px)',opacity:0}
+    ], 140)
+    Array.from(next.querySelector('.cj-copy').children).forEach((line, i) => play(line, [
+      {translate:'0 ' + (direction*19) + 'px',opacity:0,easing:'cubic-bezier(.21,.82,.32,1)'},
+      {translate:'0 0',opacity:1}
+    ], 355, 145+i*38))
+    // A second gesture can cancel this transition before its promises settle.
+    const batch = motions
+    Promise.allSettled(batch.map(a => a.finished)).then(() => { if (motions === batch) stop() })
+  }
+
+  function select(index, animate = true) {
+    if (index === current) return
+    stop()
+    const previous = current, old = cards[current], next = cards[index]
+    const transfer = old && old.contains(document.activeElement)
+    current = index
+    cards.forEach((card, i) => {
+      if (card.inert !== (i !== index) || previous < 0) activate(card, i === index)
+      if (i === index) dots[i].setAttribute('aria-current', 'step')
+      else dots[i].removeAttribute('aria-current')
+    })
+    stage.style.setProperty('--active', index)
+    status.textContent = next.dataset.name + ', project ' + (index+1) + ' of ' + cards.length
+    more.querySelector('span').textContent = index === last ? 'Contact' : 'Next'
+    more.querySelector('b').textContent = index === last ? '' : cards[index+1].dataset.name
+    more.querySelector('b').hidden = index === last
+    if (transfer) next.querySelector('h2 a').focus({preventScroll:true})
+    if (animate && old && !reduced.matches) transition(old, next, Math.sign(index-previous))
+  }
+
+  function scrollHere(index) {
+    scrollTo({top:Math.round(index*step),behavior:'instant'})
+    select(index)
+  }
+  function contact() {
+    if (document.activeElement === more) footer.querySelector('.footer-flight').focus({preventScroll:true})
+    footer.scrollIntoView({block:'end',behavior:reduced.matches ? 'instant' : 'smooth'})
+  }
+  function sync() {
+    if (!enabled) {
+      // Remember the article under the reader before a rotation reflows the list.
+      if (compact.matches && !resizeFrame) {
+        const index = cards.findIndex(c => c.getBoundingClientRect().bottom > innerHeight/2)
+        current = index < 0 ? last : index
+      }
+      return
+    }
+    run.classList.toggle('at-footer', scrollY > last*step + 26)
+    select(Math.max(0, Math.min(last, Math.round(scrollY/step))))
+  }
+  function linkedProject() {
+    return cards.findIndex(c => c.id === location.hash.slice(1))
+  }
+  function measure() {
+    resizeFrame = 0
+    if (compact.matches) {
+      if (enabled) {
+        run.classList.remove('at-footer')
+        stop()
+        root.classList.remove('deck')
+        enabled = false
+        cards.forEach(c => activate(c, true))
+        cards[current].scrollIntoView({block:'center',behavior:'instant'})
+      }
+      return
+    }
+    const atFooter = enabled && scrollY > last*step + 65
+    const previousStep = step
+    const entering = !enabled
+    root.classList.add('deck')
+    enabled = true
+    step = pin.getBoundingClientRect().height
+    const height = pile.getBoundingClientRect().height
+    stage.style.setProperty('--card-height', height + 'px')
+    if (getComputedStyle(cards[0]).flexDirection === 'column-reverse') {
+      const gap = parseFloat(getComputedStyle(cards[0]).rowGap)
+      const rooms = cards.map(card => height - gap - card.querySelector('.cj-copy').offsetHeight - 4)
+      cards.forEach((card, i) => card.style.setProperty('--media-room', Math.max(80, rooms[i]) + 'px'))
+    }
+    if (entering) {
+      const linked = linkedProject()
+      const index = current >= 0 ? current : linked >= 0 ? linked : Math.max(0,Math.min(last,Math.round(scrollY/step)))
+      current = -1
+      select(index, false)
+    }
+    if (entering || previousStep !== step) {
+      if (atFooter) footer.scrollIntoView({block:'end',behavior:'instant'})
+      else scrollHere(current)
+    }
+  }
+  function resize() {
+    cancelAnimationFrame(resizeFrame)
+    resizeFrame = requestAnimationFrame(measure)
+  }
+
+  more.addEventListener('click', () => current === last ? contact() : scrollHere(current+1))
+  const top = document.querySelector('.footer-top')
+  top.addEventListener('click', event => {
+    if (!enabled) return
+    event.preventDefault()
+    scrollHere(0)
+    document.querySelector('.wordmark').focus({preventScroll:true})
+  })
+  function move(dir) {
+    if (scrollY > last*step + 4) { if (dir < 0) scrollHere(last); return }
+    if (current === last && dir > 0) return contact()
+    scrollHere(Math.max(0, current+dir))
+  }
+
+  // Use native scroll stops for touch and scrollbar drags. Group wheel momentum into one action.
+  let stamp = -1000, fired = -1000, velocity = 0, sum = 0, direction = 0, locked = false
+  window.addEventListener('wheel', e => {
+    if (!enabled || e.ctrlKey || e.metaKey || e.shiftKey || Math.abs(e.deltaX)>Math.abs(e.deltaY) || !e.deltaY) return
+    const dy = e.deltaY * (e.deltaMode===1 ? 18 : e.deltaMode===2 ? step : 1)
+    const sign = Math.sign(dy), speed = Math.abs(dy), now = e.timeStamp, gap = now-stamp
+    if (e.cancelable) e.preventDefault()
+    // A delayed, decaying trackpad event can still be part of the previous flick.
+    const fresh = sign !== direction || gap > 360 || (gap > 145 && speed >= velocity) ||
+      (now-fired > 430 && speed > 12 && speed > velocity*2.25)
+    if (fresh) { locked=false; sum=0 }
+    velocity = speed
+    stamp = now
+    direction = sign
+    if (locked) return
+    sum += speed
+    if (sum<10 || now-fired<300) return
+    fired = now
+    locked = true
+    move(sign)
+  }, {passive:false})
+  window.addEventListener('keydown', e => {
+    if (!enabled || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || e.target.matches('input,textarea,select,[contenteditable]')) return
+    if (e.key===' ' && e.target.closest('button,a')) return
+    if (!['ArrowUp','ArrowDown','PageUp','PageDown',' ','Home','End'].includes(e.key)) return
+    e.preventDefault()
+    if (e.repeat) return
+    if (e.key==='Home') return scrollHere(0)
+    if (e.key==='End') return scrollHere(last)
+    const dir = ['ArrowUp','PageUp'].includes(e.key) || (e.key===' ' && e.shiftKey) ? -1 : 1
+    move(dir)
+    if (e.target.closest('.deck-rail')) dots[current].focus({preventScroll:true})
+  })
+  measure()
+  addEventListener('scroll', sync, {passive:true})
+  addEventListener('resize', resize)
+  addEventListener('hashchange', () => {
+    const index = linkedProject()
+    if (enabled && index >= 0) scrollHere(index)
+  })
+  document.fonts.ready.then(resize)
+  reduced.addEventListener('change', stop)
+})()
+</script>
 </body>
 </html>
