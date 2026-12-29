@@ -37,7 +37,8 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-de
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center;margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
+.intro,.favorites{margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
+.intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center}
 .intro>div{grid-column:span 2}
 .intro p{max-width:42em;line-height:1.58;margin-top:13px}
 .intro strong{font-weight:500;color:var(--ink)}
@@ -48,6 +49,9 @@ main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px
 h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.02em}
 .thumb{display:block;position:relative;isolation:isolate;cursor:zoom-in}
 .thumb img{display:block;width:100%;height:auto}
+.favorites p{margin:10px 0 24px}
+.masonry{--gutter:clamp(10px,1.3vw,16px);columns:3;column-gap:var(--gutter)}
+.masonry .thumb{break-inside:avoid;margin-bottom:var(--gutter);overflow:hidden;border-radius:9px;background:#f5f4ef}
 .timeline{list-style:none;position:relative;padding-left:var(--inset);margin-top:28px}
 .timeline::before,.timeline>li::before{content:"";position:absolute}
 .timeline::before{top:6px;left:7px;bottom:0;width:1px;background:linear-gradient(var(--line) 97%,transparent)}
@@ -100,10 +104,14 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 @media(max-width:930px){.intro{align-items:start}}
 @media(max-width:650px){
   main{--inset:22px;--pad:15px;margin-top:36px}
-  .intro{grid-template-columns:1fr;gap:22px;margin-bottom:40px}
+  .intro,.favorites{margin-bottom:40px}
+  .intro{grid-template-columns:1fr;gap:22px}
   .intro>div{grid-column:auto}
   .intro p{max-width:none}
   .intro img{max-width:min(42vw,185px)}
+  .favorites p{margin-bottom:18px}
+  .masonry{columns:2}
+  .masonry .thumb{border-radius:7px}
   .meta{font-size:12px}
   .timeline{margin-top:20px}
   .timeline::before{left:4px}
@@ -129,8 +137,8 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 .podcast .thumb::before,.music .thumb::before{content:"";position:absolute;inset:0;border:1px solid #2426220c;border-radius:inherit;z-index:1}
 .models .photo-row:nth-child(-n+2) .thumb{aspect-ratio:1.45}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .strip img{transition:transform .3s ease}
-  .strip .thumb:hover img{transform:scale(1.04)}
+  .thumb img{transition:transform .3s ease}
+  .thumb:hover img{transform:scale(1.04)}
 }
 @container (min-width:701px){
   .collection:has(.expand[aria-expanded=false]:not([hidden])) .secondary{display:none}
@@ -222,6 +230,21 @@ html:has(.viewer[open]){overflow:hidden}
       <p>When speed and accuracy are equally critical, I draw on <strong>user research and prototyping</strong> to help teams decide which steps to eliminate, when people need more context, and where an extra check can prevent a costly mistake.</p>
       <p>I learned to <strong>think in systems</strong> while studying architecture, earning my bachelor’s degree from The Chinese University of Hong Kong and my master’s from Carnegie Mellon University.</p>
       <p>Outside work, I’m studying front-end development, system design, and applied AI while learning Japanese and Korean. As a builder and content creator, I share my design insights and vibe coding projects on <a href="https://www.xiaohongshu.com/user/profile/5b21a91be8ac2b3162729f41" target="_blank" rel="noopener noreferrer">Rednote</a>, <a href="https://x.com/Claraj23451054" target="_blank" rel="noopener noreferrer">X</a>, and <a href="https://www.instagram.com/clara.at.large/" target="_blank" rel="noopener noreferrer">Instagram</a>.</p>
+    </div>
+  </section>
+  <section class="favorites" aria-labelledby="favorites-title">
+    <h2 id="favorites-title">What I love</h2>
+    <p>I travel for the food and the architecture, with plenty of detours into little shops. At home, I sketch and make clay jewelry.</p>
+    <div class="masonry" data-album="What I love">
+      <a class="thumb" href="../about/assets/love-canopy.webp?v=dbbaf830e12d"><img src="../about/assets/love-canopy-small.webp?v=b91919c4bd2e" width="720" height="455" alt="Looking out from under the wooden canopy in Seville" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-shop-window.webp?v=49949e222a39"><img src="../about/assets/love-shop-window-small.webp?v=3537a376f9b6" width="720" height="970" alt="A stop at the bright green storefront of Le Petit Dep" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-incline.webp?v=61c5ea3e81a8"><img src="../about/assets/love-incline-small.webp?v=c24b9ed759c6" width="720" height="540" alt="The red incline car above Pittsburgh at sunset" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-blue-domes.webp?v=9ec413044548"><img src="../about/assets/love-blue-domes-small.webp?v=0a25545ad2a1" width="720" height="960" alt="Among the blue domes of Santorini" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-daffodils.webp?v=99f8d3c8493b"><img src="../about/assets/love-daffodils-small.webp?v=45921072cc1d" width="720" height="540" alt="Daffodils on the dining table at Fallingwater" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-rooftops.webp?v=70b2b3833900"><img src="../about/assets/love-rooftops-small.webp?v=f1d4abd7fcb5" width="720" height="419" alt="Terracotta rooftops along the river in Porto" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-streetlamp.webp?v=7c2e39d0d0a1"><img src="../about/assets/love-streetlamp-small.webp?v=df8759bfd28b" width="720" height="1237" alt="A streetlamp framed by green shutters in Lisbon" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-lake.webp?v=3fe13350a537"><img src="../about/assets/love-lake-small.webp?v=32888ba90946" width="720" height="405" alt="A sunny autumn afternoon on the dock" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-shrine.webp?v=70da1c516794"><img src="../about/assets/love-shrine-small.webp?v=c0e9fb7eb2b1" width="720" height="405" alt="A red torii gate among the trees" loading="lazy" decoding="async"></a>
     </div>
   </section>
   <h2>My journey</h2>
