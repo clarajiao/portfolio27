@@ -54,6 +54,7 @@ img[src*="/drawing-paving"]{filter:brightness(1.035)}
 img[src*="/drawing-doors"],img[src*="/drawing-house"]{filter:brightness(1.09)}
 .favorites p{margin:10px 0 24px}
 .masonry{--gutter:clamp(10px,1.3vw,16px);columns:3;column-gap:var(--gutter)}
+@media(min-width:960px){.masonry{columns:4}}
 .masonry .thumb{break-inside:avoid;margin-bottom:var(--gutter);overflow:hidden;border-radius:9px;background:#f5f4ef}
 .timeline{list-style:none;position:relative;padding-left:var(--inset);margin-top:28px}
 .timeline::before,.timeline>li::before{content:"";position:absolute}
@@ -245,14 +246,25 @@ html:has(.viewer[open]){overflow:hidden}
     <p>I travel for the food and the architecture, with plenty of detours into little shops. At home, I sketch and make clay jewelry.</p>
     <div class="masonry" data-album="What I love">
       <a class="thumb" href="../about/assets/love-canopy.webp?v=dbbaf830e12d"><img src="../about/assets/love-canopy-small.webp?v=b91919c4bd2e" width="720" height="455" alt="Looking out from under the wooden canopy in Seville" loading="lazy" decoding="async"></a>
-      <a class="thumb" href="../about/assets/love-shop-window.webp?v=49949e222a39"><img src="../about/assets/love-shop-window-small.webp?v=3537a376f9b6" width="720" height="970" alt="A stop at the bright green storefront of Le Petit Dep" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-flower-steps.webp?v=af75ee27c725"><img src="../about/assets/love-flower-steps-small.webp?v=931cc08e80ad" width="720" height="1280" alt="A break on a flower-lined staircase" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-marigold.webp?v=1d61a5b91562"><img src="../about/assets/love-marigold-small.webp?v=8867cfcc2f0d" width="720" height="960" alt="Trying on my hand-painted flower earring" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-waterfront.webp?v=6d921617a113"><img src="../about/assets/love-waterfront-small.webp?v=b8bfa0255582" width="720" height="405" alt="Boats along the Douro in Porto" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-caldera.webp?v=d0797879185c"><img src="../about/assets/love-caldera-small.webp?v=ed630578d1c4" width="720" height="540" alt="Looking out over the caldera in Santorini" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-tilework.webp?v=0c39a06a59a5"><img src="../about/assets/love-tilework-small.webp?v=6c525c2003c3" width="720" height="1130" alt="Peeking through an arch in a tiled courtyard" loading="lazy" decoding="async"></a>
       <a class="thumb" href="../about/assets/love-incline.webp?v=61c5ea3e81a8"><img src="../about/assets/love-incline-small.webp?v=c24b9ed759c6" width="720" height="540" alt="The red incline car above Pittsburgh at sunset" loading="lazy" decoding="async"></a>
-      <a class="thumb" href="../about/assets/love-blue-domes.webp?v=9ec413044548"><img src="../about/assets/love-blue-domes-small.webp?v=0a25545ad2a1" width="720" height="960" alt="Among the blue domes of Santorini" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-cove.webp?v=0d8a52f0e919"><img src="../about/assets/love-cove-small.webp?v=b8232f501305" width="720" height="413" alt="A view of the little island from the steps above the bay" loading="lazy" decoding="async"></a>
       <a class="thumb" href="../about/assets/love-daffodils.webp?v=99f8d3c8493b"><img src="../about/assets/love-daffodils-small.webp?v=45921072cc1d" width="720" height="540" alt="Daffodils on the dining table at Fallingwater" loading="lazy" decoding="async"></a>
-      <a class="thumb" href="../about/assets/love-rooftops.webp?v=70b2b3833900"><img src="../about/assets/love-rooftops-small.webp?v=f1d4abd7fcb5" width="720" height="419" alt="Terracotta rooftops along the river in Porto" loading="lazy" decoding="async"></a>
-      <a class="thumb" href="../about/assets/love-streetlamp.webp?v=7c2e39d0d0a1"><img src="../about/assets/love-streetlamp-small.webp?v=df8759bfd28b" width="720" height="1237" alt="A streetlamp framed by green shutters in Lisbon" loading="lazy" decoding="async"></a>
-      <a class="thumb" href="../about/assets/love-lake.webp?v=3fe13350a537"><img src="../about/assets/love-lake-small.webp?v=32888ba90946" width="720" height="405" alt="A sunny autumn afternoon on the dock" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-swan.webp?v=54137436e84c"><img src="../about/assets/love-swan-small.webp?v=a530f76cbb6a" width="720" height="960" alt="A tiny swan I painted inside a twisted gold clay frame" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-blue-domes.webp?v=9ec413044548"><img src="../about/assets/love-blue-domes-small.webp?v=0a25545ad2a1" width="720" height="960" alt="Among the blue domes of Santorini" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-rose-ring.webp?v=352333bbcffe"><img src="../about/assets/love-rose-ring-small.webp?v=13cec5351555" width="720" height="960" alt="A clay ring with a tiny golden rose, fresh from my worktable" loading="lazy" decoding="async"></a>
       <a class="thumb" href="../about/assets/love-shrine.webp?v=70da1c516794"><img src="../about/assets/love-shrine-small.webp?v=c0e9fb7eb2b1" width="720" height="405" alt="A red torii gate among the trees" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-lake.webp?v=3fe13350a537"><img src="../about/assets/love-lake-small.webp?v=32888ba90946" width="720" height="405" alt="A sunny autumn afternoon on the dock" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-shop-window.webp?v=49949e222a39"><img src="../about/assets/love-shop-window-small.webp?v=3537a376f9b6" width="720" height="970" alt="A stop at the bright green storefront of Le Petit Dep" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-painted-pair.webp?v=fe8289b8abb3"><img src="../about/assets/love-painted-pair-small.webp?v=8f9a66cdcba0" width="720" height="960" alt="A tree on one earring and a little house on the other" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-palms.webp?v=c533a68e15a6"><img src="../about/assets/love-palms-small.webp?v=db90c48d3731" width="720" height="525" alt="On a balcony overlooking the palm gardens in Seville" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-streetlamp.webp?v=7c2e39d0d0a1"><img src="../about/assets/love-streetlamp-small.webp?v=df8759bfd28b" width="720" height="1237" alt="A streetlamp framed by green shutters in Lisbon" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-windmills.webp?v=5fc20adac809"><img src="../about/assets/love-windmills-small.webp?v=bfce8daf4359" width="720" height="405" alt="Whitewashed houses and windmills above the Aegean" loading="lazy" decoding="async"></a>
+      <a class="thumb" href="../about/assets/love-rooftops.webp?v=70b2b3833900"><img src="../about/assets/love-rooftops-small.webp?v=f1d4abd7fcb5" width="720" height="419" alt="Terracotta rooftops along the river in Porto" loading="lazy" decoding="async"></a>
     </div>
   </section>
   <h2>My journey</h2>
