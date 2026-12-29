@@ -25,7 +25,26 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../share/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="../share/apple-touch-icon.png">
 <meta name="description" content="Explore Clara Jiao’s AI-assisted side projects, from a K-pop discovery app to an interactive pixel map of Hong Kong.">
-<style>html,body{margin:0;background:#08090a}
+<style>.cj-frame{aspect-ratio:5/3;position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;border-radius:var(--r);width:100%;background:#171819;min-width:0}
+.cj-still{position:absolute;inset:0;overflow:hidden;line-height:1;font:400 2.25cqw/1.2 var(--code);letter-spacing:0;color:#fff}
+.cj-frame::after{content:'';position:absolute;inset:0;border:1px solid #b8b9bf38;border-radius:inherit;pointer-events:none;z-index:3}
+.cj-frame .cj-pause{display:grid;place-items:center;position:absolute;right:2.5%;bottom:4%;width:clamp(26px,6cqw,36px);height:auto;aspect-ratio:1;background:rgba(10,11,14,.78);color:white;border:1px solid #ffffff38;border-radius:50%;padding:0;z-index:4;transition:background .15s;box-shadow:none}
+.cj-frame .cj-pause:before{content:'';border-left:2px solid;border-right:2px solid;width:23%;height:35%}
+.cj-frame .cj-pause:hover{background:#090909}
+.cj-doc{background:#202123 radial-gradient(#ffffff18 .85px,transparent 1px) center / 2.5cqw 2.5cqw}
+.cj-doc .doc-art{display:block;width:100%;height:100%;font-family:AtlasInter,var(--ui);letter-spacing:-.25px}
+.cj-doc .dp-panel{filter:drop-shadow(0 8px 12px #0004)}
+.cj-doc .dp-pointer{filter:drop-shadow(0 2px 2px #0005)}
+.cj-doc .dp-outline{stroke-width:2}
+.cj-doc .cj-pause{left:2.5%;right:auto}
+.cj-frame .cj-pause[hidden]{display:none}
+.cj-frame .cj-pause.is-paused::before{border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor;width:0;height:0;transform:translateX(1px)}
+.cj-frame button:focus-visible{outline-color:#fff;outline-offset:-4px}
+.cj-paused .cj-still *,.cj-away .cj-still *{animation-play-state:paused!important}
+@media (pointer:coarse){
+  .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
+}
+html,body{margin:0;background:#08090a}
 button{cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 #cj-build{--ui:CJGeist,"Helvetica Neue",Arial,sans-serif;--code:CJMono,Menlo,monospace}
@@ -64,12 +83,6 @@ button{cursor:pointer}
 .cj-copy svg{width:1.12em;height:1.12em;flex:none;fill:none;stroke:currentColor;stroke-width:1.35}
 .cj-copy a svg{stroke:var(--lime);stroke-width:1.6;transition:transform .2s}
 .cj-copy a:hover svg{transform:translate(2px,-2px)}
-.cj-frame{aspect-ratio:5/3;position:relative;container-type:inline-size;isolation:isolate;overflow:hidden;border-radius:var(--r);width:100%;background:#171819;min-width:0}
-.cj-still{position:absolute;inset:0;overflow:hidden;line-height:1;font:400 2.25cqw/1.2 var(--code);letter-spacing:0;color:#fff}
-.cj-frame::after{content:'';position:absolute;inset:0;border:1px solid #b8b9bf38;border-radius:inherit;pointer-events:none;z-index:3}
-.cj-frame .cj-pause{display:grid;place-items:center;position:absolute;right:2.5%;bottom:4%;width:clamp(26px,6cqw,36px);height:auto;aspect-ratio:1;background:rgba(10,11,14,.78);color:white;border:1px solid #ffffff38;border-radius:50%;padding:0;z-index:4;transition:background .15s;box-shadow:none}
-.cj-frame .cj-pause:before{content:'';border-left:2px solid;border-right:2px solid;width:23%;height:35%}
-.cj-frame .cj-pause:hover{background:#090909}
 @container (max-width:920px){
   .cj-page .cj-shell{width:92%}
   .cj-piece{grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
@@ -94,15 +107,8 @@ button{cursor:pointer}
   .cj-page .footer-break{display:none}
 }
 @media (pointer:coarse){
-  .cj-frame .cj-pause:after{content:'';position:absolute;min-width:44px;min-height:44px}
   .cj-copy .cj-visit{padding:12px 0}
 }
-.cj-doc{background:#202123 radial-gradient(#ffffff18 .85px,transparent 1px) center / 2.5cqw 2.5cqw}
-.cj-doc .doc-art{display:block;width:100%;height:100%;font-family:AtlasInter,var(--ui);letter-spacing:-.25px}
-.cj-doc .dp-panel{filter:drop-shadow(0 8px 12px #0004)}
-.cj-doc .dp-pointer{filter:drop-shadow(0 2px 2px #0005)}
-.cj-doc .dp-outline{stroke-width:2}
-.cj-doc .cj-pause{left:2.5%;right:auto}
 .cj-story{aspect-ratio:1432/1000}
 .cj-story video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cj-story .cj-pause{bottom:3%;left:2.5%;right:auto;margin-bottom:9px}
@@ -126,10 +132,6 @@ button{cursor:pointer}
 .cj-open:focus-visible{outline:2px solid white;outline-offset:-4px}
 
 .cj-page :focus-visible{outline:2px solid var(--lime);outline-offset:4px}
-.cj-frame .cj-pause[hidden]{display:none}
-.cj-frame .cj-pause.is-paused::before{border:solid transparent;border-width:5px 0 5px 8px;border-left-color:currentColor;width:0;height:0;transform:translateX(1px)}
-.cj-frame button:focus-visible{outline-color:#fff;outline-offset:-4px}
-.cj-paused .cj-still *,.cj-away .cj-still *{animation-play-state:paused!important}
 .cj-map .cj-pause{left:56%;top:89%;translate:-50% -50%;bottom:auto;right:auto}
 .cj-map .cj-still{background:#278eae}
 .cj-map .cj-still img{position:absolute;width:100%;height:100%;opacity:0}
@@ -1050,6 +1052,116 @@ function docPilotDemo(frame) {
       (1-ramp(generate+.18,.33)+ramp(second-.9,.35)))
   }
 }
+// A demo keeps its position when scrolled away, paused, or in a background tab.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+function playDemo(frame, renderer) {
+  const button = frame.querySelector('.cj-pause')
+  const video = frame.querySelector('video')
+  const isMap = frame.classList.contains('cj-map')
+  const sheet = frame.querySelector('.at-sheet')
+  const photos = frame.classList.contains('cj-photos')
+  const render = renderer(frame, isMap, sheet, photos)
+  let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
+  let scrubbing = false
+  // Keep the journal at its Pittsburgh cover, and show a completed Katch match.
+  let request, last, elapsed = paused && frame.classList.contains('cj-doc') ? 17
+    : paused && !sheet && !photos ? 2.5 : 0
+  function tick(now) {
+    if (!last) last = now
+    if (now - last >= 32) {
+      elapsed += Math.min(now - last, 100) / 1000
+      last = now
+      render(elapsed)
+    }
+    request = requestAnimationFrame(tick)
+  }
+  function sync() {
+    const away = !visible || document.hidden
+    frame.classList.toggle('cj-away', away)
+    frame.classList.toggle('cj-paused', paused)
+    frame.classList.toggle('is-playing', !paused)
+    button.classList.toggle('is-paused', paused)
+    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + frame.closest('article').dataset.name + ' demo')
+    button.hidden = !ready
+    cancelAnimationFrame(request)
+    last = 0
+    const playing = ready && !away && !paused && !scrubbing
+    if (playing && render) request = requestAnimationFrame(tick)
+    if (video) {
+      if (!playing) video.pause()
+      else video.play().catch(error => {
+        // A pause during loading interrupts play. A blocked autoplay needs a tap.
+        if (error.name === 'AbortError') return
+        paused = true
+        sync()
+      })
+    }
+  }
+  button.addEventListener('click', () => { paused = !paused; sync() })
+  reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
+  document.addEventListener('visibilitychange', sync)
+  new IntersectionObserver(entries => {
+    // A hash jump or scroll restoration can queue both the old and new position.
+    visible = entries[entries.length - 1].intersectionRatio >= .2
+    sync()
+  }, {threshold: .2}).observe(frame)
+  if (video) {
+    const range = frame.querySelector('.sf-scrub')
+    video.muted = true
+    function progress() {
+      if (!video.duration) return
+      if (!scrubbing) range.value = video.currentTime
+      range.style.setProperty('--p', 100 * range.valueAsNumber / video.duration + '%')
+      range.setAttribute('aria-valuetext', Math.round(range.valueAsNumber) + ' seconds')
+    }
+    video.addEventListener('loadedmetadata', () => {
+      range.max = video.duration
+      range.hidden = false
+      progress()
+    })
+    video.addEventListener('timeupdate', progress)
+    video.addEventListener('error', () => {
+      ready = false
+      range.hidden = true
+      sync()
+    })
+    range.addEventListener('pointerdown', event => {
+      range.setPointerCapture(event.pointerId)
+      scrubbing = true
+      video.pause()
+    })
+    range.addEventListener('input', () => {
+      video.currentTime = Math.min(range.valueAsNumber, video.duration - .04)
+      progress()
+    })
+    range.addEventListener('lostpointercapture', () => {
+      scrubbing = false
+      sync()
+    })
+  } else if (sheet) {
+    // Use one decoded image for the entire grid and the detail banner.
+    // On a failed request the title cover remains a working link to Atlas.
+    sheet.decode().then(() => {
+      frame.style.setProperty('--atlas-art', 'url(' + JSON.stringify(sheet.currentSrc) + ')')
+      frame.classList.add('at-ready')
+      ready = true
+      render(elapsed)
+      sync()
+    }, () => {})
+  } else if (isMap || photos) {
+    const images = Array.from(frame.querySelectorAll('img'))
+    Promise.all(images.map(img => img.complete ? img.naturalWidth > 0 : new Promise(resolve => {
+      img.onload = () => resolve(true)
+      img.onerror = () => resolve(false)
+    }))).then(loaded => {
+      if (!loaded.every(Boolean)) return
+      ready = true
+      render(elapsed)
+      sync()
+    })
+  } else if (render) render(elapsed)
+  sync()
+}
 
 // Coordinates in each demo are percentages of its 5:3 viewport.
 function pointer(frame, stops) {
@@ -1241,121 +1353,15 @@ function atlasDemo(frame) {
   }
 }
 
-// A demo keeps its position when scrolled away, paused, or in a background tab.
-const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-document.querySelectorAll('.cj-frame').forEach(frame => {
-  const button = frame.querySelector('.cj-pause')
-  const video = frame.querySelector('video')
-  const isMap = frame.classList.contains('cj-map')
-  const sheet = frame.querySelector('.at-sheet')
-  const photos = frame.classList.contains('cj-photos')
-  const render = isMap ? mapDemo(frame)
+function buildRenderer(frame, isMap, sheet, photos) {
+  return isMap ? mapDemo(frame)
     : frame.classList.contains('cj-doc') ? docPilotDemo(frame)
     : sheet ? atlasDemo(frame)
     : photos ? photoDemo(frame)
     : frame.classList.contains('cj-lingua') ? linguaDemo(frame)
     : frame.classList.contains('cj-katch') ? katchDemo(frame) : null
-  let paused = reduce.matches, visible = false, ready = !isMap && !sheet && !photos
-  let scrubbing = false
-  // Keep the journal at its Pittsburgh cover, and show a completed Katch match.
-  let request, last, elapsed = paused && frame.classList.contains('cj-doc') ? 17
-    : paused && !sheet && !photos ? 2.5 : 0
-  function tick(now) {
-    if (!last) last = now
-    if (now - last >= 32) {
-      elapsed += Math.min(now - last, 100) / 1000
-      last = now
-      render(elapsed)
-    }
-    request = requestAnimationFrame(tick)
-  }
-  function sync() {
-    const away = !visible || document.hidden
-    frame.classList.toggle('cj-away', away)
-    frame.classList.toggle('cj-paused', paused)
-    frame.classList.toggle('is-playing', !paused)
-    button.classList.toggle('is-paused', paused)
-    button.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + frame.closest('article').dataset.name + ' demo')
-    button.hidden = !ready
-    cancelAnimationFrame(request)
-    last = 0
-    const playing = ready && !away && !paused && !scrubbing
-    if (playing && render) request = requestAnimationFrame(tick)
-    if (video) {
-      if (!playing) video.pause()
-      else video.play().catch(error => {
-        // A pause during loading interrupts play. A blocked autoplay needs a tap.
-        if (error.name === 'AbortError') return
-        paused = true
-        sync()
-      })
-    }
-  }
-  button.addEventListener('click', () => { paused = !paused; sync() })
-  reduce.addEventListener('change', () => { paused = reduce.matches; sync() })
-  document.addEventListener('visibilitychange', sync)
-  new IntersectionObserver(entries => {
-    // A hash jump or scroll restoration can queue both the old and new position.
-    visible = entries[entries.length - 1].intersectionRatio >= .2
-    sync()
-  }, {threshold: .2}).observe(frame)
-  if (video) {
-    const range = frame.querySelector('.sf-scrub')
-    video.muted = true
-    function progress() {
-      if (!video.duration) return
-      if (!scrubbing) range.value = video.currentTime
-      range.style.setProperty('--p', 100 * range.valueAsNumber / video.duration + '%')
-      range.setAttribute('aria-valuetext', Math.round(range.valueAsNumber) + ' seconds')
-    }
-    video.addEventListener('loadedmetadata', () => {
-      range.max = video.duration
-      range.hidden = false
-      progress()
-    })
-    video.addEventListener('timeupdate', progress)
-    video.addEventListener('error', () => {
-      ready = false
-      range.hidden = true
-      sync()
-    })
-    range.addEventListener('pointerdown', event => {
-      range.setPointerCapture(event.pointerId)
-      scrubbing = true
-      video.pause()
-    })
-    range.addEventListener('input', () => {
-      video.currentTime = Math.min(range.valueAsNumber, video.duration - .04)
-      progress()
-    })
-    range.addEventListener('lostpointercapture', () => {
-      scrubbing = false
-      sync()
-    })
-  } else if (sheet) {
-    // Use one decoded image for the entire grid and the detail banner.
-    // On a failed request the title cover remains a working link to Atlas.
-    sheet.decode().then(() => {
-      frame.style.setProperty('--atlas-art', 'url(' + JSON.stringify(sheet.currentSrc) + ')')
-      frame.classList.add('at-ready')
-      ready = true
-      render(elapsed)
-      sync()
-    }, () => {})
-  } else if (isMap || photos) {
-    const images = Array.from(frame.querySelectorAll('img'))
-    Promise.all(images.map(img => img.complete ? img.naturalWidth > 0 : new Promise(resolve => {
-      img.onload = () => resolve(true)
-      img.onerror = () => resolve(false)
-    }))).then(loaded => {
-      if (!loaded.every(Boolean)) return
-      ready = true
-      render(elapsed)
-      sync()
-    })
-  } else if (render) render(elapsed)
-  sync()
-})
+}
+document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRenderer))
 
 })()</script>
 </body>
