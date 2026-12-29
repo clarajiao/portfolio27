@@ -47,23 +47,11 @@ main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px
 .intro img{display:block;width:100%;max-width:280px;height:auto;border-radius:10px}
 h1,h2{font:500 clamp(25px,2vw,29px)/1.3 var(--serif);color:var(--ink);letter-spacing:-.02em}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6%;align-items:start;border-block:1px solid var(--line);padding-block:clamp(36px,4vw,58px);margin-bottom:clamp(44px,5vw,72px)}
-.beliefs{grid-area:1/2/3/4;max-width:42em;align-self:center;color:var(--copy);text-wrap:pretty}
+.beliefs{grid-column:span 2;max-width:42em;color:var(--copy);text-wrap:pretty}
 .beliefs p+p{margin-top:14px}
 .beliefs strong{font-weight:500;color:var(--ink)}
-.sketchbook{width:min(73%,189px);margin:5px 0 3px 10px;transform:rotate(-4deg)}
 .thumb{display:block;position:relative;isolation:isolate;cursor:zoom-in}
-.thumb[hidden]{display:none}
 .thumb img{display:block;width:100%;height:auto}
-.sketchbook a{padding:6px;border:1px solid var(--line);background:#fff;box-shadow:0 2px 8px #24262212;border-radius:4px}
-.sketchbook::before,.sketchbook::after{content:"";position:absolute;inset:0;background:#fffcf4;border:1px solid #e3e0d7;transform:rotate(10deg) translateX(9px);border-radius:4px;box-shadow:0 2px 8px #24262210}
-.sketchbook::after{transform:rotate(5deg) translateX(5px);background:white}
-.sketchbook a{z-index:1}
-.sketchbook img{aspect-ratio:1;object-fit:cover;border-radius:3px}
-.sketchbook a::after{content:"";position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;background:linear-gradient(currentColor,currentColor) center/12px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 12px no-repeat,#fff;box-shadow:0 1px 5px #24262221}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .sketchbook a{transition:transform .24s ease}
-  .sketchbook a:hover{transform:translate(-4px,-5px) rotate(-3deg)}
-}
 .timeline{list-style:none;position:relative;padding-left:var(--inset);margin-top:28px}
 .timeline::before,.timeline>li::before{content:"";position:absolute}
 .timeline::before{top:6px;left:7px;bottom:0;width:1px;background:linear-gradient(var(--line) 97%,transparent)}
@@ -140,7 +128,8 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 .strip .thumb:focus-visible{outline-offset:-3px}
 .strip img{height:100%;position:absolute;inset:0;object-fit:cover}
 .strip .thumb{aspect-ratio:1}
-.podcast,.music{--columns:6}
+.podcast{--columns:6}
+.music{--columns:8}
 .podcast .thumb::before,.music .thumb::before{content:"";position:absolute;inset:0;border:1px solid #2426220c;border-radius:inherit;z-index:1}
 .models .photo-row:nth-child(-n+2) .thumb{aspect-ratio:1.45}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
@@ -157,7 +146,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 @container (max-width:700px){
   .photo-row{display:contents}
   .collection{--columns:2;--space:8px;margin-top:13px}
-  .music{--columns:3}
+  .music{--columns:4}
   .collection h4{font-size:13px}
   .collection h4 a{display:block;margin-left:0;font-size:12px}
   .collection .expand{min-height:44px;margin:-7px 0}
@@ -169,7 +158,8 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .collection:not(:has(.expand[aria-expanded=true])) .thumb{flex:0 0 auto;scroll-snap-align:start}
   .collection:not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
   .reviews{--photo-height:min(54cqi,210px)}
-  :is(.podcast,.music):not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:42%}
+  .podcast:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:42%}
+  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:28%}
   .podcast:not(:has(.expand[aria-expanded=true])) .strip{scroll-snap-type:x mandatory}
   .podcast:not(:has(.expand[aria-expanded=true])) .thumb:nth-child(even){scroll-snap-align:none}
   .strip .thumb{border-radius:7px}
@@ -177,7 +167,8 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 @container (min-width:430px) and (max-width:700px){
   .podcast{--columns:4}
   .podcast:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:22%}
-  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:28%}
+  .music{--columns:6}
+  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:18%}
 }
 .interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid var(--line);margin-top:60px;padding-block:50px 65px}
 .interests section{display:flex;align-items:center;gap:16px;scroll-margin-top:24px}
@@ -197,7 +188,7 @@ html:has(.viewer[open]){overflow:hidden}
 .viewer svg{stroke:currentColor;stroke-width:1.5;fill:none;width:22px;height:22px}
 .stage{width:100%;height:100%;min-width:0;min-height:0;display:flex;justify-content:center;align-items:center}
 .stage img{display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;border-radius:8px}
-.stage img:is([src*="/review-"],[src*="/model-"],[src*="/sketch-"]){border-radius:5% / 9%}
+.stage img:is([src*="/review-"],[src*="/model-"]){border-radius:5% / 9%}
 .viewer-foot{min-height:80px;line-height:1.4;text-align:center;padding-top:12px;font-weight:400}
 .position,.episode{font-size:13px;color:#dcdfd8}
 .episode{display:inline-block;margin-left:14px;color:#fff}
@@ -210,7 +201,6 @@ html:has(.viewer[open]){overflow:hidden}
 }
 @media(max-width:650px){
   .why{display:flex;flex-direction:column;gap:12px;padding-block:32px;margin-bottom:34px}
-  .sketchbook{align-self:center;width:144px;margin:16px 0 6px}
   .interests{grid-template-columns:1fr;margin-top:36px;padding-block:32px 45px}
   .interests img{width:35%;max-width:150px}
   .interests section{gap:12px}
@@ -260,7 +250,6 @@ html:has(.viewer[open]){overflow:hidden}
       <p>In my own work, I love giving people <strong>a little more independence</strong>. Before SyncKitchen, chefs needed a developer’s help just to update a recipe. I brought two systems together so chefs could edit recipes and send them straight to their kitchen equipment.</p>
       <p>I have <strong>more ideas than weekends</strong>. With AI, I get to build more of the things I dream up. <a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch</a> started with a question. What if I could draw a wave and get a K-pop song back?</p>
     </div>
-    <div class="sketchbook" data-album="From my sketchbook"><a class="thumb" href="../about/assets/sketch-4.webp?v=8c98381b4d57"><img src="../about/assets/sketch-4.webp?v=8c98381b4d57" alt="A city in pen and ink" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/sketch-1.webp?v=293623ca0f0f"><img src="../about/assets/sketch-1.webp?v=293623ca0f0f" alt="A cabin by the water" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/sketch-2.webp?v=e70b5a36aced"><img src="../about/assets/sketch-2.webp?v=e70b5a36aced" alt="A little world of mushrooms" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/sketch-3.webp?v=c50a66a6f289"><img src="../about/assets/sketch-3.webp?v=c50a66a6f289" alt="A study of stone and wood" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/sketch-5.webp?v=7676b4dbe31e"><img src="../about/assets/sketch-5.webp?v=7676b4dbe31e" alt="An avocado in stippled ink" loading="lazy" decoding="async"></a></div>
   </section>
   <h2>My journey</h2>
   <ol class="timeline" role="list">
@@ -426,26 +415,32 @@ html:has(.viewer[open]){overflow:hidden}
       <div class="collection music" data-album="K-pop on repeat">
         <div class="collection-title">
           <h4>K-pop on repeat <a href="https://katchpop.github.io/#archive" target="_blank" rel="noopener noreferrer">Clara’s Picks on Katch</a></h4>
-          <button type="button" class="expand" hidden aria-expanded="false" aria-controls="music">View all 18</button>
+          <button type="button" class="expand" hidden aria-expanded="false" aria-controls="music">View all 24</button>
         </div>
         <div class="strip" id="music">
         <a class="thumb" href="../about/assets/kpop-arirang.webp?v=19971da56c92"><img src="../about/assets/kpop-arirang.webp?v=19971da56c92" alt="BTS · ARIRANG" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1"><img src="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1" alt="TWICE · THIS IS FOR" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/kpop-reverxe.webp?v=cfe9c249648d"><img src="../about/assets/kpop-reverxe.webp?v=cfe9c249648d" alt="EXO · REVERXE" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/kpop-spaghetti.webp?v=1f3accc101a2"><img src="../about/assets/kpop-spaghetti.webp?v=1f3accc101a2" alt="LE SSERAFIM · SPAGHETTI" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2"><img src="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2" alt="aespa · Armageddon" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275"><img src="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275" alt="HWASA · Good Goodbye" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-like-jennie.webp?v=df36547d2ce1"><img src="../about/assets/kpop-like-jennie.webp?v=df36547d2ce1" alt="JENNIE · like JENNIE" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-drip.webp?v=e2391d4955c0"><img src="../about/assets/kpop-drip.webp?v=e2391d4955c0" alt="BABYMONSTER · DRIP" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06"><img src="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06" alt="NewJeans · How Sweet" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-made.webp?v=d4fdb0057910"><img src="../about/assets/kpop-made.webp?v=d4fdb0057910" alt="BIGBANG · MADE" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-ditto.webp?v=b926b9f7fbba"><img src="../about/assets/kpop-ditto.webp?v=b926b9f7fbba" alt="NewJeans · Ditto" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-two.webp?v=904515a94c70"><img src="../about/assets/kpop-two.webp?v=904515a94c70" alt="(G)I-DLE · 2 · Fate" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-as-if-its-your-last.webp?v=928dd7ae79b3"><img src="../about/assets/kpop-as-if-its-your-last.webp?v=928dd7ae79b3" alt="BLACKPINK · AS IF IT’S YOUR LAST" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-with-you-th.webp?v=74bac8a96cc6"><img src="../about/assets/kpop-with-you-th.webp?v=74bac8a96cc6" alt="TWICE · With YOU-th · ONE SPARK" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-play.webp?v=526ed81d8f1c"><img src="../about/assets/kpop-play.webp?v=526ed81d8f1c" alt="SUPER JUNIOR · PLAY · Black Suit" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972"><img src="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972" alt="EXO · XOXO" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde"><img src="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde" alt="BTS · You Never Walk Alone · Spring Day" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506"><img src="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506" alt="Girls’ Generation · Into the New World" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59"><img src="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59" alt="TVXQ! · BEST SELECTION 2010" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1"><img src="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1" alt="TWICE · THIS IS FOR" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2"><img src="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2" alt="aespa · Armageddon" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2"><img src="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2" alt="TWICE · Summer Nights · Dance the Night Away" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253"><img src="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253" alt="(G)I-DLE · I NEVER DIE · TOMBOY" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d"><img src="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d" alt="WINNER · FATE NUMBER FOR · REALLY REALLY" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-return.webp?v=902f05e6ea98"><img src="../about/assets/kpop-return.webp?v=902f05e6ea98" alt="iKON · Return · LOVE SCENARIO" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e"><img src="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e" alt="Girls’ Generation · Girls’ Generation" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe"><img src="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe" alt="IVE · LOVE DIVE" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-xoxo-somi.webp?v=d15bd9e65393"><img src="../about/assets/kpop-xoxo-somi.webp?v=d15bd9e65393" alt="JEON SOMI · XOXO" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2"><img src="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2" alt="TWICE · Summer Nights" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-square-up.webp?v=d53b7420b1b6"><img src="../about/assets/kpop-square-up.webp?v=d53b7420b1b6" alt="BLACKPINK · SQUARE UP" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/kpop-tear.webp?v=01e47cb9ef05"><img src="../about/assets/kpop-tear.webp?v=01e47cb9ef05" alt="BTS · Love Yourself 轉 Tear" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde"><img src="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde" alt="BTS · You Never Walk Alone" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-made.webp?v=d4fdb0057910"><img src="../about/assets/kpop-made.webp?v=d4fdb0057910" alt="BIGBANG · MADE" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972"><img src="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972" alt="EXO · XOXO" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06"><img src="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06" alt="NewJeans · How Sweet" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-reverxe.webp?v=cfe9c249648d"><img src="../about/assets/kpop-reverxe.webp?v=cfe9c249648d" alt="EXO · REVERXE" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275"><img src="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275" alt="HWASA · Good Goodbye" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/kpop-alive.webp?v=d3eaba11615d"><img src="../about/assets/kpop-alive.webp?v=d3eaba11615d" alt="BIGBANG · Alive" loading="lazy" decoding="async"></a>
         </div>
       </div>
@@ -569,11 +564,6 @@ for (const album of document.querySelectorAll('[data-album]')) {
     })
   }
   if (!viewer.showModal) continue
-  if (album.classList.contains('sketchbook')) {
-    // The sketchbook is a single stack. Page through the drawings in the viewer.
-    links.slice(1).forEach(link => link.hidden = true)
-    links[0].setAttribute('aria-label', 'Open my sketchbook, ' + links.length + ' drawings')
-  }
   links.forEach((link, index) => {
     link.setAttribute('aria-haspopup', 'dialog')
     link.addEventListener('click', event => {
