@@ -154,7 +154,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 @container (max-width:700px){
   .photo-row{display:contents}
   .collection{--columns:2;--space:8px;margin-top:13px}
-  .music,.podcast{--columns:3}
+  .music{--columns:3}
   .collection h4{font-size:13px}
   .collection h4 a{display:block;margin-left:0;font-size:12px}
   .collection .expand{min-height:44px;margin:-7px 0}
@@ -166,11 +166,15 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .collection:not(:has(.expand[aria-expanded=true])) .thumb{flex:0 0 auto;scroll-snap-align:start}
   .collection:not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
   .reviews{--photo-height:min(54cqi,210px)}
-  .collection:is(.podcast,.music):not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:42%}
+  :is(.podcast,.music):not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:42%}
+  .podcast:not(:has(.expand[aria-expanded=true])) .strip{scroll-snap-type:x mandatory}
+  .podcast:not(:has(.expand[aria-expanded=true])) .thumb:nth-child(even){scroll-snap-align:none}
   .strip .thumb{border-radius:7px}
 }
 @container (min-width:430px) and (max-width:700px){
-  .collection:is(.podcast,.music):not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:28%}
+  .podcast{--columns:4}
+  .podcast:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:22%}
+  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:28%}
 }
 .interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid var(--line);margin-top:60px;padding-block:50px 65px}
 .interests section{display:flex;align-items:center;gap:16px;scroll-margin-top:24px}
@@ -387,16 +391,16 @@ html:has(.viewer[open]){overflow:hidden}
         </div>
         <div class="strip" id="podcast">
         <a class="thumb" href="../about/assets/hci-s1ep3.webp?v=52fa58e1af05" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000614677888"><img src="../about/assets/hci-s1ep3.webp?v=52fa58e1af05" alt="S1 E3 · Raelin Musuraca" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/hci-s1ep2.webp?v=0146f2295b1e" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000612952321"><img src="../about/assets/hci-s1ep2.webp?v=0146f2295b1e" alt="S1 E2 · Linda Wagner" loading="lazy" decoding="async"></a>
         <a class="thumb" href="../about/assets/hci-s2ep1.webp?v=a98caf3fc12e" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000633790370"><img src="../about/assets/hci-s2ep1.webp?v=a98caf3fc12e" alt="S2 E1 · Jason Yip" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/hci-s3ep1.webp?v=c50e156ca212" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000663361384"><img src="../about/assets/hci-s3ep1.webp?v=c50e156ca212" alt="S3 E1 · Marti Louw" loading="lazy" decoding="async"></a>
-        <a class="thumb" href="../about/assets/hci-s1ep1.webp?v=4de51645b575" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000609225636"><img src="../about/assets/hci-s1ep1.webp?v=4de51645b575" alt="S1 E1 · Anna Kasunic" loading="lazy" decoding="async"></a>
         <a class="thumb" href="../about/assets/hci-s2ep8.webp?v=9502db5972d4" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000659459084"><img src="../about/assets/hci-s2ep8.webp?v=9502db5972d4" alt="S2 E8 · Elsa Ho" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/hci-s3ep1.webp?v=c50e156ca212" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000663361384"><img src="../about/assets/hci-s3ep1.webp?v=c50e156ca212" alt="S3 E1 · Marti Louw" loading="lazy" decoding="async"></a>
         <a class="thumb" href="../about/assets/hci-s3ep8.webp?v=8617b230d4ae" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000757127979"><img src="../about/assets/hci-s3ep8.webp?v=8617b230d4ae" alt="S3 E8 · Aliena Cai" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/hci-s1ep2.webp?v=0146f2295b1e" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000612952321"><img src="../about/assets/hci-s1ep2.webp?v=0146f2295b1e" alt="S1 E2 · Linda Wagner" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/hci-s2ep5.webp?v=880b500cdacc" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000652068668"><img src="../about/assets/hci-s2ep5.webp?v=880b500cdacc" alt="S2 E5 · Alice Wu" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/hci-s3ep5.webp?v=32a70a1a1e96" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000705332370"><img src="../about/assets/hci-s3ep5.webp?v=32a70a1a1e96" alt="S3 E5 · Veronica Chen" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/hci-s1ep1.webp?v=4de51645b575" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000609225636"><img src="../about/assets/hci-s1ep1.webp?v=4de51645b575" alt="S1 E1 · Anna Kasunic" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/hci-s1ep9.webp?v=47d44fcf0ea7" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000628040766"><img src="../about/assets/hci-s1ep9.webp?v=47d44fcf0ea7" alt="S1 E9 · Iris Luo" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/hci-s2ep5.webp?v=880b500cdacc" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000652068668"><img src="../about/assets/hci-s2ep5.webp?v=880b500cdacc" alt="S2 E5 · Alice Wu" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/hci-s2ep3.webp?v=7c6df04d53e0" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000647321739"><img src="../about/assets/hci-s2ep3.webp?v=7c6df04d53e0" alt="S2 E3 · Serene Deng" loading="lazy" decoding="async"></a>
+        <a class="thumb secondary" href="../about/assets/hci-s3ep5.webp?v=32a70a1a1e96" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000705332370"><img src="../about/assets/hci-s3ep5.webp?v=32a70a1a1e96" alt="S3 E5 · Veronica Chen" loading="lazy" decoding="async"></a>
         <a class="thumb secondary" href="../about/assets/hci-s3ep4.webp?v=fdf0f95ddb4e" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000699249896"><img src="../about/assets/hci-s3ep4.webp?v=fdf0f95ddb4e" alt="S3 E4 · Helen" loading="lazy" decoding="async"></a>
         </div>
       </div>
