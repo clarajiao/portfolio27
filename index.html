@@ -40,7 +40,8 @@ html{scroll-behavior:smooth}
 .intro strong{font-family:"Kohinoor Bangla","Avenir Next",CJGeist,sans-serif;font-weight:600;letter-spacing:.01em;color:#161616;white-space:nowrap}
 .intro a{display:inline;white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 .intro a:hover{color:#131313}
-.stage{isolation:isolate}
+/* Keep the downward-opening palette above the project covers. */
+.stage{position:relative;z-index:2}
 .map{position:relative;width:100%;aspect-ratio:16/9;margin:0 auto}
 @media(min-width:741px){
  .intro{margin-top:clamp(16px,5svh,42px)}
@@ -50,7 +51,7 @@ html{scroll-behavior:smooth}
  .map{aspect-ratio:auto;height:min(56.25vw,calc((100cqh - clamp(48px,8svh,90px)) / .79));margin-top:calc(1.9vw + 2svh)}
 }
 .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.stage.portable #world,.stage.portable .tools details,dialog.portable figure :is(figcaption,.sitter){display:none!important}
+.stage.portable #world,dialog.portable figcaption{display:none!important}
 .portable .map{container-type:size}
 .portable-map{position:absolute;inset:0;margin:auto;width:min(100%,calc(100cqh * 2660 / 1496));aspect-ratio:2660/1496;touch-action:pan-y pinch-zoom;user-select:none}
 .portable-map:focus-visible{outline:2px solid #a3bfdd;outline-offset:-4px}
@@ -70,28 +71,8 @@ html{scroll-behavior:smooth}
 .tools{display:flex;align-items:center;justify-self:end;gap:1.1em;font-size:13px;white-space:nowrap}
 .tools button{gap:.6em;padding:.6em 0}
 .tools svg{width:1.5em}
-.bottom button:hover,.bottom summary:hover{color:#121212}
-details{position:relative}
-summary{display:flex;align-items:center;cursor:pointer;list-style:none;padding:8px 0}
-summary::-webkit-details-marker{display:none}
-.modes{position:absolute;right:0;bottom:calc(100% + 8px);padding:12px 18px;width:224px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 6px 30px #2123310d}
-.modes label{display:flex;align-items:center;justify-content:space-between;position:relative;color:#707070}
-.modes label+label{border-top:1px solid #eee}
-.modes label:after{content:"";position:absolute;right:.15em;width:.42em;height:.42em;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:translateY(-2px) rotate(45deg);pointer-events:none}
+.bottom button:hover{color:#121212}
 select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transparent;border:0;padding:.53em 1.38em .53em 0;letter-spacing:inherit}
-.modes select{width:9em;text-align:right;text-align-last:right;padding-block:11px}
-#color svg{filter:grayscale(1);transition:filter .18s}#color[aria-pressed="true"] svg{filter:none}
-#color .stamps,#color .count,#color.collecting svg{display:none}
-#color.collecting .stamps{display:flex;gap:3px;align-items:center}
-#color.collecting .count{display:inline;color:#595959;font-variant-numeric:tabular-nums}
-#color .stamps i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1px #ccc;background:var(--ink)}
-#color .stamps .found{box-shadow:none}
-@media(prefers-reduced-motion:no-preference){
- #color .stamps .found{animation:stamp .38s ease-out}
- @keyframes stamp{0%{transform:scale(.4)}45%{transform:scale(1.55)}100%{transform:scale(1)}}
-}
-@media(max-width:1300px){#color.collecting .color-label{display:none}}
-@media(max-width:1170px){#color.collecting .stamps{display:none}}
 #reset:hover svg{transform:rotate(-55deg)}#reset svg{transition:transform .34s}
 .palette{position:relative}
 .tools #palette{gap:9px;color:#343539;line-height:1.3;min-height:40px}
@@ -112,10 +93,6 @@ select{cursor:pointer;color:#222;appearance:none;font:inherit;background:transpa
 .palette-status:not(:empty){padding:12px 14px;white-space:normal;font-weight:400}
 #palette[aria-busy=true]{opacity:.65}
 .palette:has([aria-expanded=true]) .palette-status{display:none}
-@media(max-width:1170px){
- .tools #color .color-label{display:none}
- .tools #color{justify-content:center;min-width:28px}
-}
 .tip{position:absolute;transform:translate(-50%,-100%);border:1px solid var(--line);background:#fffffff5;padding:10px 13px 10px 29px;border-radius:11px;box-shadow:0 6px 30px #2123310e;pointer-events:none;width:max-content;max-width:226px;font-size:clamp(12px,.91vw,14px);line-height:1.42}
 .tip:before{content:"";position:absolute;top:15px;left:11px;border-radius:50%;width:9px;height:9px;background:var(--tone)}
 .tip b{display:block;font-weight:550;text-wrap:balance}.tip span{display:block;font-size:12px;letter-spacing:0;color:#62656b}
@@ -200,7 +177,7 @@ dialog figcaption button{padding:6px 0;color:#737373;border-bottom:1px solid tra
 dialog figcaption button[aria-pressed=true]{color:#202020;border-bottom-color:currentColor}
 dialog figure:not([hidden])+article{padding:64px 40px 48px 10px}
 dialog #close{z-index:2}
-@media(max-width:980px){.bottom{--side:4.5vw}.modes{gap:1em}dialog:has(figure:not([hidden]))[open]{grid-template-columns:1.22fr 1fr}}
+@media(max-width:980px){.bottom{--side:4.5vw}dialog:has(figure:not([hidden]))[open]{grid-template-columns:1.22fr 1fr}}
 
 dialog h2{font-size:clamp(32px,3.1vw,40px);margin-bottom:18px}
 dialog p{line-height:1.58;color:#585b61;padding-bottom:23px;letter-spacing:-.013em;text-wrap:pretty}
@@ -221,13 +198,6 @@ dialog [data-sample]:hover{color:#151515}
 .detail-colors{display:none}
 dialog.portable .detail-colors{display:flex;justify-content:center;align-items:center;gap:10px;font-size:13px;color:#646668}
 .detail-colors select{appearance:auto;padding:.55em .35em;background:#fff}
-.sitter{display:flex;justify-content:center;align-items:center;gap:16px;margin:12px auto 0;font-size:13px;line-height:1.2}
-.sitter[hidden]{display:none}
-.sitter span{color:#888}
-.sitter button{padding:6px 0;color:#747474;border-bottom:1px solid transparent}
-.sitter button:hover{color:#1e1e1e}
-.sitter button[aria-pressed=true]{color:#161616;border-bottom-color:currentColor}
-.sitter span:after{content:' /';padding-left:8px;color:#aaa}
 
 dialog.travel[open]{width:min(1190px,94vw);grid-template-columns:1.86fr 1fr}
 dialog.travel h2{font-size:clamp(28px,2.39vw,38px);line-height:1.08}
@@ -248,31 +218,27 @@ dialog.travel img{mask-image:none}
  .map{width:110%;margin-left:-5%}
  .bottom{margin:0 6vw;padding-bottom:10px}
  .tools{gap:6px}
- .tools #reset,.tools summary{justify-content:center;min-width:32px}
- .tools button,.tools summary{min-height:40px}
+ .tools #reset{justify-content:center;min-width:40px}
+ .tools button{min-height:40px}
  .bottom>a{gap:6px}
  .bottom>a svg{width:1.65em}
- #palette-menu button{height:clamp(40px,var(--row,42px),44px)}
+ #palette-menu button{min-height:35px;height:clamp(35px,var(--row,42px),44px)}
  #palette .inks i{width:6px;height:12px}
  h2{font-size:29px}
  dialog:has(figure:not([hidden]))[open]{display:block}
  dialog figure:not([hidden])+article{padding:16px 24px 32px}
  dialog figure{padding:18px 0}
- .sitter{max-width:93%;font-size:12px;flex-wrap:wrap;gap:8px 12px}
  dialog figcaption{grid-template-columns:repeat(4,1fr);font-size:11px}
 }
 @media(max-width:415px){
  .bottom{margin-inline:4vw}
- .bottom>a svg,#palette:before{display:none}
- .tools #reset,.tools summary{min-width:27px}
 }
 @media(max-width:370px){
  .tools,.bottom{font-size:12px}
  .bottom{margin-inline:4vw}
  .tools{gap:5px}
- .tools #reset,.tools summary{min-width:26px}
+ .bottom>a svg,#palette:before{display:none}
  .tools #palette{gap:4px}
- #palette .inks{display:none}
 }
 </style>
 <link rel="stylesheet" href="works/navigation.css?v=e097e6568a9a">
@@ -306,16 +272,7 @@ dialog.travel img{mask-image:none}
 <div class="bottom">
 <a href="#work"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="17.4" fill="none" stroke="#c9c9c9"/><path d="M18 10v15l-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Selected work</a>
 <div class="tools">
-<button id="color" aria-pressed="false" aria-describedby="collected"><svg viewBox="0 0 30 27"><circle cx="10" cy="16" r="8.7" fill="#a5cfb9"/><circle cx="21" cy="16" r="8.7" fill="#aad4e6"/><circle cx="15" cy="9" r="8.7" fill="#fdc0d1"/></svg><span class="stamps" aria-hidden="true"></span><span class="count" id="collected" aria-live="polite"></span><span class="color-label">Show all colors</span></button>
 <button id="reset" aria-label="Reset view and clear island colors" title="Reset view and clear island colors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M4 4v6h6M4.4 10a8 8 0 1 1 1.7 7.4"/></svg></button>
-<details>
-<summary role="button" aria-label="Model settings" title="Character, base and hover style"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="2.8"/><circle cx="15" cy="17" r="2.8"/></svg></summary>
-<div class="modes">
-<label>Clara <select aria-label="Character" title="Change Clara in the studios and on the travel island" id="character"><option value="0" data-print>Studio</option><option value="1">Sunday</option><option value="2">Daisy</option></select></label>
-<label>Base <select id="base" title="Change the black and white model" aria-label="Base style"><option value="0">Linework</option><option value="1">Clay</option><option value="2">Etching</option><option value="3">Plaster</option><option value="4">Newsprint</option><option value="5">Onyx</option></select></label>
-<label>Hover <select id="paint" title="Hover over an island to see this palette" aria-label="Hover style"><option value="0">Gouache</option><option value="1">Macaron</option><option selected value="2">Screen Print</option><option value="3">Tide</option><option value="4">Matcha</option><option value="5">Blue hour</option><option value="6">Opal</option><option value="7">Papercut</option><option value="8">Hibiscus</option><option value="9">Blueprint</option><option value="10">Lantern</option></select></label>
-</div>
-</details>
 <div class="palette">
 <button id="palette" aria-haspopup="menu" aria-expanded="false" aria-controls="palette-menu" title="Change island colors"><span class="inks" aria-hidden="true"></span><span id="palette-label">Palette</span></button>
 <div id="palette-menu" role="menu" aria-label="Island colors" hidden></div>
@@ -505,10 +462,10 @@ dialog.travel img{mask-image:none}
 <button data-sample="-1">Base</button><button data-sample="2">Screen Print</button>
 <select class="other-styles" aria-label="Earlier styles"><option value="" disabled selected>More ↓</option></select></figcaption>
 <label class="detail-colors">Palette <select id="detail-palette" aria-label="Detail palette"></select></label>
-<div class="sitter" role="group" aria-label="Change character"><span>Clara</span><button data-look="0">Studio</button><button data-look="1">Sunday</button><button data-look="2">Daisy</button></div></figure>
+</figure>
 <article>
 <h2 id="title"></h2><div class="info"></div></article></dialog>
-<script defer src="app.js?v=21ac7d12e69f"></script><!--
+<script defer src="app.js?v=dc0331297f59"></script><!--
 Copyright (c) 2010-2014 by tyPoland Lukasz Dziedzic (team@latofonts.com) with Reserved Font Name "Lato"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
