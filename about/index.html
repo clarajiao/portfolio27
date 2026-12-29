@@ -170,11 +170,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .music{--columns:6}
   .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:18%}
 }
-.interests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;border-top:1px solid var(--line);margin-top:60px;padding-block:50px 65px}
-.interests section{display:flex;align-items:center;gap:16px;scroll-margin-top:24px}
-.interests img{width:36%;height:auto}
-.interests h2{font-size:22px;margin-bottom:5px}
-.interests p{color:var(--copy);font-size:14px;line-height:1.55;text-wrap:pretty}
+.timeline + .site-footer{margin-top:clamp(44px,5vw,72px)}
 html:has(.viewer[open]){overflow:hidden}
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:transparent;color:#fff;overscroll-behavior:contain}
 .viewer::backdrop{background:rgba(18,19,17,.94)}
@@ -194,18 +190,8 @@ html:has(.viewer[open]){overflow:hidden}
 .episode{display:inline-block;margin-left:14px;color:#fff}
 .episode[hidden]{display:none}
 .episode:hover{color:white}
-@media(max-width:860px){
-  .interests{gap:24px}
-  .interests section{gap:6px}
-  .interests img{width:32%}
-}
 @media(max-width:650px){
   .why{display:flex;flex-direction:column;gap:12px;padding-block:32px;margin-bottom:34px}
-  .interests{grid-template-columns:1fr;margin-top:36px;padding-block:32px 45px}
-  .interests img{width:35%;max-width:150px}
-  .interests section{gap:12px}
-  .interests h2{font-size:20px}
-  .interests p{font-size:13px}
   .viewer-head{padding-left:5px;margin-bottom:10px}
   .viewer-foot{min-height:104px}
   .episode{display:block;margin:4px 0}
@@ -448,22 +434,6 @@ html:has(.viewer[open]){overflow:hidden}
     </article>
   </li>
   </ol>
-  <div class="interests">
-    <section id="travel" aria-labelledby="travel-heading">
-      <img src="../palette-assets/4/detail-photography.webp?v=f51a1ce21713" alt="" loading="lazy">
-      <div>
-        <h2 id="travel-heading">Travel</h2>
-        <p>I still explore cities with a camera. A few of my favorite walks are in my <a href="https://clarajiao.github.io/clara-photography/html/landing.html?lang=en" target="_blank" rel="noopener noreferrer">travel journal</a>.</p>
-      </div>
-    </section>
-    <section id="jewelry" aria-labelledby="jewelry-heading">
-      <img src="../palette-assets/4/detail-jewelry.webp?v=06a70cce824b" alt="" loading="lazy">
-      <div>
-        <h2 id="jewelry-heading">Jewelry</h2>
-        <p>I still love making things by hand. These days I paint tiny flowers and swans on jewelry I make from clay.</p>
-      </div>
-    </section>
-  </div>
   <footer class="site-footer">
   <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
     <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
