@@ -80,8 +80,11 @@ article{container-type:inline-size;border:1px solid var(--line);border-radius:13
 .place{text-align:right}
 h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin:16px 0 6px;text-wrap:balance}
 .story{color:var(--copy);max-width:52em;text-wrap:balance}
+.story .full p+p{margin-top:.8em}
 .short,.story button{display:none}
-.tools{margin-top:18px;border-top:1px solid var(--line)}
+.tools,.tool-icons{margin-top:18px;border-top:1px solid var(--line)}
+.tool-icons{display:flex;justify-content:space-around;list-style:none;padding-top:18px}
+.tool-icons img{display:block;width:min(8cqi,36px);height:auto;border-radius:17%}
 .tool-heading{display:flex;align-items:center;margin:15px 0 13px;color:var(--green)}
 .tools h4{margin:0 auto 0 0;font:400 13px/1.5 var(--type);text-wrap:balance}
 .tools button{flex:none;width:38px;height:40px;margin-block:-8px;border:0;background:none;color:inherit;cursor:pointer}
@@ -339,19 +342,12 @@ html:has(.viewer[open]){overflow:hidden}
       </div>
       <h3 id="chapter-4">Weekdays at Aedas, Sundays in Central</h3>
       <div class="story">
-        <p class="short">Outside work, I studied how Filipino domestic workers gathered in Central on Sundays.</p>
-        <p id="chapter-4-story" class="full">At Aedas, I grew confident explaining design decisions to clients. As work slowed, I began to rethink my path. For my Cambridge MPhil application, I studied how Filipino domestic workers made <a href="https://drive.google.com/file/d/1bkYwFXha_M6sxMmBxbcT6QM7WqXQEyGE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Central’s public spaces</a> their own on Sundays.</p>
+        <p class="short">After graduation, I joined Aedas Hong Kong Limited, where I learned to explain design choices to clients through drawings. On Sundays, I studied how Filipino domestic workers made <a href="https://drive.google.com/file/d/1bkYwFXha_M6sxMmBxbcT6QM7WqXQEyGE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Central’s public spaces</a> their own.</p>
+        <div id="chapter-4-story" class="full"><p>After graduation, I joined Aedas Hong Kong Limited as an Architectural Assistant. I worked on <a href="https://drive.google.com/file/d/1AK8jg2WeD_Td3KIab16BvTaHN53Rexzo/view?usp=sharing" target="_blank" rel="noopener noreferrer">commercial projects</a> from concept to detail. For Beijing’s Future Technology Innovation Center, I built 3D models of early designs. For Ulaanbaatar’s Dragon Holding Bus Terminal, I illustrated how the façade panels fit together. As I planned the content and layout of more than ten design reports, I learned to walk clients through our decisions, one diagram at a time.</p><p>I was just as curious about who shapes a place once it’s built. In my spare time, I studied how Filipino domestic workers make <a href="https://drive.google.com/file/d/1bkYwFXha_M6sxMmBxbcT6QM7WqXQEyGE/view?usp=sharing" target="_blank" rel="noopener noreferrer">Central’s public spaces</a> their own on Sundays, gathering on footbridges and rehearsing dances on Chater Road.</p></div>
         <button type="button" hidden aria-expanded="false" aria-controls="chapter-4-story">Read more</button>
       </div>
 
-      <div class="tools">
-        <div class="tool-heading">
-          <h4 id="chapter-4-tools">Architecture, 3D modeling and rendering</h4>
-          <button type="button" hidden aria-label="Previous tools" aria-controls="chapter-4-icons"></button>
-          <button type="button" hidden aria-label="Next tools" aria-controls="chapter-4-icons"></button>
-        </div>
-        <ul id="chapter-4-icons" role="list" aria-labelledby="chapter-4-tools" tabindex="0"><li><img src="../about/assets/tool-rhinoceros.webp?v=ec906588b8f0" width="36" height="36" loading="lazy" alt="">Rhinoceros</li><li><img src="../about/assets/tool-sketchup.webp?v=944a7054a71f" width="36" height="36" loading="lazy" alt="">SketchUp</li><li><img src="../about/assets/tool-grasshopper.webp?v=30b4824c13c6" width="36" height="36" loading="lazy" alt="">Grasshopper</li><li><img src="../about/assets/tool-revit.webp?v=f5d4a9249192" width="36" height="36" loading="lazy" alt="">Revit</li><li><img src="../about/assets/tool-autocad.webp?v=ca048a77c2b7" width="36" height="36" loading="lazy" alt="">AutoCAD</li><li><img src="../about/assets/tool-lumion.webp?v=75c0cd56eb4b" width="36" height="36" loading="lazy" alt="">Lumion</li><li><img src="../about/assets/tool-v-ray.webp?v=de66cdd31975" width="36" height="36" loading="lazy" alt="">V-Ray</li><li><img src="../about/assets/tool-enscape.webp?v=03b66887d5b2" width="36" height="36" loading="lazy" alt="">Enscape</li><li><img src="../about/assets/tool-premiere.webp?v=2deb1a845de5" width="36" height="36" loading="lazy" alt="">Premiere</li><li><img src="../about/assets/tool-procreate.webp?v=260e13297443" width="36" height="36" loading="lazy" alt="">Procreate</li></ul>
-      </div>
+      <ul id="chapter-4-icons" class="tool-icons" role="list" aria-label="Architecture, 3D modeling and rendering"><li><img src="../about/assets/tool-rhinoceros.webp?v=ec906588b8f0" width="36" height="36" loading="lazy" alt="Rhinoceros" title="Rhinoceros"></li><li><img src="../about/assets/tool-sketchup.webp?v=944a7054a71f" width="36" height="36" loading="lazy" alt="SketchUp" title="SketchUp"></li><li><img src="../about/assets/tool-grasshopper.webp?v=30b4824c13c6" width="36" height="36" loading="lazy" alt="Grasshopper" title="Grasshopper"></li><li><img src="../about/assets/tool-revit.webp?v=f5d4a9249192" width="36" height="36" loading="lazy" alt="Revit" title="Revit"></li><li><img src="../about/assets/tool-autocad.webp?v=ca048a77c2b7" width="36" height="36" loading="lazy" alt="AutoCAD" title="AutoCAD"></li><li><img src="../about/assets/tool-lumion.webp?v=75c0cd56eb4b" width="36" height="36" loading="lazy" alt="Lumion" title="Lumion"></li><li><img src="../about/assets/tool-v-ray.webp?v=de66cdd31975" width="36" height="36" loading="lazy" alt="V-Ray" title="V-Ray"></li><li><img src="../about/assets/tool-enscape.webp?v=03b66887d5b2" width="36" height="36" loading="lazy" alt="Enscape" title="Enscape"></li><li><img src="../about/assets/tool-premiere.webp?v=2deb1a845de5" width="36" height="36" loading="lazy" alt="Premiere" title="Premiere"></li><li><img src="../about/assets/tool-procreate.webp?v=260e13297443" width="36" height="36" loading="lazy" alt="Procreate" title="Procreate"></li></ul>
     </article>
   </li>
   <li>
