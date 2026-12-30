@@ -37,12 +37,13 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-de
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{--intro-space:clamp(46px,5vw,76px);width:min(90%,1056px);margin:var(--intro-space) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-/* One large snap area lets the timeline and footer scroll freely together. */
+/* The journey heading and first card share a stop. Tall stories scroll inside it. */
 html.section-scroll{scroll-snap-type:y mandatory}
 .section-scroll .intro{scroll-snap-align:start;scroll-margin-top:var(--intro-space)}
-.section-scroll :is(.favorites,.journey){scroll-snap-align:start;scroll-snap-stop:always}
-:is(.favorites,.journey,#favorites-title,#journey-title){scroll-margin-top:clamp(12px,2svh,22px)}
-.section-scroll .site-header.is-away.at-sections{transform:none}
+.section-scroll :is(.favorites,#journey-title,.timeline>li+li){scroll-snap-align:start;scroll-snap-stop:always}
+.section-scroll .site-footer{scroll-snap-align:end}
+:is(.favorites,#favorites-title,#journey-title,.timeline>li+li){scroll-margin-top:clamp(12px,2svh,22px)}
+.section-scroll .site-header.is-away{transform:none}
 .intro,.favorites{margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center}
 .intro>div{grid-column:span 2}
@@ -931,37 +932,42 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   if (!CSS.supports('scroll-snap-stop:always')) return
   const root = document.documentElement
   const header = document.querySelector('.site-header')
-  const stops = [...document.querySelectorAll('main > .intro, main > .favorites, main > .journey')]
-  const rail = stops[1].querySelector('.masonry')
+  const intro = document.querySelector('main > .intro')
+  const favorites = document.querySelector('main > .favorites')
+  const title = document.querySelector('#journey-title')
+  const [first, ...chapters] = document.querySelectorAll('.timeline > li')
+  const stops = [intro, favorites, title, ...chapters]
+  const rail = favorites.querySelector('.masonry')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let topInset
+  let topInset, padding
 
-  function syncHeader() {
-    header.classList.toggle('at-sections', stops[2].getBoundingClientRect().top >= header.offsetHeight)
-  }
   function measure() {
-    const gap = parseFloat(getComputedStyle(stops[1]).scrollMarginTop)
+    const gap = parseFloat(getComputedStyle(favorites).scrollMarginTop)
     topInset = header.offsetHeight + gap
-    // Leave room for wrapped text and the progress line. A few pixels of
-    // overflow would otherwise consume a whole scroll gesture.
-    const extra = stops[1].offsetHeight - rail.offsetHeight + topInset + gap
+    padding = parseFloat(getComputedStyle(first.querySelector('article')).paddingBottom)
+    // Include the first story in the heading's snap area, even after Read more.
+    const height = first.getBoundingClientRect().bottom - title.getBoundingClientRect().bottom
+    title.style.scrollMarginBottom = height + 'px'
+    const extra = favorites.offsetHeight - rail.offsetHeight + topInset + gap
     if (reduced.matches) rail.style.removeProperty('--rail-space')
     else rail.style.setProperty('--rail-space', Math.ceil(extra) + 'px')
-    syncHeader()
   }
   function configure() {
     root.classList.toggle('section-scroll', !reduced.matches)
     measure()
   }
   configure()
-  new ResizeObserver(measure).observe(stops[1].querySelector('p'))
+  const observer = new ResizeObserver(measure)
+  observer.observe(favorites.querySelector('p'))
+  observer.observe(first)
+  observer.observe(title)
   reduced.addEventListener('change', configure)
-  window.addEventListener('scroll', syncHeader, {passive:true})
   window.addEventListener('resize', measure)
 
-  // The browser handles touch, keys and the scrollbar. Give short wheel strokes
-  // a full step only when the current section can already be read in full.
-  let last = -Infinity, direction = 0, speed = 0, distance = 0, moving = false
+  // Let native scrolling handle touch, keys, the scrollbar and long cards.
+  // A wheel gesture advances one stop only once the visible content fits.
+  let last = -Infinity, direction = 0, speed = 0, distance = 0
+  let step = null
   window.addEventListener('wheel', event => {
     if (reduced.matches || viewer.open || event.defaultPrevented || !event.cancelable ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
@@ -969,27 +975,55 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
     const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1)
     const sign = Math.sign(dy)
     const gap = event.timeStamp - last
-    if (sign !== direction || gap > 300 || (gap > 135 && Math.abs(dy) >= speed)) {
-      moving = false
-      distance = 0
-    }
+    const fresh = gap > 220 || (gap > 135 && Math.abs(dy) >= Math.max(14, speed))
     last = event.timeStamp
-    direction = sign
     speed = Math.abs(dy)
-    if (moving) {
-      event.preventDefault()
-      return
+    const atEnd = scrollY + innerHeight >= root.scrollHeight - 2
+    let reversing = null
+
+    if (step) {
+      const elapsed = last - step.time
+      const aligned = step.target === intro ? scrollY <= 2 :
+        (step.target === stops.at(-1) && atEnd) ||
+        Math.abs(step.target.getBoundingClientRect().top - topInset) <= 2
+      const inFlight = !aligned && elapsed < 800
+      if (sign === direction) {
+        step.reverse = 0
+        if (!fresh || inFlight) {
+          event.preventDefault()
+          return
+        }
+      } else {
+        // Trackpads can report small opposite deltas as one flick trails off.
+        // Do not add those to the next gesture. Allow a deliberate reversal
+        // to return to the departure card even while between two snap points.
+        step.reverse += speed
+        if ((!fresh || elapsed < 600) && speed < 28 && step.reverse < 48) {
+          event.preventDefault()
+          return
+        }
+        if (inFlight) reversing = step
+      }
+      step = null
     }
+
+    if (fresh || sign !== direction) distance = 0
+    direction = sign
     const current = stops.findLastIndex(section => section.getBoundingClientRect().top <= topInset + 2)
-    const index = Math.max(current, 0)
-    const target = stops[index + sign]
+    const index = atEnd ? stops.length - 1 : Math.max(current, 0)
+    const target = reversing ? reversing.from : stops[index + sign]
     if (!target) return
-    const box = stops[index].getBoundingClientRect()
-    if (sign > 0 ? box.bottom > innerHeight + 1 : box.top < topInset - 2) return
+    const from = reversing ? reversing.target : stops[index]
+    const box = from.getBoundingClientRect()
+    const bottom = from === title ? first.getBoundingClientRect().bottom : box.bottom
+    // A few pixels of empty card padding need not consume a whole gesture.
+    const slack = index < 2 ? 1 : padding
+    if (!reversing && (sign > 0 ? bottom > innerHeight + slack : box.top < topInset - Math.max(2, slack))) return
     event.preventDefault()
     distance += speed
-    if (distance < 14) return
-    moving = true
+    if (distance < 14 && !reversing) return
+    distance = 0
+    step = {from, target, time:last, reverse:0}
     target.scrollIntoView({behavior:'smooth', block:'start'})
   }, {passive:false})
 }
