@@ -220,13 +220,13 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .collection h4{font-size:13px}
   .collection h4 a{display:block;margin-left:0;font-size:12px}
   .collection .expand{min-height:44px;margin:-7px 0}
-  .collection:not(.drawings,.models,.shows,.reviews):not(:has(.expand[aria-expanded=true])) .strip{
+  .collection:not(.drawings,.models,.shows,.reviews,.music):not(:has(.expand[aria-expanded=true])) .strip{
     display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
     scrollbar-width:none;border-radius:8px
   }
   .strip::-webkit-scrollbar{display:none}
-  .collection:not(.drawings,.models,.shows,.reviews):not(:has(.expand[aria-expanded=true])) .thumb{flex-shrink:0;scroll-snap-align:start}
-  .collection:not(.drawings,.models,.shows,.reviews):not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
+  .collection:not(.drawings,.models,.shows,.reviews,.music):not(:has(.expand[aria-expanded=true])) .thumb{flex-shrink:0;scroll-snap-align:start}
+  .collection:not(.drawings,.models,.shows,.reviews,.music):not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
   /* Pair the photos, leaving the final panorama on its own line. */
   :is(.drawings,.reviews) .strip{display:flex;flex-wrap:wrap}
   :is(.drawings,.reviews) .photo-row .thumb{flex:var(--ratio) 0 0px;min-width:34%;aspect-ratio:var(--ratio)}
@@ -235,7 +235,6 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .piazzas{--photo-height:min(78cqi,280px)}
   .aedas,.central{--photo-height:min(38cqi,160px)}
   .podcast:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:42%}
-  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:28%}
   .podcast:not(:has(.expand[aria-expanded=true])) .strip{scroll-snap-type:x mandatory}
   .podcast:not(:has(.expand[aria-expanded=true])) .thumb:nth-child(even){scroll-snap-align:none}
   .strip .thumb{border-radius:7px}
@@ -244,7 +243,6 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .podcast{--columns:4}
   .podcast:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:22%}
   .music{--columns:6}
-  .music:not(:has(.expand[aria-expanded=true])) .thumb{flex-basis:18%}
 }
 .timeline + .site-footer{margin-top:clamp(44px,5vw,72px)}
 html:has(.viewer[open]){overflow:hidden}
@@ -577,7 +575,7 @@ html:has(.viewer[open]){overflow:hidden}
       <div class="collection music" data-album="K-pop on repeat">
         <div class="collection-title">
           <h4>K-pop on repeat <a href="https://katchpop.github.io/#archive" target="_blank" rel="noopener noreferrer">Clara’s Picks on Katch</a></h4>
-          <button type="button" class="expand" hidden aria-expanded="false" aria-controls="music">View all 24</button>
+
         </div>
         <div class="strip" id="music">
         <a class="thumb" href="../about/assets/kpop-arirang.webp?v=19971da56c92"><img src="../about/assets/kpop-arirang.webp?v=19971da56c92" alt="BTS · ARIRANG" loading="lazy" decoding="async"></a>
@@ -588,22 +586,22 @@ html:has(.viewer[open]){overflow:hidden}
         <a class="thumb" href="../about/assets/kpop-with-you-th.webp?v=74bac8a96cc6"><img src="../about/assets/kpop-with-you-th.webp?v=74bac8a96cc6" alt="TWICE · With YOU-th · ONE SPARK" loading="lazy" decoding="async"></a>
         <a class="thumb" href="../about/assets/kpop-play.webp?v=526ed81d8f1c"><img src="../about/assets/kpop-play.webp?v=526ed81d8f1c" alt="SUPER JUNIOR · PLAY · Black Suit" loading="lazy" decoding="async"></a>
         <a class="thumb" href="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972"><img src="../about/assets/kpop-xoxo-exo.webp?v=8fbecce9d972" alt="EXO · XOXO" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde"><img src="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde" alt="BTS · You Never Walk Alone · Spring Day" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506"><img src="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506" alt="Girls’ Generation · Into the New World" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59"><img src="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59" alt="TVXQ! · BEST SELECTION 2010" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1"><img src="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1" alt="TWICE · THIS IS FOR" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2"><img src="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2" alt="aespa · Armageddon" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2"><img src="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2" alt="TWICE · Summer Nights · Dance the Night Away" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253"><img src="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253" alt="(G)I-DLE · I NEVER DIE · TOMBOY" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d"><img src="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d" alt="WINNER · FATE NUMBER FOR · REALLY REALLY" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-return.webp?v=902f05e6ea98"><img src="../about/assets/kpop-return.webp?v=902f05e6ea98" alt="iKON · Return · LOVE SCENARIO" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e"><img src="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e" alt="Girls’ Generation · Girls’ Generation" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe"><img src="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe" alt="IVE · LOVE DIVE" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-tear.webp?v=01e47cb9ef05"><img src="../about/assets/kpop-tear.webp?v=01e47cb9ef05" alt="BTS · Love Yourself 轉 Tear" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06"><img src="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06" alt="NewJeans · How Sweet" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-reverxe.webp?v=cfe9c249648d"><img src="../about/assets/kpop-reverxe.webp?v=cfe9c249648d" alt="EXO · REVERXE" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275"><img src="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275" alt="HWASA · Good Goodbye" loading="lazy" decoding="async"></a>
-        <a class="thumb secondary" href="../about/assets/kpop-alive.webp?v=d3eaba11615d"><img src="../about/assets/kpop-alive.webp?v=d3eaba11615d" alt="BIGBANG · Alive" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde"><img src="../about/assets/kpop-you-never-walk-alone.webp?v=a7a02092fdde" alt="BTS · You Never Walk Alone · Spring Day" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506"><img src="../about/assets/kpop-into-the-new-world.webp?v=e327006bc506" alt="Girls’ Generation · Into the New World" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59"><img src="../about/assets/kpop-best-selection-2010.webp?v=a4bcf93ddb59" alt="TVXQ! · BEST SELECTION 2010" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1"><img src="../about/assets/kpop-this-is-for.webp?v=69ba7d64f1c1" alt="TWICE · THIS IS FOR" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2"><img src="../about/assets/kpop-armageddon.webp?v=f5c1938e81b2" alt="aespa · Armageddon" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2"><img src="../about/assets/kpop-summer-nights.webp?v=7b47dc5da5d2" alt="TWICE · Summer Nights · Dance the Night Away" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253"><img src="../about/assets/kpop-i-never-die.webp?v=dfb1cde40253" alt="(G)I-DLE · I NEVER DIE · TOMBOY" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d"><img src="../about/assets/kpop-fate-number-for.webp?v=0519d7c1f92d" alt="WINNER · FATE NUMBER FOR · REALLY REALLY" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-return.webp?v=902f05e6ea98"><img src="../about/assets/kpop-return.webp?v=902f05e6ea98" alt="iKON · Return · LOVE SCENARIO" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e"><img src="../about/assets/kpop-girls-generation.webp?v=2f22c218f88e" alt="Girls’ Generation · Girls’ Generation" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe"><img src="../about/assets/kpop-love-dive.webp?v=ea1c3e6636fe" alt="IVE · LOVE DIVE" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-tear.webp?v=01e47cb9ef05"><img src="../about/assets/kpop-tear.webp?v=01e47cb9ef05" alt="BTS · Love Yourself 轉 Tear" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06"><img src="../about/assets/kpop-how-sweet.webp?v=3d08d16c4d06" alt="NewJeans · How Sweet" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-reverxe.webp?v=cfe9c249648d"><img src="../about/assets/kpop-reverxe.webp?v=cfe9c249648d" alt="EXO · REVERXE" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275"><img src="../about/assets/kpop-good-goodbye.webp?v=f9f65f009275" alt="HWASA · Good Goodbye" loading="lazy" decoding="async"></a>
+        <a class="thumb" href="../about/assets/kpop-alive.webp?v=d3eaba11615d"><img src="../about/assets/kpop-alive.webp?v=d3eaba11615d" alt="BIGBANG · Alive" loading="lazy" decoding="async"></a>
         </div>
       </div>
     </article>
