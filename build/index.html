@@ -1567,10 +1567,32 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     motions.push(el.animate(frames, { duration, delay, fill:'both' }))
   }
 
-  function transition(old, next, direction) {
+  function revealFooter(from) {
+    // The snap has already moved the sticky viewport. Start from its last
+    // painted position, including the small change in the card's centering.
+    const pinOffset = from.pin - pin.getBoundingClientRect().top
+    const stageOffset = from.stage - stage.getBoundingClientRect().top - pinOffset
+    for (const [el, offset] of [[pin, pinOffset], [stage, stageOffset]]) {
+      if (!offset) continue
+      play(el, [
+        {translate:'0 ' + offset + 'px', easing:'cubic-bezier(.35,0,.18,1)'},
+        {translate:'0 0'}
+      ], 550)
+    }
+    for (const el of pin.querySelectorAll('.site-header, .cj-intro')) {
+      play(el, [
+        {visibility:'visible', opacity:1},
+        {visibility:'hidden', opacity:0}
+      ], 190)
+    }
+    play(footer, [{opacity:0, easing:'ease-out'}, {opacity:1}], 320, 215)
+  }
+
+  function transition(old, next, direction, from) {
     const backwards = direction < 0
     old.classList.add('leaving')
     pile.classList.toggle('reverse', backwards)
+    if (from) revealFooter(from)
     const front = (backwards ? old : next).querySelector('.cj-frame')
     const back = (backwards ? next : old).querySelector('.cj-frame')
     const travel = Math.ceil(pin.getBoundingClientRect().bottom - front.getBoundingClientRect().top + 20)
@@ -1609,7 +1631,15 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     Promise.allSettled(batch.map(a => a.finished)).then(() => { if (motions === batch) stop() })
   }
 
-  function select(index, animate = true) {
+  function select(index, {animate = true, scroll = false} = {}) {
+    const moving = animate && !reduced.matches && current >= 0
+    const from = moving && current === last - 1 && index === last
+      ? {pin:pin.getBoundingClientRect().top, stage:stage.getBoundingClientRect().top}
+      : null
+    if (scroll) {
+      if (index === last) footer.scrollIntoView({block:'end',behavior:'instant'})
+      else scrollTo({top:Math.round(index*step),behavior:'instant'})
+    }
     if (index === current) return
     stop()
     const previous = current, old = cards[current], next = cards[index]
@@ -1627,13 +1657,11 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     run.classList.toggle('at-footer', index === last)
     if (index !== last) more.setAttribute('aria-label', 'Next project, ' + cards[index+1].dataset.name)
     if (transfer) next.querySelector('h2 a').focus({preventScroll:true})
-    if (animate && old && !reduced.matches) transition(old, next, Math.sign(index-previous))
+    if (moving) transition(old, next, Math.sign(index-previous), from)
   }
 
   function scrollHere(index) {
-    if (index === last) footer.scrollIntoView({block:'end',behavior:'instant'})
-    else scrollTo({top:Math.round(index*step),behavior:'instant'})
-    select(index)
+    select(index, {scroll:true})
   }
   function sync() {
     // Resizing can re-snap the page before the new step height is measured.
@@ -1687,7 +1715,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
       const linked = linkedProject()
       const index = current >= 0 ? current : linked >= 0 ? linked : Math.max(0,Math.min(last,Math.round(scrollY/step)))
       current = -1
-      select(index, false)
+      select(index, {animate:false})
     }
     if (entering || previousStep !== step) scrollHere(current)
     else sync()
