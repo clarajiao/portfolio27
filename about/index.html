@@ -42,8 +42,12 @@ html.section-scroll{scroll-snap-type:y mandatory}
 .section-scroll .intro{scroll-snap-align:start;scroll-margin-top:var(--intro-space)}
 .section-scroll :is(.favorites,#journey-title,.timeline>li+li){scroll-snap-align:start;scroll-snap-stop:always}
 .section-scroll .site-footer{scroll-snap-align:end}
-:is(.favorites,#favorites-title,#journey-title,.timeline>li+li){scroll-margin-top:clamp(12px,2svh,22px)}
-.section-scroll .site-header.is-away{transform:none}
+main{--section-gap:clamp(12px,2svh,22px)}
+:where(.favorites,#favorites-title,#journey-title,.timeline>li+li){scroll-margin-top:var(--section-gap)}
+/* The shared header slides out on descent. Cancel its scroll padding only
+   for upcoming chapters, keeping the space for it on the way back up. */
+.section-scroll .timeline>li+li:not(.return-stop){scroll-margin-top:calc(-1 * var(--bar-height))}
+.section-scroll #journey-title:not(.return-stop){scroll-margin-top:calc(var(--section-gap) - var(--bar-height))}
 .intro,.favorites{margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center}
 .intro>div{grid-column:span 2}
@@ -242,6 +246,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .music{--columns:6}
 }
 .timeline + .site-footer{margin-top:clamp(44px,5vw,72px)}
+.section-scroll .timeline + .site-footer{margin-top:max(clamp(44px,5vw,72px),100svh - var(--end-height,100svh))}
 html:has(.viewer[open]){overflow:hidden}
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:transparent;color:#fff;overscroll-behavior:contain}
 .viewer::backdrop{background:rgba(18,19,17,.94)}
@@ -931,10 +936,31 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   const favorites = document.querySelector('main > .favorites')
   const title = document.querySelector('#journey-title')
   const [first, ...chapters] = document.querySelectorAll('.timeline > li')
-  const stops = [intro, favorites, title, ...chapters]
+  const journey = [title, ...chapters]
+  const stops = [intro, favorites, ...journey]
+  const footer = document.querySelector('.site-footer')
   const rail = favorites.querySelector('.masonry')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   let topInset, padding
+
+  // Changing the active snap point as the header moves can reverse a swipe.
+  // Prepare the other stops between gestures, leaving the current one alone.
+  function prepareStops() {
+    if (!root.classList.contains('section-scroll')) return
+    const tops = journey.map(section => section.getBoundingClientRect().top)
+    journey.forEach((section, i) => {
+      const top = tops[i]
+      if (top < -2 || top > topInset + 2) {
+        section.classList.toggle('return-stop', top < 0)
+      } else if (!header.matches(':focus-within')) {
+        // A touch fling can briefly overshoot, reversing the header's direction.
+        header.classList.toggle('is-away', top < header.offsetHeight / 2)
+      }
+    })
+  }
+  function snapTop(section) {
+    return header.offsetHeight + parseFloat(getComputedStyle(section).scrollMarginTop)
+  }
 
   function measure() {
     const gap = parseFloat(getComputedStyle(favorites).scrollMarginTop)
@@ -943,6 +969,9 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
     // Include the first story in the heading's snap area, even after Read more.
     const height = first.getBoundingClientRect().bottom - title.getBoundingClientRect().bottom
     title.style.scrollMarginBottom = height + 'px'
+    // Leave enough space below the last chapter to reach the top on tall screens.
+    const endHeight = chapters.at(-1).getBoundingClientRect().height + footer.getBoundingClientRect().height
+    footer.style.setProperty('--end-height', Math.floor(endHeight) + 'px')
     const extra = favorites.offsetHeight - rail.offsetHeight + topInset + gap
     if (reduced.matches) rail.style.removeProperty('--rail-space')
     else rail.style.setProperty('--rail-space', Math.ceil(extra) + 'px')
@@ -950,21 +979,34 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   function configure() {
     root.classList.toggle('section-scroll', !reduced.matches)
     measure()
+    prepareStops()
   }
-  configure()
-  const observer = new ResizeObserver(measure)
+  // Let the browser restore the reading position in the collapsed mobile
+  // layout before enabling snap points, including on back/forward navigation.
+  window.addEventListener('pageshow', () => requestAnimationFrame(configure))
+  const observer = new ResizeObserver(() => requestAnimationFrame(measure))
   observer.observe(favorites.querySelector('p'))
   observer.observe(first)
   observer.observe(title)
+  observer.observe(chapters.at(-1))
+  observer.observe(footer)
   reduced.addEventListener('change', configure)
   window.addEventListener('resize', measure)
+  if ('onscrollend' in document) document.addEventListener('scrollend', prepareStops)
+  else {
+    let timer
+    window.addEventListener('scroll', () => {
+      clearTimeout(timer)
+      timer = setTimeout(prepareStops, 120)
+    }, {passive:true})
+  }
 
   // Let native scrolling handle touch, keys, the scrollbar and long cards.
   // A wheel gesture advances one stop only once the visible content fits.
   let last = -Infinity, direction = 0, speed = 0, distance = 0
   let step = null
   window.addEventListener('wheel', event => {
-    if (reduced.matches || viewer.open || event.defaultPrevented || !event.cancelable ||
+    if (!root.classList.contains('section-scroll') || viewer.open || event.defaultPrevented || !event.cancelable ||
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
         Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
     const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1)
@@ -980,7 +1022,7 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
       const elapsed = last - step.time
       const aligned = step.target === intro ? scrollY <= 2 :
         (step.target === stops.at(-1) && atEnd) ||
-        Math.abs(step.target.getBoundingClientRect().top - topInset) <= 2
+        Math.abs(step.target.getBoundingClientRect().top - snapTop(step.target)) <= 2
       const inFlight = !aligned && elapsed < 800
       if (sign === direction) {
         step.reverse = 0
@@ -1013,12 +1055,13 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
     const bottom = from === title ? first.getBoundingClientRect().bottom : box.bottom
     // A few pixels of empty card padding need not consume a whole gesture.
     const slack = index < 2 ? 1 : padding
-    if (!reversing && (sign > 0 ? bottom > innerHeight + slack : box.top < topInset - Math.max(2, slack))) return
+    if (!reversing && (sign > 0 ? bottom > innerHeight + slack : box.top < snapTop(from) - Math.max(2, slack))) return
     event.preventDefault()
     distance += speed
     if (distance < 14 && !reversing) return
     distance = 0
     step = {from, target, time:last, reverse:0}
+    if (journey.includes(target)) target.classList.toggle('return-stop', sign < 0)
     target.scrollIntoView({behavior:'smooth', block:'start'})
   }, {passive:false})
 }
