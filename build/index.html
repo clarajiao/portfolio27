@@ -480,14 +480,10 @@ html.deck #cj-build .site-header { position:relative; transform:none }
 .deck .deck-pile .cj-copy .cj-visit {margin-top:clamp(16px,3.2svh,32px)}
 .deck-run.at-footer .deck-next {visibility:hidden}
 .deck .deck-next {
-  cursor:pointer; padding:8px 10px; border:0; display:flex; gap:10px; background:none; color:var(--detail);
-  align-self:center; align-items:center; justify-self:center; min-height:42px;
-  font:440 clamp(12px,.9vw,14px)/1.4 var(--code); letter-spacing:-.025em;
-  margin:0; position:relative; transition:color .24s;
+  display:grid; place-items:center; place-self:center; width:44px; height:44px;
+  position:relative; margin:0; padding:0; border:0; background:none;
 }
-.deck-next b {font-weight:460; color:#dddee0}
 .deck-next svg {width:16px; height:16px; color:var(--lime); transition:transform .25s}
-.deck-next:hover b,.deck-next:focus-visible b {color:var(--lime)}
 .deck-next:hover svg {transform:translateY(3px)}
 /* The capsule stays on a fixed pitch so targets never shift when the active project changes. */
 .deck .deck-rail {
@@ -534,7 +530,7 @@ html.deck #cj-build .site-header { position:relative; transform:none }
 @media(max-width:720px), (min-width:721px) and (max-width:1100px) and (max-aspect-ratio:1/1) {
   .deck .cj-intro {padding:clamp(12px,2.35svh,24px) 0}
   .deck .cj-intro p {font-size:clamp(15px,3.85vw,17px);line-height:1.42}
-  .deck .deck-body {--above:2svh;--below:7svh;max-height:calc(655px + var(--above) + var(--below))}
+  .deck .deck-body {--above:2svh;--below:max(44px,7svh);max-height:calc(655px + var(--above) + var(--below))}
   .deck .deck-stage{margin-left:14px}
   .deck .deck-rail{right:calc(100% + 14px);width:30px;--pitch:clamp(31px,4.6svh,42px)}
   .deck .deck-rail i,.deck-rail button::before {width:5px}
@@ -547,7 +543,6 @@ html.deck #cj-build .site-header { position:relative; transform:none }
   .deck .deck-pile .cj-frame{max-width:min(100%,calc(var(--media-room) * 5 / 3));flex:none}
   .deck .deck-pile .cj-story{max-width:min(100%,calc(var(--media-room) * 1.432))}
   .deck .deck-pile .cj-copy .cj-index{font-size:clamp(10px,2.55vw,12px)!important}
-  .deck .deck-next {font-size:11px;gap:6px}
   .deck .deck-next::before,.deck .deck-next::after{width:max(0px,calc(45vw - 50% - 12px))}
 }
 @media(min-width:521px) and (max-width:1100px) and (max-aspect-ratio:1/1) {
@@ -567,7 +562,6 @@ html.deck #cj-build .site-header { position:relative; transform:none }
   .deck .deck-pile .cj-copy h2,.deck #photography h2 {font-size:25px}
   .deck .deck-pile .cj-copy p{font-size:13px;line-height:1.37}
   .deck .deck-pile .cj-copy .cj-visit{font-size:12px; margin-top:6px;min-height:22px}
-  .deck .deck-next{margin-top:10px}
 }
 @media(prefers-reduced-motion:reduce) {
   .deck-run *, .deck-run *::before,.deck-run *::after {transition:none!important}
@@ -975,7 +969,6 @@ html.deck #cj-build .site-header { position:relative; transform:none }
   </div>
   <button class="deck-next" type="button">
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 2v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5"/></svg>
-    <span>Next</span><b></b>
   </button>
   <div class="sr-only deck-status" role="status" aria-atomic="true"></div>
   </div>
@@ -1628,9 +1621,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     })
     stage.style.setProperty('--active', index)
     status.textContent = next.dataset.name + ', project ' + (index+1) + ' of ' + cards.length
-    more.querySelector('span').textContent = index === last ? 'Contact' : 'Next'
-    more.querySelector('b').textContent = index === last ? '' : cards[index+1].dataset.name
-    more.querySelector('b').hidden = index === last
+    more.setAttribute('aria-label', index === last ? 'Contact' : 'Next project, ' + cards[index+1].dataset.name)
     if (transfer) next.querySelector('h2 a').focus({preventScroll:true})
     if (animate && old && !reduced.matches) transition(old, next, Math.sign(index-previous))
   }
