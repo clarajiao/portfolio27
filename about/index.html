@@ -37,8 +37,8 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-de
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{--intro-space:clamp(46px,5vw,76px);width:min(90%,1056px);margin:var(--intro-space) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-/* The whole timeline is one oversized snap area. Its contents scroll freely. */
-html.section-scroll{scroll-snap-type:y mandatory}
+/* Let the last section scroll to the footer without WebKit snapping back to its start. */
+html.section-scroll{scroll-snap-type:y proximity}
 .section-scroll .intro{scroll-snap-align:start;scroll-margin-top:var(--intro-space)}
 .section-scroll :is(.favorites,.journey){scroll-snap-align:start;scroll-snap-stop:always}
 main{--section-gap:clamp(12px,2svh,22px)}

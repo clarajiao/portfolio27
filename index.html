@@ -204,6 +204,14 @@ dialog.travel img{mask-image:none}
  dialog figure{padding:18px 0}
  dialog figcaption{grid-template-columns:repeat(4,1fr);font-size:11px}
 }
+/* Keep the painted islands and controls together on short landscape screens. */
+@media(orientation:landscape) and (max-height:540px){
+ .cover{display:flex;flex-direction:column;min-height:calc(100svh - var(--bar-height))}
+ .intro{margin-top:8px;font-size:14px;line-height:1.46;max-width:39em}
+ .frame{display:grid;grid-template:minmax(0,1fr)/100%;flex:1 0 140px;container-type:size;padding-top:4px}
+ .map{width:100%;height:100%;aspect-ratio:auto;margin:0}
+ .bottom{padding-bottom:10px}
+}
 @media(max-width:415px){
  .bottom{margin-inline:4vw}
 }
