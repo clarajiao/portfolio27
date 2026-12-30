@@ -159,7 +159,26 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 .strip .thumb{aspect-ratio:1}
 .podcast{--columns:6}
 .music{--columns:8}
-:is(.podcast,.music,.piazzas,.explorations) .thumb::before{content:"";position:absolute;inset:0;border:1px solid #2426220c;border-radius:inherit;z-index:1}
+:is(.podcast,.music,.piazzas,.shows) .thumb::before{content:"";position:absolute;inset:0;border:1px solid #2426220c;border-radius:inherit;z-index:1}
+.shows .strip{--columns:3}
+.show{display:flex;align-items:center;gap:14px}
+.show .thumb{flex:none;width:min(11cqi,100px)}
+.show .listen{font:400 14px/1.5 var(--type);color:var(--green);text-wrap:balance}
+.shows+.pavilion{margin-top:22px;--photo-height:min(40cqi,max(138px,25cqi))}
+/* Match the outdoor light to the close-ups in the strip only. */
+.pavilion img[src*="yes-site"]{filter:saturate(.8) contrast(.94)}
+.pavilion img[src*="yes-gripper"]{filter:brightness(1.05)}
+.pavilion img[src*="yes-robot"]{filter:brightness(1.12)}
+.pavilion img[src*="yes-stack"]{filter:saturate(.86)}
+@container (max-width:700px){
+  .show{flex-direction:column;gap:6px}
+  .show .thumb{width:min(100%,128px)}
+  .show .listen{font-size:12px;text-align:center}
+  .shows+.pavilion{margin-top:16px}
+}
+@container (max-width:400px){
+  .show .listen{display:none}
+}
 .models .photo-row:nth-child(-n+2) .thumb{aspect-ratio:1.45}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
   .thumb img{transition:transform .3s ease}
@@ -180,16 +199,13 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .collection h4{font-size:13px}
   .collection h4 a{display:block;margin-left:0;font-size:12px}
   .collection .expand{min-height:44px;margin:-7px 0}
-  .collection:not(.drawings,.models,.explorations):not(:has(.expand[aria-expanded=true])) .strip{
+  .collection:not(.drawings,.models,.shows):not(:has(.expand[aria-expanded=true])) .strip{
     display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;
     scrollbar-width:none;border-radius:8px
   }
   .strip::-webkit-scrollbar{display:none}
-  .collection:not(.drawings,.models,.explorations):not(:has(.expand[aria-expanded=true])) .thumb{flex-shrink:0;scroll-snap-align:start}
-  .collection:not(.drawings,.models,.explorations):not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
-  /* Keep the three pavilion images together, with the three shows below. */
-  .explorations .strip{display:flex;flex-wrap:wrap}
-  .explorations .thumb{flex:var(--ratio) 1 calc(var(--ratio) * 23%);aspect-ratio:var(--ratio)}
+  .collection:not(.drawings,.models,.shows):not(:has(.expand[aria-expanded=true])) .thumb{flex-shrink:0;scroll-snap-align:start}
+  .collection:not(.drawings,.models,.shows):not(:has(.expand[aria-expanded=true])) .photo-row .thumb{height:var(--photo-height,min(48cqi,190px));aspect-ratio:var(--ratio)}
   /* Keep the two opening drawings together. Give the wide doorway study its own line. */
   :is(.drawings,.reviews:has(.expand[aria-expanded=true])) .strip{display:flex;flex-wrap:wrap}
   :is(.drawings,.reviews:has(.expand[aria-expanded=true])) .photo-row .thumb{flex:var(--ratio) 0 0px;min-width:34%;aspect-ratio:var(--ratio)}
@@ -455,14 +471,28 @@ html:has(.viewer[open]){overflow:hidden}
       </div>
       <h3 id="chapter-6">Listening to UX Coffee on my commute</h3>
       <div class="story">
-        <p class="short">I discovered <a href="https://uxcoffee.com/" target="_blank" rel="noopener noreferrer">UX Coffee</a> on my commute and went back to CUHK to study robotic bricklaying for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p>
-        <div id="chapter-6-story" class="full"><p>The longer I worked in architecture, the more I wanted to try something else. I started listening to every podcast I could find about other careers, mostly on my commute. <a href="https://uxcoffee.com/" target="_blank" rel="noopener noreferrer">UX Coffee</a> caught my attention. Working in tech sounded much more interesting to me. Designers worked more closely with the people who used their products and could try out changes much faster. A product could reach thousands of people in a fraction of the time it took to put up a building. That was the pace I wanted, and I liked the idea of seeing my work make a difference so soon. I started reading books about UX and taught myself Figma.</p><p>To get some hands-on experience with new technology, I started with what I knew best. I went back to CUHK as a research assistant to study how a cable-driven robot could lay bricks for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p></div>
+        <p class="short">I still love listening to podcasts. <a href="https://uxcoffee.com/" target="_blank" rel="noopener noreferrer">UX Coffee</a> was the one that drew me to product design. I also returned to CUHK to study robotic bricklaying for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p>
+        <div id="chapter-6-story" class="full"><p>The longer I worked in architecture, the more I wanted to try something else. On my commute, I listened to every podcast I could find about other careers. I still love listening to podcasts, and <a href="https://uxcoffee.com/" target="_blank" rel="noopener noreferrer">UX Coffee</a> is the one that got me interested in product design. Designers worked more closely with the people who used their products and could try out changes much faster. A product could reach thousands of people in a fraction of the time it took to put up a building. That was the pace I wanted, and I liked the idea of seeing my work make a difference so soon. I started reading books about UX and taught myself Figma.</p><p>To get some hands-on experience with new technology, I started with what I knew best. I went back to CUHK as a research assistant to study how a cable-driven robot could lay bricks for the <a href="https://drive.google.com/file/d/19h5C0zVjO7Bm1Q8B91ufjPWFIzHjoosM/view?usp=sharing" target="_blank" rel="noopener noreferrer">YES Pavilion</a>.</p></div>
         <button type="button" hidden aria-expanded="false" aria-controls="chapter-6-story">Read more</button>
       </div>
-      <div class="collection explorations" data-album="The YES Pavilion and the podcasts I listened to">
+      <div class="collection shows" data-album="Three of my favorite podcasts">
+        <div class="collection-title">
+          <h4>Three of my favorite podcasts</h4>
 
-        <div class="strip" id="explorations">
-        <div class="photo-row"><a class="thumb" href="../about/assets/yes-robot.webp?v=ec8a69c9a25e" style="--ratio:1.778640776699029"><img src="../about/assets/yes-robot.webp?v=ec8a69c9a25e" alt="Testing the cable-driven robot with a brick at CUHK" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-wall.webp?v=0534a8a7a4bb" style="--ratio:0.6669361358124495"><img src="../about/assets/yes-wall.webp?v=0534a8a7a4bb" alt="The brick wall mock-up at CUHK" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-pavilion.webp?v=703343bc9fdb" style="--ratio:1.3527080581241744"><img src="../about/assets/yes-pavilion.webp?v=703343bc9fdb" alt="YES Pavilion at CUHK · Design rendering" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/show-coffee.webp?v=26ef4a147efb" data-episode="https://podcasts.apple.com/us/podcast/ux-coffee-%E8%AE%BE%E8%AE%A1%E5%92%96/id1099551615" style="--ratio:1"><img src="../about/assets/show-coffee.webp?v=26ef4a147efb" alt="UX Coffee 设计咖" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/show-nomad.webp?v=ff1b700ec386" data-episode="https://podcasts.apple.com/us/podcast/%E8%A8%AD%E8%A8%88%E9%81%8A%E7%89%A7-design-nomads/id1508967934" style="--ratio:1"><img src="../about/assets/show-nomad.webp?v=ff1b700ec386" alt="設計遊牧 Design Nomads" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/show-nng.webp?v=484ffd4bb37b" data-episode="https://podcasts.apple.com/us/podcast/nn-g-ux-podcast/id1527196035" style="--ratio:1"><img src="../about/assets/show-nng.webp?v=484ffd4bb37b" alt="The NN/g UX Podcast" loading="lazy" decoding="async"></a></div>
+        </div>
+        <div class="strip" id="shows">
+        <div class="show"><a class="thumb" href="../about/assets/show-coffee.webp?v=26ef4a147efb" data-episode="https://podcasts.apple.com/us/podcast/ux-coffee-%E8%AE%BE%E8%AE%A1%E5%92%96/id1099551615"><img src="../about/assets/show-coffee.webp?v=26ef4a147efb" alt="UX Coffee 设计咖" loading="lazy" decoding="async"></a><a class="listen" href="https://podcasts.apple.com/us/podcast/ux-coffee-%E8%AE%BE%E8%AE%A1%E5%92%96/id1099551615" target="_blank" rel="noopener noreferrer" aria-label="UX Coffee on Apple Podcasts">UX Coffee<span aria-hidden="true"> ↗</span></a></div>
+        <div class="show"><a class="thumb" href="../about/assets/show-nomad.webp?v=ff1b700ec386" data-episode="https://podcasts.apple.com/us/podcast/%E8%A8%AD%E8%A8%88%E9%81%8A%E7%89%A7-design-nomads/id1508967934"><img src="../about/assets/show-nomad.webp?v=ff1b700ec386" alt="設計遊牧 Design Nomads" loading="lazy" decoding="async"></a><a class="listen" href="https://podcasts.apple.com/us/podcast/%E8%A8%AD%E8%A8%88%E9%81%8A%E7%89%A7-design-nomads/id1508967934" target="_blank" rel="noopener noreferrer" aria-label="Design Nomads on Apple Podcasts">Design Nomads<span aria-hidden="true"> ↗</span></a></div>
+        <div class="show"><a class="thumb" href="../about/assets/show-nng.webp?v=484ffd4bb37b" data-episode="https://podcasts.apple.com/us/podcast/nn-g-ux-podcast/id1527196035"><img src="../about/assets/show-nng.webp?v=484ffd4bb37b" alt="The NN/g UX Podcast" loading="lazy" decoding="async"></a><a class="listen" href="https://podcasts.apple.com/us/podcast/nn-g-ux-podcast/id1527196035" target="_blank" rel="noopener noreferrer" aria-label="NN/g UX Podcast on Apple Podcasts">NN/g UX Podcast<span aria-hidden="true"> ↗</span></a></div>
+        </div>
+      </div>
+      <div class="collection pavilion" data-album="Robotic bricklaying for the YES Pavilion">
+        <div class="collection-title">
+          <h4>Robotic bricklaying for the YES Pavilion</h4>
+
+        </div>
+        <div class="strip" id="pavilion">
+        <div class="photo-row"><a class="thumb" href="../about/assets/yes-site.webp?v=569fa9f15ef5" style="--ratio:1.55"><img src="../about/assets/yes-site.webp?v=569fa9f15ef5" alt="The cable-driven robot lowering a brick at our outdoor test site at CUHK" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-gripper.webp?v=ee60b9c38544" style="--ratio:1.4101876675603218"><img src="../about/assets/yes-gripper.webp?v=ee60b9c38544" alt="A close-up of the robot gripping a single brick" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-robot.webp?v=ec8a69c9a25e" style="--ratio:1.3"><img src="../about/assets/yes-robot.webp?v=ec8a69c9a25e" alt="Placing a brick on the next course" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-stack.webp?v=c1fe8a672b59" style="--ratio:0.7509765625"><img src="../about/assets/yes-stack.webp?v=c1fe8a672b59" alt="A test stack of bricks laid in alternating directions" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-wall.webp?v=0534a8a7a4bb" style="--ratio:0.6669361358124495"><img src="../about/assets/yes-wall.webp?v=0534a8a7a4bb" alt="The brick wall mock-up at CUHK" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/yes-pavilion.webp?v=703343bc9fdb" style="--ratio:1.3527080581241744"><img src="../about/assets/yes-pavilion.webp?v=703343bc9fdb" alt="YES Pavilion at CUHK · Design rendering" loading="lazy" decoding="async"></a></div>
         </div>
       </div>
     </article>
