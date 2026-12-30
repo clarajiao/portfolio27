@@ -570,8 +570,8 @@ html:has(.viewer[open]){overflow:hidden}
     </svg>
   </a>
 </footer>
-</main>
   </div>
+</main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <filter id="ink-detail" color-interpolation-filters="sRGB">
@@ -785,7 +785,6 @@ stage.addEventListener('touchend', event => {
 setupPhotoRail(document.querySelector('#favorite-photos'))
 
 
-  // Without JavaScript the complete stories remain readable at any width.
   function setupSectionScroll() {
   if (!CSS.supports('scroll-snap-stop:always')) return
   const root = document.documentElement
@@ -854,6 +853,7 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
 }
 setupSectionScroll()
 
+  // Without JavaScript the complete stories remain readable at any width.
   for (const button of document.querySelectorAll('.story button')) {
     button.hidden = false
     button.addEventListener('click', () => {
