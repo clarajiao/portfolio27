@@ -37,18 +37,15 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-de
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
 main{--intro-space:clamp(46px,5vw,76px);width:min(90%,1056px);margin:var(--intro-space) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
-/* The journey heading and first card share a stop. Tall stories scroll inside it. */
+/* The whole timeline is one oversized snap area. Its contents scroll freely. */
 html.section-scroll{scroll-snap-type:y mandatory}
 .section-scroll .intro{scroll-snap-align:start;scroll-margin-top:var(--intro-space)}
-.section-scroll :is(.favorites,#journey-title,.timeline>li+li){scroll-snap-align:start;scroll-snap-stop:always}
-.section-scroll .site-footer{scroll-snap-align:end}
+.section-scroll :is(.favorites,.journey){scroll-snap-align:start;scroll-snap-stop:always}
 main{--section-gap:clamp(12px,2svh,22px)}
-:where(.favorites,#favorites-title,#journey-title,.timeline>li+li){scroll-margin-top:var(--section-gap)}
-/* The shared header slides out on descent. Cancel its scroll padding only
-   for upcoming chapters, keeping the space for it on the way back up. */
-.section-scroll .timeline>li+li:not(.return-stop){scroll-margin-top:calc(-1 * var(--bar-height))}
-.section-scroll #journey-title:not(.return-stop){scroll-margin-top:calc(var(--section-gap) - var(--bar-height))}
+:where(.favorites,#favorites-title,.journey,#journey-title){scroll-margin-top:var(--section-gap)}
 .intro,.favorites{margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
+/* Keep the photo progress bar above the viewport when the header slides away. */
+.section-scroll .favorites{margin-bottom:calc(var(--bar-height) + var(--section-gap) + 1px)}
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center}
 .intro>div{grid-column:span 2}
 .intro p{max-width:42em;line-height:1.58;margin-top:13px}
@@ -206,6 +203,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   .shows .thumb:hover{transform:translateY(-2px)}
 }
 @container (width > 700px){
+  .expand.mobile-only{display:none}
   .collection:has(.expand[aria-expanded=false]:not([hidden])) .secondary{display:none}
   .strip:has(.photo-row){display:flex;flex-direction:column}
   .photo-row{display:flex;gap:var(--space)}
@@ -237,16 +235,23 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
   :is(.drawings,.reviews) .photo-row .thumb{flex:var(--ratio) 0 0px;min-width:34%;aspect-ratio:var(--ratio)}
   .drawings .photo-row:first-child .thumb:nth-child(3){min-width:100%}
   .drawings:has(.expand[aria-expanded=false]:not([hidden])) :is(.secondary,.thumb:nth-child(n+3)){display:none}
+  /* The first desktop row of models or reviews wraps into two pairs here. */
+  :is(.models,.reviews):has(.expand[aria-expanded=false]:not([hidden])) .photo-row:not(:first-child){display:none}
   .piazzas{--photo-height:min(78cqi,280px)}
   .aedas,.central{--photo-height:min(38cqi,160px)}
   .strip .thumb{border-radius:7px}
 }
+@container (width < 430px){
+  .podcast:has(.expand[aria-expanded=false]:not([hidden])) .thumb:nth-child(n+7),
+  .music:has(.expand[aria-expanded=false]:not([hidden])) .thumb:nth-child(n+9){display:none}
+}
 @container (min-width:430px) and (max-width:700px){
   .podcast{--columns:4}
   .music{--columns:6}
+  .podcast:has(.expand[aria-expanded=false]:not([hidden])) .thumb:nth-child(n+9),
+  .music:has(.expand[aria-expanded=false]:not([hidden])) .thumb:nth-child(n+13){display:none}
 }
 .timeline + .site-footer{margin-top:clamp(44px,5vw,72px)}
-.section-scroll .timeline + .site-footer{margin-top:max(clamp(44px,5vw,72px),100svh - var(--end-height,100svh))}
 html:has(.viewer[open]){overflow:hidden}
 .viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;margin:0;background:transparent;color:#fff;overscroll-behavior:contain}
 .viewer::backdrop{background:rgba(18,19,17,.94)}
@@ -401,7 +406,7 @@ html:has(.viewer[open]){overflow:hidden}
       <div class="collection models" data-album="Making models by hand">
         <div class="collection-title">
           <h4>Making models by hand</h4>
-
+          <button type="button" class="expand mobile-only" hidden aria-expanded="false" aria-controls="models">View all 16</button>
         </div>
         <div class="strip" id="models">
         <div class="photo-row"><a class="thumb" href="../about/assets/model-1.webp?v=c961ca1c5d6c" style="--ratio:1.804"><img src="../about/assets/model-1.webp?v=c961ca1c5d6c" alt="A timber structure within a circular site" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/model-2.webp?v=bfd757c0e6b6" style="--ratio:1.98"><img src="../about/assets/model-2.webp?v=bfd757c0e6b6" alt="Looking up through the roof trusses" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/model-3.webp?v=664bdd86cc87" style="--ratio:1.447"><img src="../about/assets/model-3.webp?v=664bdd86cc87" alt="Timber joinery in Gaobu" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/model-4.webp?v=5177525960b3" style="--ratio:1.068"><img src="../about/assets/model-4.webp?v=5177525960b3" alt="A spiral of light and shadow" loading="lazy" decoding="async"></a></div>
@@ -451,7 +456,7 @@ html:has(.viewer[open]){overflow:hidden}
       <div class="collection reviews" data-album="Studio reviews over the years">
         <div class="collection-title">
           <h4>Studio reviews over the years</h4>
-
+          <button type="button" class="expand mobile-only" hidden aria-expanded="false" aria-controls="reviews">View all 7</button>
         </div>
         <div class="strip" id="reviews">
         <div class="photo-row"><a class="thumb" href="../about/assets/review-1.webp?v=e65efcfea5c8" style="--ratio:1.11"><img src="../about/assets/review-1-sm.webp?v=ccc8b33fcf14" width="747" height="560" alt="Our team with our timber model in Gaobu" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/review-2.webp?v=33f10e813800" style="--ratio:1.5236294896030245"><img src="../about/assets/review-2-sm.webp?v=e510199f9ba3" width="841" height="560" alt="Talking the jury through my design" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/review-5.webp?v=c739b0bf3bb7" style="--ratio:1.2964285714285715"><img src="../about/assets/review-5-sm.webp?v=c1a2ea2a44eb" width="726" height="560" alt="A classmate and me with our drawings" loading="lazy" decoding="async"></a><a class="thumb" href="../about/assets/review-4.webp?v=6de4e02c6355" style="--ratio:1.2192816635160681"><img src="../about/assets/review-4-sm.webp?v=5b71fa45dc3d" width="996" height="560" alt="With my drawings and model at the final review" loading="lazy" decoding="async"></a></div>
@@ -535,14 +540,14 @@ html:has(.viewer[open]){overflow:hidden}
       </div>
       <h3 id="chapter-7">My turn behind the mic</h3>
       <div class="story">
-        <p class="short">While studying architecture and HCI at Carnegie Mellon, I co-founded <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> with Mavis and Jason.</p>
-        <div id="chapter-7-story" class="full"><p>While working toward my M.Arch at Carnegie Mellon University, I took as many human-computer interaction courses as I could. I studied front-end development, product management, the learning sciences and how to design AI products. Between the coursework and the projects, I got a better sense of how UX fits into the whole process of building a product.</p><p>Outside of class, I split my time between internships and a podcast. Inspired by Professor Raelin Musuraca, I co-founded <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> with Mavis and Jason in 2023. We’ve interviewed more than 20 designers and researchers over three seasons. Our 30 episodes have had over 10,000 plays across Spotify and Xiaoyuzhou. Somewhere along the way, I realized I’m a people person. I love hearing people tell their life stories.</p></div>
+        <p class="short">In 2023, I was the sole UX designer on a project for the first time. I also co-founded <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> at Carnegie Mellon. Our 30 episodes have had over 10,000 plays.</p>
+        <div id="chapter-7-story" class="full"><p>While working toward my M.Arch at Carnegie Mellon University, I took as many human-computer interaction courses as I could. I studied front-end development, product management, the learning sciences and how to design AI products.</p><p>During my summer internship in 2023, I took sole responsibility for UX on a project for the first time. I designed a platform that let chefs manage recipes and kitchen equipment without relying on developers.</p><p>That same year, inspired by Professor Raelin Musuraca, I co-founded <a href="https://open.spotify.com/show/1ABbE9cmFqNCCSzKBfBtDB" target="_blank" rel="noopener noreferrer">HCI Insiders</a> with Mavis and Jason. We’ve interviewed more than 20 designers and researchers over three seasons. Our 30 episodes have had over 10,000 plays across Spotify and Xiaoyuzhou. Somewhere along the way, I realized I’m a people person. I love hearing people tell their life stories.</p></div>
         <button type="button" hidden aria-expanded="false" aria-controls="chapter-7-story">Read more</button>
       </div>
       <div class="collection podcast" data-album="HCI Insiders · Seasons 1–3">
         <div class="collection-title">
           <h4>HCI Insiders · Seasons 1–3</h4>
-
+          <button type="button" class="expand mobile-only" hidden aria-expanded="false" aria-controls="podcast">View all 12</button>
         </div>
         <div class="strip" id="podcast">
         <a class="thumb" href="../about/assets/hci-s1ep3.webp?v=52fa58e1af05" data-episode="https://podcasts.apple.com/us/podcast/hci-insiders/id1680284917?i=1000614677888"><img src="../about/assets/hci-s1ep3.webp?v=52fa58e1af05" alt="S1 E3 · Raelin Musuraca" loading="lazy" decoding="async"></a>
@@ -568,16 +573,16 @@ html:has(.viewer[open]){overflow:hidden}
         <ul class="roles" role="list"><li>Product Designer</li><li>Creative Technologist</li></ul>
         <span class="place">Toronto</span>
       </div>
-      <h3 id="chapter-8">Becoming an AI‑driven product designer</h3>
+      <h3 id="chapter-8">Designing products and learning to build them</h3>
       <div class="story">
-        <p class="short">I’m a Senior Product Designer at Motorola Solutions. I also led design and mentored the team behind <a href="../works/storyforge/">StoryForge</a>.</p>
-        <div id="chapter-8-story" class="full"><p>I’m now a Senior Product Designer at Motorola Solutions. After work, I turn old ideas into websites with Codex. My side projects have earned Red Dot, iF and A’ Design awards. In 2026, I led and mentored a six-person design team on <a href="../works/storyforge/">StoryForge</a>, a picture book that families can create together. I’m now building it with a software developer.</p></div>
+        <p class="short">I’m a Senior Product Designer at Motorola Solutions. Outside work, I lead design teams and build things like <a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch</a>, where you can draw your mood to find a K-pop song.</p>
+        <div id="chapter-8-story" class="full"><p>I’m now a Senior Product Designer at Motorola Solutions in Toronto, where I design software for public safety teams. Outside work, I lead design teams and mentor other designers. My side projects have earned Red Dot, iF and A’ Design awards.</p><p>In architecture school, I loved watching a drawing take shape as I built a model. These days, I get that same feeling when I use Codex to build something I can try out. One of my favorite projects started with my K-pop collection. In <a href="https://katchpop.github.io/" target="_blank" rel="noopener noreferrer">Katch</a>, you draw your mood and I match it to a song.</p></div>
         <button type="button" hidden aria-expanded="false" aria-controls="chapter-8-story">Read more</button>
       </div>
       <div class="collection music" data-album="K-pop on repeat">
         <div class="collection-title">
           <h4>K-pop on repeat <a href="https://katchpop.github.io/#archive" target="_blank" rel="noopener noreferrer">Clara’s Picks on Katch</a></h4>
-
+          <button type="button" class="expand mobile-only" hidden aria-expanded="false" aria-controls="music">View all 24</button>
         </div>
         <div class="strip" id="music">
         <a class="thumb" href="../about/assets/kpop-arirang.webp?v=19971da56c92"><img src="../about/assets/kpop-arirang.webp?v=19971da56c92" alt="BTS · ARIRANG" loading="lazy" decoding="async"></a>
@@ -934,30 +939,12 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   const header = document.querySelector('.site-header')
   const intro = document.querySelector('main > .intro')
   const favorites = document.querySelector('main > .favorites')
-  const title = document.querySelector('#journey-title')
-  const [first, ...chapters] = document.querySelectorAll('.timeline > li')
-  const journey = [title, ...chapters]
-  const stops = [intro, favorites, ...journey]
-  const footer = document.querySelector('.site-footer')
+  const journey = document.querySelector('main > .journey')
+  const stops = [intro, favorites, journey]
   const rail = favorites.querySelector('.masonry')
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  let topInset, padding
+  let topInset
 
-  // Changing the active snap point as the header moves can reverse a swipe.
-  // Prepare the other stops between gestures, leaving the current one alone.
-  function prepareStops() {
-    if (!root.classList.contains('section-scroll')) return
-    const tops = journey.map(section => section.getBoundingClientRect().top)
-    journey.forEach((section, i) => {
-      const top = tops[i]
-      if (top < -2 || top > topInset + 2) {
-        section.classList.toggle('return-stop', top < 0)
-      } else if (!header.matches(':focus-within')) {
-        // A touch fling can briefly overshoot, reversing the header's direction.
-        header.classList.toggle('is-away', top < header.offsetHeight / 2)
-      }
-    })
-  }
   function snapTop(section) {
     return header.offsetHeight + parseFloat(getComputedStyle(section).scrollMarginTop)
   }
@@ -965,13 +952,6 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   function measure() {
     const gap = parseFloat(getComputedStyle(favorites).scrollMarginTop)
     topInset = header.offsetHeight + gap
-    padding = parseFloat(getComputedStyle(first.querySelector('article')).paddingBottom)
-    // Include the first story in the heading's snap area, even after Read more.
-    const height = first.getBoundingClientRect().bottom - title.getBoundingClientRect().bottom
-    title.style.scrollMarginBottom = height + 'px'
-    // Leave enough space below the last chapter to reach the top on tall screens.
-    const endHeight = chapters.at(-1).getBoundingClientRect().height + footer.getBoundingClientRect().height
-    footer.style.setProperty('--end-height', Math.floor(endHeight) + 'px')
     const extra = favorites.offsetHeight - rail.offsetHeight + topInset + gap
     if (reduced.matches) rail.style.removeProperty('--rail-space')
     else rail.style.setProperty('--rail-space', Math.ceil(extra) + 'px')
@@ -979,29 +959,15 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
   function configure() {
     root.classList.toggle('section-scroll', !reduced.matches)
     measure()
-    prepareStops()
   }
   // Let the browser restore the reading position in the collapsed mobile
   // layout before enabling snap points, including on back/forward navigation.
   window.addEventListener('pageshow', () => requestAnimationFrame(configure))
   const observer = new ResizeObserver(() => requestAnimationFrame(measure))
   observer.observe(favorites.querySelector('p'))
-  observer.observe(first)
-  observer.observe(title)
-  observer.observe(chapters.at(-1))
-  observer.observe(footer)
   reduced.addEventListener('change', configure)
   window.addEventListener('resize', measure)
-  if ('onscrollend' in document) document.addEventListener('scrollend', prepareStops)
-  else {
-    let timer
-    window.addEventListener('scroll', () => {
-      clearTimeout(timer)
-      timer = setTimeout(prepareStops, 120)
-    }, {passive:true})
-  }
-
-  // Let native scrolling handle touch, keys, the scrollbar and long cards.
+  // Let native scrolling handle touch, keys, the scrollbar and the entire timeline.
   // A wheel gesture advances one stop only once the visible content fits.
   let last = -Infinity, direction = 0, speed = 0, distance = 0
   let step = null
@@ -1010,18 +976,22 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
         event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
         Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
     const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1)
+    const journeyTop = journey.getBoundingClientRect().top
+    if (journeyTop < topInset - 2 || (dy > 0 && journeyTop <= topInset + 2)) {
+      step = null
+      distance = 0
+      return
+    }
     const sign = Math.sign(dy)
     const gap = event.timeStamp - last
     const fresh = gap > 220 || (gap > 135 && Math.abs(dy) >= Math.max(14, speed))
     last = event.timeStamp
     speed = Math.abs(dy)
-    const atEnd = scrollY + innerHeight >= root.scrollHeight - 2
     let reversing = null
 
     if (step) {
       const elapsed = last - step.time
       const aligned = step.target === intro ? scrollY <= 2 :
-        (step.target === stops.at(-1) && atEnd) ||
         Math.abs(step.target.getBoundingClientRect().top - snapTop(step.target)) <= 2
       const inFlight = !aligned && elapsed < 800
       if (sign === direction) {
@@ -1047,21 +1017,17 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
     if (fresh || sign !== direction) distance = 0
     direction = sign
     const current = stops.findLastIndex(section => section.getBoundingClientRect().top <= topInset + 2)
-    const index = atEnd ? stops.length - 1 : Math.max(current, 0)
+    const index = Math.max(current, 0)
     const target = reversing ? reversing.from : stops[index + sign]
     if (!target) return
     const from = reversing ? reversing.target : stops[index]
     const box = from.getBoundingClientRect()
-    const bottom = from === title ? first.getBoundingClientRect().bottom : box.bottom
-    // A few pixels of empty card padding need not consume a whole gesture.
-    const slack = index < 2 ? 1 : padding
-    if (!reversing && (sign > 0 ? bottom > innerHeight + slack : box.top < snapTop(from) - Math.max(2, slack))) return
+    if (!reversing && (sign > 0 ? box.bottom > innerHeight + 1 : box.top < snapTop(from) - 2)) return
     event.preventDefault()
     distance += speed
     if (distance < 14 && !reversing) return
     distance = 0
     step = {from, target, time:last, reverse:0}
-    if (journey.includes(target)) target.classList.toggle('return-stop', sign < 0)
     target.scrollIntoView({behavior:'smooth', block:'start'})
   }, {passive:false})
 }
