@@ -256,6 +256,13 @@ html:has(.viewer[open]){overflow:hidden}
 .stage{width:100%;height:100%;min-width:0;min-height:0;display:flex;justify-content:center;align-items:center}
 .stage img{display:block;width:auto;max-width:100%;height:auto;max-height:100%;object-fit:contain;touch-action:pan-y pinch-zoom;border-radius:8px}
 .stage img:is([src*="/review-"],[src*="/model-"]){border-radius:5% / 9%}
+.viewer .plan-zoom{margin-left:auto}
+.viewer-head:has(.plan-zoom:not([hidden])) h2{text-wrap:balance}
+.viewer .plan-zoom[hidden],.viewer.zoomed .plan-zoom .plus{display:none}
+.stage.plan img{cursor:zoom-in;user-select:none;-webkit-user-select:none}
+.viewer.zoomed .stage{overflow:auto;overscroll-behavior:contain;align-items:flex-start;justify-content:flex-start;overflow-anchor:none}
+.viewer.zoomed .stage img{flex:none;max-width:none;max-height:none;margin:auto;cursor:grab;touch-action:manipulation}
+.viewer.zoomed .stage img:active{cursor:grabbing}
 .viewer-foot{min-height:80px;line-height:1.4;text-align:center;padding-top:12px;font-weight:400}
 .position,.episode{font-size:13px;color:#dcdfd8}
 .episode{display:inline-block;margin-left:14px;color:#fff}
@@ -626,6 +633,11 @@ html:has(.viewer[open]){overflow:hidden}
 <dialog class="viewer" aria-labelledby="album-name" aria-describedby="description">
   <div class="viewer-head">
     <h2 id="album-name"></h2>
+    <button type="button" class="plan-zoom" aria-label="Zoom in" title="Zoom in" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6"/><path class="plus" d="M10 7v6"/>
+      </svg>
+    </button>
     <button type="button" class="dismiss" aria-label="Close gallery" autofocus>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
     </button>
@@ -650,9 +662,70 @@ html:has(.viewer[open]){overflow:hidden}
 const stage = viewer.querySelector('.stage')
 const picture = stage.querySelector('img')
 const listen = viewer.querySelector('.episode')
+const zoom = viewer.querySelector('.plan-zoom')
 let slides, current, start
+let drag, pinch, dragged
+
+function resetZoom() {
+  drag = start = null
+  dragged = false
+  viewer.classList.remove('zoomed')
+  picture.style.removeProperty('width')
+  stage.removeAttribute('tabindex')
+  stage.scrollTo(0, 0)
+  zoom.title = 'Zoom in'
+  zoom.setAttribute('aria-label', zoom.title)
+}
+
+// Keep the selected detail under the pointer or between the two fingers.
+function zoomPlan(width, x, y) {
+  if (!picture.naturalWidth) return
+  const before = picture.getBoundingClientRect()
+  const fit = Math.min(stage.clientWidth, stage.clientHeight * picture.naturalWidth / picture.naturalHeight)
+  if (width <= fit + 1) return resetZoom()
+  const fx = (x - before.left) / before.width
+  const fy = (y - before.top) / before.height
+  viewer.classList.add('zoomed')
+  stage.tabIndex = 0
+  picture.style.width = Math.min(width, Math.max(picture.naturalWidth, fit * 2)) + 'px'
+  const after = picture.getBoundingClientRect()
+  stage.scrollBy(after.left + fx * after.width - x, after.top + fy * after.height - y)
+  zoom.title = 'Zoom out'
+  zoom.setAttribute('aria-label', zoom.title)
+}
+
+function toggleZoom(event) {
+  if (zoom.hidden || (event.target === picture && dragged)) return
+  if (viewer.classList.contains('zoomed')) return resetZoom()
+  const box = picture.getBoundingClientRect()
+  const width = Math.max(picture.naturalWidth, box.width * 2)
+  if (event.target === picture) zoomPlan(width, event.clientX, event.clientY)
+  else zoomPlan(width, box.left + box.width / 2, box.top + box.height / 2)
+}
+zoom.addEventListener('click', toggleZoom)
+picture.addEventListener('click', toggleZoom)
+viewer.addEventListener('close', resetZoom)
+
+// Touch and trackpad panning use the native scroll area. Add mouse dragging.
+picture.addEventListener('pointerdown', event => {
+  dragged = false
+  if (event.pointerType !== 'mouse' || event.button !== 0 || !viewer.classList.contains('zoomed')) return
+  event.preventDefault()
+  picture.setPointerCapture(event.pointerId)
+  drag = {x:event.clientX, y:event.clientY, left:stage.scrollLeft, top:stage.scrollTop}
+})
+picture.addEventListener('pointermove', event => {
+  if (!drag) return
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y
+  if (!dragged && Math.hypot(dx, dy) < 4) return
+  dragged = true
+  stage.scrollTo(drag.left - dx, drag.top - dy)
+})
+picture.addEventListener('lostpointercapture', () => { drag = null })
 
 function showImage(index) {
+  pinch = null
+  resetZoom()
   current = (index + slides.length) % slides.length
   const photo = slides[current]
   const title = photo.querySelector('img').alt
@@ -686,6 +759,8 @@ for (const album of document.querySelectorAll('[data-album]')) {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       event.preventDefault()
       slides = links
+      zoom.hidden = !album.classList.contains('piazzas')
+      stage.classList.toggle('plan', !zoom.hidden)
       viewer.querySelector('#album-name').textContent = album.dataset.album
       showImage(index)
       viewer.showModal()
@@ -700,14 +775,29 @@ viewer.addEventListener('click', event => {
   if (event.target === viewer || event.target === stage) viewer.close()
 })
 viewer.addEventListener('keydown', event => {
+  // A focused, enlarged plan scrolls with the arrow keys.
+  if (event.target === stage && viewer.classList.contains('zoomed')) return
   if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
   event.preventDefault()
   showImage(current + (event.key === 'ArrowLeft' ? -1 : 1))
 })
 stage.addEventListener('touchstart', event => {
-  start = event.touches.length === 1 ? event.touches[0] : null
-}, {passive:true})
+  start = event.touches.length === 1 && !viewer.classList.contains('zoomed') ? event.touches[0] : null
+  if (zoom.hidden || event.touches.length !== 2) return
+  if (event.cancelable) event.preventDefault()
+  const [a, b] = event.touches
+  pinch = picture.clientWidth / Math.max(1, Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY))
+}, {passive:false})
+stage.addEventListener('touchmove', event => {
+  if (!pinch || event.touches.length !== 2) return
+  if (event.cancelable) event.preventDefault()
+  const [a, b] = event.touches
+  const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+  zoomPlan(pinch * distance, (a.clientX + b.clientX) / 2, (a.clientY + b.clientY) / 2)
+}, {passive:false})
+stage.addEventListener('touchcancel', () => { pinch = start = null })
 stage.addEventListener('touchend', event => {
+  pinch = null
   if (!start) return
   const end = event.changedTouches[0]
   const dx = end.clientX - start.clientX
