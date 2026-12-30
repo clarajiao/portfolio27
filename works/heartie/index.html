@@ -300,6 +300,7 @@ dialog button{width:42px;height:42px;background:white;color:var(--ink);font:400 
  @keyframes enter{from{opacity:.5}to{opacity:1}}
 }
 </style>
+<script defer src="../portrait.js?v=46aa2ab11827"></script>
 </head>
 <body id="top" data-case="heartie">
 <header class="site-header work-header">
@@ -868,14 +869,24 @@ function prepareTransitions(screen,video,reduced){
       controls.classList.add('still')
     })
     screen.addEventListener('click',e=>{
-      if(!e.target.closest('button'))expand.click()
+      if(!e.target.closest('button'))openMedia(e)
     })
-    expand.addEventListener('click',()=>{
+    expand.addEventListener('click',()=>openMedia())
+    function openMedia(event){
       if(!viewer.showModal){ location.href=selected().href; return }
       const media=document.createElement(still?'img':'video')
       if(still){
         media.alt=image.alt
         media.src=image.src
+        if(event?.detail && matchMedia('(max-width: 700px) and (orientation: portrait)').matches){
+          const r=image.getBoundingClientRect()
+          const x=(event.clientX-r.left)/r.width, y=(event.clientY-r.top)/r.height
+          media.addEventListener('load',()=>{
+            if(!viewer.open || !media.isConnected)return
+            canvas.classList.add('large')
+            canvas.scrollTo(x*media.clientWidth-canvas.clientWidth/2,y*media.clientHeight-canvas.clientHeight/2)
+          },{once:true})
+        }
         media.addEventListener('click',e=>{
           const rect=media.getBoundingClientRect()
           const x=(e.clientX-rect.left)/rect.width
@@ -904,7 +915,7 @@ function prepareTransitions(screen,video,reduced){
         canvas.replaceChildren()
         update()
       },{once:true})
-    })
+    }
     document.addEventListener('visibilitychange',update)
     reduced.addEventListener('change',()=>{
       if(reduced.matches){paused=true;video.pause()}

@@ -245,6 +245,9 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
 .canvas.large img{width:max(1194px,145vw)}
 .canvas.phone img{width:min(100%,(100dvh - 80px) * .45995)}
 .canvas.large.phone img{width:max(680px,(100dvh - 80px) * .92)}
+@media (max-width:700px) and (orientation:portrait){
+  .canvas.large:not(.phone) img{width:clamp(740px,195vw,1080px)}
+}
 @media(max-width:1060px){
  .cover-art{width:56%}
  .cover-copy{max-width:47%;min-height:390px}
@@ -1179,11 +1182,25 @@ dialog form{position:absolute;top:10px;right:14px;z-index:1}
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
     event.preventDefault()
     image.alt = link.querySelector('img:not([hidden],[aria-hidden])')?.alt || link.getAttribute('aria-label') || 'Mia’s story library and growth badges on iPad.'
+    image.onload = null
     image.src = link.href
     canvas.classList.toggle('phone', link.classList.contains('portrait') || !!link.closest('.phones'))
     canvas.classList.remove('large')
     viewer.showModal()
     canvas.scrollTo(0,0)
+    // On a phone, open the illustrated page on the passage the reader tapped.
+    if (event.detail && !canvas.classList.contains('phone') &&
+        matchMedia('(max-width: 700px) and (orientation: portrait)').matches) {
+      const r = link.getBoundingClientRect()
+      const x = (event.clientX-r.left)/r.width, y = (event.clientY-r.top)/r.height
+      const focus = () => {
+        if (!viewer.open || image.src !== link.href || !image.naturalWidth) return
+        const box = image.getBoundingClientRect()
+        zoom(box.left+x*box.width,box.top+y*box.height)
+      }
+      if (image.complete) focus()
+      else image.onload = focus
+    }
   }))
   viewer.addEventListener('click', event => {
     if(event.target===viewer || event.target===canvas) viewer.close()

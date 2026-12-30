@@ -474,6 +474,7 @@ body[data-case=vizzy] main .audience .kicker{font:500 12px/1.5 CJMono,monospace;
  body[data-case=vizzy] main .timeline dd.case-links{gap:0 .55em}
 }
 </style>
+<script defer src="../portrait.js?v=46aa2ab11827"></script>
 </head>
 <body id="top" data-case="vizzy">
 <header class="site-header work-header">
@@ -816,7 +817,17 @@ body[data-case=vizzy] main .audience .kicker{font:500 12px/1.5 CJMono,monospace;
     if(!dialog.open)dialog.showModal()
     panel.scrollTo(0,position*image.clientWidth/1440)
   }
-  shots.forEach(shot=>shot.addEventListener('click',()=>open(album.findIndex(([name])=>name===shot.dataset.name),Number(shot.dataset.start||0))))
+  shots.forEach(shot=>shot.addEventListener('click',event=>{
+    const focus=event.detail && shot.classList.contains('crop') &&
+      matchMedia('(max-width: 700px) and (orientation: portrait)').matches
+    const box=focus && shot.querySelector('img').getBoundingClientRect()
+    open(album.findIndex(([name])=>name===shot.dataset.name),Number(shot.dataset.start||0))
+    if (box && box.width && box.height) {
+      zoom(true)
+      panel.scrollTo((event.clientX-box.x)/box.width*image.clientWidth-panel.clientWidth/2,
+        (event.clientY-box.y)/box.height*image.clientHeight-panel.clientHeight/2)
+    }
+  }))
   find('[data-back]').onclick=()=>open(index-1)
   find('[data-next]').onclick=()=>open(index+1)
   find('[data-close]').onclick=()=>dialog.close()
