@@ -1228,6 +1228,10 @@ function playDemo(frame, renderer) {
   }
   function sync() {
     const away = !visible || document.hidden || card.inert
+    // The clipped gallery can't scroll into view until all its photos have loaded.
+    if (photos && !away && !ready) {
+      for (const img of frame.querySelectorAll('img[loading="lazy"]')) img.loading = 'eager'
+    }
     frame.classList.toggle('cj-away', away)
     frame.classList.toggle('cj-paused', paused)
     frame.classList.toggle('is-playing', !paused)
