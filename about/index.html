@@ -36,7 +36,13 @@ h1,h2,h3,p,ol,ul{margin:0;padding:0}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px;text-decoration-color:#a0aaa3}
 a:hover{color:var(--green);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid #435a96;outline-offset:4px}
-main{width:min(90%,1056px);margin:clamp(46px,5vw,76px) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
+main{--intro-space:clamp(46px,5vw,76px);width:min(90%,1056px);margin:var(--intro-space) auto 0;--inset:clamp(30px,3.5vw,50px);--pad:clamp(20px,2.1vw,30px)}
+/* One large snap area lets the timeline and footer scroll freely together. */
+html.section-scroll{scroll-snap-type:y mandatory}
+.section-scroll .intro{scroll-snap-align:start;scroll-margin-top:var(--intro-space)}
+.section-scroll :is(.favorites,.journey){scroll-snap-align:start;scroll-snap-stop:always}
+:is(.favorites,.journey,#favorites-title,#journey-title){scroll-margin-top:clamp(12px,2svh,22px)}
+.section-scroll .site-header.is-away.at-sections{transform:none}
 .intro,.favorites{margin-bottom:clamp(48px,5vw,76px);color:var(--copy);text-wrap:pretty}
 .intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6%;align-items:center}
 .intro>div{grid-column:span 2}
@@ -61,7 +67,8 @@ img[src*="/drawing-house"]{filter:grayscale(1) brightness(1.39) contrast(1.4) ur
 .photo-controls button:disabled{border-color:#e6e8e5;color:#bdc2bb;cursor:default}
 @media(hover:hover){.photo-controls button:enabled:hover{border-color:#354e3e;background:#354e3e;color:white}}
 .masonry{
-  --rail-height:clamp(392px,min(calc(75svh + var(--gap)/2),66cqw),667px);
+  --ideal-height:clamp(392px,min(calc(75svh + var(--gap)/2),66cqw),667px);
+  --rail-height:min(var(--ideal-height),max(392px,calc(100svh - var(--rail-space,0px))));
   height:var(--rail-height);overflow:auto hidden;overscroll-behavior-x:contain;
   display:flex;gap:var(--gap);cursor:grab;user-select:none;-webkit-user-select:none
 }
@@ -79,11 +86,11 @@ img[src*="/drawing-house"]{filter:grayscale(1) brightness(1.39) contrast(1.4) ur
 .photo-progress{height:3px;margin-top:17px;overflow:hidden;border-radius:99px;background:#eceeea}
 .photo-progress i{display:block;height:100%;background:#829688;border-radius:inherit}
 @media(min-width:751px) and (max-height:790px){
-  .masonry{--rail-height:clamp(392px,min(calc(74svh + var(--gap)/2),66cqw),667px)}
+  .masonry{--ideal-height:clamp(392px,min(calc(74svh + var(--gap)/2),66cqw),667px)}
   .photo-progress{margin-top:12px}
 }
-@media(max-width:750px){.masonry{--rail-height:min(72svh,111cqw,516px)}}
-@container(max-width:430px){.masonry{--rail-height:min(66svh,calc(126cqw + 6px))}}
+@media(max-width:750px){.masonry{--ideal-height:min(72svh,111cqw,516px)}}
+@container(max-width:430px){.masonry{--ideal-height:min(66svh,calc(126cqw + 6px))}}
 .timeline{list-style:none;position:relative;padding-left:var(--inset);margin-top:28px}
 .timeline::before,.timeline>li::before{content:"";position:absolute}
 .timeline::before{top:6px;left:7px;bottom:0;width:1px;background:linear-gradient(var(--line) 97%,transparent)}
@@ -117,7 +124,7 @@ h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin
 }
 @media(max-width:930px){.intro{align-items:start}}
 @media(max-width:650px){
-  main{--inset:22px;--pad:15px;margin-top:36px}
+  main{--inset:22px;--pad:15px;--intro-space:36px}
   .intro,.favorites{margin-bottom:40px}
   .intro{grid-template-columns:1fr;gap:22px}
   .intro>div{grid-column:auto}
@@ -307,9 +314,10 @@ html:has(.viewer[open]){overflow:hidden}
     </div>
     <div class="photo-progress" aria-hidden="true" hidden><i></i></div>
   </section>
-  <h2>My journey</h2>
-  <ol class="timeline" role="list">
-  <li>
+  <div class="journey">
+    <h2 id="journey-title">My journey</h2>
+    <ol class="timeline" role="list">
+    <li>
     <article aria-labelledby="chapter-1">
       <div class="meta">
         <span class="years">2016–17</span>
@@ -539,8 +547,8 @@ html:has(.viewer[open]){overflow:hidden}
       </div>
     </article>
   </li>
-  </ol>
-  <footer class="site-footer">
+    </ol>
+    <footer class="site-footer">
   <a class="footer-flight" href="mailto:kjiao@andrew.cmu.edu" aria-label="Email Clara">
     <svg viewBox="0 0 124 46" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
       <path d="M2 25C27 25 38 43 50 29S35 9 36 21C37 34 61 29 73 21" stroke="#90969d" stroke-width="1.15" stroke-dasharray="2.5 4"/>
@@ -562,6 +570,7 @@ html:has(.viewer[open]){overflow:hidden}
   </a>
 </footer>
 </main>
+  </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <filter id="ink-detail" color-interpolation-filters="sRGB">
@@ -776,6 +785,74 @@ setupPhotoRail(document.querySelector('#favorite-photos'))
 
 
   // Without JavaScript the complete stories remain readable at any width.
+  function setupSectionScroll() {
+  if (!CSS.supports('scroll-snap-stop:always')) return
+  const root = document.documentElement
+  const header = document.querySelector('.site-header')
+  const stops = [...document.querySelectorAll('main > .intro, main > .favorites, main > .journey')]
+  const rail = stops[1].querySelector('.masonry')
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+  let topInset
+
+  function syncHeader() {
+    header.classList.toggle('at-sections', stops[2].getBoundingClientRect().top >= header.offsetHeight)
+  }
+  function measure() {
+    const gap = parseFloat(getComputedStyle(stops[1]).scrollMarginTop)
+    topInset = header.offsetHeight + gap
+    // Leave room for wrapped text and the progress line. A few pixels of
+    // overflow would otherwise consume a whole scroll gesture.
+    const extra = stops[1].offsetHeight - rail.offsetHeight + topInset + gap
+    if (reduced.matches) rail.style.removeProperty('--rail-space')
+    else rail.style.setProperty('--rail-space', Math.ceil(extra) + 'px')
+    syncHeader()
+  }
+  function configure() {
+    root.classList.toggle('section-scroll', !reduced.matches)
+    measure()
+  }
+  configure()
+  new ResizeObserver(measure).observe(stops[1].querySelector('p'))
+  reduced.addEventListener('change', configure)
+  window.addEventListener('scroll', syncHeader, {passive:true})
+  window.addEventListener('resize', measure)
+
+  // The browser handles touch, keys and the scrollbar. Give short wheel strokes
+  // a full step only when the current section can already be read in full.
+  let last = -Infinity, direction = 0, speed = 0, distance = 0, moving = false
+  window.addEventListener('wheel', event => {
+    if (reduced.matches || viewer.open || event.defaultPrevented || !event.cancelable ||
+        event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+        Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return
+    const dy = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1)
+    const sign = Math.sign(dy)
+    const gap = event.timeStamp - last
+    if (sign !== direction || gap > 300 || (gap > 135 && Math.abs(dy) >= speed)) {
+      moving = false
+      distance = 0
+    }
+    last = event.timeStamp
+    direction = sign
+    speed = Math.abs(dy)
+    if (moving) {
+      event.preventDefault()
+      return
+    }
+    const current = stops.findLastIndex(section => section.getBoundingClientRect().top <= topInset + 2)
+    const index = Math.max(current, 0)
+    const target = stops[index + sign]
+    if (!target) return
+    const box = stops[index].getBoundingClientRect()
+    if (sign > 0 ? box.bottom > innerHeight + 1 : box.top < topInset - 2) return
+    event.preventDefault()
+    distance += speed
+    if (distance < 14) return
+    moving = true
+    target.scrollIntoView({behavior:'smooth', block:'start'})
+  }, {passive:false})
+}
+setupSectionScroll()
+
   for (const button of document.querySelectorAll('.story button')) {
     button.hidden = false
     button.addEventListener('click', () => {
