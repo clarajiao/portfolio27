@@ -115,6 +115,13 @@ article{container-type:inline-size;border:1px solid var(--line);border-radius:13
 .place{text-align:right}
 h3{font:500 clamp(20px,1.6vw,23px)/1.3 var(--serif);letter-spacing:-.01em;margin:16px 0 6px;text-wrap:balance;scroll-margin-top:12rem}
 .story{color:var(--copy);max-width:52em;text-wrap:pretty}
+.story a:has(cite){text-decoration:none}
+.story cite:lang(zh){font:300 .94em/1.4 "PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:.01em;white-space:nowrap;margin-inline:-.3em;text-decoration:underline 1px #a0aaa3;text-underline-offset:.22em}
+.story cite:lang(zh-Hant){font-family:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif}
+.story a:hover cite{text-decoration-color:currentColor}
+@container (width > 640px){
+  .story a:has(cite){white-space:nowrap}
+}
 .story .full p+p{margin-top:.8em}
 .short,.story button{display:none}
 @container (max-width:640px){
@@ -351,7 +358,7 @@ html:has(.viewer[open]){overflow:hidden}
       <h3 id="chapter-1">When a line became a room</h3>
       <div class="story">
         <p class="short">I used to copy floor plans from real estate flyers and imagine where I’d put my furniture.</p>
-        <div id="chapter-1-story" class="full"><p>I was interested in architecture long before college. I loved reading travel books like <a href="https://books.google.com/books?id=N-jNoAEACAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><em>Taking a Book to Paris</em></a>, <a href="https://books.google.com/books?id=Elu4oQEACAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><em>A Traveler Without Borders</em></a> and <a href="https://books.google.com/books?vid=ISBN9789888290666&amp;hl=en" target="_blank" rel="noopener noreferrer"><em>Castles and Black Towers</em></a>. Sometimes I’d take one of the flyers real estate agents handed out for new apartments, copy the floor plan and imagine where I’d put my furniture if I lived there.</p><p>So it felt natural to take a few courses in architecture and urban planning during my first year at the Chinese University of Hong Kong (CUHK). That summer, I spent two months studying architecture at UC Berkeley, learning how geometric forms fit together to create spaces.</p></div>
+        <div id="chapter-1-story" class="full"><p>I was interested in architecture long before college. I loved reading travel books like <a href="https://books.google.com/books?id=N-jNoAEACAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><cite lang="zh-Hans">《带一本书去巴黎》</cite>&nbsp;(<em>Taking a Book to Paris</em>)</a>, <a href="https://books.google.com/books?id=Elu4oQEACAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><cite lang="zh-Hans">《行者无疆》</cite>&nbsp;(<em>A Traveler Sees No Boundaries</em>)</a> and <a href="https://books.google.com/books?vid=ISBN9789888290666&amp;hl=en" target="_blank" rel="noopener noreferrer"><cite lang="zh-Hant">《古堡與黑塔》</cite>&nbsp;(<em>Castles and Black Towers</em>)</a>. Sometimes I’d take one of the flyers real estate agents handed out for new apartments, copy the floor plan and imagine where I’d put my furniture if I lived there.</p><p>So it felt natural to take a few courses in architecture and urban planning during my first year at the Chinese University of Hong Kong (CUHK). That summer, I spent two months studying architecture at UC Berkeley, learning how geometric forms fit together to create spaces.</p></div>
         <button type="button" hidden aria-expanded="false" aria-controls="chapter-1-story">Read more</button>
       </div>
       <div class="collection drawings" data-album="Sketches over the years">
