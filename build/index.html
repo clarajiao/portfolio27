@@ -448,7 +448,7 @@ html.deck { background:#08090a; scroll-padding-top:0; scroll-snap-type:y mandato
 .deck .deck-run { position:relative; height:calc(100svh * var(--count)); }
 .deck .deck-stops { position:absolute; inset:0; pointer-events:none; display:block }
 .deck-stops i { display:block; height:100svh; scroll-snap-align:start; scroll-snap-stop:always }
-.deck .site-footer { scroll-snap-align:end }
+.deck .site-footer { scroll-snap-align:end; scroll-snap-stop:always }
 .deck .deck-pin { position:sticky; top:0; height:100svh; overflow:clip; display:flex; flex-direction:column }
 .deck .deck-pin .cj-shell { margin:0 auto; min-height:0; display:flex; flex-direction:column; flex:1 }
 .deck .cj-projects { display:flex; flex:1; min-height:0; flex-direction:column }
@@ -478,7 +478,8 @@ html.deck #cj-build .site-header { position:relative; transform:none }
 .deck .deck-pile .cj-frame {justify-self:end; max-width:calc(var(--frame-height) * 5 / 3); --r:clamp(9px,.86vw,14px)}
 .deck .deck-pile .cj-story {max-width:calc(var(--frame-height) * 1.432)}
 .deck .deck-pile .cj-copy .cj-visit {margin-top:clamp(16px,3.2svh,32px)}
-.deck-run.at-footer .deck-next {visibility:hidden}
+.deck-run.at-footer :is(.site-header,.cj-intro,.deck-next) {visibility:hidden}
+.deck-run.at-footer .deck-stage {transform:translateY(var(--footer-shift))}
 .deck .deck-next {
   display:grid; place-items:center; place-self:center; width:44px; height:44px;
   position:relative; margin:0; padding:0; border:0; background:none;
@@ -1534,10 +1535,10 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
   const compact = matchMedia('(max-height:510px), (max-width:720px) and (max-height:549px)')
   let step = 0, current = -1, motions = [], enabled = false, resizeFrame = 0
 
-  // Keep the native scroll stops and accessible targets in the same order as the articles.
+  // The footer's bottom edge is the scroll stop for the last project.
   run.style.setProperty('--count', cards.length)
   const dots = cards.map((card, i) => {
-    stops.append(document.createElement('i'))
+    if (i !== last) stops.append(document.createElement('i'))
     const dot = document.createElement('button')
     const label = document.createElement('span')
     label.textContent = String(i+1).padStart(2, '0') + ' · ' + card.dataset.name
@@ -1612,7 +1613,9 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     if (index === current) return
     stop()
     const previous = current, old = cards[current], next = cards[index]
-    const transfer = old && old.contains(document.activeElement)
+    const focused = document.activeElement
+    const transfer = old && (old.contains(focused) || footer.contains(focused) ||
+      (index === last && focused.closest('.site-header, .deck-next')))
     current = index
     cards.forEach((card, i) => {
       if (card.inert !== (i !== index) || previous < 0) activate(card, i === index)
@@ -1621,29 +1624,28 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     })
     stage.style.setProperty('--active', index)
     status.textContent = next.dataset.name + ', project ' + (index+1) + ' of ' + cards.length
-    more.setAttribute('aria-label', index === last ? 'Contact' : 'Next project, ' + cards[index+1].dataset.name)
+    run.classList.toggle('at-footer', index === last)
+    if (index !== last) more.setAttribute('aria-label', 'Next project, ' + cards[index+1].dataset.name)
     if (transfer) next.querySelector('h2 a').focus({preventScroll:true})
     if (animate && old && !reduced.matches) transition(old, next, Math.sign(index-previous))
   }
 
   function scrollHere(index) {
-    scrollTo({top:Math.round(index*step),behavior:'instant'})
+    if (index === last) footer.scrollIntoView({block:'end',behavior:'instant'})
+    else scrollTo({top:Math.round(index*step),behavior:'instant'})
     select(index)
   }
-  function contact() {
-    if (document.activeElement === more) footer.querySelector('.footer-flight').focus({preventScroll:true})
-    footer.scrollIntoView({block:'end',behavior:reduced.matches ? 'instant' : 'smooth'})
-  }
   function sync() {
+    // Resizing can re-snap the page before the new step height is measured.
+    if (resizeFrame) return
     if (!enabled) {
       // Remember the article under the reader before a rotation reflows the list.
-      if (compact.matches && !resizeFrame) {
+      if (compact.matches) {
         const index = cards.findIndex(c => c.getBoundingClientRect().bottom > innerHeight/2)
         current = index < 0 ? last : index
       }
       return
     }
-    run.classList.toggle('at-footer', scrollY > last*step + 26)
     select(Math.max(0, Math.min(last, Math.round(scrollY/step))))
   }
   function linkedProject() {
@@ -1662,17 +1664,23 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
       }
       return
     }
-    const atFooter = enabled && scrollY > last*step + 65
     const previousStep = step
     const entering = !enabled
     root.classList.add('deck')
     enabled = true
     step = pin.getBoundingClientRect().height
     const height = pile.getBoundingClientRect().height
+    // Center the final card in the space left above the footer.
+    const footerHeight = footer.offsetHeight
+    const finalTop = (step + footerHeight - height) / 2
+    stage.style.setProperty('--footer-shift', (finalTop - stage.offsetTop) + 'px')
     stage.style.setProperty('--card-height', height + 'px')
     if (getComputedStyle(cards[0]).flexDirection === 'column-reverse') {
       const gap = parseFloat(getComputedStyle(cards[0]).rowGap)
-      const rooms = cards.map(card => height - gap - card.querySelector('.cj-copy').offsetHeight - 4)
+      const rooms = cards.map((card, i) => {
+        const room = i === last ? Math.min(height, step - footerHeight - 48) : height
+        return room - gap - card.querySelector('.cj-copy').offsetHeight - 4
+      })
       cards.forEach((card, i) => card.style.setProperty('--media-room', Math.max(80, rooms[i]) + 'px'))
     }
     if (entering) {
@@ -1681,17 +1689,15 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
       current = -1
       select(index, false)
     }
-    if (entering || previousStep !== step) {
-      if (atFooter) footer.scrollIntoView({block:'end',behavior:'instant'})
-      else scrollHere(current)
-    }
+    if (entering || previousStep !== step) scrollHere(current)
+    else sync()
   }
   function resize() {
     cancelAnimationFrame(resizeFrame)
     resizeFrame = requestAnimationFrame(measure)
   }
 
-  more.addEventListener('click', () => current === last ? contact() : scrollHere(current+1))
+  more.addEventListener('click', () => move(1))
   const top = document.querySelector('.footer-top')
   top.addEventListener('click', event => {
     if (!enabled) return
@@ -1700,9 +1706,7 @@ document.querySelectorAll('.cj-frame').forEach(frame => playDemo(frame, buildRen
     document.querySelector('.wordmark').focus({preventScroll:true})
   })
   function move(dir) {
-    if (scrollY > last*step + 4) { if (dir < 0) scrollHere(last); return }
-    if (current === last && dir > 0) return contact()
-    scrollHere(Math.max(0, current+dir))
+    scrollHere(Math.max(0, Math.min(last, current+dir)))
   }
 
   // Use native scroll stops for touch and scrollbar drags. Group wheel momentum into one action.
