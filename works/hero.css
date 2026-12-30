@@ -54,3 +54,10 @@
     }
   }
 }
+
+/* On portrait phones the image sets the height. Vizzy sizes its animated stage separately. */
+@media (max-width: 700px) and (orientation: portrait) {
+  .project-hero:not(.vizzy-cover) { height: auto; }
+  .project-hero:not(.vizzy-cover) .hero-track { position: static; }
+  .project-hero:not(.vizzy-cover) .hero-art { position: static; height: auto; }
+}
